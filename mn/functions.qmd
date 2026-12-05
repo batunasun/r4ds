@@ -55,16 +55,17 @@ df <- tibble(
   d = rnorm(5),
 )
 
-df |> mutate(
-  a = (a - min(a, na.rm = TRUE)) /
-    (max(a, na.rm = TRUE) - min(a, na.rm = TRUE)),
-  b = (b - min(a, na.rm = TRUE)) /
-    (max(b, na.rm = TRUE) - min(b, na.rm = TRUE)),
-  c = (c - min(c, na.rm = TRUE)) /
-    (max(c, na.rm = TRUE) - min(c, na.rm = TRUE)),
-  d = (d - min(d, na.rm = TRUE)) /
-    (max(d, na.rm = TRUE) - min(d, na.rm = TRUE)),
-)
+df |>
+  mutate(
+    a = (a - min(a, na.rm = TRUE)) /
+      (max(a, na.rm = TRUE) - min(a, na.rm = TRUE)),
+    b = (b - min(a, na.rm = TRUE)) /
+      (max(b, na.rm = TRUE) - min(b, na.rm = TRUE)),
+    c = (c - min(c, na.rm = TRUE)) /
+      (max(c, na.rm = TRUE) - min(c, na.rm = TRUE)),
+    d = (d - min(d, na.rm = TRUE)) /
+      (max(d, na.rm = TRUE) - min(d, na.rm = TRUE)),
+  )
 ```
 
 Энэ код нь багана бүрийн утгыг 0-ээс 1-ийн хооронд байхаар дахин хэмжээсжүүлж байгааг та анзаарсан байх.
@@ -130,12 +131,13 @@ rescale01(c(1, 2, 3, NA, 5))
 Дараа нь та `mutate()` дуудалтыг дараах байдлаар дахин бичиж болно:
 
 ```{r}
-df |> mutate(
-  a = rescale01(a),
-  b = rescale01(b),
-  c = rescale01(c),
-  d = rescale01(d),
-)
+df |>
+  mutate(
+    a = rescale01(a),
+    b = rescale01(b),
+    c = rescale01(c),
+    d = rescale01(d),
+  )
 ```
 
 (@sec-iteration хэсэгт та давхардлыг улам багасгахын тулд `across()`-ийг хэрхэн ашиглахыг сурах бөгөөд ингэснээр танд зөвхөн `df |> mutate(across(a:d, rescale01))` гэж бичихэд л хангалттай болно).
@@ -433,15 +435,16 @@ df |> grouped_mean(group, x)
 
 ```{r}
 summary6 <- function(data, var) {
-  data |> summarize(
-    min = min({{ var }}, na.rm = TRUE),
-    mean = mean({{ var }}, na.rm = TRUE),
-    median = median({{ var }}, na.rm = TRUE),
-    max = max({{ var }}, na.rm = TRUE),
-    n = n(),
-    n_miss = sum(is.na({{ var }})),
-    .groups = "drop"
-  )
+  data |>
+    summarize(
+      min = min({{ var }}, na.rm = TRUE),
+      mean = mean({{ var }}, na.rm = TRUE),
+      median = median({{ var }}, na.rm = TRUE),
+      max = max({{ var }}, na.rm = TRUE),
+      n = n(),
+      n_miss = sum(is.na({{ var }})),
+      .groups = "drop"
+    )
 }
 
 diamonds |> summary6(carat)
@@ -543,7 +546,7 @@ count_missing <- function(df, group_vars, x_var) {
     summarize(
       n_miss = sum(is.na({{ x_var }})),
       .groups = "drop"
-  )
+    )
 }
 
 flights |>
@@ -722,7 +725,7 @@ diamonds |> hex_plot(carat, price, depth)
 #|   SI1, VS2, SI2, VS1, VVS2, VVS1, IF, I1.
 sorted_bars <- function(df, var) {
   df |>
-    mutate({{ var }} := fct_rev(fct_infreq({{ var }})))  |>
+    mutate({{ var }} := fct_rev(fct_infreq({{ var }}))) |>
     ggplot(aes(y = {{ var }})) +
     geom_bar()
 }
@@ -837,18 +840,18 @@ collapse_years()
 ```{r}
 # Missing extra two spaces
 density <- function(color, facets, binwidth = 0.1) {
-diamonds |>
-  ggplot(aes(x = carat, y = after_stat(density), color = {{ color }})) +
-  geom_freqpoly(binwidth = binwidth) +
-  facet_wrap(vars({{ facets }}))
+  diamonds |>
+    ggplot(aes(x = carat, y = after_stat(density), color = {{ color }})) +
+    geom_freqpoly(binwidth = binwidth) +
+    facet_wrap(vars({{ facets }}))
 }
 
 # Pipe indented incorrectly
 density <- function(color, facets, binwidth = 0.1) {
   diamonds |>
-  ggplot(aes(x = carat, y = after_stat(density), color = {{ color }})) +
-  geom_freqpoly(binwidth = binwidth) +
-  facet_wrap(vars({{ facets }}))
+    ggplot(aes(x = carat, y = after_stat(density), color = {{ color }})) +
+    geom_freqpoly(binwidth = binwidth) +
+    facet_wrap(vars({{ facets }}))
 }
 ```
 
