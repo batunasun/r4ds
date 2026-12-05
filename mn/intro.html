@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
+<title>Удиртгал – R-ээр өгөгдлийн шинжлэх ухаан хийх нь (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./whole-game.html" rel="next">
+<link href="./preface-2e.html" rel="prev">
+<link href="./cover.jpg" rel="icon" type="image/jpeg">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./intro.html">Удиртгал</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface-2e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хоёр дахь хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Удиртгал</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./whole-game.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Ерөнхий тойм</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Ерөнхий тойм">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Өгөгдөл хувиргах</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-style.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ажлын урсгал: кодын хэв маяг</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-tidy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Дүрслэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Дүрслэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./layers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EDA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Харилцаа холбоо ба танилцуулга</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Хувиргах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Хувиргах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./logicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Тоонууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regexps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Энгийн илэрхийллүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Огноо ба цаг хугацаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./missing-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Импортлох</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Импортлох">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./databases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Өгөгдлийн сангууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Arrow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Шаталсан бүтэцтэй өгөгдөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webscraping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Веб хуудаснаас өгөгдөл цуглуулах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./program.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Программчлах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Программчлах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Давталт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./base-R.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./communicate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Үр дүнг хүргэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Үр дүнг хүргэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto-formats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li><a href="#%D1%82%D0%B0-%D1%8E%D1%83-%D1%81%D1%83%D1%80%D0%B0%D1%85-%D0%B2%D1%8D" id="toc-та-юу-сурах-вэ" class="nav-link active" data-scroll-target="#%D1%82%D0%B0-%D1%8E%D1%83-%D1%81%D1%83%D1%80%D0%B0%D1%85-%D0%B2%D1%8D">Та юу сурах вэ?</a></li>
+  <li><a href="#%D0%BD%D0%BE%D0%BC%D1%8B%D0%BD-%D0%B1%D2%AF%D1%82%D1%8D%D1%86" id="toc-номын-бүтэц" class="nav-link" data-scroll-target="#%D0%BD%D0%BE%D0%BC%D1%8B%D0%BD-%D0%B1%D2%AF%D1%82%D1%8D%D1%86">Номын бүтэц</a></li>
+  <li>
+<a href="#%D0%BD%D0%BE%D0%BC%D1%8B%D0%BD-%D1%85%D0%B0%D0%BC%D1%80%D0%B0%D1%85-%D1%85%D2%AF%D1%80%D1%8D%D1%8D%D0%BD%D1%8D%D1%8D%D1%81-%D0%B3%D0%B0%D0%B4%D1%83%D1%83%D1%80%D1%85-%D1%81%D1%8D%D0%B4%D0%B2%D2%AF%D2%AF%D0%B4" id="toc-номын-хамрах-хүрээнээс-гадуурх-сэдвүүд" class="nav-link" data-scroll-target="#%D0%BD%D0%BE%D0%BC%D1%8B%D0%BD-%D1%85%D0%B0%D0%BC%D1%80%D0%B0%D1%85-%D1%85%D2%AF%D1%80%D1%8D%D1%8D%D0%BD%D1%8D%D1%8D%D1%81-%D0%B3%D0%B0%D0%B4%D1%83%D1%83%D1%80%D1%85-%D1%81%D1%8D%D0%B4%D0%B2%D2%AF%D2%AF%D0%B4">Номын хамрах хүрээнээс гадуурх сэдвүүд</a>
+  <ul class="collapse">
+<li><a href="#%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%D1%87%D0%BB%D0%B0%D0%BB" id="toc-загварчлал" class="nav-link" data-scroll-target="#%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%D1%87%D0%BB%D0%B0%D0%BB">Загварчлал</a></li>
+  <li><a href="#%D0%B8%D1%85-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB" id="toc-их-өгөгдөл" class="nav-link" data-scroll-target="#%D0%B8%D1%85-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB">Их өгөгдөл</a></li>
+  <li><a href="#python-julia-%D0%B1%D0%BE%D0%BB%D0%BE%D0%BD-%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%85%D1%8D%D0%BB" id="toc-python-julia-болон-бусад-хэл" class="nav-link" data-scroll-target="#python-julia-%D0%B1%D0%BE%D0%BB%D0%BE%D0%BD-%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%85%D1%8D%D0%BB">Python, Julia болон бусад хэл</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D1%83%D0%BD%D1%88%D0%B8%D1%85%D1%8B%D0%BD-%D3%A9%D0%BC%D0%BD%D3%A9%D1%85-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-уншихын-өмнөх-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D0%BD%D1%88%D0%B8%D1%85%D1%8B%D0%BD-%D3%A9%D0%BC%D0%BD%D3%A9%D1%85-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB">Уншихын өмнөх бэлтгэл</a>
+  <ul class="collapse">
+<li><a href="#r" id="toc-r" class="nav-link" data-scroll-target="#r">R</a></li>
+  <li><a href="#rstudio" id="toc-rstudio" class="nav-link" data-scroll-target="#rstudio">RStudio</a></li>
+  <li><a href="#tidyverse" id="toc-tidyverse" class="nav-link" data-scroll-target="#tidyverse">tidyverse</a></li>
+  <li><a href="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D0%B1%D0%B0%D0%B3%D1%86" id="toc-бусад-багц" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D0%B1%D0%B0%D0%B3%D1%86">Бусад багц</a></li>
+  </ul>
+</li>
+  <li><a href="#r-%D0%BA%D0%BE%D0%B4-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D1%83%D1%83%D0%BB%D0%B0%D1%85" id="toc-r-код-ажиллуулах" class="nav-link" data-scroll-target="#r-%D0%BA%D0%BE%D0%B4-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D1%83%D1%83%D0%BB%D0%B0%D1%85">R код ажиллуулах</a></li>
+  <li><a href="#%D1%82%D0%B0%D0%BB%D0%B0%D1%80%D1%85%D0%B0%D0%BB" id="toc-талархал" class="nav-link" data-scroll-target="#%D1%82%D0%B0%D0%BB%D0%B0%D1%80%D1%85%D0%B0%D0%BB">Талархал</a></li>
+  <li><a href="#%D1%85%D1%8D%D0%B2%D0%BB%D1%8D%D0%BB%D0%B8%D0%B9%D0%BD-%D0%BC%D1%8D%D0%B4%D1%8D%D1%8D%D0%BB%D1%8D%D0%BB" id="toc-хэвлэлийн-мэдээлэл" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%B2%D0%BB%D1%8D%D0%BB%D0%B8%D0%B9%D0%BD-%D0%BC%D1%8D%D0%B4%D1%8D%D1%8D%D0%BB%D1%8D%D0%BB">Хэвлэлийн мэдээлэл</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/intro.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<h1 class="title"><span id="sec-intro" class="quarto-section-identifier">Удиртгал</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><p>Өгөгдлийн шинжлэх ухаан нь түүхий өгөгдлийг ойлголт, шинэ дүгнэлт, мэдлэг болгон хувиргах боломж олгодог сонирхолтой салбар юм. «Өгөгдлийн шинжлэх ухаанд R ашиглах нь» номын зорилго нь өгөгдлийн шинжлэх ухааны ажлыг үр ашигтай, дахин давтан гүйцэтгэх боломжтойгоор хийхэд хэрэгтэй R-ийн гол хэрэгслүүдийг эзэмшүүлэхийн зэрэгцээ суралцах үйл явцыг сонирхолтой болгох явдал юм 😃. Энэ номыг уншсаны дараа та R-ийн хамгийн хэрэгцээтэй боломжуудыг ашиглан өгөгдлийн шинжлэх ухааны олон төрлийн асуудлыг шийдвэрлэх чадвартай болно.</p>
+<section id="та-юу-сурах-вэ" class="level2"><h2 class="anchored" data-anchor-id="та-юу-сурах-вэ">Та юу сурах вэ?</h2>
+<p>Өгөгдлийн шинжлэх ухаан бол өргөн хүрээтэй салбар тул ганц ном уншаад бүхэлд нь эзэмших боломжгүй. Энэ ном нь хамгийн чухал хэрэгслүүдийг ашиглах бат бөх суурь тавьж, шаардлагатай үед цааш судлах эх сурвалжийг өөрөө олж чадах хэмжээний мэдлэг өгөх зорилготой. Өгөгдлийн шинжлэх ухааны ердийн төслийн үе шатуудыг дараах зурагт загварчлан үзүүлэв (<a href="#fig-ds-diagram" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-ds-diagram</span></a>).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ds-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Өгөгдлийн шинжлэх ухааны үйл явцын диаграм: Импортлох -> Цэгцлэх -> Ойлгох (Хувиргах -> Дүрслэх -> Загварчлах алхмуудыг давтана) -> Үр дүнг хүргэх. Программчлал эдгээр бүх үе шатыг хүрээлнэ. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-ds-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/data-science/base.png" class="img-fluid figure-img" alt="Өгөгдлийн шинжлэх ухааны үйл явцын диаграм: Импортлох -> Цэгцлэх -> Ойлгох (Хувиргах -> Дүрслэх -> Загварчлах алхмуудыг давтана) -> Үр дүнг хүргэх. Программчлал эдгээр бүх үе шатыг хүрээлнэ. " width="535">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Өгөгдлийн шинжлэх ухааны үйл явцын загварт эхлээд өгөгдлийг импортолж, цэгцэлнэ. Дараа нь хувиргах, дүрслэх, загварчлах алхмуудыг давтан хийж өгөгдлөө ойлгоно. Эцэст нь үр дүнгээ бусдад хүргэнэ.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Юуны өмнө өгөгдлөө R-д <strong>импортлох</strong> шаардлагатай. Энэ нь ихэвчлэн файл, өгөгдлийн сан эсвэл веб хэрэглээний программчлалын интерфейсээс (API) өгөгдөл авч, R дотор өгөгдлийн хүрээ болгон ачаалахыг хэлнэ. Өгөгдлөө R-д оруулж чадахгүй бол түүн дээр өгөгдлийн шинжлэх ухааны шинжилгээ хийх боломжгүй.</p>
+<p>Өгөгдлөө импортолсны дараа <strong>цэгцлэх</strong> нь зүйтэй. Өгөгдөл цэгцлэх гэдэг нь өгөгдлийн утга агуулгыг хадгалалтын бүтэцтэй нь нийцүүлэн, нэгэн жигд хэлбэрт оруулахыг хэлнэ. Товчхондоо, цэгцтэй өгөгдлийн багана бүр нэг хувьсагчийг, мөр бүр нэг ажиглалтыг илэрхийлнэ. Нэгэн жигд бүтэц нь өгөгдлийг функц бүрд тааруулан дахин хэлбэржүүлэхэд цаг зарцуулахын оронд өгөгдлийн талаарх асуултад хариулахад анхаарлаа төвлөрүүлэх боломж олгодог.</p>
+<p>Цэгцтэй өгөгдөлтэй болсны дараах түгээмэл алхам нь өгөгдлийг <strong>хувиргах</strong> явдал юм. Хувиргалтад сонирхож буй ажиглалтуудыг сонгох (тухайлбал, нэг хотын бүх оршин суугч эсвэл өнгөрсөн жилийн бүх өгөгдөл), одоо байгаа хувьсагчдаас шинэ хувьсагч тооцоолох (тухайлбал, зай ба хугацаагаар хурд тооцох), хураангуй статистик үзүүлэлтүүдийг тооцоолох (тухайлбал, тоо ширхэг эсвэл дундаж) зэрэг үйлдэл багтана. Өгөгдлийг ажиллахад тохиромжтой хэлбэрт оруулах нь багагүй хүчин чармайлт шаарддаг тул цэгцлэх, хувиргах үйлдлийг хамтад нь <strong>өгөгдөл боловсруулах</strong> гэж нэрлэдэг.</p>
+<p>Шаардлагатай хувьсагчид бүхий цэгцтэй өгөгдлөөс мэдлэг гарган авах үндсэн хоёр арга нь дүрслэл ба загварчлал юм. Эдгээр аргын давуу болон сул талууд бие биеэ нөхдөг тул бодит шинжилгээний явцад тэдгээрийг олон удаа ээлжлэн хэрэглэдэг.</p>
+<p><strong>Дүрслэл</strong> нь үндсэндээ хүний оролцоонд тулгуурладаг. Сайн дүрслэл нь урьдчилан төсөөлөөгүй зүйлийг харуулах эсвэл өгөгдлийн талаар шинэ асуулт төрүүлэх боломжтой. Мөн тавьсан асуултаа эргэн харах эсвэл өөр өгөгдөл цуглуулах шаардлагатайг илтгэж болно. Дүрслэл гэнэтийн зүй тогтлыг илрүүлж болох ч түүнийг хүн тайлбарлах шаардлагатай тул цар хүрээг нь тэлэхэд хязгаар бий.</p>
+<p><strong>Загвар</strong> нь дүрслэлийг нөхөх хэрэгсэл юм. Судалгааны асуултаа хангалттай нарийн тодорхойлсны дараа түүнд хариулахын тулд загвар ашиглаж болно. Загвар нь үндсэндээ математик эсвэл тооцооллын хэрэгсэл учраас ихэвчлэн өргөн цар хүрээнд хэрэглэх боломжтой. Ийм боломж хязгаарлагдсан үед ч нэмэлт хүний нөөц бүрдүүлэхээс илүү олон компьютер ашиглах нь ихэвчлэн хямд тусдаг. Гэхдээ загвар бүр тодорхой таамаглалд тулгуурладаг бөгөөд загвар өөрөө тэдгээр таамаглалыг эргэлзээнд оруулж чаддаггүй. Иймээс загвар өөрийн суурь таамаглалаас давсан гэнэтийн ойлголтыг дангаараа өгөх боломжгүй.</p>
+<p>Өгөгдлийн шинжлэх ухааны ажлын сүүлчийн алхам нь <strong>үр дүнг бусдад хүргэх</strong> явдал бөгөөд аливаа өгөгдлийн шинжилгээнд нэн чухал. Загвар болон дүрслэлийн тусламжтайгаар өгөгдлөө хэчнээн сайн ойлгосон ч үр дүнгээ бусдад ойлгомжтой хүргэх чадвар мөн адил хэрэгтэй.</p>
+<p>Эдгээр бүх хэрэгслийг холбодог зүйл нь <strong>программчлал</strong> юм. Программчлалыг өгөгдлийн шинжлэх ухааны төслийн бараг бүх үе шатанд ашигладаг. Өгөгдлийн шинжлэх ухаанд амжилттай ажиллахын тулд мэргэшсэн программч байх албагүй ч программчлах чадвараа хөгжүүлснээр давтагддаг ажлыг автоматжуулж, шинэ асуудлыг илүү хялбар шийдвэрлэх боломжтой.</p>
+<p>Та эдгээр хэрэгслийг өгөгдлийн шинжлэх ухааны төсөл бүрд ашиглах боловч ихэнх төсөлд нэмэлт хэрэгсэл шаардагдана. Энд 80/20 гэсэн ойролцоо харьцаа үйлчилнэ: энэ номоос сурах хэрэгслээр төслийн ажлын 80 орчим хувийг гүйцэтгэж болох бөгөөд үлдсэн 20 хувьд өөр хэрэгсэл шаардлагатай. Номын туршид бид цааш судлах эх сурвалжуудыг зааж өгнө.</p>
+</section><section id="номын-бүтэц" class="level2"><h2 class="anchored" data-anchor-id="номын-бүтэц">Номын бүтэц</h2>
+<p>Дээр өгөгдлийн шинжлэх ухааны хэрэгслүүдийг шинжилгээний явцад хэрэглэх ерөнхий дарааллаар тайлбарлав (мэдээж, бодит ажилд эдгээр алхмыг хэд хэдэн удаа давтана). Гэвч бидний туршлагаар өгөгдөл импортлох, цэгцлэхээс эхлэх нь төдийлөн оновчтой биш. Тохиолдлын 80 хувьд энэ нь нэг хэвийн, сонирхол багатай ажил байдаг бол үлдсэн 20 хувьд нь ердийн бус хүндрэл гардаг. Ийм ажлаар шинэ сэдэв судалж эхлэхэд тохиромжгүй. Тиймээс бид урьдчилан импортолж, цэгцэлсэн өгөгдлийг дүрслэх, хувиргахаас эхэлнэ. Ингэснээр та өөрийн өгөгдлийг импортолж, цэгцлэх үедээ гаргасан хүчин чармайлт ямар үр дүнд хүргэхийг мэдэж, суралцах эрмэлзлээ хадгална.</p>
+<p>Бүлэг бүрд нэгэн жигд бүтэц баримтлахыг зорьсон. Эхлээд сэдвийн ерөнхий дүр зургийг харуулах жишээ өгч, дараа нь дэлгэрэнгүй авч үзнэ. Номын хэсэг бүр сурсан зүйлээ бататгах дасгалтай. Дасгалуудыг алгасах хүсэл төрж болох ч бодит асуудал дээр дадлага хийх нь суралцах хамгийн үр дүнтэй арга юм.</p>
+</section><section id="номын-хамрах-хүрээнээс-гадуурх-сэдвүүд" class="level2"><h2 class="anchored" data-anchor-id="номын-хамрах-хүрээнээс-гадуурх-сэдвүүд">Номын хамрах хүрээнээс гадуурх сэдвүүд</h2>
+<p>Энэ номд тусгагдаагүй хэд хэдэн чухал сэдэв бий. Уншигчид аль болох хурдан ажиллаж эхлэхийн тулд бид хамгийн чухал суурь ойлголтуудад төвлөрсөн. Иймээс бүх чухал сэдвийг хамруулах боломжгүй.</p>
+<section id="загварчлал" class="level3"><h3 class="anchored" data-anchor-id="загварчлал">Загварчлал</h3>
+<p>Загварчлал нь өгөгдлийн шинжлэх ухаанд нэн чухал боловч өргөн хүрээтэй сэдэв тул энэ номд зохих дэлгэрэнгүйгээр авч үзэх боломж хязгаарлагдмал. Загварчлалыг гүнзгийрүүлэн судлахыг хүсвэл бид хамтран ажиллагч Max Kuhn болон Julia Silge нарын <a href="https://www.tmwr.org">Tidy Modeling with R</a> номыг санал болгож байна. Тус номоор та tidymodels багцын бүлгийг судална. Нэрээс нь таамаглаж болохчлон, эдгээр багц нь энэ номд ашиглах tidyverse-ийн багцуудтай олон нийтлэг зарчим баримталдаг.</p>
+</section><section id="их-өгөгдөл" class="level3"><h3 class="anchored" data-anchor-id="их-өгөгдөл">Их өгөгдөл</h3>
+<p>Энэ ном үйлдлийн санах ойд багтах жижиг өгөгдлийн олонлогт голлон анхаардаг. Их өгөгдөлтэй ажиллахад жижиг өгөгдөл дээр хуримтлуулсан туршлага шаардлагатай тул эндээс эхлэх нь зүйтэй. Номын ихэнх хэсэгт судлах хэрэгслүүд хэдэн зуун мегабайт өгөгдлийг төвөггүй боловсруулна. Тэдгээрийг зохистой ашиглавал ихэвчлэн хэдэн гигабайт өгөгдөлтэй ч ажиллах боломжтой. Их өгөгдлийг хадгалахад түгээмэл ашигладаг өгөгдлийн сан болон parquet файлаас өгөгдөл хэрхэн авахыг мөн үзүүлнэ. Өгөгдлийн олонлогийг бүхлээр нь боловсруулах боломж тэр бүр гарахгүй ч судалж буй асуултад хариулахад дэд олонлог эсвэл дэд түүвэр хангалттай байх тул энэ нь саад болохгүй.</p>
+<p>Хэрэв та илүү их хэмжээний өгөгдөлтэй (жишээлбэл, 10–100 GB) тогтмол ажилладаг бол <a href="https://github.com/Rdatatable/data.table">data.table</a>-ийг судлахыг зөвлөж байна. Энэ багц нь tidyverse-ээс өөр интерфейстэй, мөн хэрэглээний зарим дүрмийг шинээр сурах шаардлагатай тул энэ номд авч үзээгүй. Гэхдээ түүний гүйцэтгэл маш хурдан учраас их хэмжээний өгөгдөлтэй ажилладаг бол судлахад зарцуулсан цаг үр өгөөжөө өгнө.</p>
+</section><section id="python-julia-болон-бусад-хэл" class="level3"><h3 class="anchored" data-anchor-id="python-julia-болон-бусад-хэл">Python, Julia болон бусад хэл</h3>
+<p>Энэ номд Python, Julia болон өгөгдлийн шинжлэх ухаанд хэрэглэдэг бусад программчлалын хэлийг заахгүй. Үүний шалтгаан нь эдгээр хэрэгслийн чанартай холбоогүй. Эдгээр нь сайн хэрэгслүүд юм. Бодит ажил дээр өгөгдлийн шинжлэх ухааны ихэнх баг хэд хэдэн хэл хослуулан хэрэглэдэг бөгөөд тэдгээрт наад зах нь R ба Python багтах нь элбэг. Гэхдээ нэг удаад нэг хэрэгслийг сайтар эзэмших нь хамгийн үр дүнтэй гэж бид үздэг бөгөөд R бол эхлэхэд тохиромжтой сонголт юм.</p>
+</section></section><section id="уншихын-өмнөх-бэлтгэл" class="level2"><h2 class="anchored" data-anchor-id="уншихын-өмнөх-бэлтгэл">Уншихын өмнөх бэлтгэл</h2>
+<p>Энэ номоос бүрэн үр өгөөж хүртэхэд уншигч тодорхой суурь мэдлэгтэй гэж бид үзсэн. Та тоон мэдээллийг ойлгож, ашиглах ерөнхий чадвартай байх хэрэгтэй бөгөөд программчлалын анхан шатны туршлагатай бол дөхөмтэй. Хэрэв та өмнө нь огт программчилж байгаагүй бол Garrett-ийн <a href="https://rstudio-education.github.io/hopr/">Hands on Programming with R</a> номыг нэмэлт материал болгон ашиглаж болно.</p>
+<p>Номын кодыг ажиллуулахад R, RStudio, <strong>tidyverse</strong> нэртэй R багцын цуглуулга болон бусад цөөн хэдэн багц гэсэн дөрвөн зүйл шаардлагатай. Багц нь дахин давтан ажиллуулах боломжтой R кодын үндсэн нэгж юм. Багцад дахин ашиглах функцүүд, тэдгээрийг хэрхэн хэрэглэхийг тайлбарласан баримт бичиг, жишээ өгөгдөл багтдаг.</p>
+<section id="r" class="level3"><h3 class="anchored" data-anchor-id="r">R</h3>
+<p>R-ийг татаж авахын тулд CRAN буюу R-ийн иж бүрэн архивын сүлжээний (<strong>c</strong>omprehensive <strong>R</strong> <strong>a</strong>rchive <strong>n</strong>etwork) <a href="https://cloud.r-project.org" class="uri">https://cloud.r-project.org</a> хаягаар хандана уу. R-ийн үндсэн хувилбар жилд нэг удаа, дэд хувилбар жилд 2–3 удаа гардаг. Тогтмол шинэчлэх нь зүйтэй. Шинэчлэлт, ялангуяа бүх багцыг дахин суулгах шаардлагатай үндсэн хувилбарын шинэчлэлт тодорхой ажил шаарддаг ч хойшлуулах тусам хүндрэл нэмэгддэг. Энэ номд R 4.2.0 буюу түүнээс хойших хувилбарыг ашиглахыг зөвлөж байна.</p>
+</section><section id="rstudio" class="level3"><h3 class="anchored" data-anchor-id="rstudio">RStudio</h3>
+<p>RStudio нь R хэлээр программчлахад зориулсан хөгжүүлэлтийн нэгдсэн орчин (IDE) бөгөөд <a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a> хаягаас татаж авч болно. RStudio жилд хоёр орчим удаа шинэчлэгддэг бөгөөд шинэ хувилбар гарахад автоматаар мэдэгддэг тул гараар шалгах шаардлагагүй. Шинээр нэмэгдсэн боломжуудыг ашиглахын тулд тогтмол шинэчлэх нь зүйтэй. Энэ номыг ашиглахдаа RStudio 2022.02.0 буюу түүнээс хойших хувилбар суулгасан эсэхээ шалгана уу.</p>
+<p>RStudio-г нээхэд интерфейсийн үндсэн хоёр хэсэг харагдана (<a href="#fig-rstudio-console" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-rstudio-console</span></a>): консолын самбар болон гаралтын самбар. Одоогоор R кодыг консолын самбарт бичиж, Enter товч дарж ажиллуулдгийг мэдэхэд хангалттай. Цаашид энэ талаар дэлгэрүүлэн үзнэ.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rstudio-console" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Консол болон гаралтын самбарыг онцолсон RStudio хөгжүүлэлтийн орчин.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rstudio-console-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/rstudio/console.png" class="img-fluid figure-img" alt="Консол болон гаралтын самбарыг онцолсон RStudio хөгжүүлэлтийн орчин." width="520">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstudio-console-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: RStudio хөгжүүлэлтийн орчин хоёр үндсэн хэсэгтэй: зүүн талын консолын самбарт R код бичиж, баруун талын гаралтын самбарт графикуудыг харна.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="tidyverse" class="level3"><h3 class="anchored" data-anchor-id="tidyverse">tidyverse</h3>
+<p>Мөн R-ийн зарим багцыг суулгах шаардлагатай. R-ийн <strong>багц</strong> гэдэг нь R-ийн үндсэн боломжийг өргөтгөх функц, өгөгдөл, баримт бичгийн цогц юм. R-ийг үр дүнтэй ашиглахад багц хэрэглэх нь чухал. Энэ номоор судлах багцуудын ихэнх нь tidyverse хэмээх цуглуулгад багтана. Tidyverse-ийн бүх багц өгөгдөлтэй ажиллах болон R хэлээр программчлах нийтлэг зарчим баримталдаг бөгөөд хамтран ажиллахаар бүтээгдсэн.</p>
+<p>Та tidyverse-ийн бүх багцыг нэг мөр кодоор суулгаж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"tidyverse"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Уг мөрийг компьютерынхоо консолд бичиж, Enter товч дарж ажиллуулна уу. R нь багцуудыг CRAN-аас татаж, таны компьютерт суулгана.</p>
+<p>Багцыг <code><a href="https://rdrr.io/r/base/library.html">library()</a></code>-аар ачаалсны дараа л түүний функц, объект, тусламжийн файлуудыг ашиглах боломжтой. Багцыг суулгасны дараа <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> функцийг ашиглан ачаална:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; ── Attaching core tidyverse packages ───────────────────── tidyverse 2.0.0 ──</span></span>
+<span><span class="co">#&gt; ✔ dplyr     1.2.1     ✔ readr     2.2.0</span></span>
+<span><span class="co">#&gt; ✔ forcats   1.0.1     ✔ stringr   1.6.0</span></span>
+<span><span class="co">#&gt; ✔ ggplot2   4.0.4     ✔ tibble    3.3.1</span></span>
+<span><span class="co">#&gt; ✔ lubridate 1.9.5     ✔ tidyr     1.3.2</span></span>
+<span><span class="co">#&gt; ✔ purrr     1.2.2     </span></span>
+<span><span class="co">#&gt; ── Conflicts ─────────────────────────────────────── tidyverse_conflicts() ──</span></span>
+<span><span class="co">#&gt; ✖ dplyr::filter() masks stats::filter()</span></span>
+<span><span class="co">#&gt; ✖ dplyr::lag()    masks stats::lag()</span></span>
+<span><span class="co">#&gt; ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ гаралтаас tidyverse нь dplyr, forcats, ggplot2, lubridate, purrr, readr, stringr, tibble, tidyr гэсэн есөн багцыг ачаалж байгааг харж болно. Эдгээрийг бараг бүх шинжилгээнд ашиглах тул tidyverse-ийн <strong>үндсэн багцууд</strong> гэж үздэг.</p>
+<p>Tidyverse-ийн багцууд харьцангуй ойр ойрхон шинэчлэгддэг. Шинэчлэлт байгаа эсэхийг <code><a href="https://tidyverse.tidyverse.org/reference/tidyverse_update.html">tidyverse_update()</a></code>-г ажиллуулж шалгаж болно.</p>
+</section><section id="бусад-багц" class="level3"><h3 class="anchored" data-anchor-id="бусад-багц">Бусад багц</h3>
+<p>Tidyverse-д багтдаггүй олон сайн багц бий. Тэдгээр нь өөр салбарын асуудлыг шийдвэрлэхэд зориулагдсан эсвэл өөр зарчимд тулгуурлан бүтээгдсэн байдаг. Энэ ялгаа нь чанарын давуу эсвэл сул талыг илтгэхгүй. Өөрөөр хэлбэл, tidyverse-ээс гадна «messyverse» хэмээх ганц ертөнцийн оронд харилцан холбоотой олон тусдаа багцын бүлэг бий. R ашиглан өгөгдлийн шинжлэх ухааны илүү олон төсөл хэрэгжүүлэхийн хэрээр та шинэ багц болон өгөгдлийг авч үзэх шинэ арга барилтай танилцана.</p>
+<p>Энэ номд tidyverse-ээс гадуурх олон багц ашиглана. Тухайлбал, дараах багцууд R сурах явцад ажиллах сонирхолтой өгөгдлийн олонлог агуулдаг тул тэдгээрийг ашиглана:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"arrow"</span>, <span class="st">"babynames"</span>, <span class="st">"curl"</span>, <span class="st">"duckdb"</span>, <span class="st">"gapminder"</span>,</span>
+<span>    <span class="st">"ggrepel"</span>, <span class="st">"ggridges"</span>, <span class="st">"ggthemes"</span>, <span class="st">"hexbin"</span>, <span class="st">"janitor"</span>, <span class="st">"Lahman"</span>,</span>
+<span>    <span class="st">"leaflet"</span>, <span class="st">"maps"</span>, <span class="st">"nycflights13"</span>, <span class="st">"openxlsx"</span>, <span class="st">"palmerpenguins"</span>,</span>
+<span>    <span class="st">"repurrrsive"</span>, <span class="st">"tidymodels"</span>, <span class="st">"writexl"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Мөн зарим жишээнд бусад багцыг тусгайлан ашиглана. Тэдгээрийг одоо суулгах шаардлагагүй. Харин дараахтай адил алдаа гарах тохиолдлыг санаарай:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggrepel.slowkow.com/">ggrepel</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error in library(ggrepel) : there is no package called ‘ggrepel’</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Тухайн багцыг суулгахын тулд <code>install.packages("ggrepel")</code> командыг ажиллуулна.</p>
+</section></section><section id="r-код-ажиллуулах" class="level2"><h2 class="anchored" data-anchor-id="r-код-ажиллуулах">R код ажиллуулах</h2>
+<p>Өмнөх хэсэгт R код ажиллуулах хэд хэдэн жишээ үзүүлсэн. Номд кодыг дараах байдлаар харуулна:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">1</span> <span class="op">+</span> <span class="fl">2</span></span>
+<span><span class="co">#&gt; [1] 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ижил кодыг өөрийн консолд ажиллуулбал дараах байдлаар харагдана:</p>
+<pre><code>&gt; 1 + 2
+[1] 3</code></pre>
+<p>Эдгээрийн хооронд хоёр үндсэн ялгаа бий. Консолд та <strong>оролтын сануулга</strong> гэж нэрлэдэг <code>&gt;</code> тэмдгийн ард код бичдэг бөгөөд номд уг тэмдгийг харуулдаггүй. Номд гаралтыг <code>#&gt;</code> тэмдгээр тайлбар мөр болгон харуулдаг бол консолд гаралт кодын дараа шууд харагдана. Ийм хоёр ялгаа байгаа тул номын цахим хувилбараас кодыг хуулж консолд шууд буулгахад хялбар байдаг.</p>
+<p>Номын туршид кодыг тэмдэглэхдээ дараах дүрмийг баримтална:</p>
+<ul>
+<li><p>Функцийн нэрийг кодын үсгийн хэвээр бичиж, араас нь дугуй хаалт тавина. Жишээ нь <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code> эсвэл <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>.</p></li>
+<li><p>R-ийн бусад объектыг (өгөгдөл эсвэл функцийн аргумент гэх мэт) дугуй хаалтгүйгээр кодын үсгийн хэвээр бичнэ. Жишээ нь <code>flights</code> эсвэл <code>x</code>.</p></li>
+<li><p>Заримдаа объект аль багцад харьяалагддагийг тодорхой болгохын тулд багцын нэрийн ард хоёр давхар цэг тавина. Жишээ нь <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">dplyr::mutate()</a></code> эсвэл <code><a href="https://rdrr.io/pkg/nycflights13/man/flights.html">nycflights13::flights</a></code>. Энэ бичлэг нь мөн R-ийн хүчинтэй код юм.</p></li>
+</ul></section><section id="талархал" class="level2"><h2 class="anchored" data-anchor-id="талархал">Талархал</h2>
+<p>Энэ ном Hadley, Mine, Garrett нарын хөдөлмөрийн зэрэгцээ R-ийн хамтын нийгэмлэгийн олон хүнтэй биечлэн болон цахимаар өрнүүлсэн яриа, хэлэлцүүлгийн үр дүн юм. Бидэнтэй санал бодлоо хуваалцсан та бүхэнд гүн талархал илэрхийлье.</p>
+<p>This book was written in the open, and many people contributed via pull requests. A special thanks to all 259 of you who contributed improvements via GitHub pull requests (in alphabetical order by username): @a-rosenberg, Tim Becker (@a2800276), Abinash Satapathy (@Abinashbunty), Adam Gruer (@adam-gruer), adi pradhan (@adidoit), A. s. (@Adrianzo), Aep Hidyatuloh (@aephidayatuloh), Andrea Gilardi (@agila5), Ajay Deonarine (@ajay-d), @AlanFeder, Daihe Sui (@alansuidaihe), @alberto-agudo, @AlbertRapp, @aleloi, pete (@alonzi), Alex (@ALShum), Andrew M. (@amacfarland), Andrew Landgraf (@andland), @andyhuynh92, Angela Li (@angela-li), Antti Rask (@AnttiRask), LOU Xun (@aquarhead), @ariespirgel, @august-18, Michael Henry (@aviast), Azza Ahmed (@azzaea), Steven Moran (@bambooforest), Brian G. Barkley (@BarkleyBG), Mara Averick (@batpigandme), Oluwafemi OYEDELE (@BB1464), Brent Brewington (@bbrewington), Bill Behrman (@behrman), Ben Herbertson (@benherbertson), Ben Marwick (@benmarwick), Ben Steinberg (@bensteinberg), Benjamin Yeh (@bentyeh), Betul Turkoglu (@betulturkoglu), Brandon Greenwell (@bgreenwell), Bianca Peterson (@BinxiePeterson), Birger Niklas (@BirgerNi), Brett Klamer (@bklamer), @boardtc, Christian (@c-hoh), Caddy (@caddycarine), Camille V Leonard (@camillevleonard), @canovasjm, Cedric Batailler (@cedricbatailler), Christina Wei (@christina-wei), Christian Mongeau (@chrMongeau), Cooper Morris (@coopermor), Colin Gillespie (@csgillespie), Rademeyer Vermaak (@csrvermaak), Chloe Thierstein (@cthierst), Chris Saunders (@ctsa), Abhinav Singh (@curious-abhinav), Curtis Alexander (@curtisalexander), Christian G. Warden (@cwarden), Charlotte Wickham (@cwickham), Kenny Darrell (@darrkj), David Kane (@davidkane9), David (@davidrsch), David Rubinger (@davidrubinger), David Clark (@DDClark), Derwin McGeary (@derwinmcgeary), Daniel Gromer (@dgromer), @Divider85, @djbirke, Danielle Navarro (@djnavarro), Russell Shean (@DOH-RPS1303), Zhuoer Dong (@dongzhuoer), Devin Pastoor (@dpastoor), @DSGeoff, Devarshi Thakkar (@dthakkar09), Julian During (@duju211), Dylan Cashman (@dylancashman), Dirk Eddelbuettel (@eddelbuettel), Edwin Thoen (@EdwinTh), Ahmed El-Gabbas (@elgabbas), Henry Webel (@enryH), Ercan Karadas (@ercan7), Eric Kitaif (@EricKit), Eric Watt (@ericwatt), Erik Erhardt (@erikerhardt), Etienne B. Racine (@etiennebr), Everett Robinson (@evjrob), @fellennert, Flemming Miguel (@flemmingmiguel), Floris Vanderhaeghe (@florisvdh), @funkybluehen, @gabrivera, Garrick Aden-Buie (@gadenbuie), Peter Ganong (@ganong123), Gerome Meyer (@GeroVanMi), Gleb Ebert (@gl-eb), Josh Goldberg (@GoldbergData), bahadir cankardes (@gridgrad), Gustav W Delius (@gustavdelius), Hao Chen (@hao-trivago), Harris McGehee (@harrismcgehee), @hendrikweisser, Hengni Cai (@hengnicai), Iain (@Iain-S), Ian Sealy (@iansealy), Ian Lyttle (@ijlyttle), Ivan Krukov (@ivan-krukov), Jacob Kaplan (@jacobkap), Jazz Weisman (@jazzlw), John Blischak (@jdblischak), John D. Storey (@jdstorey), Gregory Jefferis (@jefferis), Jeffrey Stevens (@JeffreyRStevens), 蒋雨蒙 (@JeldorPKU), Jennifer (Jenny) Bryan (@jennybc), Jen Ren (@jenren), Jeroen Janssens (@jeroenjanssens), @jeromecholewa, Janet Wesner (@jilmun), Jim Hester (@jimhester), JJ Chen (@jjchern), Jacek Kolacz (@jkolacz), Joanne Jang (@joannejang), @johannes4998, John Sears (@johnsears), @jonathanflint, Jon Calder (@jonmcalder), Jonathan Page (@jonpage), Jon Harmon (@jonthegeek), JooYoung Seo (@jooyoungseo), Justinas Petuchovas (@jpetuchovas), Jordan (@jrdnbradford), Jeffrey Arnold (@jrnold), Jose Roberto Ayala Solares (@jroberayalas), Joyce Robbins (@jtr13), @juandering, Julia Stewart Lowndes (@jules32), Sonja (@kaetschap), Kara Woo (@karawoo), Katrin Leinweber (@katrinleinweber), Karandeep Singh (@kdpsingh), Kevin Perese (@kevinxperese), Kevin Ferris (@kferris10), Kirill Sevastyanenko (@kirillseva), Jonathan Kitt (@KittJonathan), @koalabearski, Kirill Müller (@krlmlr), Rafał Kucharski (@kucharsky), Kevin Wright (@kwstat), Noah Landesberg (@landesbergn), Lawrence Wu (@lawwu), @lindbrook, Luke W Johnston (@lwjohnst86), Kara de la Marck (@MarckK), Kunal Marwaha (@marwahaha), Matan Hakim (@matanhakim), Matthias Liew (@MatthiasLiew), Matt Wittbrodt (@MattWittbrodt), Mauro Lepore (@maurolepore), Mark Beveridge (@mbeveridge), @mcewenkhundi, mcsnowface, PhD (@mcsnowface), Matt Herman (@mfherman), Michael Boerman (@michaelboerman), Mitsuo Shiota (@mitsuoxv), Matthew Hendrickson (@mjhendrickson), @MJMarshall, Misty Knight-Finley (@mkfin7), Mohammed Hamdy (@mmhamdy), Maxim Nazarov (@mnazarov), Maria Paula Caldas (@mpaulacaldas), Mustafa Ascha (@mustafaascha), Nelson Areal (@nareal), Nate Olson (@nate-d-olson), Nathanael (@nateaff), @nattalides, Ned Western (@NedJWestern), Nick Clark (@nickclark1000), @nickelas, Nirmal Patel (@nirmalpatel), Nischal Shrestha (@nischalshrestha), Nicholas Tierney (@njtierney), Jakub Nowosad (@Nowosad), Nick Pullen (@nstjhp), @olivier6088, Olivier Cailloux (@oliviercailloux), Robin Penfold (@p0bs), Pablo E. Garcia (@pabloedug), Paul Adamson (@padamson), Penelope Y (@penelopeysm), Peter Hurford (@peterhurford), Peter Baumgartner (@petzi53), Patrick Kennedy (@pkq), Pooya Taherkhani (@pooyataher), Y. Yu (@PursuitOfDataScience), Radu Grosu (@radugrosu), Ranae Dietzel (@Ranae), Ralph Straumann (@rastrau), Rayna M Harris (@raynamharris), @ReeceGoding, Robin Gertenbach (@rgertenbach), Jajo (@RIngyao), Riva Quiroga (@rivaquiroga), Richard Knight (@RJHKnight), Richard Zijdeman (@rlzijdeman), @robertchu03, Robin Kohrs (@RobinKohrs), Robin (@Robinlovelace), Emily Robinson (@robinsones), Rob Tenorio (@robtenorio), Rod Mazloomi (@RodAli), Rohan Alexander (@RohanAlexander), Romero Morais (@RomeroBarata), Albert Y. Kim (@rudeboybert), Saghir (@saghirb), Hojjat Salmasian (@salmasian), Jonas (@sauercrowd), Vebash Naidoo (@sciencificity), Seamus McKinsey (@seamus-mckinsey), @seanpwilliams, Luke Smith (@seasmith), Matthew Sedaghatfar (@sedaghatfar), Sebastian Kraus (@sekR4), Sam Firke (@sfirke), Shannon Ellis (@ShanEllis), @shoili, Christian Heinrich (@Shurakai), S’busiso Mkhondwane (@sibusiso16), SM Raiyyan (@sm-raiyyan), Jakob Krigovsky (@sonicdoe), Stephan Koenig (@stephan-koenig), Stephen Balogun (@stephenbalogun), Steven M. Mortimer (@StevenMMortimer), Stéphane Guillou (@stragu), Sulgi Kim (@sulgik), Sergiusz Bleja (@svenski), Tal Galili (@talgalili), Alec Fisher (@Taurenamo), Todd Gerarden (@tgerarden), Tom Godfrey (@thomasggodfrey), Tim Broderick (@timbroderick), Tim Waterhouse (@timwaterhouse), TJ Mahr (@tjmahr), Thomas Klebel (@tklebel), Tom Prior (@tomjamesprior), Terence Teo (@tteo), @twgardner2, Ulrik Lyngs (@ulyngs), Shinya Uryu (@uribo), Martin Van der Linden (@vanderlindenma), Walter Somerville (@waltersom), @werkstattcodes, Will Beasley (@wibeasley), Yihui Xie (@yihui), Yiming (Paul) Li (@yimingli), @yingxingwu, Hiroaki Yutani (@yutannihilation), Yu Yu Aung (@yuyu-aung), Zach Bogart (@zachbogart), @zeal626, Zeki Akyol (@zekiakyol).</p>
+</section><section id="хэвлэлийн-мэдээлэл" class="level2"><h2 class="anchored" data-anchor-id="хэвлэлийн-мэдээлэл">Хэвлэлийн мэдээлэл</h2>
+<p>Энэ номын цахим хувилбарыг <a href="https://r4ds.hadley.nz" class="uri">https://r4ds.hadley.nz</a> хаягаас унших боломжтой. Хэвлэмэл номын дахин хэвлэлт хооронд цахим хувилбарыг үргэлжлүүлэн шинэчилнэ. Номын эх файлуудыг <a href="https://github.com/hadley/r4ds" class="uri">https://github.com/hadley/r4ds</a> хаягаас үзэж болно. Номыг бичвэр болон ажиллуулах боломжтой кодыг нэгтгэн ном бүтээхэд хялбар болгодог <a href="https://quarto.org">Quarto</a> хэрэгслээр боловсруулсан.</p>
+
+
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>RStudio-ийн бүх боломжийн талаар дэлгэрэнгүй мэдээлэл авахыг хүсвэл <a href="https://docs.posit.co/ide/user" class="uri">https://docs.posit.co/ide/user</a> хаяг дахь RStudio-ийн хэрэглэгчийн гарын авлагыг үзнэ үү.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/meteosociety\.org\/r4ds\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./preface-2e.html" class="pagination-link" aria-label="Хоёр дахь хэвлэлийн өмнөх үг">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Хоёр дахь хэвлэлийн өмнөх үг</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./whole-game.html" class="pagination-link" aria-label="Ерөнхий тойм">
+        <span class="nav-page-text">Ерөнхий тойм</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/intro.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>
