@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
+<title>19&nbsp; Нэгтгэлүүд – R for Data Science (2e)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./import.html" rel="next">
+<link href="./missing-values.html" rel="prev">
+<link href="./cover.jpg" rel="icon" type="image/jpeg">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./joins.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">R for Data Science (2e)</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/hadley/r4ds/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface-2e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хоёр дахь хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Удиртгал</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./whole-game.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Ерөнхий тойм</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Ерөнхий тойм">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Өгөгдөл хувиргах</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-style.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ажлын урсгал: кодын хэв маяг</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-tidy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Дүрслэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Дүрслэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./layers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EDA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Харилцаа холбоо ба танилцуулга</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Хувиргах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Хувиргах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./logicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Тоонууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regexps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Энгийн илэрхийллүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Огноо ба цаг хугацаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./missing-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./joins.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Импортлох</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Импортлох">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./databases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Өгөгдлийн сангууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Arrow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Шаталсан бүтэцтэй өгөгдөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webscraping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Веб хуудаснаас өгөгдөл цуглуулах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./program.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Программчлах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Программчлах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Давталт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./base-R.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./communicate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Үр дүнг хүргэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Үр дүнг хүргэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto-formats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">19.1</span> Удиртгал</a>
+  <ul class="collapse">
+<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB" id="toc-урьдчилсан-нөхцөл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB"><span class="header-section-number">19.1.1</span> Урьдчилсан нөхцөл</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4" id="toc-түлхүүрүүд" class="nav-link" data-scroll-target="#%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4"><span class="header-section-number">19.2</span> Түлхүүрүүд</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%BD%D1%85%D0%B4%D0%B0%D0%B3%D1%87-%D0%B1%D0%B0-%D0%B3%D0%B0%D0%B4%D0%B0%D0%B0%D0%B4-%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4" id="toc-анхдагч-ба-гадаад-түлхүүрүүд" class="nav-link" data-scroll-target="#%D0%B0%D0%BD%D1%85%D0%B4%D0%B0%D0%B3%D1%87-%D0%B1%D0%B0-%D0%B3%D0%B0%D0%B4%D0%B0%D0%B0%D0%B4-%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4"><span class="header-section-number">19.2.1</span> Анхдагч ба гадаад түлхүүрүүд</a></li>
+  <li><a href="#%D0%B0%D0%BD%D1%85%D0%B4%D0%B0%D0%B3%D1%87-%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4%D0%B8%D0%B9%D0%B3-%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D1%85" id="toc-анхдагч-түлхүүрүүдийг-шалгах" class="nav-link" data-scroll-target="#%D0%B0%D0%BD%D1%85%D0%B4%D0%B0%D0%B3%D1%87-%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4%D0%B8%D0%B9%D0%B3-%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D1%85"><span class="header-section-number">19.2.2</span> Анхдагч түлхүүрүүдийг шалгах</a></li>
+  <li><a href="#%D0%BE%D1%80%D0%BB%D1%83%D1%83%D0%BB%D0%B0%D1%85-%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4-surrogate-keys" id="toc-орлуулах-түлхүүрүүд-surrogate-keys" class="nav-link" data-scroll-target="#%D0%BE%D1%80%D0%BB%D1%83%D1%83%D0%BB%D0%B0%D1%85-%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4-surrogate-keys"><span class="header-section-number">19.2.3</span> Орлуулах түлхүүрүүд (Surrogate keys)</a></li>
+  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4" id="toc-дасгалууд" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4"><span class="header-section-number">19.2.4</span> Дасгалууд</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-mutating-joins" id="toc-sec-mutating-joins" class="nav-link" data-scroll-target="#sec-mutating-joins"><span class="header-section-number">19.3</span> Үндсэн нэгтгэлүүд</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D0%B2%D0%B8%D1%80%D0%B3%D0%B0%D0%B3%D1%87-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-хувиргагч-нэгтгэлүүд" class="nav-link" data-scroll-target="#%D1%85%D1%83%D0%B2%D0%B8%D1%80%D0%B3%D0%B0%D0%B3%D1%87-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">19.3.1</span> Хувиргагч нэгтгэлүүд</a></li>
+  <li><a href="#%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D1%85-%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4%D0%B8%D0%B9%D0%B3-%D0%B7%D0%B0%D0%B0%D0%B6-%D3%A9%D0%B3%D3%A9%D1%85" id="toc-нэгтгэх-түлхүүрүүдийг-зааж-өгөх" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D1%85-%D1%82%D2%AF%D0%BB%D1%85%D2%AF%D2%AF%D1%80%D2%AF%D2%AF%D0%B4%D0%B8%D0%B9%D0%B3-%D0%B7%D0%B0%D0%B0%D0%B6-%D3%A9%D0%B3%D3%A9%D1%85"><span class="header-section-number">19.3.2</span> Нэгтгэх түлхүүрүүдийг зааж өгөх</a></li>
+  <li><a href="#%D1%88%D2%AF%D2%AF%D0%B3%D1%87-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-шүүгч-нэгтгэлүүд" class="nav-link" data-scroll-target="#%D1%88%D2%AF%D2%AF%D0%B3%D1%87-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">19.3.3</span> Шүүгч нэгтгэлүүд</a></li>
+  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4-1"><span class="header-section-number">19.3.4</span> Дасгалууд</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4-%D1%85%D1%8D%D1%80%D1%85%D1%8D%D0%BD-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D0%B0%D0%B4%D0%B0%D0%B3-%D0%B2%D1%8D" id="toc-нэгтгэлүүд-хэрхэн-ажилладаг-вэ" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4-%D1%85%D1%8D%D1%80%D1%85%D1%8D%D0%BD-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D0%B0%D0%B4%D0%B0%D0%B3-%D0%B2%D1%8D"><span class="header-section-number">19.4</span> Нэгтгэлүүд хэрхэн ажилладаг вэ?</a>
+  <ul class="collapse">
+<li><a href="#%D0%BC%D3%A9%D1%80-%D1%82%D0%B0%D0%B0%D1%80%D1%83%D1%83%D0%BB%D0%B0%D1%85" id="toc-мөр-тааруулах" class="nav-link" data-scroll-target="#%D0%BC%D3%A9%D1%80-%D1%82%D0%B0%D0%B0%D1%80%D1%83%D1%83%D0%BB%D0%B0%D1%85"><span class="header-section-number">19.4.1</span> Мөр тааруулах</a></li>
+  <li><a href="#%D1%88%D2%AF%D2%AF%D0%B3%D1%87-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4-1" id="toc-шүүгч-нэгтгэлүүд-1" class="nav-link" data-scroll-target="#%D1%88%D2%AF%D2%AF%D0%B3%D1%87-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4-1"><span class="header-section-number">19.4.2</span> Шүүгч нэгтгэлүүд</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-non-equi-joins" id="toc-sec-non-equi-joins" class="nav-link" data-scroll-target="#sec-non-equi-joins"><span class="header-section-number">19.5</span> Тэнцүү бус нэгтгэлүүд</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D3%A9%D0%BD%D0%B4%D0%BB%D3%A9%D0%BD-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-хөндлөн-нэгтгэлүүд" class="nav-link" data-scroll-target="#%D1%85%D3%A9%D0%BD%D0%B4%D0%BB%D3%A9%D0%BD-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">19.5.1</span> Хөндлөн нэгтгэлүүд</a></li>
+  <li><a href="#%D1%82%D1%8D%D0%BD%D1%86%D1%8D%D1%82%D0%B3%D1%8D%D0%BB-%D0%B1%D0%B8%D1%88%D0%B8%D0%B9%D0%BD-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-тэнцэтгэл-бишийн-нэгтгэлүүд" class="nav-link" data-scroll-target="#%D1%82%D1%8D%D0%BD%D1%86%D1%8D%D1%82%D0%B3%D1%8D%D0%BB-%D0%B1%D0%B8%D1%88%D0%B8%D0%B9%D0%BD-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">19.5.2</span> Тэнцэтгэл бишийн нэгтгэлүүд</a></li>
+  <li><a href="#%D0%B3%D1%83%D0%BB%D1%81%D0%B0%D1%85-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-гулсах-нэгтгэлүүд" class="nav-link" data-scroll-target="#%D0%B3%D1%83%D0%BB%D1%81%D0%B0%D1%85-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">19.5.3</span> Гулсах нэгтгэлүүд</a></li>
+  <li><a href="#%D0%B4%D0%B0%D0%B2%D1%85%D1%86%D0%B0%D0%BB%D1%8B%D0%BD-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-давхцалын-нэгтгэлүүд" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D0%B2%D1%85%D1%86%D0%B0%D0%BB%D1%8B%D0%BD-%D0%BD%D1%8D%D0%B3%D1%82%D0%B3%D1%8D%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">19.5.4</span> Давхцалын нэгтгэлүүд</a></li>
+  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4-2" id="toc-дасгалууд-2" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4-2"><span class="header-section-number">19.5.5</span> Дасгалууд</a></li>
+  </ul>
+</li>
+  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">19.6</span> Дүгнэлт</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/joins.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./joins.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-joins" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="удиртгал" class="level2" data-number="19.1"><h2 data-number="19.1" class="anchored" data-anchor-id="удиртгал">
+<span class="header-section-number">19.1</span> Удиртгал</h2>
+<p>Өгөгдлийн шинжилгээнд зөвхөн ганцхан өгөгдлийн хүрээ (data frame) ашиглах тохиолдол ховор байдаг. Ихэвчлэн танд олон өгөгдлийн хүрээ байх бөгөөд сонирхсон асуултдаа хариулахын тулд тэдгээрийг хооронд нь <strong>нэгтгэх</strong> (join) шаардлагатай болдог. Энэ бүлэгт нэгтгэлийн хоёр чухал төрлийг танилцуулна:</p>
+<ul>
+<li>Хувиргагч нэгтгэлүүд (Mutating joins) — нэг өгөгдлийн хүрээн дэх тохирох ажиглалтуудаас нөгөө өгөгдлийн хүрээнд шинэ хувьсагчууд нэмдэг.</li>
+<li>Шүүгч нэгтгэлүүд (Filtering joins) — нэг өгөгдлийн хүрээн дэх ажиглалтууд нөгөө өгөгдлийн хүрээний ажиглалттай тохирч байгаа эсэхээс хамааруулан шүүдэг.</li>
+</ul>
+<p>Бид эхлээд нэгтгэл хийхэд хоёр өгөгдлийн хүрээг холбоход ашиглагддаг хувьсагчид болох түлхүүрүүдийн (keys) талаар авч үзнэ. Үүний дараа nycflights13 багцын өгөгдлийн олонлогууд дахь түлхүүрүүдийг судалж онолоо бататгаад, тэрхүү мэдлэгээ ашиглан өгөгдлийн хүрээнүүдийг нэгтгэж эхэлнэ. Дараа нь нэгтгэлүүд хэрхэн ажилладаг, ялангуяа мөрүүдэд хэрхэн нөлөөлдөг талаар дэлгэрэнгүй ярилцана. Төгсгөлд нь анхдагч тэнцэтгэлийн хамаарлаас илүү уян хатан байдлаар түлхүүрүүдийг тааруулах боломж олгодог тэнцүү бус нэгтгэлүүдийн (non-equi joins) бүлийн талаар үзэх болно.</p>
+<section id="урьдчилсан-нөхцөл" class="level3" data-number="19.1.1"><h3 data-number="19.1.1" class="anchored" data-anchor-id="урьдчилсан-нөхцөл">
+<span class="header-section-number">19.1.1</span> Урьдчилсан нөхцөл</h3>
+<p>Энэ бүлэгт бид dplyr багцын нэгтгэх функцүүдийг ашиглан nycflights13 багцын хоорондоо холбоотой таван өгөгдлийн олонлогийг судлах болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hadley/nycflights13">nycflights13</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section><section id="түлхүүрүүд" class="level2" data-number="19.2"><h2 data-number="19.2" class="anchored" data-anchor-id="түлхүүрүүд">
+<span class="header-section-number">19.2</span> Түлхүүрүүд</h2>
+<p>Нэгтгэлийг ойлгохын тулд эхлээд хоёр хүснэгт тус бүр дэх хос түлхүүрээр дамжин хэрхэн холбогддогийг ойлгох хэрэгтэй. Энэ хэсэгт та түлхүүрийн хоёр төрлийн талаар мэдэж, nycflights13 багцын өгөгдлийн олонлогууд дээрх хоёр төрлийн жишээг харах болно. Мөн та түлхүүрүүдээ хүчинтэй эсэхийг хэрхэн шалгах, хүснэгтэд тань түлхүүр байхгүй бол яах ёстойг сурах болно.</p>
+<section id="анхдагч-ба-гадаад-түлхүүрүүд" class="level3" data-number="19.2.1"><h3 data-number="19.2.1" class="anchored" data-anchor-id="анхдагч-ба-гадаад-түлхүүрүүд">
+<span class="header-section-number">19.2.1</span> Анхдагч ба гадаад түлхүүрүүд</h3>
+<p>Нэгтгэл бүрд хос түлхүүр оролцдог: анхдагч түлхүүр (primary key) ба гадаад түлхүүр (foreign key). <strong>Анхдагч түлхүүр</strong> нь ажиглалт бүрийг цор ганцаар нь тодорхойлдог хувьсагч эсвэл хувьсагчдын олонлог юм. Нэгээс олон хувьсагч шаардлагатай үед уг түлхүүрийг <strong>нийлмэл түлхүүр</strong> (compound key) гэж нэрлэдэг. Жишээлбэл, nycflights13 багцад:</p>
+<ul>
+<li>
+<p><code>airlines</code> нь агаарын тээврийн компани бүрийн тухай хоёр мэдээллийг хадгалдаг: тээвэрлэгчийн код болон бүтэн нэр. Та агаарын тээврийн компанийг хоёр үсэгтэй тээвэрлэгчийн кодоор нь таних боломжтой тул <code>carrier</code> нь анхдагч түлхүүр болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">airlines</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 2</span></span>
+<span><span class="co">#&gt;   carrier name                    </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;                   </span></span>
+<span><span class="co">#&gt; 1 9E      Endeavor Air Inc.       </span></span>
+<span><span class="co">#&gt; 2 AA      American Airlines Inc.  </span></span>
+<span><span class="co">#&gt; 3 AS      Alaska Airlines Inc.    </span></span>
+<span><span class="co">#&gt; 4 B6      JetBlue Airways         </span></span>
+<span><span class="co">#&gt; 5 DL      Delta Air Lines Inc.    </span></span>
+<span><span class="co">#&gt; 6 EV      ExpressJet Airlines Inc.</span></span>
+<span><span class="co">#&gt; # ℹ 10 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+<li>
+<p><code>airports</code> нь нисэх онгоцны буудал бүрийн мэдээллийг хадгалдаг. Нисэх буудал бүрийг гурван үсэгтэй кодоор нь таних боломжтой тул <code>faa</code> нь анхдагч түлхүүр болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">airports</span></span>
+<span><span class="co">#&gt; # A tibble: 1,458 × 8</span></span>
+<span><span class="co">#&gt;   faa   name                            lat   lon   alt    tz dst  </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;                         &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 04G   Lansdowne Airport              41.1 -80.6  1044    -5 A    </span></span>
+<span><span class="co">#&gt; 2 06A   Moton Field Municipal Airport  32.5 -85.7   264    -6 A    </span></span>
+<span><span class="co">#&gt; 3 06C   Schaumburg Regional            42.0 -88.1   801    -6 A    </span></span>
+<span><span class="co">#&gt; 4 06N   Randall Airport                41.4 -74.4   523    -5 A    </span></span>
+<span><span class="co">#&gt; 5 09J   Jekyll Island Airport          31.1 -81.4    11    -5 A    </span></span>
+<span><span class="co">#&gt; 6 0A9   Elizabethton Municipal Airpo…  36.4 -82.2  1593    -5 A    </span></span>
+<span><span class="co">#&gt; # ℹ 1,452 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 1 more variable: tzone &lt;chr&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+<li>
+<p><code>planes</code> нь онгоц бүрийн мэдээллийг хадгалдаг. Онгоцыг сүүлний дугаараар нь таних боломжтой тул <code>tailnum</code> нь анхдагч түлхүүр болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">planes</span></span>
+<span><span class="co">#&gt; # A tibble: 3,322 × 9</span></span>
+<span><span class="co">#&gt;   tailnum  year type              manufacturer    model     engines</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;int&gt; &lt;chr&gt;             &lt;chr&gt;           &lt;chr&gt;       &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 N10156   2004 Fixed wing multi… EMBRAER         EMB-145XR       2</span></span>
+<span><span class="co">#&gt; 2 N102UW   1998 Fixed wing multi… AIRBUS INDUSTR… A320-214        2</span></span>
+<span><span class="co">#&gt; 3 N103US   1999 Fixed wing multi… AIRBUS INDUSTR… A320-214        2</span></span>
+<span><span class="co">#&gt; 4 N104UW   1999 Fixed wing multi… AIRBUS INDUSTR… A320-214        2</span></span>
+<span><span class="co">#&gt; 5 N10575   2002 Fixed wing multi… EMBRAER         EMB-145LR       2</span></span>
+<span><span class="co">#&gt; 6 N105UW   1999 Fixed wing multi… AIRBUS INDUSTR… A320-214        2</span></span>
+<span><span class="co">#&gt; # ℹ 3,316 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 3 more variables: seats &lt;int&gt;, speed &lt;int&gt;, engine &lt;chr&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+<li>
+<p><code>weather</code> нь хөөрөх нисэх буудлуудын цаг агаарын мэдээллийг хадгалдаг. Ажиглалт бүрийг байршил болон цаг хугацааны хослолоор таних боломжтой тул <code>origin</code> ба <code>time_hour</code> нь нийлмэл анхдагч түлхүүр болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">weather</span></span>
+<span><span class="co">#&gt; # A tibble: 26,115 × 15</span></span>
+<span><span class="co">#&gt;   origin  year month   day  hour  temp  dewp humid wind_dir</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 EWR     2013     1     1     1  39.0  26.1  59.4      270</span></span>
+<span><span class="co">#&gt; 2 EWR     2013     1     1     2  39.0  27.0  61.6      250</span></span>
+<span><span class="co">#&gt; 3 EWR     2013     1     1     3  39.0  28.0  64.4      240</span></span>
+<span><span class="co">#&gt; 4 EWR     2013     1     1     4  39.9  28.0  62.2      250</span></span>
+<span><span class="co">#&gt; 5 EWR     2013     1     1     5  39.0  28.0  64.4      260</span></span>
+<span><span class="co">#&gt; 6 EWR     2013     1     1     6  37.9  28.0  67.2      240</span></span>
+<span><span class="co">#&gt; # ℹ 26,109 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 6 more variables: wind_speed &lt;dbl&gt;, wind_gust &lt;dbl&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+</ul>
+<p><strong>Гадаад түлхүүр</strong> нь өөр хүснэгтийн анхдагч түлхүүртэй харгалзах хувьсагч (эсвэл хувьсагчдын олонлог) юм. Жишээлбэл:</p>
+<ul>
+<li>
+<code>flights$tailnum</code> нь <code>planes$tailnum</code> анхдагч түлхүүртэй харгалзах гадаад түлхүүр юм.</li>
+<li>
+<code>flights$carrier</code> нь <code>airlines$carrier</code> анхдагч түлхүүртэй харгалзах гадаад түлхүүр юм.</li>
+<li>
+<code>flights$origin</code> нь <code>airports$faa</code> анхдагч түлхүүртэй харгалзах гадаад түлхүүр юм.</li>
+<li>
+<code>flights$dest</code> нь <code>airports$faa</code> анхдагч түлхүүртэй харгалзах гадаад түлхүүр юм.</li>
+<li>
+<code>flights$origin</code>-<code>flights$time_hour</code> нь <code>weather$origin</code>-<code>weather$time_hour</code> нийлмэл анхдагч түлхүүртэй харгалзах нийлмэл гадаад түлхүүр юм.</li>
+</ul>
+<p>Эдгээр хамаарлыг <a href="#fig-flights-relationships" class="quarto-xref">Figure&nbsp;<span>19.1</span></a> зурагт дүрслэн харуулав.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-flights-relationships" class="quarto-float quarto-figure quarto-figure-center anchored" alt="nycflights13 багцын airports, planes, flights, weather болон airlines өгөгдлийн олонлогуудын хоорондын хамаарал. airports$faa нь flights$origin болон flights$dest-тэй холбогдсон. planes$tailnum нь flights$tailnum-тэй холбогдсон. weather$time_hour болон weather$origin нь хамтдаа flights$time_hour болон flights$origin-тэй холбогдсон. airlines$carrier нь flights$carrier-тэй холбогдсон. airports, planes, airlines, weather өгөгдлийн хүрээнүүдийн хооронд шууд холбоо байхгүй.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-flights-relationships-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/relational.png" class="img-fluid figure-img" alt="nycflights13 багцын airports, planes, flights, weather болон airlines өгөгдлийн олонлогуудын хоорондын хамаарал. airports$faa нь flights$origin болон flights$dest-тэй холбогдсон. planes$tailnum нь flights$tailnum-тэй холбогдсон. weather$time_hour болон weather$origin нь хамтдаа flights$time_hour болон flights$origin-тэй холбогдсон. airlines$carrier нь flights$carrier-тэй холбогдсон. airports, planes, airlines, weather өгөгдлийн хүрээнүүдийн хооронд шууд холбоо байхгүй." width="502">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flights-relationships-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.1: nycflights13 багц дахь таван өгөгдлийн хүрээний хоорондын холбоо. Анхдагч түлхүүрийг бүрдүүлж буй хувьсагчдыг саарал өнгөөр тэмдэглэсэн бөгөөд харгалзах гадаад түлхүүрүүдтэй нь сумаар холбосон болно.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Эдгээр түлхүүрүүдийн зохиомжид нэгэн таатай онцлог байгааг та анзаарах болно: анхдагч болон гадаад түлхүүрүүд бараг үргэлж ижил нэртэй байдаг нь удахгүй харахын адил таны нэгтгэл хийх ажлыг хамаагүй хялбар болгоно. Мөн эсрэг хамаарлыг тэмдэглэх нь зүйтэй: олон хүснэгтэд ашиглагдсан бараг бүх хувьсагчийн нэр газар бүрд ижил утгатай байдаг. Зөвхөн ганцхан онцгой тохиолдол бий: <code>year</code> нь <code>flights</code> хүснэгтэд нислэг хөөрсөн оныг илэрхийлдэг бол <code>planes</code> хүснэгтэд онгоц үйлдвэрлэгдсэн оныг илэрхийлдэг. Хүснэгтүүдийг бодитоор нэгтгэж эхлэх үед энэ нь чухал ач холбогдолтой болно.</p>
+</section><section id="анхдагч-түлхүүрүүдийг-шалгах" class="level3" data-number="19.2.2"><h3 data-number="19.2.2" class="anchored" data-anchor-id="анхдагч-түлхүүрүүдийг-шалгах">
+<span class="header-section-number">19.2.2</span> Анхдагч түлхүүрүүдийг шалгах</h3>
+<p>Хүснэгт тус бүрийн анхдагч түлхүүрүүдийг тодорхойлсны дараа тэдгээр нь үнэхээр ажиглалт бүрийг цор ганцаар нь тодорхойлж чадаж байгаа эсэхийг нягтлах нь сайн дадал юм. Үүнийг хийх нэг арга бол анхдагч түлхүүрүүдийг <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code> функцээр тоолж, <code>n</code> нь нэгээс их байгаа бичлэгүүдийг хайх явдал юм. Энэ нь <code>planes</code> болон <code>weather</code> хүснэгтүүд хоёулаа асуудалгүй болохыг харуулж байна:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">planes</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">tailnum</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 0 × 2</span></span>
+<span><span class="co">#&gt; # ℹ 2 variables: tailnum &lt;chr&gt;, n &lt;int&gt;</span></span>
+<span></span>
+<span><span class="va">weather</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">time_hour</span>, <span class="va">origin</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 0 × 3</span></span>
+<span><span class="co">#&gt; # ℹ 3 variables: time_hour &lt;dttm&gt;, origin &lt;chr&gt;, n &lt;int&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Та мөн анхдагч түлхүүрүүддээ орхигдсон утга (missing values) байгаа эсэхийг шалгах хэрэгтэй — хэрэв утга нь орхигдсон бол тухайн ажиглалтыг тодорхойлох боломжгүй!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">planes</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">tailnum</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 0 × 9</span></span>
+<span><span class="co">#&gt; # ℹ 9 variables: tailnum &lt;chr&gt;, year &lt;int&gt;, type &lt;chr&gt;, manufacturer &lt;chr&gt;,</span></span>
+<span><span class="co">#&gt; #   model &lt;chr&gt;, engines &lt;int&gt;, seats &lt;int&gt;, speed &lt;int&gt;, engine &lt;chr&gt;</span></span>
+<span></span>
+<span><span class="va">weather</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">time_hour</span><span class="op">)</span> <span class="op">|</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">origin</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 0 × 15</span></span>
+<span><span class="co">#&gt; # ℹ 15 variables: origin &lt;chr&gt;, year &lt;int&gt;, month &lt;int&gt;, day &lt;int&gt;,</span></span>
+<span><span class="co">#&gt; #   hour &lt;int&gt;, temp &lt;dbl&gt;, dewp &lt;dbl&gt;, humid &lt;dbl&gt;, wind_dir &lt;dbl&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="орлуулах-түлхүүрүүд-surrogate-keys" class="level3" data-number="19.2.3"><h3 data-number="19.2.3" class="anchored" data-anchor-id="орлуулах-түлхүүрүүд-surrogate-keys">
+<span class="header-section-number">19.2.3</span> Орлуулах түлхүүрүүд (Surrogate keys)</h3>
+<p>Одоогоор бид <code>flights</code> хүснэгтийн анхдагч түлхүүрийн талаар яриагүй байна. Үүнийг гадаад түлхүүр болгон ашигладаг өгөгдлийн хүрээ байхгүй тул энд тийм ч чухал биш боловч ажиглалтуудыг бусдад тайлбарлах ямар нэг аргатай байх нь ажиллахад хялбар тул авч үзэх нь зүйтэй.</p>
+<p>Бага зэрэг бодож, туршиж үзсэний эцэст бид нислэг бүрийг хамтдаа цор ганцаар нь тодорхойлдог гурван хувьсагч байгааг тогтоосон:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">time_hour</span>, <span class="va">carrier</span>, <span class="va">flight</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 0 × 4</span></span>
+<span><span class="co">#&gt; # ℹ 4 variables: time_hour &lt;dttm&gt;, carrier &lt;chr&gt;, flight &lt;int&gt;, n &lt;int&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Давхардал байхгүй байх нь <code>time_hour</code>-<code>carrier</code>-<code>flight</code> гурвалыг автоматаар анхдагч түлхүүр болгох уу? Энэ нь мэдээж сайн эхлэл боловч баталгаа болохгүй. Жишээлбэл, өндөр (altitude) болон өргөрөг (latitude) хоёр <code>airports</code> хүснэгтийн сайн анхдагч түлхүүр болж чадах уу?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">airports</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">alt</span>, <span class="va">lat</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span><span class="co">#&gt;     alt   lat     n</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1    13  40.6     2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Нисэх буудлыг өндөр ба өргөргөөр нь тодорхойлох нь тодорхой буруу санаа бөгөөд ерөнхийдөө хувьсагчдын хослол сайн анхдагч түлхүүр болж чадах эсэхийг зөвхөн өгөгдлөөс нь мэдэх боломжгүй байдаг. Харин нислэгийн хувьд ижил нислэгийн дугаартай олон нислэг нэгэн зэрэг агаарт байх нь агаарын тээврийн компани болон үйлчлүүлэгчдэд ихээхэн төөрөгдөл үүсгэх тул <code>time_hour</code>, <code>carrier</code>, болон <code>flight</code>-ийн хослол нь боломжийн хувилбар юм.</p>
+<p>Гэсэн хэдий ч мөрийн дугаарыг ашиглан энгийн тоон орлуулах түлхүүр (surrogate key) оруулах нь илүү дээр байж магадгүй:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">&lt;-</span> <span class="va">flights</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html">row_number</a></span><span class="op">(</span><span class="op">)</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">flights2</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 20</span></span>
+<span><span class="co">#&gt;      id  year month   day dep_time sched_dep_time dep_delay arr_time</span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;int&gt;          &lt;int&gt;     &lt;dbl&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1     1  2013     1     1      517            515         2      830</span></span>
+<span><span class="co">#&gt; 2     2  2013     1     1      533            529         4      850</span></span>
+<span><span class="co">#&gt; 3     3  2013     1     1      542            540         2      923</span></span>
+<span><span class="co">#&gt; 4     4  2013     1     1      544            545        -1     1004</span></span>
+<span><span class="co">#&gt; 5     5  2013     1     1      554            600        -6      812</span></span>
+<span><span class="co">#&gt; 6     6  2013     1     1      554            558        -4      740</span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 12 more variables: sched_arr_time &lt;int&gt;, arr_delay &lt;dbl&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Орлуулах түлхүүрүүд нь бусад хүмүүстэй харилцахад онцгой ач холбогдолтой: хэн нэгэнд “2013-01-03-ны өглөөний 9 цагт хөөрсөн UA430 нислэгийг хар даа” гэж хэлэхийн оронд “2001 дугаартай нислэгийг хар даа” гэж хэлэх нь хамаагүй хялбар байдаг.</p>
+</section><section id="дасгалууд" class="level3" data-number="19.2.4"><h3 data-number="19.2.4" class="anchored" data-anchor-id="дасгалууд">
+<span class="header-section-number">19.2.4</span> Дасгалууд</h3>
+<ol type="1">
+<li><p>Бид <a href="#fig-flights-relationships" class="quarto-xref">Figure&nbsp;<span>19.1</span></a> зурагт <code>weather</code> болон <code>airports</code> хоёрын хоорондын хамаарлыг зурахаа мартжээ. Энэ ямар хамаарал бөгөөд диаграмм дээр хэрхэн харагдах ёстой вэ?</p></li>
+<li><p><code>weather</code> хүснэгт нь зөвхөн Нью-Йорк хотын гурван хөөрөх нисэх буудлын мэдээллийг агуулдаг. Хэрэв энэ нь АНУ-ын бүх нисэх буудлын цаг агаарын мэдээллийг агуулсан байсан бол <code>flights</code> хүснэгттэй ямар нэмэлт холбоо үүсгэх байсан бэ?</p></li>
+<li><p><code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, болон <code>origin</code> хувьсагчид нь <code>weather</code> хүснэгтийн хувьд бараг л нийлмэл түлхүүр болдог боловч давхардсан ажиглалттай ганц цаг байдаг. Тэр цагт ямар онцгой зүйл байгааг та олж чадах уу?</p></li>
+<li><p>Жилийн зарим өдрүүд онцгой бөгөөд тэдгээр өдрүүдэд ердийнхөөс цөөн хүн нисдэг гэдгийг бид мэднэ (жишээ нь, Зул сарын баярын өмнөх өдөр болон Зул сарын баярын өдөр). Та тэрхүү өгөгдлийг өгөгдлийн хүрээ болгон хэрхэн илэрхийлэх вэ? Анхдагч түлхүүр нь юу байх вэ? Одоо байгаа өгөгдлийн хүрээнүүдтэй хэрхэн холбогдох вэ?</p></li>
+<li><p>Lahman багц дахь <code>Batting</code>, <code>People</code>, болон <code>Salaries</code> өгөгдлийн хүрээнүүдийн хоорондын холбоог харуулсан диаграмм зур. <code>People</code>, <code>Managers</code>, <code>AwardsManagers</code> хоорондын хамаарлыг харуулсан өөр нэг диаграмм зур. <code>Batting</code>, <code>Pitching</code>, болон <code>Fielding</code> өгөгдлийн хүрээнүүдийн хоорондын хамаарлыг та хэрхэн тодорхойлох вэ?</p></li>
+</ol></section></section><section id="sec-mutating-joins" class="level2" data-number="19.3"><h2 data-number="19.3" class="anchored" data-anchor-id="sec-mutating-joins">
+<span class="header-section-number">19.3</span> Үндсэн нэгтгэлүүд</h2>
+<p>Өгөгдлийн хүрээнүүд түлхүүрээр дамжин хэрхэн холбогддогийг та ойлгосон тул одоо <code>flights</code> өгөгдлийн олонлогийг илүү сайн судлахын тулд нэгтгэлүүдийг ашиглаж эхэлье. dplyr нь нэгтгэлийн зургаан функцийг санал болгодог: <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">right_join()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">full_join()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">semi_join()</a></code>, болон <code>anti_join().</code> Эдгээр нь бүгд ижил интерфейстэй: хос өгөгдлийн хүрээ (<code>x</code> ба <code>y</code>) авч, нэг өгөгдлийн хүрээг буцаана. Гаралт дахь мөр ба баганын дараалал нь үндсэндээ <code>x</code>-ээр тодорхойлогддог.</p>
+<p>Энэ хэсэгт та нэг хувиргагч нэгтгэл болох <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join()</a></code>, мөн хоёр шүүгч нэгтгэл болох <code><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">semi_join()</a></code> ба <code><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join()</a></code>-ийг хэрхэн ашиглахыг сурна. Дараагийн хэсэгт эдгээр функцүүд яг хэрхэн ажилладаг болон үлдсэн <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">right_join()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">full_join()</a></code>-ийн талаар үзэх болно.</p>
+<section id="хувиргагч-нэгтгэлүүд" class="level3" data-number="19.3.1"><h3 data-number="19.3.1" class="anchored" data-anchor-id="хувиргагч-нэгтгэлүүд">
+<span class="header-section-number">19.3.1</span> Хувиргагч нэгтгэлүүд</h3>
+<p><strong>Хувиргагч нэгтгэл</strong> нь хоёр өгөгдлийн хүрээний хувьсагчдыг нэгтгэх боломжийг олгодог: эхлээд ажиглалтуудыг түлхүүрээр нь тааруулж, дараа нь нэг өгөгдлийн хүрээнээс нөгөө рүү хувьсагчдыг хуулдаг. <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code>-ийн нэгэн адил нэгтгэх функцүүд нь хувьсагчдыг баруун талд нь нэмдэг тул хэрэв таны өгөгдлийн олонлог олон хувьсагчтай бол шинэ хувьсагчдыг харахгүй байж магадгүй. Эдгээр жишээн дээр юу болж байгааг харахад хялбар болгохын тулд бид ердөө зургаан хувьсагчтай илүү нарийхан өгөгдлийн олонлог үүсгэе<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">&lt;-</span> <span class="va">flights</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">time_hour</span>, <span class="va">origin</span>, <span class="va">dest</span>, <span class="va">tailnum</span>, <span class="va">carrier</span><span class="op">)</span></span>
+<span><span class="va">flights2</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 6</span></span>
+<span><span class="co">#&gt;    year time_hour           origin dest  tailnum carrier</span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;  </span></span>
+<span><span class="co">#&gt; 1  2013 2013-01-01 05:00:00 EWR    IAH   N14228  UA     </span></span>
+<span><span class="co">#&gt; 2  2013 2013-01-01 05:00:00 LGA    IAH   N24211  UA     </span></span>
+<span><span class="co">#&gt; 3  2013 2013-01-01 05:00:00 JFK    MIA   N619AA  AA     </span></span>
+<span><span class="co">#&gt; 4  2013 2013-01-01 05:00:00 JFK    BQN   N804JB  B6     </span></span>
+<span><span class="co">#&gt; 5  2013 2013-01-01 06:00:00 LGA    ATL   N668DN  DL     </span></span>
+<span><span class="co">#&gt; 6  2013 2013-01-01 05:00:00 EWR    ORD   N39463  UA     </span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хувиргагч нэгтгэлийн дөрвөн төрөл байдаг ч та бараг бүх тохиолдолд нэг л төрлийг нь ашиглах болно: <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join()</a></code>. Энэ нь нэгтгэж буй үндсэн өгөгдлийн хүрээ болох <code>x</code>-тэй үргэлж ижил мөрүүдийг гаргадаг учраас онцгой юм<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join()</a></code>-ийн үндсэн хэрэглээ нь нэмэлт мета-өгөгдөл (metadata) нэмэх явдал юм. Жишээлбэл, бид <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join()</a></code> ашиглан <code>flights2</code> өгөгдөлд агаарын тээврийн компанийн бүтэн нэрийг нэмж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">airlines</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(carrier)`</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 7</span></span>
+<span><span class="co">#&gt;    year time_hour           origin dest  tailnum carrier name                </span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;               </span></span>
+<span><span class="co">#&gt; 1  2013 2013-01-01 05:00:00 EWR    IAH   N14228  UA      United Air Lines In…</span></span>
+<span><span class="co">#&gt; 2  2013 2013-01-01 05:00:00 LGA    IAH   N24211  UA      United Air Lines In…</span></span>
+<span><span class="co">#&gt; 3  2013 2013-01-01 05:00:00 JFK    MIA   N619AA  AA      American Airlines I…</span></span>
+<span><span class="co">#&gt; 4  2013 2013-01-01 05:00:00 JFK    BQN   N804JB  B6      JetBlue Airways     </span></span>
+<span><span class="co">#&gt; 5  2013 2013-01-01 06:00:00 LGA    ATL   N668DN  DL      Delta Air Lines Inc.</span></span>
+<span><span class="co">#&gt; 6  2013 2013-01-01 05:00:00 EWR    ORD   N39463  UA      United Air Lines In…</span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эсвэл онгоц бүр хөөрөх үеийн температур болон салхины хурдыг олж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">weather</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">origin</span>, <span class="va">time_hour</span>, <span class="va">temp</span>, <span class="va">wind_speed</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(time_hour, origin)`</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 8</span></span>
+<span><span class="co">#&gt;    year time_hour           origin dest  tailnum carrier  temp wind_speed</span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;dbl&gt;      &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  2013 2013-01-01 05:00:00 EWR    IAH   N14228  UA       39.0       12.7</span></span>
+<span><span class="co">#&gt; 2  2013 2013-01-01 05:00:00 LGA    IAH   N24211  UA       39.9       15.0</span></span>
+<span><span class="co">#&gt; 3  2013 2013-01-01 05:00:00 JFK    MIA   N619AA  AA       39.0       15.0</span></span>
+<span><span class="co">#&gt; 4  2013 2013-01-01 05:00:00 JFK    BQN   N804JB  B6       39.0       15.0</span></span>
+<span><span class="co">#&gt; 5  2013 2013-01-01 06:00:00 LGA    ATL   N668DN  DL       39.9       16.1</span></span>
+<span><span class="co">#&gt; 6  2013 2013-01-01 05:00:00 EWR    ORD   N39463  UA       39.0       12.7</span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эсвэл ямар хэмжээтэй онгоц нисэж байсныг мэдэж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">planes</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">tailnum</span>, <span class="va">type</span>, <span class="va">engines</span>, <span class="va">seats</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(tailnum)`</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 9</span></span>
+<span><span class="co">#&gt;    year time_hour           origin dest  tailnum carrier type                </span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;               </span></span>
+<span><span class="co">#&gt; 1  2013 2013-01-01 05:00:00 EWR    IAH   N14228  UA      Fixed wing multi en…</span></span>
+<span><span class="co">#&gt; 2  2013 2013-01-01 05:00:00 LGA    IAH   N24211  UA      Fixed wing multi en…</span></span>
+<span><span class="co">#&gt; 3  2013 2013-01-01 05:00:00 JFK    MIA   N619AA  AA      Fixed wing multi en…</span></span>
+<span><span class="co">#&gt; 4  2013 2013-01-01 05:00:00 JFK    BQN   N804JB  B6      Fixed wing multi en…</span></span>
+<span><span class="co">#&gt; 5  2013 2013-01-01 06:00:00 LGA    ATL   N668DN  DL      Fixed wing multi en…</span></span>
+<span><span class="co">#&gt; 6  2013 2013-01-01 05:00:00 EWR    ORD   N39463  UA      Fixed wing multi en…</span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 2 more variables: engines &lt;int&gt;, seats &lt;int&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join()</a></code> нь <code>x</code>-ийн аль нэг мөртэй тохирох утга олж чадахгүй бол шинэ хувьсагчдыг орхигдсон утгаар (NA) дүүргэдэг. Жишээлбэл, <code>N3ALAA</code> сүүлний дугаартай онгоцны талаар мэдээлэл байхгүй тул <code>type</code>, <code>engines</code>, болон <code>seats</code> нь орхигдсон утгатай байна:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">tailnum</span> <span class="op">==</span> <span class="st">"N3ALAA"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">planes</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">tailnum</span>, <span class="va">type</span>, <span class="va">engines</span>, <span class="va">seats</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(tailnum)`</span></span>
+<span><span class="co">#&gt; # A tibble: 63 × 9</span></span>
+<span><span class="co">#&gt;    year time_hour           origin dest  tailnum carrier type  engines seats</span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;   &lt;int&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1  2013 2013-01-01 06:00:00 LGA    ORD   N3ALAA  AA      &lt;NA&gt;       NA    NA</span></span>
+<span><span class="co">#&gt; 2  2013 2013-01-02 18:00:00 LGA    ORD   N3ALAA  AA      &lt;NA&gt;       NA    NA</span></span>
+<span><span class="co">#&gt; 3  2013 2013-01-03 06:00:00 LGA    ORD   N3ALAA  AA      &lt;NA&gt;       NA    NA</span></span>
+<span><span class="co">#&gt; 4  2013 2013-01-07 19:00:00 LGA    ORD   N3ALAA  AA      &lt;NA&gt;       NA    NA</span></span>
+<span><span class="co">#&gt; 5  2013 2013-01-08 17:00:00 JFK    ORD   N3ALAA  AA      &lt;NA&gt;       NA    NA</span></span>
+<span><span class="co">#&gt; 6  2013 2013-01-16 06:00:00 LGA    ORD   N3ALAA  AA      &lt;NA&gt;       NA    NA</span></span>
+<span><span class="co">#&gt; # ℹ 57 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Бүлгийн үлдсэн хэсэгт бид энэ асуудал руу хэд хэдэн удаа эргэн орох болно.</p>
+</section><section id="нэгтгэх-түлхүүрүүдийг-зааж-өгөх" class="level3" data-number="19.3.2"><h3 data-number="19.3.2" class="anchored" data-anchor-id="нэгтгэх-түлхүүрүүдийг-зааж-өгөх">
+<span class="header-section-number">19.3.2</span> Нэгтгэх түлхүүрүүдийг зааж өгөх</h3>
+<p>Анхдагч байдлаар <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join()</a></code> нь хоёр өгөгдлийн хүрээнд хоёуланд нь байгаа бүх хувьсагчийг нэгтгэх түлхүүр болгон ашигладаг бөгөөд үүнийг <strong>ердийн</strong> (natural) нэгтгэл гэж нэрлэдэг. Энэ нь ашигтай арга боловч үргэлж ажилладаггүй. Жишээлбэл, бид <code>flights2</code>-ийг <code>planes</code> өгөгдлийн олонлогтой бүхэлд нь нэгтгэхийг оролдвол юу болох вэ?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">planes</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(year, tailnum)`</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 13</span></span>
+<span><span class="co">#&gt;    year time_hour           origin dest  tailnum carrier type  manufacturer</span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt;       </span></span>
+<span><span class="co">#&gt; 1  2013 2013-01-01 05:00:00 EWR    IAH   N14228  UA      &lt;NA&gt;  &lt;NA&gt;        </span></span>
+<span><span class="co">#&gt; 2  2013 2013-01-01 05:00:00 LGA    IAH   N24211  UA      &lt;NA&gt;  &lt;NA&gt;        </span></span>
+<span><span class="co">#&gt; 3  2013 2013-01-01 05:00:00 JFK    MIA   N619AA  AA      &lt;NA&gt;  &lt;NA&gt;        </span></span>
+<span><span class="co">#&gt; 4  2013 2013-01-01 05:00:00 JFK    BQN   N804JB  B6      &lt;NA&gt;  &lt;NA&gt;        </span></span>
+<span><span class="co">#&gt; 5  2013 2013-01-01 06:00:00 LGA    ATL   N668DN  DL      &lt;NA&gt;  &lt;NA&gt;        </span></span>
+<span><span class="co">#&gt; 6  2013 2013-01-01 05:00:00 EWR    ORD   N39463  UA      &lt;NA&gt;  &lt;NA&gt;        </span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 5 more variables: model &lt;chr&gt;, engines &lt;int&gt;, seats &lt;int&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Манай нэгтгэл <code>tailnum</code> болон <code>year</code>-ийг нийлмэл түлхүүр болгон ашиглахыг оролдож байгаа тул маш олон тохироогүй утгууд (missing matches) гарч ирнэ. <code>flights</code> болон <code>planes</code> хоёулаа <code>year</code> баганатай боловч тэдгээр нь өөр өөр утгатай: <code>flights$year</code> нь нислэг болсон оныг, харин <code>planes$year</code> нь онгоц үйлдвэрлэгдсэн оныг илэрхийлдэг. Бид зөвхөн <code>tailnum</code>-аар нэгтгэхийг хүсэж байгаа тул <code><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by()</a></code> ашиглан тодорхой зааж өгөх шаардлагатай:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">planes</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">tailnum</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 14</span></span>
+<span><span class="co">#&gt;   year.x time_hour           origin dest  tailnum carrier year.y</span></span>
+<span><span class="co">#&gt;    &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1   2013 2013-01-01 05:00:00 EWR    IAH   N14228  UA        1999</span></span>
+<span><span class="co">#&gt; 2   2013 2013-01-01 05:00:00 LGA    IAH   N24211  UA        1998</span></span>
+<span><span class="co">#&gt; 3   2013 2013-01-01 05:00:00 JFK    MIA   N619AA  AA        1990</span></span>
+<span><span class="co">#&gt; 4   2013 2013-01-01 05:00:00 JFK    BQN   N804JB  B6        2012</span></span>
+<span><span class="co">#&gt; 5   2013 2013-01-01 06:00:00 LGA    ATL   N668DN  DL        1991</span></span>
+<span><span class="co">#&gt; 6   2013 2013-01-01 05:00:00 EWR    ORD   N39463  UA        2012</span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 7 more variables: type &lt;chr&gt;, manufacturer &lt;chr&gt;, model &lt;chr&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Гаралт дээр <code>year</code> хувьсагчид нь аль аргументаас (<code>x</code> эсвэл <code>y</code>) ирснийг илэрхийлэх дагавартай (<code>year.x</code> болон <code>year.y</code>) болж ялгагдсаныг анхаарна уу. Та анхдагч дагавруудыг <code>suffix</code> аргументаар өөрчлөх боломжтой.</p>
+<p><code>join_by(tailnum)</code> нь <code>join_by(tailnum == tailnum)</code>-ийн товчилсон хэлбэр юм. Энэхүү бүрэн хэлбэрийг мэдэх нь хоёр шалтгааны улмаас чухал. Нэгдүгээрт, энэ нь хоёр хүснэгтийн хоорондын хамаарлыг тодорхойлдог: түлхүүрүүд тэнцүү байх ёстой. Тийм ч учраас энэ төрлийн нэгтгэлийг ихэвчлэн <strong>тэнцүү нэгтгэл</strong> (equi join) гэж нэрлэдэг. Та тэнцүү бус нэгтгэлүүдийн талаар <a href="#sec-non-equi-joins" class="quarto-xref"><span>Section 19.5</span></a> хэсгээс сурах болно.</p>
+<p>Хоёрдугаарт, энэ нь хүснэгт тус бүрд өөр өөр нэгтгэх түлхүүр зааж өгөх арга юм. Жишээлбэл, <code>flight2</code> болон <code>airports</code> хүснэгтийг <code>dest</code> эсвэл <code>origin</code>-оор нь нэгтгэх хоёр арга бий:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">airports</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">dest</span> <span class="op">==</span> <span class="va">faa</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 13</span></span>
+<span><span class="co">#&gt;    year time_hour           origin dest  tailnum carrier name                </span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;               </span></span>
+<span><span class="co">#&gt; 1  2013 2013-01-01 05:00:00 EWR    IAH   N14228  UA      George Bush Interco…</span></span>
+<span><span class="co">#&gt; 2  2013 2013-01-01 05:00:00 LGA    IAH   N24211  UA      George Bush Interco…</span></span>
+<span><span class="co">#&gt; 3  2013 2013-01-01 05:00:00 JFK    MIA   N619AA  AA      Miami Intl          </span></span>
+<span><span class="co">#&gt; 4  2013 2013-01-01 05:00:00 JFK    BQN   N804JB  B6      &lt;NA&gt;                </span></span>
+<span><span class="co">#&gt; 5  2013 2013-01-01 06:00:00 LGA    ATL   N668DN  DL      Hartsfield Jackson …</span></span>
+<span><span class="co">#&gt; 6  2013 2013-01-01 05:00:00 EWR    ORD   N39463  UA      Chicago Ohare Intl  </span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 6 more variables: lat &lt;dbl&gt;, lon &lt;dbl&gt;, alt &lt;dbl&gt;, tz &lt;dbl&gt;, …</span></span>
+<span></span>
+<span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">airports</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">origin</span> <span class="op">==</span> <span class="va">faa</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 336,776 × 13</span></span>
+<span><span class="co">#&gt;    year time_hour           origin dest  tailnum carrier name               </span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dttm&gt;              &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;              </span></span>
+<span><span class="co">#&gt; 1  2013 2013-01-01 05:00:00 EWR    IAH   N14228  UA      Newark Liberty Intl</span></span>
+<span><span class="co">#&gt; 2  2013 2013-01-01 05:00:00 LGA    IAH   N24211  UA      La Guardia         </span></span>
+<span><span class="co">#&gt; 3  2013 2013-01-01 05:00:00 JFK    MIA   N619AA  AA      John F Kennedy Intl</span></span>
+<span><span class="co">#&gt; 4  2013 2013-01-01 05:00:00 JFK    BQN   N804JB  B6      John F Kennedy Intl</span></span>
+<span><span class="co">#&gt; 5  2013 2013-01-01 06:00:00 LGA    ATL   N668DN  DL      La Guardia         </span></span>
+<span><span class="co">#&gt; 6  2013 2013-01-01 05:00:00 EWR    ORD   N39463  UA      Newark Liberty Intl</span></span>
+<span><span class="co">#&gt; # ℹ 336,770 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 6 more variables: lat &lt;dbl&gt;, lon &lt;dbl&gt;, alt &lt;dbl&gt;, tz &lt;dbl&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хуучин кодуудад нэгтгэх түлхүүрийг тэмдэгт вектор (character vector) ашиглан өөрөөр зааж өгсөн байхыг та харж болно:</p>
+<ul>
+<li>
+<code>by = "x"</code> нь <code>join_by(x)</code>-тэй харгалзана.</li>
+<li>
+<code>by = c("a" = "x")</code> нь <code>join_by(a == x)</code>-тэй харгалзана.</li>
+</ul>
+<p>Одоо <code><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by()</a></code> бий болсон тул илүү ойлгомжтой, уян хатан тодорхойлолт өгдөг учраас бид үүнийг илүүд үздэг.</p>
+<p><code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">right_join()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">full_join()</a></code> нь <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join()</a></code>-тэй ижил интерфейстэй. Ялгаа нь тэдгээр нь аль мөрүүдийг авч үлдэхэд оршино: зүүн нэгтгэл (left join) нь <code>x</code> дэх бүх мөрийг, баруун нэгтгэл (right join) нь <code>y</code> дэх бүх мөрийг, бүтэн нэгтгэл (full join) нь <code>x</code> эсвэл <code>y</code>-ийн аль нэгэнд байгаа бүх мөрийг, харин дотоод нэгтгэл (inner join) нь зөвхөн <code>x</code> болон <code>y</code>-ийн аль алинд нь байгаа мөрүүдийг авч үлддэг. Бид эдгээрийг дараа илүү дэлгэрэнгүй авч үзэх болно.</p>
+</section><section id="шүүгч-нэгтгэлүүд" class="level3" data-number="19.3.3"><h3 data-number="19.3.3" class="anchored" data-anchor-id="шүүгч-нэгтгэлүүд">
+<span class="header-section-number">19.3.3</span> Шүүгч нэгтгэлүүд</h3>
+<p>Таамаглаж байгаачлан <strong>шүүгч нэгтгэлийн</strong> үндсэн үйлдэл нь мөрүүдийг шүүх явдал юм. Үүнд хагас нэгтгэл (semi-joins) ба эсрэг нэгтгэл (anti-joins) гэсэн хоёр төрөл бий. <strong>Хагас нэгтгэлүүд</strong> нь <code>y</code> хүснэгтэд тохирох утгатай <code>x</code>-ийн бүх мөрийг авч үлддэг. Жишээлбэл, бид хагас нэгтгэл ашиглан <code>airports</code> өгөгдлийн олонлогийг зөвхөн хөөрөх нисэх буудлуудыг харуулахаар шүүж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">airports</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">semi_join</a></span><span class="op">(</span><span class="va">flights2</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">faa</span> <span class="op">==</span> <span class="va">origin</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 8</span></span>
+<span><span class="co">#&gt;   faa   name                  lat   lon   alt    tz dst   tzone           </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;               &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;           </span></span>
+<span><span class="co">#&gt; 1 EWR   Newark Liberty Intl  40.7 -74.2    18    -5 A     America/New_York</span></span>
+<span><span class="co">#&gt; 2 JFK   John F Kennedy Intl  40.6 -73.8    13    -5 A     America/New_York</span></span>
+<span><span class="co">#&gt; 3 LGA   La Guardia           40.8 -73.9    22    -5 A     America/New_York</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эсвэл зөвхөн очих буудлуудыг харуулж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">airports</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">semi_join</a></span><span class="op">(</span><span class="va">flights2</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">faa</span> <span class="op">==</span> <span class="va">dest</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 101 × 8</span></span>
+<span><span class="co">#&gt;   faa   name                     lat    lon   alt    tz dst   tzone          </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;                  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;          </span></span>
+<span><span class="co">#&gt; 1 ABQ   Albuquerque Internati…  35.0 -107.   5355    -7 A     America/Denver </span></span>
+<span><span class="co">#&gt; 2 ACK   Nantucket Mem           41.3  -70.1    48    -5 A     America/New_Yo…</span></span>
+<span><span class="co">#&gt; 3 ALB   Albany Intl             42.7  -73.8   285    -5 A     America/New_Yo…</span></span>
+<span><span class="co">#&gt; 4 ANC   Ted Stevens Anchorage…  61.2 -150.    152    -9 A     America/Anchor…</span></span>
+<span><span class="co">#&gt; 5 ATL   Hartsfield Jackson At…  33.6  -84.4  1026    -5 A     America/New_Yo…</span></span>
+<span><span class="co">#&gt; 6 AUS   Austin Bergstrom Intl   30.2  -97.7   542    -6 A     America/Chicago</span></span>
+<span><span class="co">#&gt; # ℹ 95 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Эсрэг нэгтгэлүүд</strong> нь үүний эсрэг: тэдгээр нь <code>y</code> хүснэгтэд тохирох утгагүй <code>x</code>-ийн бүх мөрийг буцаадаг. Эдгээр нь <a href="missing-values.html#sec-missing-implicit" class="quarto-xref"><span>Section 18.3</span></a> хэсгийн сэдэв болох өгөгдөлд <strong>далд хэлбэрээр</strong> (implicit) орхигдсон утгуудыг олоход тустай. Далд орхигдсон утгууд нь <code>NA</code> хэлбэрээр харагддаггүй, харин зүгээр л байхгүй байдлаар оршдог. Жишээлбэл, бид тохирох очих нисэх буудалгүй нислэгүүдийг хайх замаар <code>airports</code> хүснэгтээс орхигдсон мөрүүдийг олж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="va">airports</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">dest</span> <span class="op">==</span> <span class="va">faa</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="va">dest</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 1</span></span>
+<span><span class="co">#&gt;   dest </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 BQN  </span></span>
+<span><span class="co">#&gt; 2 SJU  </span></span>
+<span><span class="co">#&gt; 3 STT  </span></span>
+<span><span class="co">#&gt; 4 PSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эсвэл <code>planes</code> хүснэгтэд ямар <code>tailnum</code>-ууд байхгүй байгааг олж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="va">planes</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">tailnum</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="va">tailnum</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 722 × 1</span></span>
+<span><span class="co">#&gt;   tailnum</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  </span></span>
+<span><span class="co">#&gt; 1 N3ALAA </span></span>
+<span><span class="co">#&gt; 2 N3DUAA </span></span>
+<span><span class="co">#&gt; 3 N542MQ </span></span>
+<span><span class="co">#&gt; 4 N730MQ </span></span>
+<span><span class="co">#&gt; 5 N9EAMQ </span></span>
+<span><span class="co">#&gt; 6 N532UA </span></span>
+<span><span class="co">#&gt; # ℹ 716 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="дасгалууд-1" class="level3" data-number="19.3.4"><h3 data-number="19.3.4" class="anchored" data-anchor-id="дасгалууд-1">
+<span class="header-section-number">19.3.4</span> Дасгалууд</h3>
+<ol type="1">
+<li><p>Бүтэн жилийн туршид хамгийн их сааталтай байсан 48 цагийг ол. Үүнийг <code>weather</code> өгөгдөлтэй тулгаж үз. Та ямар нэгэн зүй тогтол харж байна уу?</p></li>
+<li>
+<p>Та энэ кодыг ашиглан хамгийн алдартай 10 очих буудлыг олсон гэж төсөөлье:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">top_dest</span> <span class="op">&lt;-</span> <span class="va">flights2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">dest</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Тэдгээр буудлууд руу хийсэн бүх нислэгийг хэрхэн олох вэ?</p>
+</li>
+<li><p>Хөөрч буй нислэг бүр тухайн цагийнхаа харгалзах цаг агаарын өгөгдөлтэй юу?</p></li>
+<li><p><code>planes</code> хүснэгтэд тохирох бичлэггүй сүүлний дугааруудад (tail numbers) ямар нийтлэг шинж байна вэ? (Зөвлөмж: нэг хувьсагч нь асуудлын ~90%-ийг тайлбарлана.)</p></li>
+<li><p><code>planes</code> хүснэгтэд тухайн онгоцоор нислэг үйлдсэн бүх <code>carrier</code>-ийг жагсаасан багана нэм. Онгоц бүрийг зөвхөн нэг агаарын тээврийн компани жолооддог учраас онгоц болон агаарын тээврийн компанийн хооронд далд хамаарал бий гэж та таамаглаж болох юм. Өмнөх бүлгүүдэд сурсан хэрэгслүүдээ ашиглан энэ таамаглалыг батал эсвэл няцаа.</p></li>
+<li><p><code>flights</code> хүснэгтэд хөөрөх <em>болон</em> очих нисэх буудлын өргөрөг, уртрагийг нэм. Баганын нэрийг нэгтгэхээс өмнө өөрчлөх нь хялбар уу, эсвэл дараа нь уу?</p></li>
+<li>
+<p>Очих буудал тус бүрийн дундаж саатлыг тооцоолж, дараа нь саатлын орон зайн тархалтыг харуулахын тулд <code>airports</code> өгөгдлийн хүрээтэй нэгтгэ. АНУ-ын газрын зургийг зурах хялбар арга энд байна:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">airports</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">semi_join</a></span><span class="op">(</span><span class="va">flights</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">faa</span> <span class="op">==</span> <span class="va">dest</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">lon</span>, y <span class="op">=</span> <span class="va">lat</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotation_borders.html">borders</a></span><span class="op">(</span><span class="st">"state"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_map.html">coord_quickmap</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Нисэх буудал бүрийн дундаж саатлыг харуулахын тулд цэгүүдийн <code>size</code> эсвэл <code>color</code>-ийг ашиглаж болно.</p>
+</li>
+<li><p>2013 оны 6-р сарын 13-нд юу болсон бэ? Саатлын газрын зургийг зурж, дараа нь Google ашиглан цаг агаарын мэдээлэлтэй тулгаж үз.</p></li>
+</ol></section></section><section id="нэгтгэлүүд-хэрхэн-ажилладаг-вэ" class="level2" data-number="19.4"><h2 data-number="19.4" class="anchored" data-anchor-id="нэгтгэлүүд-хэрхэн-ажилладаг-вэ">
+<span class="header-section-number">19.4</span> Нэгтгэлүүд хэрхэн ажилладаг вэ?</h2>
+<p>Та нэгтгэлүүдийг хэд хэдэн удаа ашиглаж үзсэн тул одоо <code>x</code>-ийн мөр бүр <code>y</code>-ийн мөрүүдтэй хэрхэн таардаг дээр төвлөрч, тэдгээр нь хэрхэн ажилладаг талаар илүү гүнзгий сурах цаг боллоо. Бид доор тодорхойлсон, <a href="#fig-join-setup" class="quarto-xref">Figure&nbsp;<span>19.2</span></a> зурагт харуулсан энгийн tibble-үүдийг ашиглан нэгтгэлийн харааны дүрслэлийг танилцуулахаас эхэлнэ. Эдгээр жишээнд бид <code>key</code> нэртэй ганц түлхүүр болон ганц утгын багана (<code>val_x</code> ба <code>val_y</code>) ашиглах боловч эдгээр санаа нь олон түлхүүр, олон утгатай тохиолдолд ч мөн адил хэрэгжинэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">key</span>, <span class="op">~</span><span class="va">val_x</span>,</span>
+<span>     <span class="fl">1</span>, <span class="st">"x1"</span>,</span>
+<span>     <span class="fl">2</span>, <span class="st">"x2"</span>,</span>
+<span>     <span class="fl">3</span>, <span class="st">"x3"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">key</span>, <span class="op">~</span><span class="va">val_y</span>,</span>
+<span>     <span class="fl">1</span>, <span class="st">"y1"</span>,</span>
+<span>     <span class="fl">2</span>, <span class="st">"y2"</span>,</span>
+<span>     <span class="fl">4</span>, <span class="st">"y3"</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-setup" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x ба y нь текстэд тайлбарласан агуулга бүхий 2 багана, 3 мөртэй хоёр өгөгдлийн хүрээ юм. Түлхүүрүүдийн утгыг өнгөөр ялгасан: 1 нь ногоон, 2 нь нил ягаан, 3 нь улбар шар, 4 нь шар.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-setup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/setup.png" class="img-fluid figure-img" alt="x ба y нь текстэд тайлбарласан агуулга бүхий 2 багана, 3 мөртэй хоёр өгөгдлийн хүрээ юм. Түлхүүрүүдийн утгыг өнгөөр ялгасан: 1 нь ногоон, 2 нь нил ягаан, 3 нь улбар шар, 4 нь шар." width="160">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-setup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.2: Хоёр энгийн хүснэгтийн график дүрслэл. Өнгөт <code>key</code> баганууд нь дэвсгэр өнгийг түлхүүрийн утгатай харгалзуулна. Саарал баганууд нь хамт зөөгдөж буй “утгын” багануудыг илэрхийлнэ.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p><a href="#fig-join-setup2" class="quarto-xref">Figure&nbsp;<span>19.3</span></a> нь бидний харааны дүрслэлийн үндсийг танилцуулж байна. Энэ нь <code>x</code> болон <code>y</code> хоёрын хоорондох бүх боломжит тохирлыг <code>x</code>-ийн мөр бүр болон <code>y</code>-ийн мөр бүрээс татсан шугамуудын огтлолцлоор харуулдаг. Гаралт дахь мөр ба баганууд нь үндсэндээ <code>x</code>-ээр тодорхойлогддог тул <code>x</code> хүснэгт нь хэвтээ байрлалтай бөгөөд гаралттай зэрэгцэж харагдана.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-setup2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x ба y нь тэгш өнцөг үүсгэн байрласан бөгөөд x-ээс хэвтээ шугамууд, y-ээс босоо шугамууд сунасан байна. x-д 3 мөр, y-д 3 мөр байгаа нь есөн боломжит тохирлыг илэрхийлэх есөн огтлолцлыг үүсгэнэ.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-setup2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/setup2.png" class="img-fluid figure-img" alt="x ба y нь тэгш өнцөг үүсгэн байрласан бөгөөд x-ээс хэвтээ шугамууд, y-ээс босоо шугамууд сунасан байна. x-д 3 мөр, y-д 3 мөр байгаа нь есөн боломжит тохирлыг илэрхийлэх есөн огтлолцлыг үүсгэнэ." width="170">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-setup2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.3: Нэгтгэл хэрхэн ажилладгийг ойлгохын тулд боломжит тохирол бүрийг төсөөлөх нь тустай. Энд бид үүнийг холбогч шугамуудын сүлжээгээр харуулав.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Тодорхой нэг төрлийн нэгтгэлийг дүрслэхийн тулд бид тохирлуудыг цэгээр тэмдэглэдэг. Тохирлууд нь гаралтын мөрүүдийг, өөрөөр хэлбэл түлхүүр, x-ийн утгууд болон y-ийн утгуудыг агуулсан шинэ өгөгдлийн хүрээг тодорхойлно. Жишээлбэл, <a href="#fig-join-inner" class="quarto-xref">Figure&nbsp;<span>19.4</span></a> нь түлхүүрүүд тэнцүү байх тохиолдолд л мөрүүдийг авч үлддэг дотоод нэгтгэлийг (inner join) харуулж байна.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-inner" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x ба y нь тэгш өнцөг үүсгэн байрлаж, шугамууд нь боломжит тохирлын сүлжээг үүсгэсэн байна. 1 ба 2 түлхүүрүүд x болон y-ийн аль алинд нь байгаа тул цэгээр тэмдэглэсэн тохирол үүснэ. Цэг бүр гаралт дахь нэг мөртэй харгалзах тул үүссэн нэгдсэн өгөгдлийн хүрээ хоёр мөртэй байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-inner-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/inner.png" class="img-fluid figure-img" alt="x ба y нь тэгш өнцөг үүсгэн байрлаж, шугамууд нь боломжит тохирлын сүлжээг үүсгэсэн байна. 1 ба 2 түлхүүрүүд x болон y-ийн аль алинд нь байгаа тул цэгээр тэмдэглэсэн тохирол үүснэ. Цэг бүр гаралт дахь нэг мөртэй харгалзах тул үүссэн нэгдсэн өгөгдлийн хүрээ хоёр мөртэй байна." width="363">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-inner-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.4: Дотоод нэгтгэл нь <code>x</code>-ийн мөр бүрийг <code>y</code> дэх ижил <code>key</code> утгатай мөртэй тааруулна. Тохирол бүр гаралт дээр нэг мөр болно.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Бид ижил зарчмуудыг ашиглан өгөгдлийн хүрээнүүдийн дор хаяж нэгэнд нь байгаа ажиглалтуудыг авч үлддэг <strong>гадаад нэгтгэлүүдийг</strong> (outer joins) тайлбарлаж болно. Эдгээр нэгтгэлүүд нь өгөгдлийн хүрээ тус бүрд нэмэлт “виртуал” ажиглалт нэмэх замаар ажилладаг. Энэ ажиглалт нь өөр ямар ч түлхүүр таарахгүй бол таардаг түлхүүртэй бөгөөд утгууд нь <code>NA</code>-ээр дүүргэгдсэн байдаг. Гадаад нэгтгэлийн гурван төрөл бий:</p>
+<ul>
+<li>
+<p><strong>Зүүн нэгтгэл</strong> (left join) нь <code>x</code> дэх бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-left" class="quarto-xref">Figure&nbsp;<span>19.5</span></a>. <code>x</code>-ийн мөр бүр <code>y</code> дэх <code>NA</code> утгатай мөртэй таарах боломжтой тул гаралт дээр хадгалагдан үлдэнэ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-left" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Дотоод нэгтгэлийг харуулсан өмнөх диаграммтай харьцуулахад y хүснэгт нь x дэх өөр ямар ч мөртэй таараагүй мөртэй таарах NA агуулсан шинэ виртуал мөртэй болсон. Энэ нь гаралт одоо гурван мөртэй болсон гэсэн үг. Энэ виртуал мөртэй таарах key = 3-ын хувьд val_y нь NA утга авна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/left.png" class="img-fluid figure-img" alt="Дотоод нэгтгэлийг харуулсан өмнөх диаграммтай харьцуулахад y хүснэгт нь x дэх өөр ямар ч мөртэй таараагүй мөртэй таарах NA агуулсан шинэ виртуал мөртэй болсон. Энэ нь гаралт одоо гурван мөртэй болсон гэсэн үг. Энэ виртуал мөртэй таарах key = 3-ын хувьд val_y нь NA утга авна." width="385">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.5: <code>x</code>-ийн мөр бүр гаралт дээр гарч ирэх зүүн нэгтгэлийн харааны дүрслэл.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Баруун нэгтгэл</strong> (right join) нь <code>y</code> дэх бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-right" class="quarto-xref">Figure&nbsp;<span>19.6</span></a>. <code>y</code>-ийн мөр бүр <code>x</code> дэх <code>NA</code> утгатай мөртэй таарах боломжтой тул гаралт дээр хадгалагдан үлдэнэ. Гаралт нь аль болох <code>x</code>-тэй таарч байх бөгөөд <code>y</code>-ийн илүү мөрүүд төгсгөлд нь нэмэгдэнэ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-right" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Зүүн нэгтгэлийг харуулсан өмнөх диаграммтай харьцуулахад y-ийн мөр бүр x-ээс тохирол олохын тулд x хүснэгт одоо виртуал мөртэй болсон. x-тэй таараагүй y-ийн мөрийн хувьд val_x нь NA агуулна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-right-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/right.png" class="img-fluid figure-img" alt="Зүүн нэгтгэлийг харуулсан өмнөх диаграммтай харьцуулахад y-ийн мөр бүр x-ээс тохирол олохын тулд x хүснэгт одоо виртуал мөртэй болсон. x-тэй таараагүй y-ийн мөрийн хувьд val_x нь NA агуулна." width="380">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-right-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.6: <code>y</code>-ийн мөр бүр гаралт дээр гарч ирэх баруун нэгтгэлийн харааны дүрслэл.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Бүтэн нэгтгэл</strong> (full join) нь <code>x</code> эсвэл <code>y</code>-д байгаа бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-full" class="quarto-xref">Figure&nbsp;<span>19.7</span></a>. <code>x</code> болон <code>y</code> хоёулаа <code>NA</code> утгатай нөөц мөртэй тул <code>x</code> болон <code>y</code>-ийн мөр бүр гаралт дээр орно. Дахин хэлэхэд гаралт нь <code>x</code>-ийн бүх мөрөөс эхэлж, дараа нь үлдсэн тохироогүй <code>y</code>-ийн мөрүүд орно.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-full" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Одоо x болон y хоёулаа үргэлж таардаг виртуал мөртэй болсон. Үр дүн нь 4 мөртэй байна: val_x ба val_y-ийн бүх утгатай 1, 2, 3, 4 түлхүүрүүд, гэхдээ нөгөө өгөгдлийн хүрээндээ тохирол байхгүй тул key 2, val_y болон key 4, val_x нь NA байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/full.png" class="img-fluid figure-img" alt="Одоо x болон y хоёулаа үргэлж таардаг виртуал мөртэй болсон. Үр дүн нь 4 мөртэй байна: val_x ба val_y-ийн бүх утгатай 1, 2, 3, 4 түлхүүрүүд, гэхдээ нөгөө өгөгдлийн хүрээндээ тохирол байхгүй тул key 2, val_y болон key 4, val_x нь NA байна." width="388">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.7: <code>x</code> болон <code>y</code>-ийн мөр бүр гаралт дээр гарч ирэх бүтэн нэгтгэлийн харааны дүрслэл.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<p>Гадаад нэгтгэлийн төрлүүд хэрхэн ялгагддагийг харуулах өөр нэг арга бол <a href="#fig-join-venn" class="quarto-xref">Figure&nbsp;<span>19.8</span></a> зурагт үзүүлсэн Веннийн диаграмм юм. Гэсэн хэдий ч энэ нь тийм ч сайн дүрслэл биш, учир нь аль мөрүүд хадгалагдаж үлдэхийг сануулж болох ч багануудад юу тохиолдож байгааг харуулж чаддаггүй.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-venn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Дотоод, бүтэн, зүүн, баруун нэгтгэлийн Веннийн диаграммууд. Нэгтгэл бүрийг x ба y өгөгдлийн хүрээг илэрхийлэх огтлолцсон хоёр тойргоор дүрсэлсэн бөгөөд баруун талд x, зүүн талд y байна. Сүүдэрлэсэн хэсэг нь нэгтгэлийн үр дүнг илэрхийлнэ.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-venn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/venn.png" class="img-fluid figure-img" alt="Дотоод, бүтэн, зүүн, баруун нэгтгэлийн Веннийн диаграммууд. Нэгтгэл бүрийг x ба y өгөгдлийн хүрээг илэрхийлэх огтлолцсон хоёр тойргоор дүрсэлсэн бөгөөд баруун талд x, зүүн талд y байна. Сүүдэрлэсэн хэсэг нь нэгтгэлийн үр дүнг илэрхийлнэ." width="385">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-venn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.8: Дотоод, зүүн, баруун болон бүтэн нэгтгэлийн ялгааг харуулсан Веннийн диаграммууд.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Энд харуулсан нэгтгэлүүд нь түлхүүрүүд тэнцүү байвал мөрүүд таардаг <strong>тэнцүү</strong> <strong>нэгтгэлүүд</strong> (equi joins) юм. Тэнцүү нэгтгэл нь хамгийн түгээмэл төрөл тул бид ихэвчлэн “тэнцүү” гэх угтварыг орхиж, “тэнцүү дотоод нэгтгэл” гэхээсээ илүү зүгээр л “дотоод нэгтгэл” гэж нэрлэдэг. Бид тэнцүү бус нэгтгэлүүд рүү <a href="#sec-non-equi-joins" class="quarto-xref"><span>Section 19.5</span></a> хэсэгт эргэн орох болно.</p>
+<section id="мөр-тааруулах" class="level3" data-number="19.4.1"><h3 data-number="19.4.1" class="anchored" data-anchor-id="мөр-тааруулах">
+<span class="header-section-number">19.4.1</span> Мөр тааруулах</h3>
+<p>Одоогоор бид <code>x</code>-ийн мөр <code>y</code>-ийн тэг эсвэл нэг мөртэй таарвал юу болохыг судалсан. Хэрэв нэгээс олон мөртэй таарвал яах вэ? Юу болж байгааг ойлгохын тулд эхлээд <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join()</a></code> дээр анхаарлаа төвлөрүүлж, <a href="#fig-join-match-types" class="quarto-xref">Figure&nbsp;<span>19.9</span></a> зургийг зуръя.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-match-types" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x нь 1, 2, 3 гэсэн түлхүүрийн утгуудтай, y нь 1, 2, 2 гэсэн түлхүүрийн утгуудтай нэгтгэлийн диаграмм. Түлхүүр 1 нь нэг мөртэй, түлхүүр 2 нь хоёр мөртэй, түлхүүр 3 нь тэг мөртэй таарч байгаа тул гаралт нь гурван мөртэй байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-match-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/match-types.png" class="img-fluid figure-img" alt="x нь 1, 2, 3 гэсэн түлхүүрийн утгуудтай, y нь 1, 2, 2 гэсэн түлхүүрийн утгуудтай нэгтгэлийн диаграмм. Түлхүүр 1 нь нэг мөртэй, түлхүүр 2 нь хоёр мөртэй, түлхүүр 3 нь тэг мөртэй таарч байгаа тул гаралт нь гурван мөртэй байна." width="348">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-match-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.9: <code>x</code>-ийн мөр таарч болох гурван арга. <code>x1</code> нь <code>y</code>-ийн нэг мөртэй, <code>x2</code> нь <code>y</code>-ийн хоёр мөртэй, <code>x3</code> нь y-ийн тэг мөртэй таарна. <code>x</code>-д гурван мөр, гаралт дээр гурван мөр байгаа хэдий ч мөрүүдийн хооронд шууд харгалзаа байхгүйг анхаарна уу.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p><code>x</code>-ийн мөрийн хувьд гурван боломжит үр дүн бий:</p>
+<ul>
+<li>Юутай ч таарахгүй бол хасагдана.</li>
+<li>
+<code>y</code>-ийн 1 мөртэй таарвал хадгалагдана.</li>
+<li>
+<code>y</code>-ийн 1-ээс олон мөртэй таарвал тохирол бүрийн тоогоор хувилагдана.</li>
+</ul>
+<p>Зарчмын хувьд энэ нь гаралт дахь мөрүүд болон <code>x</code> дэх мөрүүдийн хооронд баталгаатай харгалзаа байхгүй гэсэн үг боловч практик дээр энэ нь ховор асуудал үүсгэдэг. Гэсэн хэдий ч мөрүүдийн комбинаторик тэсрэлт (combinatorial explosion) үүсгэж болзошгүй нэг онцгой аюултай тохиолдол байдаг. Дараах хоёр хүснэгтийг нэгтгэж байна гэж төсөөлье:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>key <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>, val_x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x1"</span>, <span class="st">"x2"</span>, <span class="st">"x3"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">df2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>key <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>, val_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"y1"</span>, <span class="st">"y2"</span>, <span class="st">"y3"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>df1</code>-ийн эхний мөр <code>df2</code>-ийн зөвхөн нэг мөртэй таарч байхад хоёр ба гурав дахь мөрүүд хоёулаа хоёр мөртэй таарч байна. Үүнийг заримдаа <code>many-to-many</code> нэгтгэл гэж нэрлэдэг бөгөөд dplyr анхааруулга өгөх болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df1</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join</a></span><span class="op">(</span><span class="va">df2</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">key</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in inner_join(df1, df2, join_by(key)): Detected an unexpected many-to-many relationship between `x` and `y`.</span></span>
+<span><span class="co">#&gt; ℹ Row 2 of `x` matches multiple rows in `y`.</span></span>
+<span><span class="co">#&gt; ℹ Row 2 of `y` matches multiple rows in `x`.</span></span>
+<span><span class="co">#&gt; ℹ If a many-to-many relationship is expected, set `relationship =</span></span>
+<span><span class="co">#&gt;   "many-to-many"` to silence this warning.</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
+<span><span class="co">#&gt;     key val_x val_y</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1     1 x1    y1   </span></span>
+<span><span class="co">#&gt; 2     2 x2    y2   </span></span>
+<span><span class="co">#&gt; 3     2 x2    y3   </span></span>
+<span><span class="co">#&gt; 4     2 x3    y2   </span></span>
+<span><span class="co">#&gt; 5     2 x3    y3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хэрэв та үүнийг санаатайгаар хийж байгаа бол анхааруулгад санал болгосны дагуу <code>relationship = "many-to-many"</code> гэж тохируулж болно.</p>
+</section><section id="шүүгч-нэгтгэлүүд-1" class="level3" data-number="19.4.2"><h3 data-number="19.4.2" class="anchored" data-anchor-id="шүүгч-нэгтгэлүүд-1">
+<span class="header-section-number">19.4.2</span> Шүүгч нэгтгэлүүд</h3>
+<p>Тохирлын тоо нь шүүгч нэгтгэлүүдийн үйл ажиллагааг мөн тодорхойлдог. Хагас нэгтгэл (semi-join) нь <code>y</code>-д нэг эсвэл түүнээс олон тохиролтой <code>x</code>-ийн мөрүүдийг авч үлддэг (<a href="#fig-join-semi" class="quarto-xref">Figure&nbsp;<span>19.10</span></a>). Эсрэг нэгтгэл (anti-join) нь <code>y</code>-д тэг тохиролтой <code>x</code>-ийн мөрүүдийг авч үлддэг (<a href="#fig-join-anti" class="quarto-xref">Figure&nbsp;<span>19.11</span></a>). Аль ч тохиолдолд зөвхөн тохирол байгаа эсэх нь л чухал бөгөөд хэдэн удаа таарч байгаа нь хамаагүй. Энэ нь шүүгч нэгтгэлүүд хувиргагч нэгтгэл шиг мөрүүдийг хэзээ ч хувилдаггүй гэсэн үг юм.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-semi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Хуучин танил x ба y бүхий нэгтгэлийн диаграмм. Хагас нэгтгэлд зөвхөн тохирол байгаа эсэх нь чухал тул гаралт нь x-тэй ижил багануудыг агуулна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-semi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/semi.png" class="img-fluid figure-img" alt="Хуучин танил x ба y бүхий нэгтгэлийн диаграмм. Хагас нэгтгэлд зөвхөн тохирол байгаа эсэх нь чухал тул гаралт нь x-тэй ижил багануудыг агуулна." width="318">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-semi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.10: Хагас нэгтгэлд зөвхөн тохирол байх нь л чухал; бусад тохиолдолд <code>y</code> дэх утгууд гаралт дээр нөлөөлөхгүй.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-anti" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Эсрэг нэгтгэл нь хагас нэгтгэлийн урвуу тул гаралтаас хасагдахыг илэрхийлж тохирлуудыг улаан шугамаар зурсан байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-anti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/anti.png" class="img-fluid figure-img" alt="Эсрэг нэгтгэл нь хагас нэгтгэлийн урвуу тул гаралтаас хасагдахыг илэрхийлж тохирлуудыг улаан шугамаар зурсан байна." width="317">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-anti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.11: Эсрэг нэгтгэл нь хагас нэгтгэлийн урвуу үйлдэл бөгөөд <code>y</code>-д тохиролтой мөрүүдийг <code>x</code>-ээс хасдаг.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section></section><section id="sec-non-equi-joins" class="level2" data-number="19.5"><h2 data-number="19.5" class="anchored" data-anchor-id="sec-non-equi-joins">
+<span class="header-section-number">19.5</span> Тэнцүү бус нэгтгэлүүд</h2>
+<p>Одоогоор та зөвхөн <code>x</code> түлхүүр <code>y</code> түлхүүртэй тэнцүү үед мөрүүд таардаг тэнцүү нэгтгэлүүдийг л харсан. Одоо бид тэр хязгаарлалтыг суллаж, хос мөр таарч байгаа эсэхийг тодорхойлох бусад аргуудыг авч үзье.</p>
+<p>Гэхдээ үүнийг хийхийн өмнө бид дээр хийсэн нэгэн хялбарчлалыг эргэн харах хэрэгтэй. Тэнцүү нэгтгэлүүдэд <code>x</code> болон <code>y</code> түлхүүрүүд үргэлж тэнцүү байдаг тул бид гаралт дээр зөвхөн нэгийг нь л харуулах шаардлагатай байдаг. Бид dplyr-оос <code>keep = TRUE</code> гэж өгснөөр хоёр түлхүүрийг хоёуланг нь хадгалахыг хүсэж болох ба энэ нь доорх код болон <a href="#fig-inner-both" class="quarto-xref">Figure&nbsp;<span>19.12</span></a> зурагт дахин зурсан <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join()</a></code> руу хөтөлнө.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join</a></span><span class="op">(</span><span class="va">y</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">key</span> <span class="op">==</span> <span class="va">key</span><span class="op">)</span>, keep <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
+<span><span class="co">#&gt;   key.x val_x key.y val_y</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1     1 x1        1 y1   </span></span>
+<span><span class="co">#&gt; 2     2 x2        2 y2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-inner-both" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x ба y хоорондын дотоод нэгтгэлийг харуулсан диаграмм. Үр дүн нь одоо key.x, val_x, key.y, болон val_y гэсэн дөрвөн баганыг агуулна. key.x болон key.y-ийн утгууд ижил тул бид ихэвчлэн зөвхөн нэгийг нь харуулдаг. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-inner-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/inner-both.png" class="img-fluid figure-img" alt="x ба y хоорондын дотоод нэгтгэлийг харуулсан диаграмм. Үр дүн нь одоо key.x, val_x, key.y, болон val_y гэсэн дөрвөн баганыг агуулна. key.x болон key.y-ийн утгууд ижил тул бид ихэвчлэн зөвхөн нэгийг нь харуулдаг. " width="415">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inner-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.12: Гаралт дээр <code>x</code> болон <code>y</code> түлхүүрүүдийг хоёуланг нь харуулсан дотоод нэгтгэл.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Тэнцүү нэгтгэлээс холдох үед түлхүүрийн утгууд ихэвчлэн өөр байх тул бид түлхүүрүүдийг үргэлж харуулах болно. Жишээлбэл, зөвхөн <code>x$key</code> болон <code>y$key</code> тэнцүү үед тааруулахын оронд <code>x$key</code> нь <code>y$key</code>-ээс их буюу тэнцүү байх үед тааруулж болох бөгөөд энэ нь <a href="#fig-join-gte" class="quarto-xref">Figure&nbsp;<span>19.13</span></a> зурагт харагдаж байна. dplyr-ийн нэгтгэх функцүүд тэнцүү болон тэнцүү бус нэгтгэлийн энэхүү ялгааг ойлгодог тул таныг тэнцүү бус нэгтгэл хийх үед хоёр түлхүүрийг үргэлж харуулах болно.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-gte" class="quarto-float quarto-figure quarto-figure-center anchored" alt="join_by(key >= key)-ийг харуулсан нэгтгэлийн диаграмм. x-ийн эхний мөр y-ийн нэг мөртэй, хоёр ба гурав дахь мөрүүд тус бүр хоёр мөртэй таарна. Энэ нь гаралт (key.x, key.y) гэсэн дараах хосуудыг агуулсан таван мөртэй байна гэсэн үг: (1, 1), (2, 1), (2, 2), (3, 1), (3, 2).">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-gte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/gte.png" class="img-fluid figure-img" alt="join_by(key >= key)-ийг харуулсан нэгтгэлийн диаграмм. x-ийн эхний мөр y-ийн нэг мөртэй, хоёр ба гурав дахь мөрүүд тус бүр хоёр мөртэй таарна. Энэ нь гаралт (key.x, key.y) гэсэн дараах хосуудыг агуулсан таван мөртэй байна гэсэн үг: (1, 1), (2, 1), (2, 2), (3, 1), (3, 2)." width="385">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-gte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.13: <code>x</code> түлхүүр нь <code>y</code> түлхүүрээс их буюу тэнцүү байх ёстой тэнцүү бус нэгтгэл. Олон мөр олон тохирол үүсгэнэ.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Тэнцүү бус нэгтгэл (non-equi join) гэдэг нь уг нэгтгэл юу болохыг бус, харин юу биш болохыг л хэлдэг тул тийм ч оновчтой нэр томьёо биш юм. dplyr нь тэнцүү бус нэгтгэлийн онцгой ач холбогдолтой дөрвөн төрлийг тодорхойлсноор тусалдаг:</p>
+<ul>
+<li>
+<strong>Хөндлөн нэгтгэлүүд</strong> (Cross joins) нь хос мөр бүрийг тааруулдаг.</li>
+<li>
+<strong>Тэнцэтгэл бишийн нэгтгэлүүд</strong> (Inequality joins) нь <code>==</code>-ийн оронд <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, болон <code>&gt;=</code>-ийг ашигладаг.</li>
+<li>
+<strong>Гулсах нэгтгэлүүд</strong> (Rolling joins) нь тэнцэтгэл бишийн нэгтгэлтэй төстэй боловч зөвхөн хамгийн ойр тохирлыг олдог.</li>
+<li>
+<strong>Давхцалын нэгтгэлүүд</strong> (Overlap joins) нь интервалтай (ranges) ажиллахад зориулагдсан тэнцэтгэл бишийн нэгтгэлийн тусгай төрөл юм.</li>
+</ul>
+<p>Эдгээрийн тус бүрийг дараах хэсгүүдэд илүү дэлгэрэнгүй тайлбарласан болно.</p>
+<section id="хөндлөн-нэгтгэлүүд" class="level3" data-number="19.5.1"><h3 data-number="19.5.1" class="anchored" data-anchor-id="хөндлөн-нэгтгэлүүд">
+<span class="header-section-number">19.5.1</span> Хөндлөн нэгтгэлүүд</h3>
+<p>Хөндлөн нэгтгэл нь <a href="#fig-join-cross" class="quarto-xref">Figure&nbsp;<span>19.14</span></a> зурагт үзүүлсний дагуу бүх зүйлийг хооронд нь тааруулж, мөрүүдийн Декартын үржвэрийг (Cartesian product) үүсгэдэг. Энэ нь гаралт <code>nrow(x) * nrow(y)</code> мөртэй байна гэсэн үг юм.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-cross" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x ба y-ийн хослол бүрд цэг харуулсан нэгтгэлийн диаграмм.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-cross-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/cross.png" class="img-fluid figure-img" alt="x ба y-ийн хослол бүрд цэг харуулсан нэгтгэлийн диаграмм." width="155">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-cross-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.14: Хөндлөн нэгтгэл нь <code>x</code>-ийн мөр бүрийг <code>y</code>-ийн мөр бүртэй тааруулна.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Хөндлөн нэгтгэлүүд нь сэлгэмэл (permutations) үүсгэхэд тустай. Жишээлбэл, доорх код нь нэрсийн боломжит бүх хосыг үүсгэнэ. Бид <code>df</code>-ийг өөртэй нь нэгтгэж байгаа тул үүнийг заримдаа <strong>өөртэйгөө нэгтгэх</strong> (self-join) гэж нэрлэдэг. Мөр бүрийг тааруулж байгаа үед дотоод/зүүн/баруун/бүтэн гэсэн ялгаа байхгүй тул хөндлөн нэгтгэлүүд өөр нэгтгэх функц ашигладаг.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"John"</span>, <span class="st">"Simon"</span>, <span class="st">"Tracy"</span>, <span class="st">"Max"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/cross_join.html">cross_join</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 2</span></span>
+<span><span class="co">#&gt;   name.x name.y</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt; </span></span>
+<span><span class="co">#&gt; 1 John   John  </span></span>
+<span><span class="co">#&gt; 2 John   Simon </span></span>
+<span><span class="co">#&gt; 3 John   Tracy </span></span>
+<span><span class="co">#&gt; 4 John   Max   </span></span>
+<span><span class="co">#&gt; 5 Simon  John  </span></span>
+<span><span class="co">#&gt; 6 Simon  Simon </span></span>
+<span><span class="co">#&gt; # ℹ 10 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="тэнцэтгэл-бишийн-нэгтгэлүүд" class="level3" data-number="19.5.2"><h3 data-number="19.5.2" class="anchored" data-anchor-id="тэнцэтгэл-бишийн-нэгтгэлүүд">
+<span class="header-section-number">19.5.2</span> Тэнцэтгэл бишийн нэгтгэлүүд</h3>
+<p>Тэнцэтгэл бишийн нэгтгэлүүд нь боломжит тохирлын олонлогийг хязгаарлахын тулд <a href="#fig-join-gte" class="quarto-xref">Figure&nbsp;<span>19.13</span></a> болон <a href="#fig-join-lt" class="quarto-xref">Figure&nbsp;<span>19.15</span></a> зурагт үзүүлсэн шиг <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, эсвэл <code>&gt;</code> тэмдгүүдийг ашигладаг.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-lt" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x өгөгдлийн хүрээг y өгөгдлийн хүрээтэй x-ийн түлхүүр y-ийн түлхүүрээс бага байх нөхцөлөөр нэгтгэсэн тэнцэтгэл бишийн нэгтгэлийн диаграмм. Үр дүнд нь зүүн дээд буланд гурвалжин хэлбэр үүссэн байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-lt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/lt.png" class="img-fluid figure-img" alt="x өгөгдлийн хүрээг y өгөгдлийн хүрээтэй x-ийн түлхүүр y-ийн түлхүүрээс бага байх нөхцөлөөр нэгтгэсэн тэнцэтгэл бишийн нэгтгэлийн диаграмм. Үр дүнд нь зүүн дээд буланд гурвалжин хэлбэр үүссэн байна." width="185">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-lt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.15: <code>x</code>-ийн түлхүүр <code>y</code>-ийн түлхүүрээс бага байх мөрүүд дээр <code>x</code>-ийг <code>y</code>-тэй нэгтгэсэн тэнцэтгэл бишийн нэгтгэл. Энэ нь зүүн дээд буланд гурвалжин хэлбэр үүсгэнэ.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Тэнцэтгэл бишийн нэгтгэлүүд нь хэт ерөнхий тул утга учиртай тодорхой жишээ олоход бэрх байдаг. Нэгэн жижиг ашигтай арга бол бүх сэлгэмэл үүсгэхийн оронд бүх хэсэглэл (combinations) үүсгэхийн тулд хөндлөн нэгтгэлийг хязгаарлахад ашиглах явдал юм:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"John"</span>, <span class="st">"Simon"</span>, <span class="st">"Tracy"</span>, <span class="st">"Max"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">id</span> <span class="op">&lt;</span> <span class="va">id</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
+<span><span class="co">#&gt;    id.x name.x  id.y name.y</span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;  &lt;int&gt; &lt;chr&gt; </span></span>
+<span><span class="co">#&gt; 1     1 John       2 Simon </span></span>
+<span><span class="co">#&gt; 2     1 John       3 Tracy </span></span>
+<span><span class="co">#&gt; 3     1 John       4 Max   </span></span>
+<span><span class="co">#&gt; 4     2 Simon      3 Tracy </span></span>
+<span><span class="co">#&gt; 5     2 Simon      4 Max   </span></span>
+<span><span class="co">#&gt; 6     3 Tracy      4 Max</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="гулсах-нэгтгэлүүд" class="level3" data-number="19.5.3"><h3 data-number="19.5.3" class="anchored" data-anchor-id="гулсах-нэгтгэлүүд">
+<span class="header-section-number">19.5.3</span> Гулсах нэгтгэлүүд</h3>
+<p>Гулсах нэгтгэлүүд нь тэнцэтгэл бишийг хангах <em>бүх</em> мөрийг авахын оронд <a href="#fig-join-closest" class="quarto-xref">Figure&nbsp;<span>19.16</span></a> зурагт үзүүлсний дагуу зөвхөн хамгийн ойрхон мөрийг авдаг тэнцэтгэл бишийн нэгтгэлийн тусгай төрөл юм. Та <code>closest()</code> нэмснээр ямар ч тэнцэтгэл бишийн нэгтгэлийг гулсах нэгтгэл болгон хувиргаж болно. Жишээлбэл, <code>join_by(closest(x &lt;= y))</code> нь x-ээс их буюу тэнцүү хамгийн бага <code>y</code>-ийг тааруулдаг бол <code>join_by(closest(x &gt; y))</code> нь <code>x</code>-ээс бага хамгийн их <code>y</code>-ийг тааруулдаг.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-join-closest" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Гулсах нэгтгэл нь тэнцэтгэл бишийн нэгтгэлийн дэд олонлог тул &quot;хамгийн ойр&quot; биш учраас ашиглагдаагүй зарим тохирлыг саарал өнгөөр бүдгэрүүлсэн байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-join-closest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/join/closest.png" class="img-fluid figure-img" alt="Гулсах нэгтгэл нь тэнцэтгэл бишийн нэгтгэлийн дэд олонлог тул &quot;хамгийн ойр&quot; биш учраас ашиглагдаагүй зарим тохирлыг саарал өнгөөр бүдгэрүүлсэн байна." width="262">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-closest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.16: Гулсах нэгтгэл нь их буюу тэнцүү тэнцэтгэл бишийн нэгтгэлтэй төстэй боловч зөвхөн эхний утгыг л тааруулна.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Гулсах нэгтгэлүүд нь хоорондоо яг таг тохирохгүй огноо бүхий хоёр хүснэгттэй үед 2-р хүснэгтийн ямар нэг огнооны өмнөх (эсвэл дараах) 1-р хүснэгтийн хамгийн ойр огноог олохыг хүссэн тохиолдолд онцгой ач холбогдолтой.</p>
+<p>Жишээлбэл, таныг оффисынхоо үдэшлэг зохион байгуулах комиссыг хариуцдаг гэж төсөөлье. Танай компани нэлээд хэмнэлттэй тул хүн бүрд тус тусад нь үдэшлэг хийхийн оронд улиралд ганцхан удаа үдэшлэг зохион байгуулдаг. Үдэшлэг хэзээ болохыг тогтоох дүрэм нь бага зэрэг төвөгтэй: үдэшлэг үргэлж Даваа гарагт болдог, олон хүн амарч байдаг тул 1-р сарын эхний долоо хоногийг алгасдаг, мөн 2022 оны 3-р улирлын эхний Даваа гараг 7-р сарын 4-нд таарч байгаа тул нэг долоо хоногоор хойшлуулах шаардлагатай болдог. Энэ нь дараах үдэшлэгийн өдрүүдэд хүргэнэ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">parties</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  q <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
+<span>  party <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html">ymd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2022-01-10"</span>, <span class="st">"2022-04-04"</span>, <span class="st">"2022-07-11"</span>, <span class="st">"2022-10-03"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Одоо танд ажилчдын төрсөн өдрийн хүснэгт байна гэж төсөөлье:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
+<span><span class="va">employees</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu">babynames</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/babynames/man/babynames.html">babynames</a></span><span class="op">$</span><span class="va">name</span>, <span class="fl">100</span><span class="op">)</span>,</span>
+<span>  birthday <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html">ymd</a></span><span class="op">(</span><span class="st">"2022-01-01"</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">365</span>, <span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">employees</span></span>
+<span><span class="co">#&gt; # A tibble: 100 × 2</span></span>
+<span><span class="co">#&gt;   name     birthday  </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;    &lt;date&gt;    </span></span>
+<span><span class="co">#&gt; 1 Kemba    2022-01-22</span></span>
+<span><span class="co">#&gt; 2 Orean    2022-06-26</span></span>
+<span><span class="co">#&gt; 3 Kirstyn  2022-02-11</span></span>
+<span><span class="co">#&gt; 4 Amparo   2022-11-11</span></span>
+<span><span class="co">#&gt; 5 Belen    2022-03-25</span></span>
+<span><span class="co">#&gt; 6 Rayshaun 2022-01-11</span></span>
+<span><span class="co">#&gt; # ℹ 94 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ажилтан бүрийн хувьд тэдний төрсөн өдрийн өмнөх (эсвэл яг тэр өдрийн) хамгийн сүүлийн үдэшлэгийн огноог олохыг хүсэж байна. Бид үүнийг гулсах нэгтгэлээр илэрхийлж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">employees</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">parties</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="fu">closest</span><span class="op">(</span><span class="va">birthday</span> <span class="op">&gt;=</span> <span class="va">party</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 100 × 4</span></span>
+<span><span class="co">#&gt;   name     birthday       q party     </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;    &lt;date&gt;     &lt;int&gt; &lt;date&gt;    </span></span>
+<span><span class="co">#&gt; 1 Kemba    2022-01-22     1 2022-01-10</span></span>
+<span><span class="co">#&gt; 2 Orean    2022-06-26     2 2022-04-04</span></span>
+<span><span class="co">#&gt; 3 Kirstyn  2022-02-11     1 2022-01-10</span></span>
+<span><span class="co">#&gt; 4 Amparo   2022-11-11     4 2022-10-03</span></span>
+<span><span class="co">#&gt; 5 Belen    2022-03-25     1 2022-01-10</span></span>
+<span><span class="co">#&gt; 6 Rayshaun 2022-01-11     1 2022-01-10</span></span>
+<span><span class="co">#&gt; # ℹ 94 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Гэсэн хэдий ч энэ аргад нэг асуудал бий: 1-р сарын 10-наас өмнө төрсөн хүмүүст үдэшлэг оногдохгүй байна:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">employees</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="va">parties</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="fu">closest</span><span class="op">(</span><span class="va">birthday</span> <span class="op">&gt;=</span> <span class="va">party</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span><span class="co">#&gt;   name   birthday  </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  &lt;date&gt;    </span></span>
+<span><span class="co">#&gt; 1 Maks   2022-01-07</span></span>
+<span><span class="co">#&gt; 2 Nalani 2022-01-04</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ асуудлыг шийдэхийн тулд бид давхцалын нэгтгэлийг (overlap joins) ашиглан өөр аргаар хандах шаардлагатай болно.</p>
+</section><section id="давхцалын-нэгтгэлүүд" class="level3" data-number="19.5.4"><h3 data-number="19.5.4" class="anchored" data-anchor-id="давхцалын-нэгтгэлүүд">
+<span class="header-section-number">19.5.4</span> Давхцалын нэгтгэлүүд</h3>
+<p>Давхцалын нэгтгэлүүд нь интервалтай ажиллахад хялбар болгохын тулд тэнцэтгэл бишийн нэгтгэлийг ашигладаг гурван туслах функцээр хангадаг:</p>
+<ul>
+<li>
+<code>between(x, y_lower, y_upper)</code> нь <code>x &gt;= y_lower, x &lt;= y_upper</code>-ийн товчлол юм.</li>
+<li>
+<code>within(x_lower, x_upper, y_lower, y_upper)</code> нь <code>x_lower &gt;= y_lower, x_upper &lt;= y_upper</code>-ийн товчлол юм.</li>
+<li>
+<code>overlaps(x_lower, x_upper, y_lower, y_upper)</code> нь <code>x_lower &lt;= y_upper, x_upper &gt;= y_lower</code>-ийн товчлол юм.</li>
+</ul>
+<p>Эдгээрийг хэрхэн ашиглаж болохыг харахын тулд төрсөн өдрийн жишээгээ үргэлжлүүлье. Дээр ашигласан стратегид нэг асуудал байсан: 1-р сарын 1-нээс 9-ний хоорондох төрсөн өдрүүдийн өмнө ямар ч үдэшлэг байгаагүй. Тиймээс үдэшлэг бүрийн хамрах огнооны мужийг тодорхой зааж, тэдгээр эрт төрсөн өдрүүдэд тусгай тохиолдол үүсгэх нь дээр байж магадгүй:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">parties</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  q <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
+<span>  party <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html">ymd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2022-01-10"</span>, <span class="st">"2022-04-04"</span>, <span class="st">"2022-07-11"</span>, <span class="st">"2022-10-03"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  start <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html">ymd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2022-01-01"</span>, <span class="st">"2022-04-04"</span>, <span class="st">"2022-07-11"</span>, <span class="st">"2022-10-03"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  end <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html">ymd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2022-04-03"</span>, <span class="st">"2022-07-11"</span>, <span class="st">"2022-10-02"</span>, <span class="st">"2022-12-31"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">parties</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 4</span></span>
+<span><span class="co">#&gt;       q party      start      end       </span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;date&gt;     &lt;date&gt;     &lt;date&gt;    </span></span>
+<span><span class="co">#&gt; 1     1 2022-01-10 2022-01-01 2022-04-03</span></span>
+<span><span class="co">#&gt; 2     2 2022-04-04 2022-04-04 2022-07-11</span></span>
+<span><span class="co">#&gt; 3     3 2022-07-11 2022-07-11 2022-10-02</span></span>
+<span><span class="co">#&gt; 4     4 2022-10-03 2022-10-03 2022-12-31</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хэдли (Hadley) өгөгдөл оруулахдаа туйлын тааруу тул үдэшлэгийн хугацаанууд хоорондоо давхцаагүй эсэхийг мөн шалгахыг хүссэн. Үүнийг хийх нэг арга бол ямар нэгэн эхлэх-дуусах интервал нөгөөтэйгөө давхцаж байгаа эсэхийг шалгахын тулд өөртэйгөө нэгтгэх (self-join) аргыг ашиглах явдал юм:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">parties</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join</a></span><span class="op">(</span><span class="va">parties</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="fu">overlaps</span><span class="op">(</span><span class="va">start</span>, <span class="va">end</span>, <span class="va">start</span>, <span class="va">end</span><span class="op">)</span>, <span class="va">q</span> <span class="op">&lt;</span> <span class="va">q</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">start.x</span>, <span class="va">end.x</span>, <span class="va">start.y</span>, <span class="va">end.y</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 4</span></span>
+<span><span class="co">#&gt;   start.x    end.x      start.y    end.y     </span></span>
+<span><span class="co">#&gt;   &lt;date&gt;     &lt;date&gt;     &lt;date&gt;     &lt;date&gt;    </span></span>
+<span><span class="co">#&gt; 1 2022-04-04 2022-07-11 2022-07-11 2022-10-02</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Өө, давхцал гарчихлаа, тиймээс тэр асуудлыг засаад үргэлжлүүлье:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">parties</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  q <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
+<span>  party <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html">ymd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2022-01-10"</span>, <span class="st">"2022-04-04"</span>, <span class="st">"2022-07-11"</span>, <span class="st">"2022-10-03"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  start <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html">ymd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2022-01-01"</span>, <span class="st">"2022-04-04"</span>, <span class="st">"2022-07-11"</span>, <span class="st">"2022-10-03"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  end <span class="op">=</span> <span class="fu"><a href="https://lubridate.tidyverse.org/reference/ymd.html">ymd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"2022-04-03"</span>, <span class="st">"2022-07-10"</span>, <span class="st">"2022-10-02"</span>, <span class="st">"2022-12-31"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Одоо бид ажилтан бүрийг үдэшлэгтэй нь тааруулж чадна. Аль нэг ажилтанд үдэшлэг оногдохгүй үлдсэн эсэхийг хурдан мэдэхийг хүсэж байгаа тул энд <code>unmatched = "error"</code>-ийг ашиглах нь тохиромжтой.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">employees</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">inner_join</a></span><span class="op">(</span><span class="va">parties</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/between.html">between</a></span><span class="op">(</span><span class="va">birthday</span>, <span class="va">start</span>, <span class="va">end</span><span class="op">)</span><span class="op">)</span>, unmatched <span class="op">=</span> <span class="st">"error"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 100 × 6</span></span>
+<span><span class="co">#&gt;   name     birthday       q party      start      end       </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;    &lt;date&gt;     &lt;int&gt; &lt;date&gt;     &lt;date&gt;     &lt;date&gt;    </span></span>
+<span><span class="co">#&gt; 1 Kemba    2022-01-22     1 2022-01-10 2022-01-01 2022-04-03</span></span>
+<span><span class="co">#&gt; 2 Orean    2022-06-26     2 2022-04-04 2022-04-04 2022-07-10</span></span>
+<span><span class="co">#&gt; 3 Kirstyn  2022-02-11     1 2022-01-10 2022-01-01 2022-04-03</span></span>
+<span><span class="co">#&gt; 4 Amparo   2022-11-11     4 2022-10-03 2022-10-03 2022-12-31</span></span>
+<span><span class="co">#&gt; 5 Belen    2022-03-25     1 2022-01-10 2022-01-01 2022-04-03</span></span>
+<span><span class="co">#&gt; 6 Rayshaun 2022-01-11     1 2022-01-10 2022-01-01 2022-04-03</span></span>
+<span><span class="co">#&gt; # ℹ 94 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="дасгалууд-2" class="level3" data-number="19.5.5"><h3 data-number="19.5.5" class="anchored" data-anchor-id="дасгалууд-2">
+<span class="header-section-number">19.5.5</span> Дасгалууд</h3>
+<ol type="1">
+<li>
+<p>Энэхүү тэнцүү нэгтгэл дэх түлхүүрүүдэд юу тохиолдож байгааг та тайлбарлаж чадах уу? Тэд яагаад ялгаатай байна вэ?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">full_join</a></span><span class="op">(</span><span class="va">y</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">key</span> <span class="op">==</span> <span class="va">key</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
+<span><span class="co">#&gt;     key val_x val_y</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1     1 x1    y1   </span></span>
+<span><span class="co">#&gt; 2     2 x2    y2   </span></span>
+<span><span class="co">#&gt; 3     3 x3    &lt;NA&gt; </span></span>
+<span><span class="co">#&gt; 4     4 &lt;NA&gt;  y3</span></span>
+<span></span>
+<span><span class="va">x</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">full_join</a></span><span class="op">(</span><span class="va">y</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by</a></span><span class="op">(</span><span class="va">key</span> <span class="op">==</span> <span class="va">key</span><span class="op">)</span>, keep <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 4</span></span>
+<span><span class="co">#&gt;   key.x val_x key.y val_y</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1     1 x1        1 y1   </span></span>
+<span><span class="co">#&gt; 2     2 x2        2 y2   </span></span>
+<span><span class="co">#&gt; 3     3 x3       NA &lt;NA&gt; </span></span>
+<span><span class="co">#&gt; 4    NA &lt;NA&gt;      4 y3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+<li><p>Нэг үдэшлэгийн хугацаа нөгөө үдэшлэгийн хугацаатай давхцаж байгаа эсэхийг олохдоо бид <code><a href="https://dplyr.tidyverse.org/reference/join_by.html">join_by()</a></code> дотор <code>q &lt; q</code>-ийг ашигласан. Яагаад? Хэрэв та энэ тэнцэтгэл бишийг авч хаявал юу болох вэ?</p></li>
+</ol></section></section><section id="дүгнэлт" class="level2" data-number="19.6"><h2 data-number="19.6" class="anchored" data-anchor-id="дүгнэлт">
+<span class="header-section-number">19.6</span> Дүгнэлт</h2>
+<p>Энэ бүлэгт та хоёр өгөгдлийн хүрээнээс өгөгдөл нэгтгэхийн тулд хувиргагч болон шүүгч нэгтгэлүүдийг хэрхэн ашиглахыг сурлаа. Үүний зэрэгцээ та түлхүүрүүдийг хэрхэн таних, анхдагч ба гадаад түлхүүрийн ялгааг мэдэж авлаа. Мөн та нэгтгэлүүд хэрхэн ажилладаг болон гаралт хэдэн мөртэй байхыг хэрхэн тооцоолохыг ойлгодог боллоо. Эцэст нь та тэнцүү бус нэгтгэлүүдийн хүч чадлыг зах зухаас нь мэдэрч, хэд хэдэн сонирхолтой хэрэглээний жишээг харлаа.</p>
+<p>Энэ бүлгээр тусдаа баганууд болон tibble-үүдтэй ажиллах хэрэгслүүдэд төвлөрсөн номын “Хувиргах” хэсэг өндөрлөж байна. Та логик векторууд, тоонууд болон бүтэн хүснэгтүүдтэй ажиллах dplyr болон суурь функцүүд, тэмдэгт мөрүүдтэй ажиллах stringr функцүүд, огноо-цагтай ажиллах lubridate функцүүд, мөн хүчин зүйлстэй (factors) ажиллах forcats функцүүдийн талаар сурлаа.</p>
+<p>Номын дараагийн хэсэгт та янз бүрийн төрлийн өгөгдлийг R руу цэгцтэй (tidy) хэлбэрээр хэрхэн оруулах талаар илүү ихийг сурах болно.</p>
+
+
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>RStudio дээр энэ асуудлаас зайлсхийхийн тулд <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> функцийг мөн ашиглаж болдгийг санаарай.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Энэ нь 100% үнэн биш боловч тийм биш үед танд анхааруулга (warning) өгөх болно.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/r4ds\.hadley\.nz\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./missing-values.html" class="pagination-link" aria-label="Дутуу утга">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./import.html" class="pagination-link" aria-label="Импортлох">
+        <span class="nav-page-text">Импортлох</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/joins.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This book was built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>

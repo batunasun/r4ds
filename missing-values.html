@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
+<title>18&nbsp; Дутуу утга – R for Data Science (2e)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./joins.html" rel="next">
+<link href="./datetimes.html" rel="prev">
+<link href="./cover.jpg" rel="icon" type="image/jpeg">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./missing-values.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">R for Data Science (2e)</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/hadley/r4ds/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface-2e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хоёр дахь хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Удиртгал</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./whole-game.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Ерөнхий тойм</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Ерөнхий тойм">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Өгөгдөл хувиргах</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-style.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ажлын урсгал: кодын хэв маяг</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-tidy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Дүрслэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Дүрслэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./layers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EDA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Харилцаа холбоо ба танилцуулга</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Хувиргах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Хувиргах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./logicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Тоонууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regexps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Энгийн илэрхийллүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Огноо ба цаг хугацаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./missing-values.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Импортлох</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Импортлох">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./databases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Өгөгдлийн сангууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Arrow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Шаталсан бүтэцтэй өгөгдөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webscraping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Веб хуудаснаас өгөгдөл цуглуулах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./program.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Программчлах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Программчлах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Давталт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./base-R.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./communicate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Үр дүнг хүргэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Үр дүнг хүргэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto-formats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">18.1</span> Удиртгал</a>
+  <ul class="collapse">
+<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB"><span class="header-section-number">18.1.1</span> Урьдчилсан бэлтгэл</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D0%B8%D0%BB-%D0%B4%D1%83%D1%82%D1%83%D1%83-%D1%83%D1%82%D0%B3%D0%B0" id="toc-ил-дутуу-утга" class="nav-link" data-scroll-target="#%D0%B8%D0%BB-%D0%B4%D1%83%D1%82%D1%83%D1%83-%D1%83%D1%82%D0%B3%D0%B0"><span class="header-section-number">18.2</span> Ил дутуу утга</a>
+  <ul class="collapse">
+<li><a href="#%D3%A9%D0%BC%D0%BD%D3%A9%D1%85-%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D1%83%D1%82%D0%B3%D1%8B%D0%B3-%D2%AF%D1%80%D0%B3%D1%8D%D0%BB%D0%B6%D0%BB%D2%AF%D2%AF%D0%BB%D1%8D%D0%BD-%D1%85%D1%8D%D1%80%D1%8D%D0%B3%D0%BB%D1%8D%D1%85" id="toc-өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх" class="nav-link" data-scroll-target="#%D3%A9%D0%BC%D0%BD%D3%A9%D1%85-%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D1%83%D1%82%D0%B3%D1%8B%D0%B3-%D2%AF%D1%80%D0%B3%D1%8D%D0%BB%D0%B6%D0%BB%D2%AF%D2%AF%D0%BB%D1%8D%D0%BD-%D1%85%D1%8D%D1%80%D1%8D%D0%B3%D0%BB%D1%8D%D1%85"><span class="header-section-number">18.2.1</span> Өмнөх ажиглалтын утгыг үргэлжлүүлэн хэрэглэх</a></li>
+  <li><a href="#%D1%82%D0%BE%D0%B3%D1%82%D0%BC%D0%BE%D0%BB-%D1%83%D1%82%D0%B3%D0%B0" id="toc-тогтмол-утга" class="nav-link" data-scroll-target="#%D1%82%D0%BE%D0%B3%D1%82%D0%BC%D0%BE%D0%BB-%D1%83%D1%82%D0%B3%D0%B0"><span class="header-section-number">18.2.2</span> Тогтмол утга</a></li>
+  <li><a href="#nan" id="toc-nan" class="nav-link" data-scroll-target="#nan"><span class="header-section-number">18.2.3</span> NaN</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-missing-implicit" id="toc-sec-missing-implicit" class="nav-link" data-scroll-target="#sec-missing-implicit"><span class="header-section-number">18.3</span> Далд дутуу утга</a>
+  <ul class="collapse">
+<li><a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80%D0%B8%D0%B9%D0%B3-%D1%88%D0%B8%D0%BB%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85" id="toc-өгөгдлийн-хэлбэрийг-шилжүүлэх" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80%D0%B8%D0%B9%D0%B3-%D1%88%D0%B8%D0%BB%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85"><span class="header-section-number">18.3.1</span> Өгөгдлийн хэлбэрийг шилжүүлэх</a></li>
+  <li><a href="#%D0%B1%D2%AF%D1%80%D1%8D%D0%BD-%D0%B1%D0%BE%D0%BB%D0%B3%D0%BE%D1%85" id="toc-бүрэн-болгох" class="nav-link" data-scroll-target="#%D0%B1%D2%AF%D1%80%D1%8D%D0%BD-%D0%B1%D0%BE%D0%BB%D0%B3%D0%BE%D1%85"><span class="header-section-number">18.3.2</span> Бүрэн болгох</a></li>
+  <li><a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D2%AF%D1%80%D1%8D%D1%8D-%D1%85%D0%BE%D0%BB%D0%B1%D0%BE%D1%85" id="toc-өгөгдлийн-хүрээ-холбох" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D2%AF%D1%80%D1%8D%D1%8D-%D1%85%D0%BE%D0%BB%D0%B1%D0%BE%D1%85"><span class="header-section-number">18.3.3</span> Өгөгдлийн хүрээ холбох</a></li>
+  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">18.3.4</span> Дасгал</a></li>
+  </ul>
+</li>
+  <li><a href="#%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80-%D0%B1%D0%B0-%D1%85%D0%BE%D0%BE%D1%81%D0%BE%D0%BD-%D0%B1%D2%AF%D0%BB%D1%8D%D0%B3" id="toc-фактор-ба-хоосон-бүлэг" class="nav-link" data-scroll-target="#%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80-%D0%B1%D0%B0-%D1%85%D0%BE%D0%BE%D1%81%D0%BE%D0%BD-%D0%B1%D2%AF%D0%BB%D1%8D%D0%B3"><span class="header-section-number">18.4</span> Фактор ба хоосон бүлэг</a></li>
+  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">18.5</span> Дүгнэлт</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/missing-values.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./missing-values.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-missing-values" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="удиртгал" class="level2" data-number="18.1"><h2 data-number="18.1" class="anchored" data-anchor-id="удиртгал">
+<span class="header-section-number">18.1</span> Удиртгал</h2>
+<p>Номын өмнөх бүлгүүдэд дутуу утгын үндсэн ойлголтуудыг үзсэн. График байгуулахад дутуу утга анхааруулга үүсгэж байсныг (<a href="data-visualize.html" class="quarto-xref"><span>Chapter 1</span></a>), хураангуй статистик үзүүлэлт тооцоолоход саад болж байсныг (<a href="data-transform.html#sec-summarize" class="quarto-xref"><span>Section 3.5.2</span></a>) саная. Мөн дутуу утга тооцооллын үр дүнд хэрхэн дамждаг, байгаа эсэхийг яаж шалгахыг судалсан (<a href="logicals.html#sec-na-comparison" class="quarto-xref"><span>Section 12.2.2</span></a>). Одоо эдгээр ойлголтыг нарийвчлан авч үзнэ.</p>
+<p>Эхлээд <code>NA</code> гэж тэмдэглэгдсэн дутуу утгатай ажиллах ерөнхий хэрэгслүүдийг тайлбарлана. Дараа нь өгөгдөлд огт бүртгэгдээгүй буюу далд дутуу утгыг судалж, түүнийг ил болгох аргуудтай танилцана. Эцэст нь өгөгдөлд ажиглагдаагүй факторын түвшнээс үүсэх хоосон бүлгийн тухай авч үзнэ.</p>
+<section id="урьдчилсан-бэлтгэл" class="level3" data-number="18.1.1"><h3 data-number="18.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл">
+<span class="header-section-number">18.1.1</span> Урьдчилсан бэлтгэл</h3>
+<p>Дутуу өгөгдөлтэй ажиллах функцүүд голчлон tidyverse-ийн үндсэн багц болох dplyr болон tidyr-д багтдаг.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section><section id="ил-дутуу-утга" class="level2" data-number="18.2"><h2 data-number="18.2" class="anchored" data-anchor-id="ил-дутуу-утга">
+<span class="header-section-number">18.2</span> Ил дутуу утга</h2>
+<p>Эхлээд <code>NA</code> гэж тэмдэглэгдсэн нүд буюу ил дутуу утгыг үүсгэх, арилгах зарим хэрэгслийг авч үзье.</p>
+<section id="өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх" class="level3" data-number="18.2.1"><h3 data-number="18.2.1" class="anchored" data-anchor-id="өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх">
+<span class="header-section-number">18.2.1</span> Өмнөх ажиглалтын утгыг үргэлжлүүлэн хэрэглэх</h3>
+<p>Өгөгдөл оруулах ажлыг хөнгөвчлөх зорилгоор зарим утгыг хоосон үлдээх нь түгээмэл. Өгөгдлийг гараар оруулахад хоосон нүд нь заримдаа өмнөх мөрийн утгыг давтан хэрэглэхийг илэрхийлдэг:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">treatment</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">person</span>,           <span class="op">~</span><span class="va">treatment</span>, <span class="op">~</span><span class="va">response</span>,</span>
+<span>  <span class="st">"Derrick Whitmore"</span>, <span class="fl">1</span>,         <span class="fl">7</span>,</span>
+<span>  <span class="cn">NA</span>,                 <span class="fl">2</span>,         <span class="fl">10</span>,</span>
+<span>  <span class="cn">NA</span>,                 <span class="fl">3</span>,         <span class="cn">NA</span>,</span>
+<span>  <span class="st">"Katherine Burke"</span>,  <span class="fl">1</span>,         <span class="fl">4</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ийм дутуу утгыг <code><a href="https://tidyr.tidyverse.org/reference/fill.html">tidyr::fill()</a></code> ашиглан нөхөж болно. Уг функц <code><a href="https://dplyr.tidyverse.org/reference/select.html">select()</a></code>-ийн адил тодорхой багануудыг аргумент болгон авна:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">treatment</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/fill.html">fill</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
+<span><span class="co">#&gt;   person           treatment response</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Derrick Whitmore         1        7</span></span>
+<span><span class="co">#&gt; 2 Derrick Whitmore         2       10</span></span>
+<span><span class="co">#&gt; 3 Derrick Whitmore         3       10</span></span>
+<span><span class="co">#&gt; 4 Katherine Burke          1        4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ аргыг «сүүлийн ажиглалтын утгыг үргэлжлүүлэн хэрэглэх» буюу товчоор <strong>locf</strong> гэж нэрлэдэг. Өөр хэлбэрээр үүссэн дутуу утгыг нөхөх чиглэлийг <code>.direction</code> аргументаар зааж болно.</p>
+</section><section id="тогтмол-утга" class="level3" data-number="18.2.2"><h3 data-number="18.2.2" class="anchored" data-anchor-id="тогтмол-утга">
+<span class="header-section-number">18.2.2</span> Тогтмол утга</h3>
+<p>Зарим тохиолдолд дутуу утга нь мэдэгдэж буй тогтмол утгыг илэрхийлдэг. Хамгийн түгээмэл тохиолдол нь 0 юм. Тэдгээрийг <code><a href="https://dplyr.tidyverse.org/reference/coalesce.html">dplyr::coalesce()</a></code> ашиглан орлуулж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/coalesce.html">coalesce</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1 4 5 7 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Заримдаа үүний эсрэг асуудал гардаг. Тодорхой нэг утга дутуу өгөгдлийг тэмдэглэсэн байдаг. Дутуу утгыг тусгайлан илэрхийлэх боломжгүй хуучин программ хангамжаар үүсгэсэн өгөгдөлд ийм тохиолдол элбэг бөгөөд 99 эсвэл -999 гэх мэт тусгай утга хэрэглэдэг.</p>
+<p>Боломжтой бол өгөгдөл унших үедээ үүнийг зохицуулна. Жишээлбэл, <code><a href="https://readr.tidyverse.org/reference/read_delim.html">readr::read_csv()</a></code> функцийн <code>na</code> аргументыг <code>read_csv(path, na = "99")</code> гэж тохируулж болно. Асуудлыг дараа нь илрүүлсэн эсвэл унших үед зохицуулах боломжгүй эх сурвалжтай бол <code><a href="https://dplyr.tidyverse.org/reference/na_if.html">dplyr::na_if()</a></code> ашиглана:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="op">-</span><span class="fl">99</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/na_if.html">na_if</a></span><span class="op">(</span><span class="va">x</span>, <span class="op">-</span><span class="fl">99</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1]  1  4  5  7 NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="nan" class="level3" data-number="18.2.3"><h3 data-number="18.2.3" class="anchored" data-anchor-id="nan">
+<span class="header-section-number">18.2.3</span> NaN</h3>
+<p>Заримдаа <code>NaN</code> («nan» гэж уншина) буюу англиар <strong>n</strong>ot <strong>a</strong> <strong>n</strong>umber («тоо биш») гэсэн тусгай төрлийн дутуу утга таарна. Энэ нь ихэнх тохиолдолд <code>NA</code>-тай адил үйлдэлтэй тул тэдгээрийг өдөр тутам ялгах шаардлага бага:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NaN</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">*</span> <span class="fl">10</span></span>
+<span><span class="co">#&gt; [1]  NA NaN</span></span>
+<span><span class="va">x</span> <span class="op">==</span> <span class="fl">1</span></span>
+<span><span class="co">#&gt; [1] NA NA</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>NA</code> болон <code>NaN</code>-ийг ялгах шаардлагатай ховор тохиолдолд <code>is.nan(x)</code> ашиглана.</p>
+<p>Тодорхойгүй үр дүнтэй математик үйлдэл хийхэд ихэвчлэн <code>NaN</code> гардаг:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">0</span> <span class="op">/</span> <span class="fl">0</span></span>
+<span><span class="co">#&gt; [1] NaN</span></span>
+<span><span class="fl">0</span> <span class="op">*</span> <span class="cn">Inf</span></span>
+<span><span class="co">#&gt; [1] NaN</span></span>
+<span><span class="cn">Inf</span> <span class="op">-</span> <span class="cn">Inf</span></span>
+<span><span class="co">#&gt; [1] NaN</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in sqrt(-1): NaNs produced</span></span>
+<span><span class="co">#&gt; [1] NaN</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section><section id="sec-missing-implicit" class="level2" data-number="18.3"><h2 data-number="18.3" class="anchored" data-anchor-id="sec-missing-implicit">
+<span class="header-section-number">18.3</span> Далд дутуу утга</h2>
+<p>Өдийг хүртэл өгөгдөлд <code>NA</code> гэж харагддаг <strong>ил</strong> дутуу утгыг авч үзлээ. Өгөгдөлд харгалзах мөр бүхлээрээ байхгүй бол утга <strong>далд</strong> дутуу байж болно. Энэ ялгааг хувьцааны үнийг улирал бүрээр бүртгэсэн энгийн өгөгдлөөр тайлбарлая:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stocks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  year  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2020</span>, <span class="fl">2020</span>, <span class="fl">2020</span>, <span class="fl">2020</span>, <span class="fl">2021</span>, <span class="fl">2021</span>, <span class="fl">2021</span><span class="op">)</span>,</span>
+<span>  qtr   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>   <span class="fl">1</span>,    <span class="fl">2</span>,    <span class="fl">3</span>,    <span class="fl">4</span>,    <span class="fl">2</span>,    <span class="fl">3</span>,    <span class="fl">4</span><span class="op">)</span>,</span>
+<span>  price <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.88</span>, <span class="fl">0.59</span>, <span class="fl">0.35</span>,   <span class="cn">NA</span>, <span class="fl">0.92</span>, <span class="fl">0.17</span>, <span class="fl">2.66</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ олонлогт хоёр дутуу ажиглалт бий:</p>
+<ul>
+<li><p>2020 оны дөрөвдүгээр улирлын <code>price</code> нь ил дутуу бөгөөд утгыг нь <code>NA</code> гэж тэмдэглэсэн.</p></li>
+<li><p>2021 оны нэгдүгээр улирлын <code>price</code> нь далд дутуу бөгөөд тухайн улирлын мөр өгөгдөлд байхгүй.</p></li>
+</ul>
+<p>Энэ ялгааг дараах хэллэгээр илэрхийлж болно:</p>
+<blockquote class="blockquote">
+<p>Ил дутуу утга нь байхгүйг тэмдэглэсэн орон зай юм.<br></p>
+<p>Далд дутуу утгад орон зай нь өөрөө байхгүй.</p>
+</blockquote>
+<p>Заримдаа дутуу утгатай шууд ажиллахын тулд далд утгыг ил болгох шаардлагатай. Өөр тохиолдолд өгөгдлийн бүтцээс шалтгаалан үүссэн ил дутуу утгуудыг арилгах хэрэгтэй болдог. Дараах хэсгүүдэд дутуу утгыг далд хэлбэрээс ил хэлбэрт, эсвэл эсрэг чиглэлд шилжүүлэх зарим арга бий.</p>
+<section id="өгөгдлийн-хэлбэрийг-шилжүүлэх" class="level3" data-number="18.3.1"><h3 data-number="18.3.1" class="anchored" data-anchor-id="өгөгдлийн-хэлбэрийг-шилжүүлэх">
+<span class="header-section-number">18.3.1</span> Өгөгдлийн хэлбэрийг шилжүүлэх</h3>
+<p>Далд дутуу утгыг ил болгох болон эсрэг чиглэлд шилжүүлэх нэг аргыг өмнө үзсэн. Энэ нь өгөгдлийн хэлбэрийг өөрчлөх үйлдэл юм. Өгөгдлийг өргөн хэлбэрт оруулахад мөр ба шинэ баганын хослол бүр тодорхой утгатай байх шаардлагатай тул далд дутуу утга ил болж болно. Жишээлбэл, <code>stocks</code>-ийг хувиргаж <code>quarter</code>-ийг баганад байрлуулбал хоёр дутуу утга хоёулаа ил болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stocks</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span></span>
+<span>    names_from <span class="op">=</span> <span class="va">qtr</span>,</span>
+<span>    values_from <span class="op">=</span> <span class="va">price</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
+<span><span class="co">#&gt;    year   `1`   `2`   `3`   `4`</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  2020  1.88  0.59  0.35 NA   </span></span>
+<span><span class="co">#&gt; 2  2021 NA     0.92  0.17  2.66</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Анхдагч тохиргоогоор өгөгдлийг урт хэлбэрт оруулахад ил дутуу утга хадгалагдана. Хэрэв тэдгээр нь өгөгдөл цэгцгүй байгаагаас үүдэлтэй бол <code>values_drop_na = TRUE</code> гэж тохируулан хасаж, далд хэлбэрт шилжүүлж болно. Дэлгэрэнгүйг цэгцтэй өгөгдлийн жишээнүүдээс үзнэ үү (<a href="data-tidy.html#sec-tidy-data" class="quarto-xref"><span>Section 5.2</span></a>).</p>
+</section><section id="бүрэн-болгох" class="level3" data-number="18.3.2"><h3 data-number="18.3.2" class="anchored" data-anchor-id="бүрэн-болгох">
+<span class="header-section-number">18.3.2</span> Бүрэн болгох</h3>
+<p><code><a href="https://tidyr.tidyverse.org/reference/complete.html">tidyr::complete()</a></code>-д байх ёстой мөрийн хослолыг тодорхойлдог хувьсагчдыг өгч, дутуу утгыг ил болгож болно. Жишээлбэл, <code>stocks</code> өгөгдөлд <code>year</code> ба <code>qtr</code>-ийн боломжит хослол бүр байх ёстойг бид мэднэ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stocks</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/complete.html">complete</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">qtr</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 8 × 3</span></span>
+<span><span class="co">#&gt;    year   qtr price</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  2020     1  1.88</span></span>
+<span><span class="co">#&gt; 2  2020     2  0.59</span></span>
+<span><span class="co">#&gt; 3  2020     3  0.35</span></span>
+<span><span class="co">#&gt; 4  2020     4 NA   </span></span>
+<span><span class="co">#&gt; 5  2021     1 NA   </span></span>
+<span><span class="co">#&gt; 6  2021     2  0.92</span></span>
+<span><span class="co">#&gt; # ℹ 2 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ихэвчлэн одоо байгаа хувьсагчдын нэрээр <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code>-ийг дуудаж, байхгүй хослолуудыг нөхнө. Гэхдээ хувьсагчийн боломжит утгууд өөрсдөө бүрэн бус бол шаардлагатай утгуудыг тусад нь өгч болно. Жишээлбэл, <code>stocks</code> олонлог 2019–2021 оныг хамрах ёстойг мэдэж байвал тухайн онуудыг <code>year</code>-ийн утгаар шууд өгч болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stocks</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/complete.html">complete</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2019</span><span class="op">:</span><span class="fl">2021</span>, <span class="va">qtr</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 12 × 3</span></span>
+<span><span class="co">#&gt;    year   qtr price</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  2019     1 NA   </span></span>
+<span><span class="co">#&gt; 2  2019     2 NA   </span></span>
+<span><span class="co">#&gt; 3  2019     3 NA   </span></span>
+<span><span class="co">#&gt; 4  2019     4 NA   </span></span>
+<span><span class="co">#&gt; 5  2020     1  1.88</span></span>
+<span><span class="co">#&gt; 6  2020     2  0.59</span></span>
+<span><span class="co">#&gt; # ℹ 6 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хувьсагчийн утгын хязгаар зөв боловч завсрын утгууд дутуу байгаа бол <code>full_seq(x, 1)</code> ашиглан <code>min(x)</code>-ээс <code>max(x)</code> хүртэлх утгуудыг 1-ийн алхамтай үүсгэж болно.</p>
+<p>Зарим тохиолдолд ажиглалтын бүрэн олонлогийг хувьсагчдын энгийн хослолоор үүсгэх боломжгүй. Тэгвэл <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code>-ийн үйлдлийг гараар гүйцэтгэж болно. Шаардлагатай аргуудыг хослуулан байх ёстой бүх мөрийг агуулсан өгөгдлийн хүрээ үүсгэж, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">dplyr::full_join()</a></code> ашиглан анхны өгөгдөлтэй нэгтгэнэ.</p>
+</section><section id="өгөгдлийн-хүрээ-холбох" class="level3" data-number="18.3.3"><h3 data-number="18.3.3" class="anchored" data-anchor-id="өгөгдлийн-хүрээ-холбох">
+<span class="header-section-number">18.3.3</span> Өгөгдлийн хүрээ холбох</h3>
+<p>Далд дутуу ажиглалтыг илрүүлэх өөр нэг чухал арга нь өгөгдлийн хүрээнүүдийг холбох юм. Холбох үйлдлийг дараагийн бүлэгт дэлгэрүүлнэ (<a href="joins.html" class="quarto-xref"><span>Chapter 19</span></a>). Нэг өгөгдөлд утга дутуу болохыг нөгөө өгөгдөлтэй харьцуулж байж мэдэх тохиолдол элбэг тул энд товч дурдъя.</p>
+<p><code>dplyr::anti_join(x, y)</code> нь <code>x</code>-ээс <code>y</code>-д таарах мөргүй ажиглалтуудыг л сонгодог тул энэ тохиолдолд онцгой тустай. Жишээлбэл, <code><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join()</a></code>-ийг хоёр удаа хэрэглэн <code>flights</code>-д дурдсан дөрвөн нисэх буудал, 722 онгоцны мэдээлэл дутуу байгааг илрүүлж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hadley/nycflights13">nycflights13</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">flights</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span>faa <span class="op">=</span> <span class="va">dest</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="va">airports</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(faa)`</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 1</span></span>
+<span><span class="co">#&gt;   faa  </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 BQN  </span></span>
+<span><span class="co">#&gt; 2 SJU  </span></span>
+<span><span class="co">#&gt; 3 STT  </span></span>
+<span><span class="co">#&gt; 4 PSE</span></span>
+<span></span>
+<span><span class="va">flights</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="va">tailnum</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="va">planes</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Joining with `by = join_by(tailnum)`</span></span>
+<span><span class="co">#&gt; # A tibble: 722 × 1</span></span>
+<span><span class="co">#&gt;   tailnum</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  </span></span>
+<span><span class="co">#&gt; 1 N3ALAA </span></span>
+<span><span class="co">#&gt; 2 N3DUAA </span></span>
+<span><span class="co">#&gt; 3 N542MQ </span></span>
+<span><span class="co">#&gt; 4 N730MQ </span></span>
+<span><span class="co">#&gt; 5 N9EAMQ </span></span>
+<span><span class="co">#&gt; 6 N532UA </span></span>
+<span><span class="co">#&gt; # ℹ 716 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="дасгал" class="level3" data-number="18.3.4"><h3 data-number="18.3.4" class="anchored" data-anchor-id="дасгал">
+<span class="header-section-number">18.3.4</span> Дасгал</h3>
+<ol type="1">
+<li>Агаарын тээвэрлэгч болон <code>planes</code>-д дутуу мэт харагдаж буй мөрүүдийн хооронд ямар нэг хамаарал байна уу?</li>
+</ol></section></section><section id="фактор-ба-хоосон-бүлэг" class="level2" data-number="18.4"><h2 data-number="18.4" class="anchored" data-anchor-id="фактор-ба-хоосон-бүлэг">
+<span class="header-section-number">18.4</span> Фактор ба хоосон бүлэг</h2>
+<p>Дутуу өгөгдлийн сүүлчийн төрөл болох хоосон бүлэг нь ажиглалт огт агуулаагүй бүлэг бөгөөд фактортой ажиллах үед үүсэж болно. Жишээлбэл, хүмүүсийн эрүүл мэндийн тухай мэдээлэл бүхий өгөгдлийн олонлог байна гэж төсөөлье:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  name   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Ikaia"</span>, <span class="st">"Oletta"</span>, <span class="st">"Leriah"</span>, <span class="st">"Dashay"</span>, <span class="st">"Tresaun"</span><span class="op">)</span>,</span>
+<span>  smoker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"yes"</span>, <span class="st">"no"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  age    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">34</span>, <span class="fl">88</span>, <span class="fl">75</span>, <span class="fl">47</span>, <span class="fl">56</span><span class="op">)</span>,</span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Тамхи татдаг хүмүүсийн тоог <code><a href="https://dplyr.tidyverse.org/reference/count.html">dplyr::count()</a></code> ашиглан тоолъё:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">smoker</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 2</span></span>
+<span><span class="co">#&gt;   smoker     n</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 no         5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ олонлогт зөвхөн тамхи татдаггүй хүмүүс багтсан боловч тамхи татдаг хүмүүс бодит амьдралд бий. Өгөгдөл дэх тамхи татдаг хүмүүсийн бүлэг хоосон байна. <code>.drop = FALSE</code> гэж тохируулан өгөгдөлд ажиглагдаагүй бүлгийг оролцуулж бүх бүлгийг хадгалахыг <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code>-д зааж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">smoker</span>, .drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span><span class="co">#&gt;   smoker     n</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 yes        0</span></span>
+<span><span class="co">#&gt; 2 no         5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ижил зарчим ggplot2-ын дискрет тэнхлэгт үйлчилнэ. Утгагүй түвшнийг анхдагч тохиргоогоор хасдаг. Тохирох дискрет тэнхлэгт <code>drop = FALSE</code> өгч тэдгээрийг харуулж болно:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">health</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">smoker</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_bar</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html">scale_x_discrete</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">health</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">smoker</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_bar</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html">scale_x_discrete</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="missing-values_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid" alt="Хэвтээ тэнхлэгт зөвхөн &quot;no&quot; утгатай баганан диаграмм." width="288"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="missing-values_files/figure-html/unnamed-chunk-16-2.png" class="img-fluid" alt="Өмнөхтэй ижил баганан диаграмм боловч хэвтээ тэнхлэгт &quot;yes&quot; ба &quot;no&quot; гэсэн хоёр утгатай. &quot;yes&quot; ангилалд багана байхгүй." width="288"></p>
+</div>
+</div>
+</div>
+<p>Адил асуудал <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">dplyr::group_by()</a></code>-д ч гарна. Энд мөн <code>.drop = FALSE</code> ашиглан факторын бүх түвшнийг хадгалж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">smoker</span>, .drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span></span>
+<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    mean_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
+<span>    min_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
+<span>    max_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
+<span>    sd_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
+<span><span class="co">#&gt;   smoker     n mean_age min_age max_age sd_age</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 yes        0      NaN     Inf    -Inf   NA  </span></span>
+<span><span class="co">#&gt; 2 no         5       60      34      88   21.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хоосон бүлгийг хураангуйлахад функцүүд тэг урттай векторт үйлчилдэг тул энд анхаарал татахуйц үр дүн гарна. Урт нь 0 байх хоосон вектор болон тус бүрийн урт нь 1 байх дутуу утга хоорондоо ялгаатай.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># A vector containing two missing values</span></span>
+<span><span class="va">x1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">x1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 2</span></span>
+<span></span>
+<span><span class="co"># A vector containing nothing</span></span>
+<span><span class="va">x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">x2</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Бүх хураангуйлах функц тэг урттай векторт ажилладаг боловч эхлээд санаанд оромгүй мэт үр дүн буцааж болно. Энд <code>mean(age)</code> нь <code>NaN</code> буцааж байна. Учир нь <code>mean(age)</code> = <code>sum(age)/length(age)</code> бөгөөд энэ тохиолдолд 0/0 байна. Хоосон векторт <code><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code> нь -Inf, <code><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code> нь Inf буцаана. Иймээс эдгээр үр дүнг шинэ өгөгдөл бүхий хоосон бус вектортой нэгтгэн дахин тооцвол шинэ өгөгдлийн хамгийн бага эсвэл их утга гарна<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p>Заримдаа эхлээд хураангуйлж, дараа нь <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code> ашиглан далд дутуу утгыг ил болгох нь илүү энгийн арга юм.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">smoker</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span></span>
+<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    mean_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
+<span>    min_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
+<span>    max_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
+<span>    sd_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/complete.html">complete</a></span><span class="op">(</span><span class="va">smoker</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
+<span><span class="co">#&gt;   smoker     n mean_age min_age max_age sd_age</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 yes       NA       NA      NA      NA   NA  </span></span>
+<span><span class="co">#&gt; 2 no         5       60      34      88   21.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ аргын гол сул тал нь тооллогын утга тэг байх ёстой нь тодорхой байхад <code>NA</code> гардаг явдал юм.</p>
+</section><section id="дүгнэлт" class="level2" data-number="18.5"><h2 data-number="18.5" class="anchored" data-anchor-id="дүгнэлт">
+<span class="header-section-number">18.5</span> Дүгнэлт</h2>
+<p>Дутуу утга олон янзаар илэрдэг. Заримдаа <code>NA</code> гэж ил тэмдэглэгдсэн байдаг бол заримдаа өгөгдөлд байхгүйгээр нь мэдэгдэнэ. Энэ бүлгээр ил дутуу утгатай ажиллах, далд дутуу утгыг илрүүлэх хэрэгслүүд болон нэг хэлбэрийг нөгөөд шилжүүлэх аргуудыг судаллаа.</p>
+<p>Дараагийн бүлэгт номын энэ хэсгийн сүүлчийн сэдэв болох өгөгдлийн хүрээнүүдийг холбох аргыг авч үзнэ. Өмнөх бүлгүүдэд өгөгдлийн хүрээний доторх бүрэлдэхүүнийг боловсруулсан бол энэ удаа өгөгдлийн хүрээг бүхэлд нь ашигладаг хэрэгслүүдтэй танилцана.</p>
+
+
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Өөрөөр хэлбэл <code>min(c(x, y))</code> нь үргэлж <code>min(min(x), min(y))</code>-тэй тэнцүү.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/r4ds\.hadley\.nz\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./datetimes.html" class="pagination-link" aria-label="Огноо ба цаг хугацаа">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Огноо ба цаг хугацаа</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./joins.html" class="pagination-link" aria-label="Нэгтгэлүүд">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/missing-values.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This book was built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>

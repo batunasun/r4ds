@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
+<title>5&nbsp; Өгөгдөл цэгцлэх – R for Data Science (2e)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./workflow-scripts.html" rel="next">
+<link href="./workflow-style.html" rel="prev">
+<link href="./cover.jpg" rel="icon" type="image/jpeg">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./data-tidy.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">R for Data Science (2e)</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/hadley/r4ds/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface-2e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хоёр дахь хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Удиртгал</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./whole-game.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Ерөнхий тойм</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Ерөнхий тойм">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Өгөгдөл хувиргах</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-style.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ажлын урсгал: кодын хэв маяг</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-tidy.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Дүрслэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Дүрслэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./layers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EDA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Харилцаа холбоо ба танилцуулга</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Хувиргах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Хувиргах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./logicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Тоонууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regexps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Энгийн илэрхийллүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Огноо ба цаг хугацаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./missing-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Импортлох</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Импортлох">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./databases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Өгөгдлийн сангууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Arrow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Шаталсан бүтэцтэй өгөгдөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webscraping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Веб хуудаснаас өгөгдөл цуглуулах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./program.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Программчлах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Программчлах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Давталт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./base-R.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./communicate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Үр дүнг хүргэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Үр дүнг хүргэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto-formats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">5.1</span> Удиртгал</a>
+  <ul class="collapse">
+<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB"><span class="header-section-number">5.1.1</span> Урьдчилсан бэлтгэл</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-tidy-data" id="toc-sec-tidy-data" class="nav-link" data-scroll-target="#sec-tidy-data"><span class="header-section-number">5.2</span> Цэгцтэй өгөгдөл</a>
+  <ul class="collapse">
+<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">5.2.1</span> Дасгал</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-pivoting" id="toc-sec-pivoting" class="nav-link" data-scroll-target="#sec-pivoting"><span class="header-section-number">5.3</span> Өгөгдлийг урт хэлбэрт шилжүүлэх</a>
+  <ul class="collapse">
+<li><a href="#sec-billboard" id="toc-sec-billboard" class="nav-link" data-scroll-target="#sec-billboard"><span class="header-section-number">5.3.1</span> Баганын нэрд агуулагдах өгөгдөл</a></li>
+  <li><a href="#%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80-%D1%88%D0%B8%D0%BB%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85-%D2%AF%D0%B9%D0%BB%D0%B4%D1%8D%D0%BB-%D1%85%D1%8D%D1%80%D1%85%D1%8D%D0%BD-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D0%B0%D0%B4%D0%B0%D0%B3-%D0%B2%D1%8D" id="toc-хэлбэр-шилжүүлэх-үйлдэл-хэрхэн-ажилладаг-вэ" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80-%D1%88%D0%B8%D0%BB%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85-%D2%AF%D0%B9%D0%BB%D0%B4%D1%8D%D0%BB-%D1%85%D1%8D%D1%80%D1%85%D1%8D%D0%BD-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D0%B0%D0%B4%D0%B0%D0%B3-%D0%B2%D1%8D"><span class="header-section-number">5.3.2</span> Хэлбэр шилжүүлэх үйлдэл хэрхэн ажилладаг вэ?</a></li>
+  <li><a href="#%D0%B1%D0%B0%D0%B3%D0%B0%D0%BD%D1%8B%D0%BD-%D0%BD%D1%8D%D1%80%D0%B4-%D0%B0%D0%B3%D1%83%D1%83%D0%BB%D0%B0%D0%B3%D0%B4%D0%B0%D1%85-%D0%BE%D0%BB%D0%BE%D0%BD-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87" id="toc-баганын-нэрд-агуулагдах-олон-хувьсагч" class="nav-link" data-scroll-target="#%D0%B1%D0%B0%D0%B3%D0%B0%D0%BD%D1%8B%D0%BD-%D0%BD%D1%8D%D1%80%D0%B4-%D0%B0%D0%B3%D1%83%D1%83%D0%BB%D0%B0%D0%B3%D0%B4%D0%B0%D1%85-%D0%BE%D0%BB%D0%BE%D0%BD-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87"><span class="header-section-number">5.3.3</span> Баганын нэрд агуулагдах олон хувьсагч</a></li>
+  <li><a href="#%D0%B1%D0%B0%D0%B3%D0%B0%D0%BD%D1%8B%D0%BD-%D1%82%D0%BE%D0%BB%D0%B3%D0%BE%D0%B9-%D0%B4%D0%B0%D1%85%D1%8C-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-%D0%B1%D0%B0-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87%D0%B8%D0%B9%D0%BD-%D0%BD%D1%8D%D1%80" id="toc-баганын-толгой-дахь-өгөгдөл-ба-хувьсагчийн-нэр" class="nav-link" data-scroll-target="#%D0%B1%D0%B0%D0%B3%D0%B0%D0%BD%D1%8B%D0%BD-%D1%82%D0%BE%D0%BB%D0%B3%D0%BE%D0%B9-%D0%B4%D0%B0%D1%85%D1%8C-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-%D0%B1%D0%B0-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87%D0%B8%D0%B9%D0%BD-%D0%BD%D1%8D%D1%80"><span class="header-section-number">5.3.4</span> Баганын толгой дахь өгөгдөл ба хувьсагчийн нэр</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%B3-%D3%A9%D1%80%D0%B3%D3%A9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80%D1%82-%D1%88%D0%B8%D0%BB%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85" id="toc-өгөгдлийг-өргөн-хэлбэрт-шилжүүлэх" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%B3-%D3%A9%D1%80%D0%B3%D3%A9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80%D1%82-%D1%88%D0%B8%D0%BB%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85"><span class="header-section-number">5.4</span> Өгөгдлийг өргөн хэлбэрт шилжүүлэх</a>
+  <ul class="collapse">
+<li><a href="#pivot_wider-%D1%85%D1%8D%D1%80%D1%85%D1%8D%D0%BD-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D0%B0%D0%B4%D0%B0%D0%B3-%D0%B2%D1%8D" id="toc-pivot_wider-хэрхэн-ажилладаг-вэ" class="nav-link" data-scroll-target="#pivot_wider-%D1%85%D1%8D%D1%80%D1%85%D1%8D%D0%BD-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D0%B0%D0%B4%D0%B0%D0%B3-%D0%B2%D1%8D"><span class="header-section-number">5.4.1</span> <code>pivot_wider()</code> хэрхэн ажилладаг вэ?</a></li>
+  </ul>
+</li>
+  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">5.5</span> Дүгнэлт</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/data-tidy.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./data-tidy.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-data-tidy" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="удиртгал" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="удиртгал">
+<span class="header-section-number">5.1</span> Удиртгал</h2>
+<blockquote class="blockquote">
+<p>“Аз жаргалтай гэр бүлүүд бүгд адилхан. Харин аз жаргалгүй гэр бүл бүр өөр өөрийнхөөрөө аз жаргалгүй байдаг.”<br>
+— Лев Толстой</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“Цэгцтэй өгөгдлийн олонлогууд бүгд адилхан. Харин эмх цэгцгүй өгөгдлийн олонлог бүр өөр өөрийнхөөрөө эмх цэгцгүй байдаг.”<br>
+— Хэдли Уикхэм</p>
+</blockquote>
+<p>Энэ бүлэгт та R дотор өгөгдлөө нэгэн жигд зохион байгуулах <strong>цэгцтэй өгөгдөл</strong> хэмээх тогтолцоотой танилцана. Өгөгдлийг энэ хэлбэрт оруулахад эхэндээ ажил шаардагдах ч урт хугацаанд үр өгөөжөө өгдөг. Цэгцтэй өгөгдөлтэй болж, tidyverse-ийн багцуудын хэрэгслийг ашигласнаар өгөгдлийг нэг хэлбэрээс нөгөөд шилжүүлэхэд бага хугацаа зарцуулж, судлахыг хүссэн асуултууддаа илүү анхаарах боломжтой.</p>
+<p>Эхлээд цэгцтэй өгөгдлийн тодорхойлолттой танилцаж, энгийн жишээ өгөгдөлд хэрхэн хэрэгжихийг үзнэ. Дараа нь өгөгдөл цэгцлэх үндсэн хэрэгсэл болох багана, мөрийн зохион байгуулалтыг өөрчлөх үйлдлийг авч үзнэ. Энэ үйлдлээр өгөгдлийн утгуудыг хэвээр хадгалж, хэлбэрийг нь өөрчилж болно.</p>
+<section id="урьдчилсан-бэлтгэл" class="level3" data-number="5.1.1"><h3 data-number="5.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл">
+<span class="header-section-number">5.1.1</span> Урьдчилсан бэлтгэл</h3>
+<p>Энэ бүлэгт эмх цэгцгүй өгөгдлийн олонлогийг цэгцлэх олон хэрэгсэл бүхий tidyr багцад төвлөрнө. tidyr нь tidyverse-ийн үндсэн багцуудын нэг юм.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ бүлгээс эхлэн <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code> ажиллуулахад багц ачаалсан тухай мэдээллийг харуулахгүй.</p>
+</section></section><section id="sec-tidy-data" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="sec-tidy-data">
+<span class="header-section-number">5.2</span> Цэгцтэй өгөгдөл</h2>
+<p>Нэг өгөгдлийг хэд хэдэн хэлбэрээр илэрхийлж болно. Доорх жишээнд нэг өгөгдлийг гурван өөр байдлаар зохион байгуулжээ. Гурван олонлогт <em>улс</em>, <em>жил</em>, <em>хүн ам</em>, бүртгэгдсэн сүрьеэгийн <em>тохиолдлын</em> тоо гэсэн дөрвөн хувьсагчийн ижил утгууд байгаа боловч тэдгээрийг өөр өөрөөр байрлуулжээ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">table1</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
+<span><span class="co">#&gt;   country      year  cases population</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Afghanistan  1999    745   19987071</span></span>
+<span><span class="co">#&gt; 2 Afghanistan  2000   2666   20595360</span></span>
+<span><span class="co">#&gt; 3 Brazil       1999  37737  172006362</span></span>
+<span><span class="co">#&gt; 4 Brazil       2000  80488  174504898</span></span>
+<span><span class="co">#&gt; 5 China        1999 212258 1272915272</span></span>
+<span><span class="co">#&gt; 6 China        2000 213766 1280428583</span></span>
+<span></span>
+<span><span class="va">table2</span></span>
+<span><span class="co">#&gt; # A tibble: 12 × 4</span></span>
+<span><span class="co">#&gt;   country      year type           count</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;          &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Afghanistan  1999 cases            745</span></span>
+<span><span class="co">#&gt; 2 Afghanistan  1999 population  19987071</span></span>
+<span><span class="co">#&gt; 3 Afghanistan  2000 cases           2666</span></span>
+<span><span class="co">#&gt; 4 Afghanistan  2000 population  20595360</span></span>
+<span><span class="co">#&gt; 5 Brazil       1999 cases          37737</span></span>
+<span><span class="co">#&gt; 6 Brazil       1999 population 172006362</span></span>
+<span><span class="co">#&gt; # ℹ 6 more rows</span></span>
+<span></span>
+<span><span class="va">table3</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
+<span><span class="co">#&gt;   country      year rate             </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;            </span></span>
+<span><span class="co">#&gt; 1 Afghanistan  1999 745/19987071     </span></span>
+<span><span class="co">#&gt; 2 Afghanistan  2000 2666/20595360    </span></span>
+<span><span class="co">#&gt; 3 Brazil       1999 37737/172006362  </span></span>
+<span><span class="co">#&gt; 4 Brazil       2000 80488/174504898  </span></span>
+<span><span class="co">#&gt; 5 China        1999 212258/1272915272</span></span>
+<span><span class="co">#&gt; 6 China        2000 213766/1280428583</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эдгээр нь ижил өгөгдлийн өөр өөр илэрхийлэл боловч хэрэглэхэд харилцан адилгүй. Тэдгээрийн нэг болох <code>table1</code> нь <strong>цэгцтэй</strong> тул tidyverse-д ажиллахад хавьгүй хялбар.</p>
+<p>Өгөгдлийн олонлогийг цэгцтэй болгох харилцан холбоотой гурван дүрэм бий:</p>
+<ol type="1">
+<li>Хувьсагч бүр нэг багана байна. Багана бүр нэг хувьсагч байна.</li>
+<li>Ажиглалт бүр нэг мөр байна. Мөр бүр нэг ажиглалт байна.</li>
+<li>Утга бүр нэг нүдэнд байна. Нүд бүр нэг утгатай байна.</li>
+</ol>
+<p>Эдгээр дүрмийг <a href="#fig-tidy-structure" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> зурагт дүрслэв.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-tidy-structure" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Цэгцтэй өгөгдлийн хүрээг харуулсан гурван хэсэг. Эхнийх нь хувьсагч бүр нэг багана, хоёр дахь нь ажиглалт бүр нэг мөр, гурав дахь нь утга бүр нэг нүд болохыг харуулна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-tidy-structure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/tidy-1.png" class="img-fluid figure-img" alt="Цэгцтэй өгөгдлийн хүрээг харуулсан гурван хэсэг. Эхнийх нь хувьсагч бүр нэг багана, хоёр дахь нь ажиглалт бүр нэг мөр, гурав дахь нь утга бүр нэг нүд болохыг харуулна." width="683">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tidy-structure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Дараах гурван дүрэм өгөгдлийн олонлогийг цэгцтэй болгоно: хувьсагчид багана, ажиглалтууд мөр, утгууд нүдэнд байрлана.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Өгөгдлөө цэгцтэй байлгах нь ямар ач холбогдолтой вэ? Хоёр үндсэн давуу тал бий:</p>
+<ol type="1">
+<li><p>Өгөгдлийг нэгэн жигд хэлбэрээр хадгалах нь ерөнхий давуу талтай. Өгөгдлийн бүтэц жигд байвал түүнтэй ажилладаг хэрэгслүүд нийтлэг зарчимд тулгуурладаг тул тэдгээрийг сурахад хялбар болно.</p></li>
+<li><p>Хувьсагчдыг баганад байрлуулснаар R-ийн векторт үйлдэл хийх боломжийг бүрэн ашиглана. Өмнө үзсэнчлэн (<a href="data-transform.html#sec-mutate" class="quarto-xref"><span>Section 3.3.1</span></a> ба <a href="data-transform.html#sec-summarize" class="quarto-xref"><span>Section 3.5.2</span></a>), R-д суурилагдсан ихэнх функц утгын векторт үйлчилдэг. Иймээс цэгцтэй өгөгдлийг хувиргахад илүү хялбар байдаг.</p></li>
+</ol>
+<p>dplyr, ggplot2 болон tidyverse-ийн бусад бүх багцыг цэгцтэй өгөгдөлтэй ажиллахаар бүтээсэн. <code>table1</code>-тэй хэрхэн ажиллахыг дараах жижиг жишээнүүдээр харуулъя.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Compute rate per 10,000</span></span>
+<span><span class="va">table1</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>rate <span class="op">=</span> <span class="va">cases</span> <span class="op">/</span> <span class="va">population</span> <span class="op">*</span> <span class="fl">10000</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span><span class="co">#&gt;   country      year  cases population  rate</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Afghanistan  1999    745   19987071 0.373</span></span>
+<span><span class="co">#&gt; 2 Afghanistan  2000   2666   20595360 1.29 </span></span>
+<span><span class="co">#&gt; 3 Brazil       1999  37737  172006362 2.19 </span></span>
+<span><span class="co">#&gt; 4 Brazil       2000  80488  174504898 4.61 </span></span>
+<span><span class="co">#&gt; 5 China        1999 212258 1272915272 1.67 </span></span>
+<span><span class="co">#&gt; 6 China        2000 213766 1280428583 1.67</span></span>
+<span></span>
+<span><span class="co"># Compute total cases per year</span></span>
+<span><span class="va">table1</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>total_cases <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">cases</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span><span class="co">#&gt;    year total_cases</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  1999      250740</span></span>
+<span><span class="co">#&gt; 2  2000      296920</span></span>
+<span></span>
+<span><span class="co"># Visualize changes over time</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">table1</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="va">cases</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>group <span class="op">=</span> <span class="va">country</span><span class="op">)</span>, color <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">country</span>, shape <span class="op">=</span> <span class="va">country</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1999</span>, <span class="fl">2000</span><span class="op">)</span><span class="op">)</span> <span class="co"># x-axis breaks at 1999 and 2000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="data-tidy_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Афганистан, Бразил, Хятадын 1999 болон 2000 оны тохиолдлын тоог харуулсан зураг. Хэвтээ тэнхлэгт жил, босоо тэнхлэгт тохиолдлын тоог үзүүлжээ. Цэг бүр нэг улсын тухайн жилийн тохиолдлын тоог илэрхийлнэ. Улсуудын цэгүүд өнгө, дүрсээр ялгаатай бөгөөд улс бүрийн цэгүүдийг шугамаар холбосноор параллель бус, огтлолцохгүй гурван шугам үүсжээ. Хятад хоёр жилд хоёуланд нь хамгийн олон буюу 200,000-аас дээш тохиолдолтой. Бразилд 1999 онд ойролцоогоор 40,000, 2000 онд 75,000 тохиолдол бүртгэгджээ. Афганистан хоёр жилд хоёуланд нь хамгийн цөөн тохиолдолтой бөгөөд энэ хуваариар тэгтэй маш ойрхон харагдана." width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="дасгал" class="level3" data-number="5.2.1"><h3 data-number="5.2.1" class="anchored" data-anchor-id="дасгал">
+<span class="header-section-number">5.2.1</span> Дасгал</h3>
+<ol type="1">
+<li><p>Жишээ хүснэгт бүрийн ажиглалт тус бүр болон багана тус бүр юуг илэрхийлж байгааг тайлбарлана уу.</p></li>
+<li>
+<p><code>table2</code> болон <code>table3</code>-ын <code>rate</code>-ийг тооцоолох дарааллыг тоймлон бичнэ үү. Дараах дөрвөн үйлдэл шаардлагатай:</p>
+<ol type="a">
+<li>Улс бүрийн жил тус бүрд бүртгэгдсэн сүрьеэгийн тохиолдлын тоог гаргаж авна.</li>
+<li>Улс бүрийн харгалзах жилийн хүн амын тоог гаргаж авна.</li>
+<li>Тохиолдлын тоог хүн амын тоонд хувааж, 10000-аар үржүүлнэ.</li>
+<li>Үр дүнг зохих байршилд буцаан хадгална.</li>
+</ol>
+<p>Та эдгээрийг гүйцэтгэхэд шаардлагатай бүх функцийг хараахан сураагүй ч ямар хувиргалт хэрэгтэйг эргэцүүлэн тодорхойлох боломжтой.</p>
+</li>
+</ol></section></section><section id="sec-pivoting" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="sec-pivoting">
+<span class="header-section-number">5.3</span> Өгөгдлийг урт хэлбэрт шилжүүлэх</h2>
+<p>Цэгцтэй өгөгдлийн зарчмууд ойлгомжтой мэт санагдах тул эмх цэгцгүй өгөгдлийн олонлог ер нь таарах болов уу гэж бодож болох юм. Гэвч бодит өгөгдлийн ихэнх нь эмх цэгцгүй байдаг. Үүнд хоёр гол шалтгаан бий:</p>
+<ol type="1">
+<li><p>Өгөгдлийг ихэвчлэн шинжилгээнээс өөр зорилгод нийцүүлэн зохион байгуулдаг. Жишээлбэл, өгөгдлийг оруулахад хялбар байхаар бүтцийг нь зохиох нь түгээмэл.</p></li>
+<li><p>Ихэнх хүн цэгцтэй өгөгдлийн зарчмуудыг мэддэггүй бөгөөд өгөгдөлтэй удаан ажиллаагүй бол тэдгээрийг бие даан гаргаж ирэхэд хэцүү.</p></li>
+</ol>
+<p>Иймээс бодит шинжилгээний ихэнхэд өгөгдлийг тодорхой хэмжээгээр цэгцлэх шаардлагатай. Эхлээд өгөгдлийн суурь хувьсагчид болон ажиглалтуудыг тодорхойлно. Заримдаа энэ нь хялбар байдаг. Харин зарим тохиолдолд өгөгдлийг анх бүрдүүлсэн хүмүүстэй зөвлөлдөх хэрэгтэй. Дараа нь хувьсагчдыг баганад, ажиглалтуудыг мөрд оруулж, өгөгдлөө цэгцтэй хэлбэрт <strong>шилжүүлнэ</strong>.</p>
+<p>tidyr-д өгөгдлийн хэлбэрийг өөрчлөх <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> болон <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> гэсэн хоёр функц бий. Хамгийн түгээмэл тохиолдолд хэрэглэдэг <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>-оос эхэлье. Дараах жишээнүүдийг авч үзье.</p>
+<section id="sec-billboard" class="level3" data-number="5.3.1"><h3 data-number="5.3.1" class="anchored" data-anchor-id="sec-billboard">
+<span class="header-section-number">5.3.1</span> Баганын нэрд агуулагдах өгөгдөл</h3>
+<p><code>billboard</code> өгөгдлийн олонлогт 2000 оны Billboard жагсаалтад дуунуудын эзэлсэн байрыг бүртгэжээ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span></span>
+<span><span class="co">#&gt; # A tibble: 317 × 79</span></span>
+<span><span class="co">#&gt;   artist       track               date.entered   wk1   wk2   wk3   wk4   wk5</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;        &lt;chr&gt;               &lt;date&gt;       &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 2 Pac        Baby Don't Cry (Ke… 2000-02-26      87    82    72    77    87</span></span>
+<span><span class="co">#&gt; 2 2Ge+her      The Hardest Part O… 2000-09-02      91    87    92    NA    NA</span></span>
+<span><span class="co">#&gt; 3 3 Doors Down Kryptonite          2000-04-08      81    70    68    67    66</span></span>
+<span><span class="co">#&gt; 4 3 Doors Down Loser               2000-10-21      76    76    72    69    67</span></span>
+<span><span class="co">#&gt; 5 504 Boyz     Wobble Wobble       2000-04-15      57    34    25    17    17</span></span>
+<span><span class="co">#&gt; 6 98^0         Give Me Just One N… 2000-08-19      51    39    34    26    26</span></span>
+<span><span class="co">#&gt; # ℹ 311 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 71 more variables: wk6 &lt;dbl&gt;, wk7 &lt;dbl&gt;, wk8 &lt;dbl&gt;, wk9 &lt;dbl&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ өгөгдөлд ажиглалт бүр нэг дууг илэрхийлнэ. Эхний гурван багана (<code>artist</code>, <code>track</code>, <code>date.entered</code>) нь дууг тодорхойлох хувьсагчид юм. Дараагийн 76 багана (<code>wk1</code>-<code>wk76</code>) нь долоо хоног бүрд дууны эзэлсэн байрыг илэрхийлнэ<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Энд баганын нэрс нэг хувьсагчийг (<code>week</code>), нүдний утгууд өөр нэг хувьсагчийг (<code>rank</code>) илэрхийлнэ.</p>
+<p>Энэ өгөгдлийг цэгцлэхийн тулд <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>-ийг ашиглана:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"wk"</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"rank"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 24,092 × 5</span></span>
+<span><span class="co">#&gt;    artist track                   date.entered week   rank</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;  &lt;chr&gt;                   &lt;date&gt;       &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk1      87</span></span>
+<span><span class="co">#&gt;  2 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk2      82</span></span>
+<span><span class="co">#&gt;  3 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk3      72</span></span>
+<span><span class="co">#&gt;  4 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk4      77</span></span>
+<span><span class="co">#&gt;  5 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk5      87</span></span>
+<span><span class="co">#&gt;  6 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk6      94</span></span>
+<span><span class="co">#&gt;  7 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk7      99</span></span>
+<span><span class="co">#&gt;  8 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk8      NA</span></span>
+<span><span class="co">#&gt;  9 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk9      NA</span></span>
+<span><span class="co">#&gt; 10 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk10     NA</span></span>
+<span><span class="co">#&gt; # ℹ 24,082 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Өгөгдлийн аргументын дараа гурван гол аргумент байна:</p>
+<ul>
+<li>
+<code>cols</code> нь хэлбэрийг өөрчлөх багануудыг буюу өөрсдөө хувьсагчийг төлөөлдөггүй багануудыг заана. Энэ аргумент <code><a href="https://dplyr.tidyverse.org/reference/select.html">select()</a></code>-той ижил синтакс хэрэглэдэг тул энд <code>!c(artist, track, date.entered)</code> эсвэл <code>starts_with("wk")</code> гэж бичиж болно.</li>
+<li>
+<code>names_to</code> нь баганын нэрд агуулагдсан хувьсагчийг нэрлэнэ. Бид үүнийг <code>week</code> гэж нэрлэсэн.</li>
+<li>
+<code>values_to</code> нь нүдний утгуудад агуулагдсан хувьсагчийг нэрлэнэ. Бид үүнийг <code>rank</code> гэж нэрлэсэн.</li>
+</ul>
+<p>Кодод <code>"week"</code> болон <code>"rank"</code>-ийг хашилтад бичсэнийг анхаараарай. Эдгээр нь шинээр үүсгэх хувьсагчид бөгөөд <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>-ийг дуудах үед өгөгдөлд хараахан байхгүй.</p>
+<p>Одоо үр дүнд гарсан урт өгөгдлийн хүрээг авч үзье. Дуу эхний 100-д 76 долоо хоногоос бага хугацаанд багтсан бол яах вэ? Жишээлбэл, 2 Pac-ийн «Baby Don’t Cry» дууг авч үзье. Дээрх үр дүнгээс уг дуу эхний 100-д ердөө долоон долоо хоног багтаж, үлдсэн долоо хоногууд дутуу утгаар бөглөгдсөн нь харагдана. Эдгээр <code>NA</code> нь тодорхойгүй ажиглалт илэрхийлэхгүй. Өгөгдлийн бүтэц тэдгээрийг үүсгэсэн<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> тул <code>values_drop_na = TRUE</code> гэж тохируулан <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>-оор хасаж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"wk"</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"rank"</span>,</span>
+<span>    values_drop_na <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 5,307 × 5</span></span>
+<span><span class="co">#&gt;   artist track                   date.entered week   rank</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;                   &lt;date&gt;       &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk1      87</span></span>
+<span><span class="co">#&gt; 2 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk2      82</span></span>
+<span><span class="co">#&gt; 3 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk3      72</span></span>
+<span><span class="co">#&gt; 4 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk4      77</span></span>
+<span><span class="co">#&gt; 5 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk5      87</span></span>
+<span><span class="co">#&gt; 6 2 Pac  Baby Don't Cry (Keep... 2000-02-26   wk6      94</span></span>
+<span><span class="co">#&gt; # ℹ 5,301 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Мөрийн тоо мэдэгдэхүйц багассан нь <code>NA</code> агуулсан олон мөр хасагдсаныг харуулна.</p>
+<p>Дуу эхний 100-д 76 долоо хоногоос удаан байсан бол юу болох вэ? Энэ өгөгдлөөс шууд мэдэх боломжгүй ч <code>wk77</code>, <code>wk78</code>, … зэрэг нэмэлт багана өгөгдлийн олонлогт орох байсныг таамаглаж болно.</p>
+<p>Өгөгдөл одоо цэгцтэй болсон боловч <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code> болон <code><a href="https://readr.tidyverse.org/reference/parse_number.html">readr::parse_number()</a></code> ашиглан <code>week</code>-ийн утгуудыг тэмдэгт мөрөөс тоонд хувиргавал цаашдын тооцооллыг хялбарчилна. <code><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number()</a></code> нь тэмдэгт мөрөөс эхний тоог гарган авч, бусад бичвэрийг үл хэрэгсдэг функц юм.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard_longer</span> <span class="op">&lt;-</span> <span class="va">billboard</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"wk"</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"week"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"rank"</span>,</span>
+<span>    values_drop_na <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    week <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number</a></span><span class="op">(</span><span class="va">week</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">billboard_longer</span></span>
+<span><span class="co">#&gt; # A tibble: 5,307 × 5</span></span>
+<span><span class="co">#&gt;   artist track                   date.entered  week  rank</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;                   &lt;date&gt;       &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 2 Pac  Baby Don't Cry (Keep... 2000-02-26       1    87</span></span>
+<span><span class="co">#&gt; 2 2 Pac  Baby Don't Cry (Keep... 2000-02-26       2    82</span></span>
+<span><span class="co">#&gt; 3 2 Pac  Baby Don't Cry (Keep... 2000-02-26       3    72</span></span>
+<span><span class="co">#&gt; 4 2 Pac  Baby Don't Cry (Keep... 2000-02-26       4    77</span></span>
+<span><span class="co">#&gt; 5 2 Pac  Baby Don't Cry (Keep... 2000-02-26       5    87</span></span>
+<span><span class="co">#&gt; 6 2 Pac  Baby Don't Cry (Keep... 2000-02-26       6    94</span></span>
+<span><span class="co">#&gt; # ℹ 5,301 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Долоо хоногийн дугаарууд нэг хувьсагчид, жагсаалтад эзэлсэн байр нөгөө хувьсагчид төвлөрсөн тул дуунуудын байр хугацааны явцад хэрхэн өөрчлөгдөхийг дүрслэхэд тохиромжтой. Кодыг доор, үр дүнг <a href="#fig-billboard-ranks" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> зурагт үзүүлэв. Маш цөөн дуу эхний 100-д 20 долоо хоногоос удаан багтдаг нь харагдаж байна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">billboard_longer</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">week</span>, y <span class="op">=</span> <span class="va">rank</span>, group <span class="op">=</span> <span class="va">track</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_reverse</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-billboard-ranks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Хэвтээ тэнхлэгт долоо хоног, босоо тэнхлэгт жагсаалтад эзэлсэн байрыг харуулсан шугаман график. Шугам бүр нэг дууг илэрхийлнэ. Ихэнх дуу байрны дугаар өндөр байхаас эхэлж, хурдан буурч, дараа нь дахин өсөх хандлагатай. 20 долоо хоногоос хойш 50-аас дээш дугаартай байранд байгаа дуу тун цөөн байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-billboard-ranks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="data-tidy_files/figure-html/fig-billboard-ranks-1.png" class="img-fluid figure-img" alt="Хэвтээ тэнхлэгт долоо хоног, босоо тэнхлэгт жагсаалтад эзэлсэн байрыг харуулсан шугаман график. Шугам бүр нэг дууг илэрхийлнэ. Ихэнх дуу байрны дугаар өндөр байхаас эхэлж, хурдан буурч, дараа нь дахин өсөх хандлагатай. 20 долоо хоногоос хойш 50-аас дээш дугаартай байранд байгаа дуу тун цөөн байна." width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-billboard-ranks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Дууны жагсаалтад эзлэх байр хугацааны явцад хэрхэн өөрчлөгдөхийг харуулсан шугаман график.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="хэлбэр-шилжүүлэх-үйлдэл-хэрхэн-ажилладаг-вэ" class="level3" data-number="5.3.2"><h3 data-number="5.3.2" class="anchored" data-anchor-id="хэлбэр-шилжүүлэх-үйлдэл-хэрхэн-ажилладаг-вэ">
+<span class="header-section-number">5.3.2</span> Хэлбэр шилжүүлэх үйлдэл хэрхэн ажилладаг вэ?</h3>
+<p>Өгөгдлийн хэлбэрийг хэрхэн өөрчлөхийг үзсэн тул энэ үйлдэл өгөгдөлд яг юу хийдгийг авч үзье. Үйл явцыг тодорхой харахын тулд маш энгийн олонлогоос эхэлье. <code>id</code> нь A, B, C гэсэн гурван өвчтөн байгаа бөгөөд өвчтөн бүрийн цусны даралтыг хоёр удаа хэмжсэн гэж үзье. Жижиг tibble-ийг гараар байгуулахад тустай <code><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble()</a></code> функцээр өгөгдлөө үүсгэнэ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">id</span>,  <span class="op">~</span><span class="va">bp1</span>, <span class="op">~</span><span class="va">bp2</span>,</span>
+<span>   <span class="st">"A"</span>,  <span class="fl">100</span>,  <span class="fl">120</span>,</span>
+<span>   <span class="st">"B"</span>,  <span class="fl">140</span>,  <span class="fl">115</span>,</span>
+<span>   <span class="st">"C"</span>,  <span class="fl">120</span>,  <span class="fl">125</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Шинэ өгөгдлийн олонлогт <code>id</code> (өмнө байсан), <code>measurement</code> (баганын нэрс), <code>value</code> (нүдний утгууд) гэсэн гурван хувьсагч хэрэгтэй. Үүний тулд <code>df</code>-ийг урт хэлбэрт шилжүүлнэ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="va">bp1</span><span class="op">:</span><span class="va">bp2</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="st">"measurement"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"value"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
+<span><span class="co">#&gt;   id    measurement value</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 A     bp1           100</span></span>
+<span><span class="co">#&gt; 2 A     bp2           120</span></span>
+<span><span class="co">#&gt; 3 B     bp1           140</span></span>
+<span><span class="co">#&gt; 4 B     bp2           115</span></span>
+<span><span class="co">#&gt; 5 C     bp1           120</span></span>
+<span><span class="co">#&gt; 6 C     bp2           125</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Өгөгдлийн хэлбэр хэрхэн өөрчлөгдөж байна вэ? Багана бүрийг тусад нь авч үзвэл ойлгоход хялбар. <a href="#fig-pivot-variables" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> зурагт үзүүлснээр анхны өгөгдөлд хэдийн хувьсагч байсан баганын (<code>id</code>) утгуудыг шилжүүлж буй багана тус бүрд нэг удаа давтана.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pivot-variables" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`pivot_longer()` энгийн өгөгдлийн олонлогийг хэрхэн хувиргахыг харуулсан бүдүүвч. &quot;bp1&quot; ба &quot;bp2&quot; гэсэн хоёр баганын хэлбэрийг өөрчилж байгаа тул гаралтад `id` баганын утга (&quot;A&quot;, &quot;B&quot;, &quot;C&quot;) тус бүр хоёр удаа давтагдахыг өнгөөр тодруулжээ.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-pivot-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/tidy-data/variables.png" class="img-fluid figure-img" alt="`pivot_longer()` энгийн өгөгдлийн олонлогийг хэрхэн хувиргахыг харуулсан бүдүүвч. &quot;bp1&quot; ба &quot;bp2&quot; гэсэн хоёр баганын хэлбэрийг өөрчилж байгаа тул гаралтад `id` баганын утга (&quot;A&quot;, &quot;B&quot;, &quot;C&quot;) тус бүр хоёр удаа давтагдахыг өнгөөр тодруулжээ." width="515">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: Анхнаасаа хувьсагч байсан багануудын утгыг хэлбэрийг нь өөрчлөх багана тус бүрд нэг удаа давтана.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Баганын нэрс нь <code>names_to</code>-оор нэрлэсэн шинэ хувьсагчийн утгууд болно. Үүнийг <a href="#fig-pivot-names" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> зурагт үзүүлэв. Тэдгээрийг анхны өгөгдлийн мөр тус бүрд нэг удаа давтана.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pivot-names" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`pivot_longer()` энгийн өгөгдлийн олонлогийг хэрхэн хувиргахыг харуулсан бүдүүвч. Баганын нэрс (&quot;bp1&quot; ба &quot;bp2&quot;) шинэ `measurement` баганын утга болохыг өнгөөр тодруулжээ. Оролт гурван мөртэй байсан тул тэдгээрийг гурван удаа давтана.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-pivot-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/tidy-data/column-names.png" class="img-fluid figure-img" alt="`pivot_longer()` энгийн өгөгдлийн олонлогийг хэрхэн хувиргахыг харуулсан бүдүүвч. Баганын нэрс (&quot;bp1&quot; ба &quot;bp2&quot;) шинэ `measurement` баганын утга болохыг өнгөөр тодруулжээ. Оролт гурван мөртэй байсан тул тэдгээрийг гурван удаа давтана." width="515">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: Хэлбэрийг нь өөрчлөх багануудын нэрс шинэ баганын утгууд болно. Эдгээр утгыг анхны өгөгдлийн мөр бүрд нэг удаа давтана.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Нүдний утгууд мөн <code>values_to</code>-оор нэрлэсэн шинэ хувьсагчийн утгууд болно. Тэдгээрийг мөр мөрөөр нь дараалуулан байрлуулна. Энэ үйл явцыг <a href="#fig-pivot-values" class="quarto-xref">Figure&nbsp;<span>5.5</span></a> зурагт үзүүлэв.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pivot-values" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`pivot_longer()` өгөгдлийг хэрхэн хувиргахыг харуулсан бүдүүвч. Нүдний утгууд (цусны даралтын хэмжилтүүд) шинэ `value` баганын утга болохыг өнгөөр тодруулжээ. Анхны мөрүүдийн (100,120), дараа нь (140,115), эцэст нь (120,125) утгыг мөр мөрөөр цувуулснаар 100-аас эхэлж 125-аар төгсөх багана үүснэ.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-pivot-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/tidy-data/cell-values.png" class="img-fluid figure-img" alt="`pivot_longer()` өгөгдлийг хэрхэн хувиргахыг харуулсан бүдүүвч. Нүдний утгууд (цусны даралтын хэмжилтүүд) шинэ `value` баганын утга болохыг өнгөөр тодруулжээ. Анхны мөрүүдийн (100,120), дараа нь (140,115), эцэст нь (120,125) утгыг мөр мөрөөр цувуулснаар 100-аас эхэлж 125-аар төгсөх багана үүснэ." width="515">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.5: Утгуудыг давтахгүйгээр тоог нь хадгалж, мөр мөрөөр нь цувуулна.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="баганын-нэрд-агуулагдах-олон-хувьсагч" class="level3" data-number="5.3.3"><h3 data-number="5.3.3" class="anchored" data-anchor-id="баганын-нэрд-агуулагдах-олон-хувьсагч">
+<span class="header-section-number">5.3.3</span> Баганын нэрд агуулагдах олон хувьсагч</h3>
+<p>Баганын нэрд хэд хэдэн төрлийн мэдээлэл агуулагдаж, тэдгээрийг тусдаа шинэ хувьсагчдад хадгалах шаардлагатай бол илүү төвөгтэй. Жишээ болгон дээр үзсэн <code>table1</code> болон бусад хүснэгтийн эх үүсвэр болох <code>who2</code> өгөгдлийн олонлогийг авч үзье:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">who2</span></span>
+<span><span class="co">#&gt; # A tibble: 7,240 × 58</span></span>
+<span><span class="co">#&gt;   country      year sp_m_014 sp_m_1524 sp_m_2534 sp_m_3544 sp_m_4554</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Afghanistan  1980       NA        NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt; 2 Afghanistan  1981       NA        NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt; 3 Afghanistan  1982       NA        NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt; 4 Afghanistan  1983       NA        NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt; 5 Afghanistan  1984       NA        NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt; 6 Afghanistan  1985       NA        NA        NA        NA        NA</span></span>
+<span><span class="co">#&gt; # ℹ 7,234 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 51 more variables: sp_m_5564 &lt;dbl&gt;, sp_m_65 &lt;dbl&gt;, sp_f_014 &lt;dbl&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дэлхийн эрүүл мэндийн байгууллагын цуглуулсан энэ өгөгдөлд сүрьеэгийн оношийн мэдээллийг бүртгэжээ. Шууд хувьсагч гэж ойлгож болох хоёр багана нь <code>country</code> болон <code>year</code> юм. Тэдгээрийн араас <code>sp_m_014</code>, <code>ep_m_4554</code>, <code>rel_m_3544</code> зэрэг 56 багана байрлана. Нэрсийг анхааралтай ажиглавал тодорхой зүй тогтол харагдана. Баганын нэр бүр <code>_</code> тэмдгээр тусгаарласан гурван хэсгээс бүрдэнэ. Эхний хэсэг <code>sp</code>/<code>rel</code>/<code>ep</code> нь оношилгооны аргыг, хоёр дахь хэсэг <code>m</code>/<code>f</code> нь <code>gender</code> буюу хүйсийг (энэ өгөгдөлд хоёр утгат хувьсагчаар кодолсон), гурав дахь хэсэг <code>014</code>/<code>1524</code>/<code>2534</code>/<code>3544</code>/<code>4554</code>/<code>5564</code>/<code>65</code> нь <code>age</code> буюу насны бүлгийг илэрхийлнэ (жишээлбэл, <code>014</code> нь 0–14 нас).</p>
+<p>Ийнхүү <code>who2</code>-т улс, жил (тусдаа багана), оношилгооны арга, хүйсийн ангилал, насны бүлэг (бусад баганын нэрд), тухайн бүлгийн өвчтөний тоо (нүдний утга) гэсэн зургаан төрлийн мэдээлэл байна. Эдгээрийг зургаан тусдаа баганад байрлуулахын тулд <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> ашиглаж, <code>names_to</code>-д баганын нэрсийн вектор, <code>names_sep</code>-д анхны нэрсийг хэрхэн задлах заавар, <code>values_to</code>-д утгуудыг хадгалах баганын нэрийг өгнө:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">who2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="op">!</span><span class="op">(</span><span class="va">country</span><span class="op">:</span><span class="va">year</span><span class="op">)</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"diagnosis"</span>, <span class="st">"gender"</span>, <span class="st">"age"</span><span class="op">)</span>,</span>
+<span>    names_sep <span class="op">=</span> <span class="st">"_"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"count"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 405,440 × 6</span></span>
+<span><span class="co">#&gt;   country      year diagnosis gender age   count</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;  &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Afghanistan  1980 sp        m      014      NA</span></span>
+<span><span class="co">#&gt; 2 Afghanistan  1980 sp        m      1524     NA</span></span>
+<span><span class="co">#&gt; 3 Afghanistan  1980 sp        m      2534     NA</span></span>
+<span><span class="co">#&gt; 4 Afghanistan  1980 sp        m      3544     NA</span></span>
+<span><span class="co">#&gt; 5 Afghanistan  1980 sp        m      4554     NA</span></span>
+<span><span class="co">#&gt; 6 Afghanistan  1980 sp        m      5564     NA</span></span>
+<span><span class="co">#&gt; # ℹ 405,434 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>names_sep</code>-ийн оронд <code>names_pattern</code> ашиглаж болно. Тогтмол илэрхийллийг судалсны дараа (<a href="regexps.html" class="quarto-xref"><span>Chapter 15</span></a>) үүгээр илүү төвөгтэй нэрээс хувьсагчдыг гарган авч болно.</p>
+<p>Үзэл баримтлалын хувьд энэ нь дээр үзсэн энгийн тохиолдлын багахан хувилбар юм. <a href="#fig-pivot-multiple-names" class="quarto-xref">Figure&nbsp;<span>5.6</span></a> зурагт үндсэн санааг үзүүлэв. Анхны баганын нэрс нэг баганад төвлөрөхийн оронд хэд хэдэн баганад хуваагдана. Үүнийг эхлээд хэлбэрийг шилжүүлээд, дараа нь задлах хоёр алхам гэж төсөөлж болно. Гүйцэтгэлийг хурдасгахын тулд хэрэгжилтэд нэг алхмаар хийдэг.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pivot-multiple-names" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`names_sep` болон `names_to`-д олон нэр заахад гаралтад олон хувьсагч хэрхэн үүсэхийг өнгөөр харуулсан бүдүүвч. Оролтын &quot;x_1&quot; болон &quot;y_2&quot; хувьсагчийн нэрсийг &quot;_&quot; тэмдгээр задалж, гаралтад нэр ба дугаарын багануудыг үүсгэнэ. Энэ нь `names_to`-д нэг нэр заахтай төстэй боловч гаралтын нэг хувьсагчийг хэд хэдэн хувьсагчид салгажээ.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-pivot-multiple-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/tidy-data/multiple-names.png" class="img-fluid figure-img" alt="`names_sep` болон `names_to`-д олон нэр заахад гаралтад олон хувьсагч хэрхэн үүсэхийг өнгөөр харуулсан бүдүүвч. Оролтын &quot;x_1&quot; болон &quot;y_2&quot; хувьсагчийн нэрсийг &quot;_&quot; тэмдгээр задалж, гаралтад нэр ба дугаарын багануудыг үүсгэнэ. Энэ нь `names_to`-д нэг нэр заахтай төстэй боловч гаралтын нэг хувьсагчийг хэд хэдэн хувьсагчид салгажээ." width="524">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-multiple-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.6: Нэрдээ хэд хэдэн төрлийн мэдээлэл агуулсан багануудын хэлбэрийг өөрчлөхөд баганын нэр бүр гаралтын олон баганын утгыг бүрдүүлнэ.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="баганын-толгой-дахь-өгөгдөл-ба-хувьсагчийн-нэр" class="level3" data-number="5.3.4"><h3 data-number="5.3.4" class="anchored" data-anchor-id="баганын-толгой-дахь-өгөгдөл-ба-хувьсагчийн-нэр">
+<span class="header-section-number">5.3.4</span> Баганын толгой дахь өгөгдөл ба хувьсагчийн нэр</h3>
+<p>Баганын нэрд хувьсагчийн утга болон хувьсагчийн нэр хоёулаа багтсан тохиолдол илүү төвөгтэй. Жишээ болгон <code>household</code> өгөгдлийн олонлогийг авч үзье:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">household</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 5</span></span>
+<span><span class="co">#&gt;   family dob_child1 dob_child2 name_child1 name_child2</span></span>
+<span><span class="co">#&gt;    &lt;int&gt; &lt;date&gt;     &lt;date&gt;     &lt;chr&gt;       &lt;chr&gt;      </span></span>
+<span><span class="co">#&gt; 1      1 1998-11-26 2000-01-29 Susan       Jose       </span></span>
+<span><span class="co">#&gt; 2      2 1996-06-22 NA         Mark        &lt;NA&gt;       </span></span>
+<span><span class="co">#&gt; 3      3 2002-07-11 2004-04-05 Sam         Seth       </span></span>
+<span><span class="co">#&gt; 4      4 2004-10-10 2009-08-27 Craig       Khai       </span></span>
+<span><span class="co">#&gt; 5      5 2000-12-05 2005-02-28 Parker      Gracie</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ өгөгдөлд таван өрхийн дээд тал нь хоёр хүүхдийн нэр, төрсөн огноог бүртгэжээ. Баганын нэрд хоёр хувьсагчийн нэр (<code>dob</code>, <code>name</code>) болон гурав дахь хувьсагчийн утга (<code>child</code>, 1 эсвэл 2) агуулагдаж байгаа нь энэ тохиолдлын онцлог юм. Үүнийг шийдэхийн тулд <code>names_to</code>-д дахин вектор өгөх боловч энэ удаа тусгай <code>".value"</code> тэмдэглэгээг ашиглана. Энэ нь хувьсагчийн нэрийн үүрэг гүйцэтгэхгүй бөгөөд <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>-т тусгай үйлдэл хийхийг заана. Ингэснээр ердийн <code>values_to</code> аргументын оронд шилжүүлж буй баганын нэрийн эхний бүрэлдэхүүн хэсгийг гаралтын хувьсагчийн нэр болгоно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">household</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols <span class="op">=</span> <span class="op">!</span><span class="va">family</span>,</span>
+<span>    names_to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">".value"</span>, <span class="st">"child"</span><span class="op">)</span>,</span>
+<span>    names_sep <span class="op">=</span> <span class="st">"_"</span>,</span>
+<span>    values_drop_na <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 9 × 4</span></span>
+<span><span class="co">#&gt;   family child  dob        name </span></span>
+<span><span class="co">#&gt;    &lt;int&gt; &lt;chr&gt;  &lt;date&gt;     &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1      1 child1 1998-11-26 Susan</span></span>
+<span><span class="co">#&gt; 2      1 child2 2000-01-29 Jose </span></span>
+<span><span class="co">#&gt; 3      2 child1 1996-06-22 Mark </span></span>
+<span><span class="co">#&gt; 4      3 child1 2002-07-11 Sam  </span></span>
+<span><span class="co">#&gt; 5      3 child2 2004-04-05 Seth </span></span>
+<span><span class="co">#&gt; 6      4 child1 2004-10-10 Craig</span></span>
+<span><span class="co">#&gt; # ℹ 3 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Оролтын бүтэц нь дутуу утгуудыг илээр үүсгэдэг тул (жишээлбэл, ганц хүүхэдтэй өрхөд) <code>values_drop_na = TRUE</code>-г дахин ашиглана.</p>
+<p><a href="#fig-pivot-names-and-values" class="quarto-xref">Figure&nbsp;<span>5.7</span></a> зурагт үндсэн санааг илүү энгийн жишээгээр үзүүлэв. <code>names_to</code>-д <code>".value"</code> ашиглахад оролтын баганын нэрс гаралтын утга болон хувьсагчийн нэрийг хоёуланг нь бүрдүүлнэ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pivot-names-and-values" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Тусгай &quot;.value&quot; тэмдэглэгээ хэрхэн ажиллахыг өнгөөр харуулсан бүдүүвч. Оролтын нэрс нь &quot;x_1&quot;, &quot;x_2&quot;, &quot;y_1&quot;, &quot;y_2&quot; бөгөөд эхний хэсгийг (&quot;x&quot;, &quot;y&quot;) хувьсагчийн нэр, хоёр дахь хэсгийг (&quot;1&quot;, &quot;2&quot;) шинэ &quot;num&quot; баганын утга болгон ашиглана.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-pivot-names-and-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/tidy-data/names-and-values.png" class="img-fluid figure-img" alt="Тусгай &quot;.value&quot; тэмдэглэгээ хэрхэн ажиллахыг өнгөөр харуулсан бүдүүвч. Оролтын нэрс нь &quot;x_1&quot;, &quot;x_2&quot;, &quot;y_1&quot;, &quot;y_2&quot; бөгөөд эхний хэсгийг (&quot;x&quot;, &quot;y&quot;) хувьсагчийн нэр, хоёр дахь хэсгийг (&quot;1&quot;, &quot;2&quot;) шинэ &quot;num&quot; баганын утга болгон ашиглана." width="474">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-names-and-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.7: <code>names_to = c(".value", "num")</code> ашиглан хэлбэрийг өөрчлөхөд баганын нэрс хоёр хэсэгт хуваагдана. Эхний хэсэг гаралтын баганын нэрийг (<code>x</code> эсвэл <code>y</code>), хоёр дахь хэсэг <code>num</code> баганын утгыг тодорхойлно.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section></section><section id="өгөгдлийг-өргөн-хэлбэрт-шилжүүлэх" class="level2" data-number="5.4"><h2 data-number="5.4" class="anchored" data-anchor-id="өгөгдлийг-өргөн-хэлбэрт-шилжүүлэх">
+<span class="header-section-number">5.4</span> Өгөгдлийг өргөн хэлбэрт шилжүүлэх</h2>
+<p>Одоог хүртэл утгууд баганын нэрд орсон түгээмэл асуудлыг <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>-оор шийдсэн. Одоо <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> руу шилжье. Энэ функц нь баганын тоог нэмэгдүүлж, мөрийн тоог цөөрүүлэн олонлогийг <strong>өргөн</strong> хэлбэрт оруулдаг бөгөөд нэг ажиглалт олон мөрд тарсан үед тустай. Бодит өгөгдөлд энэ нь харьцангуй цөөн тохиолддог ч төрийн байгууллагын өгөгдөлд элбэг ажиглагддаг.</p>
+<p>Өвчтөний үйлчилгээний туршлагын талаарх мэдээллийг цуглуулдаг Medicare ба Medicaid үйлчилгээний төвүүдийн <code>cms_patient_experience</code> өгөгдлөөс эхэлье:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cms_patient_experience</span></span>
+<span><span class="co">#&gt; # A tibble: 500 × 5</span></span>
+<span><span class="co">#&gt;   org_pac_id org_nm                     measure_cd   measure_title   prf_rate</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;chr&gt;                      &lt;chr&gt;        &lt;chr&gt;              &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0446157747 USC CARE MEDICAL GROUP INC CAHPS_GRP_1  CAHPS for MIPS…       63</span></span>
+<span><span class="co">#&gt; 2 0446157747 USC CARE MEDICAL GROUP INC CAHPS_GRP_2  CAHPS for MIPS…       87</span></span>
+<span><span class="co">#&gt; 3 0446157747 USC CARE MEDICAL GROUP INC CAHPS_GRP_3  CAHPS for MIPS…       86</span></span>
+<span><span class="co">#&gt; 4 0446157747 USC CARE MEDICAL GROUP INC CAHPS_GRP_5  CAHPS for MIPS…       57</span></span>
+<span><span class="co">#&gt; 5 0446157747 USC CARE MEDICAL GROUP INC CAHPS_GRP_8  CAHPS for MIPS…       85</span></span>
+<span><span class="co">#&gt; 6 0446157747 USC CARE MEDICAL GROUP INC CAHPS_GRP_12 CAHPS for MIPS…       24</span></span>
+<span><span class="co">#&gt; # ℹ 494 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Судалгааны үндсэн нэгж нь байгууллага боловч байгууллага бүр зургаан мөрд тарсан байна. Байгууллагад хийсэн хэмжилт бүр нэг мөр эзэлнэ. <code><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct()</a></code> ашиглан <code>measure_cd</code> болон <code>measure_title</code>-ийн бүх ялгаатай утгыг харж болно:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cms_patient_experience</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="va">measure_cd</span>, <span class="va">measure_title</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 2</span></span>
+<span><span class="co">#&gt;   measure_cd   measure_title                                                 </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;        &lt;chr&gt;                                                         </span></span>
+<span><span class="co">#&gt; 1 CAHPS_GRP_1  CAHPS for MIPS SSM: Getting Timely Care, Appointments, and In…</span></span>
+<span><span class="co">#&gt; 2 CAHPS_GRP_2  CAHPS for MIPS SSM: How Well Providers Communicate            </span></span>
+<span><span class="co">#&gt; 3 CAHPS_GRP_3  CAHPS for MIPS SSM: Patient's Rating of Provider              </span></span>
+<span><span class="co">#&gt; 4 CAHPS_GRP_5  CAHPS for MIPS SSM: Health Promotion and Education            </span></span>
+<span><span class="co">#&gt; 5 CAHPS_GRP_8  CAHPS for MIPS SSM: Courteous and Helpful Office Staff        </span></span>
+<span><span class="co">#&gt; 6 CAHPS_GRP_12 CAHPS for MIPS SSM: Stewardship of Patient Resources</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Энэ хоёр баганын аль алиных нь утга хувьсагчийн нэр болоход төдийлөн тохиромжгүй. <code>measure_cd</code> утгыг нь ойлгуулахгүй, <code>measure_title</code> зай агуулсан урт өгүүлбэр юм. Энд шинэ баганын нэрсийг <code>measure_cd</code>-ээс авна. Харин бодит шинжилгээнд богино бөгөөд утга бүхий нэрсийг өөрөө үүсгэж болно.</p>
+<p><code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> нь <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>-ийн эсрэг зарчмаар ажиллана. Шинэ баганын нэрийг шууд сонгохын оронд утгуудыг тодорхойлох (<code>values_from</code>) болон баганын нэрсийг тодорхойлох (<code>names_from</code>) одоо байгаа багануудыг заана:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cms_patient_experience</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span></span>
+<span>    names_from <span class="op">=</span> <span class="va">measure_cd</span>,</span>
+<span>    values_from <span class="op">=</span> <span class="va">prf_rate</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 500 × 9</span></span>
+<span><span class="co">#&gt;   org_pac_id org_nm                   measure_title   CAHPS_GRP_1 CAHPS_GRP_2</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;chr&gt;                    &lt;chr&gt;                 &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0446157747 USC CARE MEDICAL GROUP … CAHPS for MIPS…          63          NA</span></span>
+<span><span class="co">#&gt; 2 0446157747 USC CARE MEDICAL GROUP … CAHPS for MIPS…          NA          87</span></span>
+<span><span class="co">#&gt; 3 0446157747 USC CARE MEDICAL GROUP … CAHPS for MIPS…          NA          NA</span></span>
+<span><span class="co">#&gt; 4 0446157747 USC CARE MEDICAL GROUP … CAHPS for MIPS…          NA          NA</span></span>
+<span><span class="co">#&gt; 5 0446157747 USC CARE MEDICAL GROUP … CAHPS for MIPS…          NA          NA</span></span>
+<span><span class="co">#&gt; 6 0446157747 USC CARE MEDICAL GROUP … CAHPS for MIPS…          NA          NA</span></span>
+<span><span class="co">#&gt; # ℹ 494 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 4 more variables: CAHPS_GRP_3 &lt;dbl&gt;, CAHPS_GRP_5 &lt;dbl&gt;, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Үр дүн хараахан зөв биш байна. Байгууллага бүрд олон мөр хэвээр байгаа бололтой. Учир нь мөр бүрийг давтагдашгүй тодорхойлох утгатай нэг буюу хэд хэдэн баганыг <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code>-т мөн заах шаардлагатай. Энэ жишээнд <code>"org"</code>-оор эхэлсэн хувьсагчдыг ашиглана:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cms_patient_experience</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span></span>
+<span>    id_cols <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"org"</span><span class="op">)</span>,</span>
+<span>    names_from <span class="op">=</span> <span class="va">measure_cd</span>,</span>
+<span>    values_from <span class="op">=</span> <span class="va">prf_rate</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 95 × 8</span></span>
+<span><span class="co">#&gt;   org_pac_id org_nm           CAHPS_GRP_1 CAHPS_GRP_2 CAHPS_GRP_3 CAHPS_GRP_5</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;chr&gt;                  &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0446157747 USC CARE MEDICA…          63          87          86          57</span></span>
+<span><span class="co">#&gt; 2 0446162697 ASSOCIATION OF …          59          85          83          63</span></span>
+<span><span class="co">#&gt; 3 0547164295 BEAVER MEDICAL …          49          NA          75          44</span></span>
+<span><span class="co">#&gt; 4 0749333730 CAPE PHYSICIANS…          67          84          85          65</span></span>
+<span><span class="co">#&gt; 5 0840104360 ALLIANCE PHYSIC…          66          87          87          64</span></span>
+<span><span class="co">#&gt; 6 0840109864 REX HOSPITAL INC          73          87          84          67</span></span>
+<span><span class="co">#&gt; # ℹ 89 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 2 more variables: CAHPS_GRP_8 &lt;dbl&gt;, CAHPS_GRP_12 &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ингэснээр бидний зорьсон үр дүн гарна.</p>
+<section id="pivot_wider-хэрхэн-ажилладаг-вэ" class="level3" data-number="5.4.1"><h3 data-number="5.4.1" class="anchored" data-anchor-id="pivot_wider-хэрхэн-ажилладаг-вэ">
+<span class="header-section-number">5.4.1</span> <code>pivot_wider()</code> хэрхэн ажилладаг вэ?</h3>
+<p><code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> хэрхэн ажилладгийг ойлгохын тулд мөн энгийн өгөгдлийн олонлогоос эхэлье. Энэ удаа <code>id</code> нь A ба B гэсэн хоёр өвчтөн байна. A өвчтөний цусны даралтыг гурван удаа, B өвчтөнийхийг хоёр удаа хэмжжээ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">id</span>, <span class="op">~</span><span class="va">measurement</span>, <span class="op">~</span><span class="va">value</span>,</span>
+<span>  <span class="st">"A"</span>,        <span class="st">"bp1"</span>,    <span class="fl">100</span>,</span>
+<span>  <span class="st">"B"</span>,        <span class="st">"bp1"</span>,    <span class="fl">140</span>,</span>
+<span>  <span class="st">"B"</span>,        <span class="st">"bp2"</span>,    <span class="fl">115</span>,</span>
+<span>  <span class="st">"A"</span>,        <span class="st">"bp2"</span>,    <span class="fl">120</span>,</span>
+<span>  <span class="st">"A"</span>,        <span class="st">"bp3"</span>,    <span class="fl">105</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Утгуудыг <code>value</code> баганаас, нэрсийг <code>measurement</code> баганаас авна:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span></span>
+<span>    names_from <span class="op">=</span> <span class="va">measurement</span>,</span>
+<span>    values_from <span class="op">=</span> <span class="va">value</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
+<span><span class="co">#&gt;   id      bp1   bp2   bp3</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 A       100   120   105</span></span>
+<span><span class="co">#&gt; 2 B       140   115    NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эхлээд <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> нь мөр, баганад юу байрлуулахыг тодорхойлно. Шинэ баганын нэрс нь <code>measurement</code>-ийн ялгаатай утгууд байна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="va">measurement</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html">pull</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "bp1" "bp2" "bp3"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Анхдагч тохиргоогоор шинэ нэр болон утгыг үүсгэхэд ашиглаагүй бүх хувьсагч гаралтын мөрүүдийг тодорхойлно. Тэдгээрийг <code>id_cols</code> гэж нэрлэнэ. Энд ганц багана байгаа боловч ерөнхий тохиолдолд хэд ч байж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">!</span><span class="va">measurement</span> <span class="op">&amp;</span> <span class="op">!</span><span class="va">value</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 1</span></span>
+<span><span class="co">#&gt;   id   </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 A    </span></span>
+<span><span class="co">#&gt; 2 B</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дараа нь <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> эдгээр үр дүнг нэгтгэж, хоосон өгөгдлийн хүрээ үүсгэнэ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="op">!</span><span class="va">measurement</span> <span class="op">&amp;</span> <span class="op">!</span><span class="va">value</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NA</span>, y <span class="op">=</span> <span class="cn">NA</span>, z <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
+<span><span class="co">#&gt;   id    x     y     z    </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;lgl&gt; &lt;lgl&gt; &lt;lgl&gt;</span></span>
+<span><span class="co">#&gt; 1 A     NA    NA    NA   </span></span>
+<span><span class="co">#&gt; 2 B     NA    NA    NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дараа нь оролтын өгөгдлөөр хоосон нүднүүдийг бөглөнө. B өвчтөний цусны даралтын гурав дахь хэмжилт байхгүй тул гаралтын бүх нүдэнд харгалзах оролтын утга олдохгүй бөгөөд тухайн нүд дутуу утгатай хэвээр үлдэнэ. <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> дутуу утга «үүсгэж» болох тухай санааг дараа дахин авч үзнэ (<a href="missing-values.html" class="quarto-xref"><span>Chapter 18</span></a>).</p>
+<p>Оролтын хэд хэдэн мөр гаралтын нэг нүдэнд харгалзвал юу болох вэ? Доорх жишээнд <code>id</code> нь «A», <code>measurement</code> нь «bp1» байх хоёр мөр байна:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">id</span>, <span class="op">~</span><span class="va">measurement</span>, <span class="op">~</span><span class="va">value</span>,</span>
+<span>  <span class="st">"A"</span>,        <span class="st">"bp1"</span>,    <span class="fl">100</span>,</span>
+<span>  <span class="st">"A"</span>,        <span class="st">"bp1"</span>,    <span class="fl">102</span>,</span>
+<span>  <span class="st">"A"</span>,        <span class="st">"bp2"</span>,    <span class="fl">120</span>,</span>
+<span>  <span class="st">"B"</span>,        <span class="st">"bp1"</span>,    <span class="fl">140</span>,</span>
+<span>  <span class="st">"B"</span>,        <span class="st">"bp2"</span>,    <span class="fl">115</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Үүнийг өргөн хэлбэрт шилжүүлэхэд жагсаалт агуулсан баганууд бүхий үр дүн гарна. Ийм баганыг цаашид дэлгэрүүлэн судална (<a href="rectangling.html" class="quarto-xref"><span>Chapter 23</span></a>):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span></span>
+<span>    names_from <span class="op">=</span> <span class="va">measurement</span>,</span>
+<span>    values_from <span class="op">=</span> <span class="va">value</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Values from `value` are not uniquely identified; output will contain</span></span>
+<span><span class="co">#&gt; list-cols.</span></span>
+<span><span class="co">#&gt; • Use `values_fn = list` to suppress this warning.</span></span>
+<span><span class="co">#&gt; • Use `values_fn = {summary_fun}` to summarise duplicates.</span></span>
+<span><span class="co">#&gt; • Use the following dplyr code to identify duplicates.</span></span>
+<span><span class="co">#&gt;   {data} |&gt;</span></span>
+<span><span class="co">#&gt;   dplyr::summarise(n = dplyr::n(), .by = c(id, measurement)) |&gt;</span></span>
+<span><span class="co">#&gt;   dplyr::filter(n &gt; 1L)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span><span class="co">#&gt;   id    bp1       bp2      </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;list&gt;    &lt;list&gt;   </span></span>
+<span><span class="co">#&gt; 1 A     &lt;dbl [2]&gt; &lt;dbl [1]&gt;</span></span>
+<span><span class="co">#&gt; 2 B     &lt;dbl [1]&gt; &lt;dbl [1]&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Та ийм өгөгдөлтэй ажиллах аргыг хараахан үзээгүй тул асуудал хаана байгааг тогтоохын тулд анхааруулгад өгсөн зөвлөмжийг дагаарай:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">measurement</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">n</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span><span class="co">#&gt;   id    measurement     n</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;       &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 A     bp1             2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дараа нь өгөгдөлд ямар зөрчил гарсныг тогтоож, үндсэн алдааг засах эсвэл бүлэглэн хураангуйлах аргаар мөр ба баганын утгын хослол бүрд ганц мөр харгалздаг болгоно.</p>
+</section></section><section id="дүгнэлт" class="level2" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="дүгнэлт">
+<span class="header-section-number">5.5</span> Дүгнэлт</h2>
+<p>Энэ бүлэгт хувьсагчдыг баганад, ажиглалтуудыг мөрд байрлуулдаг цэгцтэй өгөгдлийн тухай үзлээ. Ихэнх функц ийм жигд бүтцийг шууд ашигладаг тул цэгцтэй өгөгдөл нь tidyverse-тэй ажиллахад хялбар болгодог. Гол бэрхшээл нь өгөгдлийг хүлээн авсан бүтцээс нь цэгцтэй хэлбэрт шилжүүлэх явдал юм. Үүний тулд эмх цэгцгүй олон төрлийн олонлогийг цэгцлэх боломж олгодог <code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code> болон <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code> функцийг судаллаа. Энд оруулсан жишээнүүдийг <code><a href="https://tidyr.tidyverse.org/articles/pivot.html">vignette("pivot", package = "tidyr")</a></code>-ийн жишээнүүдээс сонгосон тул энэ бүлэгт тусгагдаагүй асуудал тулгарвал уг гарын авлагыг үзээрэй.</p>
+<p>Өөр нэг хүндрэл нь тухайн өгөгдлийн урт эсвэл өргөн хэлбэрийн алийг нь «цэгцтэй» гэж үзэхийг заримдаа тогтоох боломжгүй байдаг. Энэ нь бидний тодорхойлолттой хэсэгчлэн холбоотой. Цэгцтэй өгөгдлийн багана бүр нэг хувьсагч байна гэж тогтоосон ч хувьсагч гэж яг юу болохыг тодорхойлоогүй (үүнийг тогтооход санаснаас хэцүү). Шинжилгээг хамгийн хялбар болгох хэмжигдэхүүнийг хувьсагч гэж үзэх нь практик талаасаа зохистой. Тооцооллыг хэрхэн хийхээ олохгүй байвал өгөгдлийн зохион байгуулалтыг өөрчилж үзээрэй. Шаардлагатай үед цэгцтэй бүтцийг задалж, хувиргаад, дахин цэгцэлж болно!</p>
+<p>Энэ бүлэг танд сонирхолтой санагдаж, цаадах онолыг дэлгэрүүлэн судлахыг хүсвэл Journal of Statistical Software сэтгүүлд хэвлэгдсэн <a href="https://www.jstatsoft.org/article/view/v059i10">Цэгцтэй өгөгдөл</a> өгүүллээс түүхэн хөгжил, онолын үндсийн талаар уншиж болно.</p>
+<p>Та одоо нэлээд хэмжээний R код бичиж байгаа тул кодоо файл, хавтас болгон зохион байгуулах талаар сурах цаг болжээ. Дараагийн бүлэгт скрипт болон төслийн давуу тал, ажлыг хөнгөвчлөх тэдгээрийн олон хэрэгслийн талаар судална.</p>
+
+
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Дуу 2000 оны аль нэг үед эхний 100-д багтсан бол өгөгдөлд орно. Жагсаалтад анх орсноос хойш дээд тал нь 72 долоо хоног бүртгэнэ.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Энэ санааг дараа дахин авч үзнэ (<a href="missing-values.html" class="quarto-xref"><span>Chapter 18</span></a>).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/r4ds\.hadley\.nz\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./workflow-style.html" class="pagination-link" aria-label="Ажлын урсгал: кодын хэв маяг">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ажлын урсгал: кодын хэв маяг</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./workflow-scripts.html" class="pagination-link" aria-label="Ажлын урсгал: скрипт ба төсөл">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/data-tidy.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This book was built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>

@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
+<title>14&nbsp; Тэмдэгт мөр – R for Data Science (2e)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./regexps.html" rel="next">
+<link href="./numbers.html" rel="prev">
+<link href="./cover.jpg" rel="icon" type="image/jpeg">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./strings.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">R for Data Science (2e)</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/hadley/r4ds/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface-2e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хоёр дахь хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Удиртгал</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./whole-game.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Ерөнхий тойм</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Ерөнхий тойм">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Өгөгдөл хувиргах</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-style.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ажлын урсгал: кодын хэв маяг</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-tidy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Дүрслэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Дүрслэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./layers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EDA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Харилцаа холбоо ба танилцуулга</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Хувиргах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Хувиргах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./logicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Тоонууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strings.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regexps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Энгийн илэрхийллүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Огноо ба цаг хугацаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./missing-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Импортлох</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Импортлох">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./databases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Өгөгдлийн сангууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Arrow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Шаталсан бүтэцтэй өгөгдөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webscraping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Веб хуудаснаас өгөгдөл цуглуулах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./program.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Программчлах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Программчлах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Давталт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./base-R.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./communicate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Үр дүнг хүргэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Үр дүнг хүргэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto-formats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">14.1</span> Удиртгал</a>
+  <ul class="collapse">
+<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB"><span class="header-section-number">14.1.1</span> Урьдчилсан бэлтгэл</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D1%82%D1%8D%D0%BC%D0%B4%D1%8D%D0%B3%D1%82-%D0%BC%D3%A9%D1%80-%D2%AF%D2%AF%D1%81%D0%B3%D1%8D%D1%85" id="toc-тэмдэгт-мөр-үүсгэх" class="nav-link" data-scroll-target="#%D1%82%D1%8D%D0%BC%D0%B4%D1%8D%D0%B3%D1%82-%D0%BC%D3%A9%D1%80-%D2%AF%D2%AF%D1%81%D0%B3%D1%8D%D1%85"><span class="header-section-number">14.2</span> Тэмдэгт мөр үүсгэх</a>
+  <ul class="collapse">
+<li><a href="#%D1%82%D1%83%D1%81%D0%B3%D0%B0%D0%B9-%D1%82%D1%8D%D0%BC%D0%B4%D0%B3%D0%B8%D0%B9%D0%B3-%D0%B1%D0%B8%D1%87%D0%B8%D1%85" id="toc-тусгай-тэмдгийг-бичих" class="nav-link" data-scroll-target="#%D1%82%D1%83%D1%81%D0%B3%D0%B0%D0%B9-%D1%82%D1%8D%D0%BC%D0%B4%D0%B3%D0%B8%D0%B9%D0%B3-%D0%B1%D0%B8%D1%87%D0%B8%D1%85"><span class="header-section-number">14.2.1</span> Тусгай тэмдгийг бичих</a></li>
+  <li><a href="#sec-raw-strings" id="toc-sec-raw-strings" class="nav-link" data-scroll-target="#sec-raw-strings"><span class="header-section-number">14.2.2</span> Түүхий тэмдэгт мөр</a></li>
+  <li><a href="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%82%D1%83%D1%81%D0%B3%D0%B0%D0%B9-%D1%82%D1%8D%D0%BC%D0%B4%D1%8D%D0%B3%D1%82" id="toc-бусад-тусгай-тэмдэгт" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%82%D1%83%D1%81%D0%B3%D0%B0%D0%B9-%D1%82%D1%8D%D0%BC%D0%B4%D1%8D%D0%B3%D1%82"><span class="header-section-number">14.2.3</span> Бусад тусгай тэмдэгт</a></li>
+  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">14.2.4</span> Дасгал</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D3%A9%D3%A9%D1%81-%D0%BE%D0%BB%D0%BE%D0%BD-%D1%82%D1%8D%D0%BC%D0%B4%D1%8D%D0%B3%D1%82-%D0%BC%D3%A9%D1%80-%D2%AF%D2%AF%D1%81%D0%B3%D1%8D%D1%85" id="toc-өгөгдлөөс-олон-тэмдэгт-мөр-үүсгэх" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D3%A9%D3%A9%D1%81-%D0%BE%D0%BB%D0%BE%D0%BD-%D1%82%D1%8D%D0%BC%D0%B4%D1%8D%D0%B3%D1%82-%D0%BC%D3%A9%D1%80-%D2%AF%D2%AF%D1%81%D0%B3%D1%8D%D1%85"><span class="header-section-number">14.3</span> Өгөгдлөөс олон тэмдэгт мөр үүсгэх</a>
+  <ul class="collapse">
+<li><a href="#str_c" id="toc-str_c" class="nav-link" data-scroll-target="#str_c"><span class="header-section-number">14.3.1</span> <code>str_c()</code></a></li>
+  <li><a href="#sec-glue" id="toc-sec-glue" class="nav-link" data-scroll-target="#sec-glue"><span class="header-section-number">14.3.2</span> <code>str_glue()</code></a></li>
+  <li><a href="#str_flatten" id="toc-str_flatten" class="nav-link" data-scroll-target="#str_flatten"><span class="header-section-number">14.3.3</span> <code>str_flatten()</code></a></li>
+  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-1" id="toc-дасгал-1" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-1"><span class="header-section-number">14.3.4</span> Дасгал</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D1%82%D1%8D%D0%BC%D0%B4%D1%8D%D0%B3%D1%82-%D0%BC%D3%A9%D1%80%D3%A9%D3%A9%D1%81-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-%D1%8F%D0%BB%D0%B3%D0%B0%D0%BD-%D0%B0%D0%B2%D0%B0%D1%85" id="toc-тэмдэгт-мөрөөс-өгөгдөл-ялган-авах" class="nav-link" data-scroll-target="#%D1%82%D1%8D%D0%BC%D0%B4%D1%8D%D0%B3%D1%82-%D0%BC%D3%A9%D1%80%D3%A9%D3%A9%D1%81-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-%D1%8F%D0%BB%D0%B3%D0%B0%D0%BD-%D0%B0%D0%B2%D0%B0%D1%85"><span class="header-section-number">14.4</span> Тэмдэгт мөрөөс өгөгдөл ялган авах</a>
+  <ul class="collapse">
+<li><a href="#%D0%BC%D3%A9%D1%80-%D0%B1%D0%BE%D0%BB%D0%B3%D0%BE%D0%BD-%D0%B7%D0%B0%D0%B4%D0%BB%D0%B0%D1%85" id="toc-мөр-болгон-задлах" class="nav-link" data-scroll-target="#%D0%BC%D3%A9%D1%80-%D0%B1%D0%BE%D0%BB%D0%B3%D0%BE%D0%BD-%D0%B7%D0%B0%D0%B4%D0%BB%D0%B0%D1%85"><span class="header-section-number">14.4.1</span> Мөр болгон задлах</a></li>
+  <li><a href="#sec-string-columns" id="toc-sec-string-columns" class="nav-link" data-scroll-target="#sec-string-columns"><span class="header-section-number">14.4.2</span> Багана болгон задлах</a></li>
+  <li><a href="#%D3%A9%D1%80%D0%B3%D3%A9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80%D1%82-%D0%B7%D0%B0%D0%B4%D0%BB%D0%B0%D1%85-%D2%AF%D0%B5%D0%B8%D0%B9%D0%BD-%D0%B0%D0%BB%D0%B4%D0%B0%D0%B0%D0%B3-%D0%BE%D0%BD%D0%BE%D1%88%D0%BB%D0%BE%D1%85" id="toc-өргөн-хэлбэрт-задлах-үеийн-алдааг-оношлох" class="nav-link" data-scroll-target="#%D3%A9%D1%80%D0%B3%D3%A9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80%D1%82-%D0%B7%D0%B0%D0%B4%D0%BB%D0%B0%D1%85-%D2%AF%D0%B5%D0%B8%D0%B9%D0%BD-%D0%B0%D0%BB%D0%B4%D0%B0%D0%B0%D0%B3-%D0%BE%D0%BD%D0%BE%D1%88%D0%BB%D0%BE%D1%85"><span class="header-section-number">14.4.3</span> Өргөн хэлбэрт задлах үеийн алдааг оношлох</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D2%AF%D1%81%D1%8D%D0%B3" id="toc-үсэг" class="nav-link" data-scroll-target="#%D2%AF%D1%81%D1%8D%D0%B3"><span class="header-section-number">14.5</span> Үсэг</a>
+  <ul class="collapse">
+<li><a href="#%D1%83%D1%80%D1%82" id="toc-урт" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%82"><span class="header-section-number">14.5.1</span> Урт</a></li>
+  <li><a href="#%D0%B4%D1%8D%D0%B4-%D0%BC%D3%A9%D1%80-%D1%8F%D0%BB%D0%B3%D0%B0%D0%BD-%D0%B0%D0%B2%D0%B0%D1%85" id="toc-дэд-мөр-ялган-авах" class="nav-link" data-scroll-target="#%D0%B4%D1%8D%D0%B4-%D0%BC%D3%A9%D1%80-%D1%8F%D0%BB%D0%B3%D0%B0%D0%BD-%D0%B0%D0%B2%D0%B0%D1%85"><span class="header-section-number">14.5.2</span> Дэд мөр ялган авах</a></li>
+  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-2" id="toc-дасгал-2" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-2"><span class="header-section-number">14.5.3</span> Дасгал</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-other-languages" id="toc-sec-other-languages" class="nav-link" data-scroll-target="#sec-other-languages"><span class="header-section-number">14.6</span> Англиас бусад хэлний бичвэр</a>
+  <ul class="collapse">
+<li><a href="#%D0%BA%D0%BE%D0%B4%D1%87%D0%B8%D0%BB%D0%BE%D0%BB" id="toc-кодчилол" class="nav-link" data-scroll-target="#%D0%BA%D0%BE%D0%B4%D1%87%D0%B8%D0%BB%D0%BE%D0%BB"><span class="header-section-number">14.6.1</span> Кодчилол</a></li>
+  <li><a href="#%D2%AF%D1%81%D0%B3%D0%B8%D0%B9%D0%BD-%D1%85%D1%83%D0%B2%D0%B8%D0%BB%D0%B1%D0%B0%D1%80" id="toc-үсгийн-хувилбар" class="nav-link" data-scroll-target="#%D2%AF%D1%81%D0%B3%D0%B8%D0%B9%D0%BD-%D1%85%D1%83%D0%B2%D0%B8%D0%BB%D0%B1%D0%B0%D1%80"><span class="header-section-number">14.6.2</span> Үсгийн хувилбар</a></li>
+  <li><a href="#%D1%85%D1%8D%D0%BB-%D0%B1%D0%B0-%D0%B1%D2%AF%D1%81%D0%B8%D0%B9%D0%BD-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE%D0%BD%D0%BE%D0%BE%D1%81-%D1%85%D0%B0%D0%BC%D0%B0%D0%B0%D1%80%D0%B0%D1%85-%D1%84%D1%83%D0%BD%D0%BA%D1%86" id="toc-хэл-ба-бүсийн-тохиргооноос-хамаарах-функц" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%BB-%D0%B1%D0%B0-%D0%B1%D2%AF%D1%81%D0%B8%D0%B9%D0%BD-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE%D0%BD%D0%BE%D0%BE%D1%81-%D1%85%D0%B0%D0%BC%D0%B0%D0%B0%D1%80%D0%B0%D1%85-%D1%84%D1%83%D0%BD%D0%BA%D1%86"><span class="header-section-number">14.6.3</span> Хэл ба бүсийн тохиргооноос хамаарах функц</a></li>
+  </ul>
+</li>
+  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">14.7</span> Дүгнэлт</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/strings.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./strings.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-strings" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="удиртгал" class="level2" data-number="14.1"><h2 data-number="14.1" class="anchored" data-anchor-id="удиртгал">
+<span class="header-section-number">14.1</span> Удиртгал</h2>
+<p>Өмнөх бүлгүүдэд тэмдэгт мөрийг олон удаа ашигласан боловч бүтцийг нь дэлгэрэнгүй авч үзээгүй. Одоо тэмдэгт мөр хэрхэн ажилладгийг судалж, түүнийг боловсруулах үндсэн хэрэгслүүдийг эзэмшинэ.</p>
+<p>Эхлээд тэмдэгт мөр болон тэмдэгт вектор үүсгэх аргыг нарийвчлан үзнэ. Дараа нь өгөгдлөөс тэмдэгт мөр үүсгэх, эсрэгээр нь тэмдэгт мөрөөс өгөгдөл ялган авах аргыг судална. Мөн үсэг тус бүртэй ажиллах хэрэгслүүдийг авч үзнэ. Бүлгийн төгсгөлд үсэг тус бүртэй ажиллах функцууд болон англи хэлний хэвшлээр бусад хэлний бичвэрийг боловсруулахад гарч болох алдааг товч хэлэлцэнэ.</p>
+<p>Дараагийн бүлэгт тэмдэгт мөрийн сэдвийг үргэлжлүүлж, тогтмол илэрхийллийн боломжийг дэлгэрүүлнэ.</p>
+<section id="урьдчилсан-бэлтгэл" class="level3" data-number="14.1.1"><h3 data-number="14.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл">
+<span class="header-section-number">14.1.1</span> Урьдчилсан бэлтгэл</h3>
+<p>Энэ бүлэгт tidyverse-ийн үндсэн бүрэлдэхүүнд багтах stringr багцын функцуудыг ашиглана. Мөн тэмдэгт мөр боловсруулах жишээнд babynames өгөгдлийг хэрэглэнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hadley/babynames">babynames</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>stringr-ийн бүх функц <code>str_</code> гэж эхэлдэг тул тэдгээрийг танихад хялбар. Энэ нь RStudio-д ялангуяа тустай. <code>str_</code> гэж бичихэд автоматаар гүйцээх цэс гарч, хэрэглэх боломжтой функцуудыг сануулна.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="screenshots/stringr-autocomplete.png" class="img-fluid figure-img" alt="RStudio-ийн консолд str_c гэж бичихэд дээр нь str_c-ээр эхэлсэн функцуудын автоматаар гүйцээх жагсаалт харагдана. Жагсаалтад сонгосон функцийн зарлал болон тусламжийн хуудасны эхлэл баруун талын самбарт харагдана." width="678"></p>
+</figure>
+</div>
+</div>
+</div>
+</section></section><section id="тэмдэгт-мөр-үүсгэх" class="level2" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="тэмдэгт-мөр-үүсгэх">
+<span class="header-section-number">14.2</span> Тэмдэгт мөр үүсгэх</h2>
+<p>Өмнө нь тэмдэгт мөрийг үүсгэж хэрэглэсэн ч нарийн дүрмийг нь авч үзээгүй. Тэмдэгт мөрийг дан (<code>'</code>) эсвэл давхар (<code>"</code>) хашилтаар хүрээлж үүсгэнэ. Хоёр хэлбэр адил ажилладаг. Бичлэгийг жигд байлгахын тулд <a href="https://style.tidyverse.org/syntax.html#character-vectors">tidyverse-ийн бичлэгийн удирдамж</a>-д мөр олон <code>"</code> тэмдэг агуулаагүй бол <code>"</code> хэрэглэхийг зөвлөдөг.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">string1</span> <span class="op">&lt;-</span> <span class="st">"This is a string"</span></span>
+<span><span class="va">string2</span> <span class="op">&lt;-</span> <span class="st">'If I want to include a "quote" inside a string, I use single quotes'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хаах хашилтыг орхивол үргэлжлүүлэн бичихийг заасан <code>+</code> тэмдэг харагдана.</p>
+<pre><code>&gt; "This is a string without a closing quote
++ 
++ 
++ HELP I'M STUCK IN A STRING</code></pre>
+<p>Хаах ёстой хашилтаа олохгүй бол Escape товчоор командыг цуцлаад дахин оролдоорой.</p>
+<section id="тусгай-тэмдгийг-бичих" class="level3" data-number="14.2.1"><h3 data-number="14.2.1" class="anchored" data-anchor-id="тусгай-тэмдгийг-бичих">
+<span class="header-section-number">14.2.1</span> Тусгай тэмдгийг бичих</h3>
+<p>Тэмдэгт мөрд дан эсвэл давхар хашилтыг тэмдэгт утгаар нь оруулахдаа өмнө нь <code>\</code> тавьж тусгай үүргийг нь хүчингүй болгоно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">double_quote</span> <span class="op">&lt;-</span> <span class="st">"\""</span> <span class="co"># or '"'</span></span>
+<span><span class="va">single_quote</span> <span class="op">&lt;-</span> <span class="st">'\''</span> <span class="co"># or "'"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Иймээс урвуу ташуу зураасыг тэмдэгт утгаар нь оруулахад мөн өмнө нь урвуу ташуу зураас тавина. Жишээлбэл, <code>"\\"</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">backslash</span> <span class="op">&lt;-</span> <span class="st">"\\"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Тэмдэгт мөрийг хэвлэж харуулсан бичлэг нь түүний дотоод агуулгаас ялгаатай. Хэвлэсэн бичлэгт тусгай тэмдгийг дүрсэлсэн урвуу ташуу зураас харагдах тул гаралтыг хуулж буулган тухайн мөрийг дахин үүсгэж болно. Тэмдэгт мөрийн бодит агуулгыг харахдаа <code><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view()</a></code> ашиглана<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">single_quote</span>, <span class="va">double_quote</span>, <span class="va">backslash</span><span class="op">)</span></span>
+<span><span class="va">x</span></span>
+<span><span class="co">#&gt; [1] "'"  "\"" "\\"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] │ '</span></span>
+<span><span class="co">#&gt; [2] │ "</span></span>
+<span><span class="co">#&gt; [3] │ \</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-raw-strings" class="level3" data-number="14.2.2"><h3 data-number="14.2.2" class="anchored" data-anchor-id="sec-raw-strings">
+<span class="header-section-number">14.2.2</span> Түүхий тэмдэгт мөр</h3>
+<p>Олон хашилт эсвэл урвуу ташуу зураастай тэмдэгт мөр бичихэд амархан будилдаг. Үүнийг үзүүлэхийн тулд <code>double_quote</code> ба <code>single_quote</code> хувьсагчийг тодорхойлсон кодын блокийг агуулсан тэмдэгт мөр үүсгэе.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tricky</span> <span class="op">&lt;-</span> <span class="st">"double_quote &lt;- \"\\\"\" # or '\"'</span></span>
+<span><span class="st">single_quote &lt;- '\\'' # or \"'\""</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view</a></span><span class="op">(</span><span class="va">tricky</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] │ double_quote &lt;- "\"" # or '"'</span></span>
+<span><span class="co">#&gt;     │ single_quote &lt;- '\'' # or "'"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Үүнд олон урвуу ташуу зураас шаардагдана. (Үүнийг заримдаа <a href="https://en.wikipedia.org/wiki/Leaning_toothpick_syndrome">налуу шүдний чигчлүүрийн хам шинж</a> гэж нэрлэдэг.) Ийм бичлэгээс зайлсхийхийн тулд <strong>түүхий тэмдэгт мөр</strong> хэрэглэж болно<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tricky</span> <span class="op">&lt;-</span> <span class="st">r"(double_quote &lt;- "\"" # or '"'</span></span>
+<span><span class="st">single_quote &lt;- '\'' # or "'")"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view</a></span><span class="op">(</span><span class="va">tricky</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] │ double_quote &lt;- "\"" # or '"'</span></span>
+<span><span class="co">#&gt;     │ single_quote &lt;- '\'' # or "'"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Түүхий тэмдэгт мөр ердийн үед <code>r"(</code> гэж эхэлж, <code>)"</code> гэж төгсөнө. Тэмдэгт мөр <code>)"</code> агуулбал <code>r"[]"</code> эсвэл <code>r"{}"</code> хэрэглэж болно. Хангалтгүй бол нээх, хаах тэмдэглэгээг давтагдашгүй болгохын тулд дурын тооны зураас оруулна. Жишээлбэл, <code>r"--()--"</code>, <code>r"---()---"</code>. Түүхий тэмдэгт мөрөөр дурын бичвэрийг илэрхийлж болно.</p>
+</section><section id="бусад-тусгай-тэмдэгт" class="level3" data-number="14.2.3"><h3 data-number="14.2.3" class="anchored" data-anchor-id="бусад-тусгай-тэмдэгт">
+<span class="header-section-number">14.2.3</span> Бусад тусгай тэмдэгт</h3>
+<p><code>"</code>, <code>'</code>, <code>\</code>-ээс гадна хэрэгтэй хэд хэдэн тусгай тэмдэгт бий. Хамгийн түгээмэл нь шинэ мөрийг илэрхийлэх <code>\n</code>, табыг илэрхийлэх <code>\t</code> юм. Мөн <code>\u</code> эсвэл <code>\U</code>-ээр эхлэх Unicode тэмдэглэгээтэй тааралдана. Энэ нь англи цагаан толгойд байхгүй тэмдэгтийг бүх системд ажиллах байдлаар бичих арга юм. Бусад тусгай тэмдэгтийн бүрэн жагсаалтыг <code><a href="https://rdrr.io/r/base/Quotes.html">?Quotes</a></code>-оос үзнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"one\ntwo"</span>, <span class="st">"one\ttwo"</span>, <span class="st">"\u00b5"</span>, <span class="st">"\U0001f604"</span><span class="op">)</span></span>
+<span><span class="va">x</span></span>
+<span><span class="co">#&gt; [1] "one\ntwo" "one\ttwo" "µ"        "😄"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] │ one</span></span>
+<span><span class="co">#&gt;     │ two</span></span>
+<span><span class="co">#&gt; [2] │ one{\t}two</span></span>
+<span><span class="co">#&gt; [3] │ µ</span></span>
+<span><span class="co">#&gt; [4] │ 😄</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view()</a></code> нь табыг ялган харахад хялбар болгохын тулд буржгар хаалтаар тэмдэглэдгийг анхаарна уу<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. Хоосон зай бичвэрт янз бүрийн хэлбэрээр орж ирдэг нь бичвэр боловсруулахад хүндрэл учруулдаг. Эдгээр хэлбэрийг мэдэх нь хэвийн бус зайг танихад тусална.</p>
+</section><section id="дасгал" class="level3" data-number="14.2.4"><h3 data-number="14.2.4" class="anchored" data-anchor-id="дасгал">
+<span class="header-section-number">14.2.4</span> Дасгал</h3>
+<ol type="1">
+<li>
+<p>Дараах утгуудыг агуулсан тэмдэгт мөр үүсгэ.</p>
+<ol type="1">
+<li><p><code>He said "That's amazing!"</code></p></li>
+<li><p><code>\a\b\c\d</code></p></li>
+<li><p><code>\\\\\\</code></p></li>
+</ol>
+</li>
+<li>
+<p>Тэмдэгт мөрийг R сессдээ үүсгээд хэвлэ. Тусгай “\u00a0” тэмдэгтэд юу тохиолдох вэ? <code><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view()</a></code> үүнийг хэрхэн дүрслэх вэ? Энэ нь ямар тэмдэгт болохыг Google-ээр хайж тогтоо.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="st">"This\u00a0is\u00a0tricky"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+</ol></section></section><section id="өгөгдлөөс-олон-тэмдэгт-мөр-үүсгэх" class="level2" data-number="14.3"><h2 data-number="14.3" class="anchored" data-anchor-id="өгөгдлөөс-олон-тэмдэгт-мөр-үүсгэх">
+<span class="header-section-number">14.3</span> Өгөгдлөөс олон тэмдэгт мөр үүсгэх</h2>
+<p>Нэг, хоёр тэмдэгт мөрийг гараар үүсгэх үндсийг үзсэн тул одоо бусад тэмдэгт мөрөөс шинэ мөр үүсгэх аргыг дэлгэрүүлнэ. Энэ нь өөрийн бичсэн бичвэрийг өгөгдлийн хүрээн дэх тэмдэгт мөрүүдтэй нэгтгэх түгээмэл бодлогыг шийдэхэд тустай. Жишээлбэл, “Hello” гэсэн бичвэрийг <code>name</code> хувьсагчтай нэгтгэн мэндчилгээ үүсгэж болно. Үүнийг <code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code> болон <code><a href="https://stringr.tidyverse.org/reference/str_glue.html">str_glue()</a></code>-ээр хэрхэн хийх, эдгээр функцийг <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code>-тай хэрхэн ашиглахыг үзнэ. Мөн <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code>-тай ямар stringr функц ашиглаж болохыг авч үзээд, тэмдэгт мөрийг хураангуйлах <code><a href="https://stringr.tidyverse.org/reference/str_flatten.html">str_flatten()</a></code> функцээр энэ хэсгийг төгсгөнө.</p>
+<section id="str_c" class="level3" data-number="14.3.1"><h3 data-number="14.3.1" class="anchored" data-anchor-id="str_c">
+<span class="header-section-number">14.3.1</span> <code>str_c()</code>
+</h3>
+<p><code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code> нь аргументаар дурын тооны вектор авч, тэмдэгт вектор буцаана.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "xy"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "xyz"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="st">"Hello "</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"John"</span>, <span class="st">"Susan"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Hello John"  "Hello Susan"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code> нь R-ийн үндсэн <code><a href="https://rdrr.io/r/base/paste.html">paste0()</a></code>-тэй төстэй. Гэхдээ <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code>-тай ашиглахад зориулж векторын утгыг давтан тааруулах, дутуу утгыг дамжуулах tidyverse-ийн ердийн дүрмийг баримталдаг.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Flora"</span>, <span class="st">"David"</span>, <span class="st">"Terra"</span>, <span class="cn">NA</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>greeting <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="st">"Hi "</span>, <span class="va">name</span>, <span class="st">"!"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
+<span><span class="co">#&gt;   name  greeting </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;    </span></span>
+<span><span class="co">#&gt; 1 Flora Hi Flora!</span></span>
+<span><span class="co">#&gt; 2 David Hi David!</span></span>
+<span><span class="co">#&gt; 3 Terra Hi Terra!</span></span>
+<span><span class="co">#&gt; 4 &lt;NA&gt;  &lt;NA&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дутуу утгыг өөр байдлаар харуулах бол <code><a href="https://dplyr.tidyverse.org/reference/coalesce.html">coalesce()</a></code> ашиглан солино. Зорилгоосоо хамааран уг функцийг <code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code>-ийн дотор эсвэл гадна хэрэглэж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    greeting1 <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="st">"Hi "</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/coalesce.html">coalesce</a></span><span class="op">(</span><span class="va">name</span>, <span class="st">"you"</span><span class="op">)</span>, <span class="st">"!"</span><span class="op">)</span>,</span>
+<span>    greeting2 <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/coalesce.html">coalesce</a></span><span class="op">(</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="st">"Hi "</span>, <span class="va">name</span>, <span class="st">"!"</span><span class="op">)</span>, <span class="st">"Hi!"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
+<span><span class="co">#&gt;   name  greeting1 greeting2</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;     &lt;chr&gt;    </span></span>
+<span><span class="co">#&gt; 1 Flora Hi Flora! Hi Flora!</span></span>
+<span><span class="co">#&gt; 2 David Hi David! Hi David!</span></span>
+<span><span class="co">#&gt; 3 Terra Hi Terra! Hi Terra!</span></span>
+<span><span class="co">#&gt; 4 &lt;NA&gt;  Hi you!   Hi!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-glue" class="level3" data-number="14.3.2"><h3 data-number="14.3.2" class="anchored" data-anchor-id="sec-glue">
+<span class="header-section-number">14.3.2</span> <code>str_glue()</code>
+</h3>
+<p><code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code> ашиглан тогтмол болон хувьсах олон тэмдэгт мөрийг нэгтгэхэд <code>"</code> тэмдэг олноор бичигдэж, кодын ерөнхий зорилгыг ойлгоход төвөгтэй болдог. <a href="https://glue.tidyverse.org">glue багц</a> нь <code><a href="https://stringr.tidyverse.org/reference/str_glue.html">str_glue()</a></code>-ээр өөр арга санал болгодог<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>. Функцэд нэг тэмдэгт мөр өгнө. Түүний <code><a href="https://rdrr.io/r/base/Paren.html">{}</a></code> доторх илэрхийллийг хашилтын гадна бичсэн мэт тооцоолно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>greeting <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_glue.html">str_glue</a></span><span class="op">(</span><span class="st">"Hi {name}!"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
+<span><span class="co">#&gt;   name  greeting </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;glue&gt;   </span></span>
+<span><span class="co">#&gt; 1 Flora Hi Flora!</span></span>
+<span><span class="co">#&gt; 2 David Hi David!</span></span>
+<span><span class="co">#&gt; 3 Terra Hi Terra!</span></span>
+<span><span class="co">#&gt; 4 &lt;NA&gt;  Hi NA!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эндээс харахад <code><a href="https://stringr.tidyverse.org/reference/str_glue.html">str_glue()</a></code> одоогоор дутуу утгыг <code>"NA"</code> тэмдэгт мөр болгон хувиргадаг тул энэ үйлдэл нь <code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code>-ээс ялгаатай.</p>
+<p>Тэмдэгт мөрд энгийн <code>{</code> эсвэл <code>}</code> оруулах шаардлага гарч болно. Үүний тулд тусгай үүргийг нь ямар нэг аргаар хүчингүй болгоно. glue багц арай өөр арга хэрэглэдэг. <code>\</code> зэрэг тусгай тэмдгийг өмнө нь тавихын оронд тухайн тэмдгийг давхар бичнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>greeting <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_glue.html">str_glue</a></span><span class="op">(</span><span class="st">"{{Hi {name}!}}"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
+<span><span class="co">#&gt;   name  greeting   </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;glue&gt;     </span></span>
+<span><span class="co">#&gt; 1 Flora {Hi Flora!}</span></span>
+<span><span class="co">#&gt; 2 David {Hi David!}</span></span>
+<span><span class="co">#&gt; 3 Terra {Hi Terra!}</span></span>
+<span><span class="co">#&gt; 4 &lt;NA&gt;  {Hi NA!}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="str_flatten" class="level3" data-number="14.3.3"><h3 data-number="14.3.3" class="anchored" data-anchor-id="str_flatten">
+<span class="header-section-number">14.3.3</span> <code>str_flatten()</code>
+</h3>
+<p><code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code> ба <code><a href="https://stringr.tidyverse.org/reference/str_glue.html">str_glue()</a></code>-ийн гаралт оролттойгоо ижил урттай тул <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code>-тай сайн ажилладаг. Харин <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code>-тай тохирох, өөрөөр хэлбэл үргэлж ганц тэмдэгт мөр буцаах функц хэрэгтэй бол яах вэ? Үүнд <code><a href="https://stringr.tidyverse.org/reference/str_flatten.html">str_flatten()</a></code> зориулагдсан<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. Тус функц тэмдэгт вектор авч, элемент бүрийг нэг тэмдэгт мөр болгон нэгтгэнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_flatten.html">str_flatten</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "xyz"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_flatten.html">str_flatten</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span>, <span class="st">", "</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "x, y, z"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_flatten.html">str_flatten</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span>, <span class="st">", "</span>, last <span class="op">=</span> <span class="st">", and "</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "x, y, and z"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Иймээс уг функц <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code>-тай сайн ажиллана.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span> <span class="va">name</span>, <span class="op">~</span> <span class="va">fruit</span>,</span>
+<span>  <span class="st">"Carmen"</span>, <span class="st">"banana"</span>,</span>
+<span>  <span class="st">"Carmen"</span>, <span class="st">"apple"</span>,</span>
+<span>  <span class="st">"Marvin"</span>, <span class="st">"nectarine"</span>,</span>
+<span>  <span class="st">"Terence"</span>, <span class="st">"cantaloupe"</span>,</span>
+<span>  <span class="st">"Terence"</span>, <span class="st">"papaya"</span>,</span>
+<span>  <span class="st">"Terence"</span>, <span class="st">"mandarin"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">name</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>fruits <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_flatten.html">str_flatten</a></span><span class="op">(</span><span class="va">fruit</span>, <span class="st">", "</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span><span class="co">#&gt;   name    fruits                      </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;                       </span></span>
+<span><span class="co">#&gt; 1 Carmen  banana, apple               </span></span>
+<span><span class="co">#&gt; 2 Marvin  nectarine                   </span></span>
+<span><span class="co">#&gt; 3 Terence cantaloupe, papaya, mandarin</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="дасгал-1" class="level3" data-number="14.3.4"><h3 data-number="14.3.4" class="anchored" data-anchor-id="дасгал-1">
+<span class="header-section-number">14.3.4</span> Дасгал</h3>
+<ol type="1">
+<li>
+<p>Дараах оролтуудын хувьд <code><a href="https://rdrr.io/r/base/paste.html">paste0()</a></code> ба <code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code>-ийн үр дүнг харьцуул.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="st">"hi "</span>, <span class="cn">NA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c</a></span><span class="op">(</span><span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+<li><p><code><a href="https://rdrr.io/r/base/paste.html">paste()</a></code> ба <code><a href="https://rdrr.io/r/base/paste.html">paste0()</a></code> юугаараа ялгаатай вэ? <code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code>-ээр <code><a href="https://rdrr.io/r/base/paste.html">paste()</a></code>-тэй дүйцэх үр дүнг хэрхэн гаргах вэ?</p></li>
+<li>
+<p>Дараах илэрхийллийг <code><a href="https://stringr.tidyverse.org/reference/str_c.html">str_c()</a></code>-ээс <code><a href="https://stringr.tidyverse.org/reference/str_glue.html">str_glue()</a></code> руу, эсвэл эсрэгээр нь хөрвүүл.</p>
+<ol type="a">
+<li><p><code>str_c("The price of ", food, " is ", price)</code></p></li>
+<li><p><code>str_glue("I'm {age} years old and live in {country}")</code></p></li>
+<li><p><code>str_c("\\section{", title, "}")</code></p></li>
+</ol>
+</li>
+</ol></section></section><section id="тэмдэгт-мөрөөс-өгөгдөл-ялган-авах" class="level2" data-number="14.4"><h2 data-number="14.4" class="anchored" data-anchor-id="тэмдэгт-мөрөөс-өгөгдөл-ялган-авах">
+<span class="header-section-number">14.4</span> Тэмдэгт мөрөөс өгөгдөл ялган авах</h2>
+<p>Хэд хэдэн хувьсагчийн утгыг нэг тэмдэгт мөрд хамтад нь хадгалах нь түгээмэл. Энэ хэсэгт тэдгээрийг ялган авахад хэрэглэх tidyr-ийн дөрвөн функцийг үзнэ.</p>
+<ul>
+<li><code>df |&gt; separate_longer_delim(col, delim)</code></li>
+<li><code>df |&gt; separate_longer_position(col, width)</code></li>
+<li><code>df |&gt; separate_wider_delim(col, delim, names)</code></li>
+<li><code>df |&gt; separate_wider_position(col, widths)</code></li>
+</ul>
+<p>Эдгээр нэр нийтлэг бүтэцтэй. <code>separate_</code>-ийн дараа <code>longer</code> эсвэл <code>wider</code>, дараа нь <code>_</code>, эцэст нь <code>delim</code> эсвэл <code>position</code> орно. Учир нь эдгээр дөрвөн функц хоёр үндсэн сонголтыг хослуулдаг.</p>
+<ul>
+<li>
+<code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer()</a></code>, <code><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider()</a></code>-ийн адил <code>_longer</code> функцууд шинэ мөр үүсгэж өгөгдлийн хүрээг уртасгана. <code>_wider</code> функцууд шинэ багана үүсгэж өгөгдлийн хүрээг өргөсгөнө.</li>
+<li>
+<code>delim</code> нь <code>", "</code> эсвэл <code>" "</code> зэрэг тусгаарлагчаар тэмдэгт мөрийг хуваана. <code>position</code> нь <code>c(3, 5, 2)</code> зэрэг өгсөн өргөнөөр хуваана.</li>
+</ul>
+<p>Энэ бүлгийн сүүлчийн функц болох <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_regex()</a></code>-ийг <a href="#sec-regular-expressions-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-regular-expressions-д</span></a> авч үзнэ. Энэ нь <code>wider</code> функцуудын хамгийн уян хатан нь боловч ашиглахын өмнө тогтмол илэрхийллийн талаар мэдэх шаардлагатай.</p>
+<p>Дараах хоёр хэсэгт эдгээр задлах функцийн үндсэн санааг эхлээд мөр болгон задлах, дараа нь багана болгон задлах жишээгээр тайлбарлана. Мөр болгон задлах нь арай энгийн. Эцэст нь <code>wider</code> функцээр асуудлыг хэрхэн оношлохыг авч үзнэ.</p>
+<section id="мөр-болгон-задлах" class="level3" data-number="14.4.1"><h3 data-number="14.4.1" class="anchored" data-anchor-id="мөр-болгон-задлах">
+<span class="header-section-number">14.4.1</span> Мөр болгон задлах</h3>
+<p>Бүрэлдэхүүн хэсгийн тоо мөр бүрд ялгаатай үед тэмдэгт мөрийг хэд хэдэн мөр болгон задлах нь ялангуяа тустай. Хамгийн түгээмэл тохиолдолд тусгаарлагчаар задлах <code><a href="https://tidyr.tidyverse.org/reference/separate_longer_delim.html">separate_longer_delim()</a></code> функц хэрэгтэй.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a,b,c"</span>, <span class="st">"d,e"</span>, <span class="st">"f"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">df1</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_longer_delim.html">separate_longer_delim</a></span><span class="op">(</span><span class="va">x</span>, delim <span class="op">=</span> <span class="st">","</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 1</span></span>
+<span><span class="co">#&gt;   x    </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 a    </span></span>
+<span><span class="co">#&gt; 2 b    </span></span>
+<span><span class="co">#&gt; 3 c    </span></span>
+<span><span class="co">#&gt; 4 d    </span></span>
+<span><span class="co">#&gt; 5 e    </span></span>
+<span><span class="co">#&gt; 6 f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://tidyr.tidyverse.org/reference/separate_longer_delim.html">separate_longer_position()</a></code> нь практикт арай ховор таардаг. Гэхдээ зарим хуучин өгөгдөлд нэг тэмдэгтээр нэг утга бүртгэдэг маш авсаархан хэлбэр хэрэглэдэг.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1211"</span>, <span class="st">"131"</span>, <span class="st">"21"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">df2</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_longer_delim.html">separate_longer_position</a></span><span class="op">(</span><span class="va">x</span>, width <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 9 × 1</span></span>
+<span><span class="co">#&gt;   x    </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 1    </span></span>
+<span><span class="co">#&gt; 2 2    </span></span>
+<span><span class="co">#&gt; 3 1    </span></span>
+<span><span class="co">#&gt; 4 1    </span></span>
+<span><span class="co">#&gt; 5 1    </span></span>
+<span><span class="co">#&gt; 6 3    </span></span>
+<span><span class="co">#&gt; # ℹ 3 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="sec-string-columns" class="level3" data-number="14.4.2"><h3 data-number="14.4.2" class="anchored" data-anchor-id="sec-string-columns">
+<span class="header-section-number">14.4.2</span> Багана болгон задлах</h3>
+<p>Тэмдэгт мөр бүр тогтмол тооны бүрэлдэхүүнтэй бөгөөд тэдгээрийг тусдаа баганад байрлуулах шаардлагатай үед багана болгон задлах нь тустай. Шинэ багануудад нэр өгөх шаардлагатай тул эдгээр функц <code>longer</code> хувилбараасаа арай нийлмэл. Жишээлбэл, дараах өгөгдөлд <code>x</code> нь <code>"."</code> тэмдгээр тусгаарласан код, хэвлэлийн дугаар, оноос бүрдэнэ. <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code> хэрэглэхдээ тусгаарлагч болон нэрсийг хоёр тусдаа аргументаар өгнө.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a10.1.2022"</span>, <span class="st">"b10.2.2011"</span>, <span class="st">"e15.1.2015"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">df3</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">x</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"."</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"code"</span>, <span class="st">"edition"</span>, <span class="st">"year"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
+<span><span class="co">#&gt;   code  edition year </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 a10   1       2022 </span></span>
+<span><span class="co">#&gt; 2 b10   2       2011 </span></span>
+<span><span class="co">#&gt; 3 e15   1       2015</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Аль нэг хэсэг шаардлагагүй бол нэрийг нь <code>NA</code> гэж өгч үр дүнгээс хасаж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df3</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">x</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"."</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"code"</span>, <span class="cn">NA</span>, <span class="st">"year"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span><span class="co">#&gt;   code  year </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 a10   2022 </span></span>
+<span><span class="co">#&gt; 2 b10   2011 </span></span>
+<span><span class="co">#&gt; 3 e15   2015</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_position()</a></code> арай өөрөөр ажилладаг. Ихэвчлэн багана бүрийн өргөнийг заах шаардлагатай. Иймээс нэртэй бүхэл тоон вектор өгнө. Нэр нь шинэ баганын нэр, утга нь тухайн баганад ногдох тэмдэгтийн тоог заана. Гаралтад оруулахгүй хэсэгт нэр өгөхгүй байж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"202215TX"</span>, <span class="st">"202122LA"</span>, <span class="st">"202325CA"</span><span class="op">)</span><span class="op">)</span> </span>
+<span><span class="va">df4</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_position</a></span><span class="op">(</span></span>
+<span>    <span class="va">x</span>,</span>
+<span>    widths <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fl">4</span>, age <span class="op">=</span> <span class="fl">2</span>, state <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
+<span><span class="co">#&gt;   year  age   state</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 2022  15    TX   </span></span>
+<span><span class="co">#&gt; 2 2021  22    LA   </span></span>
+<span><span class="co">#&gt; 3 2023  25    CA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="өргөн-хэлбэрт-задлах-үеийн-алдааг-оношлох" class="level3" data-number="14.4.3"><h3 data-number="14.4.3" class="anchored" data-anchor-id="өргөн-хэлбэрт-задлах-үеийн-алдааг-оношлох">
+<span class="header-section-number">14.4.3</span> Өргөн хэлбэрт задлах үеийн алдааг оношлох</h3>
+<p><code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> нь урьдчилан мэдэгдсэн тогтмол баганын олонлог шаарддаг. Зарим мөрд хүлээсэн тооны хэсэг байхгүй бол юу болох вэ? Хэсэг хэт цөөн эсвэл хэт олон гэсэн хоёр асуудал гарч болно. Иймээс <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim()</a></code> нь <code>too_few</code> ба <code>too_many</code> аргументтай. Эхлээд дараах жишээ өгөгдлөөр <code>too_few</code> тохиолдлыг үзье.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1-1-1"</span>, <span class="st">"1-1-2"</span>, <span class="st">"1-3"</span>, <span class="st">"1-3-2"</span>, <span class="st">"1"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">df</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">a</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"-"</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; Error in `separate_wider_delim()`:</span></span>
+<span><span class="co">#&gt; ! Expected 3 pieces in each element of `a`.</span></span>
+<span><span class="co">#&gt; ! 2 values were too short.</span></span>
+<span><span class="co">#&gt; ℹ Use `too_few = "debug"` to diagnose the problem.</span></span>
+<span><span class="co">#&gt; ℹ Use `too_few = "align_start"/"align_end"` to silence this message.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Алдаа гарах боловч алдааны мэдээлэл цааш хэрхэн ажиллаж болох талаар санал өгнө. Эхлээд асуудлыг оношилъё.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">debug</span> <span class="op">&lt;-</span> <span class="va">df</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">a</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"-"</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span>,</span>
+<span>    too_few <span class="op">=</span> <span class="st">"debug"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Debug mode activated: adding variables `a_ok`, `a_pieces`, and</span></span>
+<span><span class="co">#&gt; `a_remainder`.</span></span>
+<span><span class="va">debug</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 7</span></span>
+<span><span class="co">#&gt;   x     y     z     a     a_ok  a_pieces a_remainder</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;lgl&gt;    &lt;int&gt; &lt;chr&gt;      </span></span>
+<span><span class="co">#&gt; 1 1     1     1     1-1-1 TRUE         3 ""         </span></span>
+<span><span class="co">#&gt; 2 1     1     2     1-1-2 TRUE         3 ""         </span></span>
+<span><span class="co">#&gt; 3 1     3     &lt;NA&gt;  1-3   FALSE        2 ""         </span></span>
+<span><span class="co">#&gt; 4 1     3     2     1-3-2 TRUE         3 ""         </span></span>
+<span><span class="co">#&gt; 5 1     &lt;NA&gt;  &lt;NA&gt;  1     FALSE        1 ""</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Оношлох горимыг хэрэглэхэд гаралтад <code>a_ok</code>, <code>a_pieces</code>, <code>a_remainder</code> гэсэн гурван багана нэмэгдэнэ. Өөр нэртэй хувьсагчийг задлахад баганын угтвар мөн өөрчлөгдөнө. Энд <code>a_ok</code> нь задлах боломжгүй байсан оролтуудыг хурдан олоход тустай.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">debug</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="va">a_ok</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 7</span></span>
+<span><span class="co">#&gt;   x     y     z     a     a_ok  a_pieces a_remainder</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;lgl&gt;    &lt;int&gt; &lt;chr&gt;      </span></span>
+<span><span class="co">#&gt; 1 1     3     &lt;NA&gt;  1-3   FALSE        2 ""         </span></span>
+<span><span class="co">#&gt; 2 1     &lt;NA&gt;  &lt;NA&gt;  1     FALSE        1 ""</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>a_pieces</code> нь <code>names</code>-ийн уртаар тогтоосон 3 хэсэгтэй харьцуулахад хэдэн хэсэг илэрснийг заана. Хэсэг хэт цөөн үед <code>a_remainder</code> хэрэг болохгүй ч удахгүй түүний хэрэглээг үзнэ.</p>
+<p>Оношилгооны мэдээлэл тусгаарлагчийн сонголтод асуудал байгааг илрүүлэх, эсвэл задлахаас өмнө нэмэлт боловсруулалт шаардлагатайг заах боломжтой. Ийм тохиолдолд асуудлыг өмнөх боловсруулалтын шатанд засаж, шинэ асуудал гарахад алдаа мэдээлэхийн тулд <code>too_few = "debug"</code> тохиргоог хасна.</p>
+<p>Бусад тохиолдолд дутаж буй хэсгийг <code>NA</code> утгаар нөхөөд үргэлжлүүлж болно. <code>too_few = "align_start"</code> болон <code>too_few = "align_end"</code> тохиргоогоор <code>NA</code> утгыг хаана байрлуулахыг удирдана.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">a</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"-"</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span>,</span>
+<span>    too_few <span class="op">=</span> <span class="st">"align_start"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
+<span><span class="co">#&gt;   x     y     z    </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 1     1     1    </span></span>
+<span><span class="co">#&gt; 2 1     1     2    </span></span>
+<span><span class="co">#&gt; 3 1     3     &lt;NA&gt; </span></span>
+<span><span class="co">#&gt; 4 1     3     2    </span></span>
+<span><span class="co">#&gt; 5 1     &lt;NA&gt;  &lt;NA&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хэсэг хэт олон үед мөн ижил зарчмыг баримтална.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1-1-1"</span>, <span class="st">"1-1-2"</span>, <span class="st">"1-3-5-6"</span>, <span class="st">"1-3-2"</span>, <span class="st">"1-3-5-7-9"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">df</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">a</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"-"</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; Error in `separate_wider_delim()`:</span></span>
+<span><span class="co">#&gt; ! Expected 3 pieces in each element of `a`.</span></span>
+<span><span class="co">#&gt; ! 2 values were too long.</span></span>
+<span><span class="co">#&gt; ℹ Use `too_many = "debug"` to diagnose the problem.</span></span>
+<span><span class="co">#&gt; ℹ Use `too_many = "drop"/"merge"` to silence this message.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Харин энэ удаа үр дүнг оношлоход <code>a_remainder</code>-ийн зориулалт харагдана.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">debug</span> <span class="op">&lt;-</span> <span class="va">df</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">a</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"-"</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span>,</span>
+<span>    too_many <span class="op">=</span> <span class="st">"debug"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Debug mode activated: adding variables `a_ok`, `a_pieces`, and</span></span>
+<span><span class="co">#&gt; `a_remainder`.</span></span>
+<span><span class="va">debug</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="va">a_ok</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 7</span></span>
+<span><span class="co">#&gt;   x     y     z     a         a_ok  a_pieces a_remainder</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;     &lt;lgl&gt;    &lt;int&gt; &lt;chr&gt;      </span></span>
+<span><span class="co">#&gt; 1 1     3     5     1-3-5-6   FALSE        4 -6         </span></span>
+<span><span class="co">#&gt; 2 1     3     5     1-3-5-7-9 FALSE        5 -7-9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Хэсэг хэт олон үед хэрэглэх сонголт арай өөр. Нэмэлт хэсгүүдийг мэдэгдэлгүйгээр «хасах», эсвэл бүгдийг сүүлийн баганад «нэгтгэх» боломжтой.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">a</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"-"</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span>,</span>
+<span>    too_many <span class="op">=</span> <span class="st">"drop"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
+<span><span class="co">#&gt;   x     y     z    </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 1     1     1    </span></span>
+<span><span class="co">#&gt; 2 1     1     2    </span></span>
+<span><span class="co">#&gt; 3 1     3     5    </span></span>
+<span><span class="co">#&gt; 4 1     3     2    </span></span>
+<span><span class="co">#&gt; 5 1     3     5</span></span>
+<span></span>
+<span></span>
+<span><span class="va">df</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_delim</a></span><span class="op">(</span></span>
+<span>    <span class="va">a</span>,</span>
+<span>    delim <span class="op">=</span> <span class="st">"-"</span>,</span>
+<span>    names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span>,</span>
+<span>    too_many <span class="op">=</span> <span class="st">"merge"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
+<span><span class="co">#&gt;   x     y     z    </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1 1     1     1    </span></span>
+<span><span class="co">#&gt; 2 1     1     2    </span></span>
+<span><span class="co">#&gt; 3 1     3     5-6  </span></span>
+<span><span class="co">#&gt; 4 1     3     2    </span></span>
+<span><span class="co">#&gt; 5 1     3     5-7-9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section><section id="үсэг" class="level2" data-number="14.5"><h2 data-number="14.5" class="anchored" data-anchor-id="үсэг">
+<span class="header-section-number">14.5</span> Үсэг</h2>
+<p>Энэ хэсэгт тэмдэгт мөр доторх үсэг тус бүртэй ажиллах функцуудыг танилцуулна. Тэмдэгт мөрийн уртыг олох, дэд мөр ялган авах, график болон хүснэгтэд урт тэмдэгт мөртэй ажиллах аргыг үзнэ.</p>
+<section id="урт" class="level3" data-number="14.5.1"><h3 data-number="14.5.1" class="anchored" data-anchor-id="урт">
+<span class="header-section-number">14.5.1</span> Урт</h3>
+<p><code><a href="https://stringr.tidyverse.org/reference/str_length.html">str_length()</a></code> нь тэмдэгт мөрд хэдэн үсэг байгааг өгнө.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_length.html">str_length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"R for data science"</span>, <span class="cn">NA</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1]  1 18 NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Үүнийг <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code>-тай хослуулан АНУ-д хүүхдэд өгсөн нэрсийн уртын тархалтыг олж, дараа нь <code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code>-ээр 15 үсэгтэй хамгийн урт нэрсийг ялган харж болно<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">babynames</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span>length <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_length.html">str_length</a></span><span class="op">(</span><span class="va">name</span><span class="op">)</span>, wt <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 14 × 2</span></span>
+<span><span class="co">#&gt;   length        n</span></span>
+<span><span class="co">#&gt;    &lt;int&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1      2   338150</span></span>
+<span><span class="co">#&gt; 2      3  8589596</span></span>
+<span><span class="co">#&gt; 3      4 48506739</span></span>
+<span><span class="co">#&gt; 4      5 87011607</span></span>
+<span><span class="co">#&gt; 5      6 90749404</span></span>
+<span><span class="co">#&gt; 6      7 72120767</span></span>
+<span><span class="co">#&gt; # ℹ 8 more rows</span></span>
+<span></span>
+<span><span class="va">babynames</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_length.html">str_length</a></span><span class="op">(</span><span class="va">name</span><span class="op">)</span> <span class="op">==</span> <span class="fl">15</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">name</span>, wt <span class="op">=</span> <span class="va">n</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 34 × 2</span></span>
+<span><span class="co">#&gt;   name                n</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;           &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Franciscojavier   123</span></span>
+<span><span class="co">#&gt; 2 Christopherjohn   118</span></span>
+<span><span class="co">#&gt; 3 Johnchristopher   118</span></span>
+<span><span class="co">#&gt; 4 Christopherjame   108</span></span>
+<span><span class="co">#&gt; 5 Christophermich    52</span></span>
+<span><span class="co">#&gt; 6 Ryanchristopher    45</span></span>
+<span><span class="co">#&gt; # ℹ 28 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="дэд-мөр-ялган-авах" class="level3" data-number="14.5.2"><h3 data-number="14.5.2" class="anchored" data-anchor-id="дэд-мөр-ялган-авах">
+<span class="header-section-number">14.5.2</span> Дэд мөр ялган авах</h3>
+<p>Тэмдэгт мөрийн хэсгийг <code>str_sub(string, start, end)</code>-ээр ялган авна. <code>start</code> болон <code>end</code> нь дэд мөрийн эхлэх, дуусах байрлал юм. <code>start</code> ба <code>end</code> байрлал дахь тэмдэгт хоёулаа дэд мөрд багтдаг тул буцаах мөрийн урт <code>end - start + 1</code> байна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Apple"</span>, <span class="st">"Banana"</span>, <span class="st">"Pear"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "App" "Ban" "Pea"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Мөрийн төгсгөлөөс ухраан тоолохдоо сөрөг утгыг хэрэглэнэ. −1 нь сүүлийн, −2 нь сүүлээс хоёр дахь тэмдэгтийг заана.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub</a></span><span class="op">(</span><span class="va">x</span>, <span class="op">-</span><span class="fl">3</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "ple" "ana" "ear"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Мөр хэт богино бол <code><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub()</a></code> алдаа өгөхгүй. Боломжтой хэсгийг нь л буцаана.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="fl">1</span>, <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "a"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub()</a></code>-ийг <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code>-тай ашиглан нэр бүрийн эхний болон сүүлийн үсгийг олж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">babynames</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    first <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub</a></span><span class="op">(</span><span class="va">name</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>    last <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub</a></span><span class="op">(</span><span class="va">name</span>, <span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 1,924,665 × 7</span></span>
+<span><span class="co">#&gt;    year sex   name          n   prop first last </span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;     &lt;int&gt;  &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 1  1880 F     Mary       7065 0.0724 M     y    </span></span>
+<span><span class="co">#&gt; 2  1880 F     Anna       2604 0.0267 A     a    </span></span>
+<span><span class="co">#&gt; 3  1880 F     Emma       2003 0.0205 E     a    </span></span>
+<span><span class="co">#&gt; 4  1880 F     Elizabeth  1939 0.0199 E     h    </span></span>
+<span><span class="co">#&gt; 5  1880 F     Minnie     1746 0.0179 M     e    </span></span>
+<span><span class="co">#&gt; 6  1880 F     Margaret   1578 0.0162 M     t    </span></span>
+<span><span class="co">#&gt; # ℹ 1,924,659 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="дасгал-2" class="level3" data-number="14.5.3"><h3 data-number="14.5.3" class="anchored" data-anchor-id="дасгал-2">
+<span class="header-section-number">14.5.3</span> Дасгал</h3>
+<ol type="1">
+<li>Хүүхдийн нэрийн уртын тархалтыг тооцохдоо яагаад <code>wt = n</code> ашигласан бэ?</li>
+<li>
+<code><a href="https://stringr.tidyverse.org/reference/str_length.html">str_length()</a></code> ба <code><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub()</a></code> ашиглан хүүхдийн нэр бүрийн дундах үсгийг ялган ав. Тэмдэгт мөр тэгш тооны тэмдэгттэй бол яах вэ?</li>
+<li>Цаг хугацааны явцад хүүхдийн нэрийн уртад мэдэгдэхүйц хандлага ажиглагдах уу? Эхний болон сүүлийн үсгийн түгээмэл байдал хэрхэн өөрчлөгдсөн бэ?</li>
+</ol></section></section><section id="sec-other-languages" class="level2" data-number="14.6"><h2 data-number="14.6" class="anchored" data-anchor-id="sec-other-languages">
+<span class="header-section-number">14.6</span> Англиас бусад хэлний бичвэр</h2>
+<p>Өдий хүртэл англи хэлний бичвэрт төвлөрсөн. Түүнтэй ажиллахад хялбар байдаг нь хоёр шалтгаантай. Нэгдүгээрт, англи цагаан толгой харьцангуй энгийн бөгөөд 26 үсэгтэй. Хоёрдугаарт, өнөөдөр хэрэглэдэг тооцооллын дэд бүтцийн ихэнхийг англи хэлтнүүд зохион бүтээсэн нь бүр ч чухал байж магадгүй. Энд англиас бусад хэлийг бүрэн авч үзэх боломжгүй. Гэхдээ тааралдаж болох гол бэрхшээл болох кодчилол, үсгийн хувилбар, хэл ба бүсийн тохиргооноос хамаарах функцуудад анхаарлаа хандуулъя.</p>
+<section id="кодчилол" class="level3" data-number="14.6.1"><h3 data-number="14.6.1" class="anchored" data-anchor-id="кодчилол">
+<span class="header-section-number">14.6.1</span> Кодчилол</h3>
+<p>Англиас бусад хэлний бичвэр боловсруулахад эхний бэрхшээл нь ихэвчлэн <strong>кодчилол</strong> байдаг. Үүнийг ойлгохын тулд компьютер тэмдэгт мөрийг хэрхэн дүрсэлдгийг авч үзэх хэрэгтэй. R-д тэмдэгт мөрийн үндсэн дүрслэлийг <code><a href="https://rdrr.io/r/base/rawConversion.html">charToRaw()</a></code>-ээр харж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/rawConversion.html">charToRaw</a></span><span class="op">(</span><span class="st">"Hadley"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 48 61 64 6c 65 79</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эдгээр арван зургаатын зургаан тоо тус бүр нэг үсгийг илэрхийлнэ. Жишээлбэл, <code>48</code> нь H, <code>61</code> нь a үсэг юм. Арван зургаатын тоог тэмдэгтэд харгалзуулах дүрмийг кодчилол гэнэ. Энэ жишээний кодчиллыг ASCII гэдэг. ASCII нь мэдээлэл солилцох <strong>Америкийн</strong> стандарт код тул англи хэлний тэмдэгтүүдийг сайн дүрсэлдэг.</p>
+<p>Англиас бусад хэлний хувьд энэ нь илүү төвөгтэй. Компьютерын хөгжлийн эхэн үед англиас бусад хэлний тэмдэгтийг кодлох олон өрсөлдөгч стандарт байв. Жишээлбэл, Европт хоёр өөр кодчилол хэрэглэж байжээ. Latin1 (ISO-8859-1) нь Баруун Европын хэлэнд, Latin2 (ISO-8859-2) нь Төв Европын хэлэнд хэрэглэгдэж байв. Latin1-д <code>b1</code> байт “±” тэмдгийг, харин Latin2-т “ą” тэмдгийг илэрхийлнэ. Өнөөдөр бараг бүх системд дэмждэг UTF-8 стандарт бий. UTF-8 нь өнөөдөр хүн төрөлхтний хэрэглэж буй бараг бүх тэмдэгт төдийгүй эможи зэрэг нэмэлт олон тэмдгийг кодлож чадна.</p>
+<p>readr бүх ажиллагаандаа UTF-8 ашигладаг. Энэ нь тохиромжтой анхдагч сонголт боловч UTF-8 хэрэглэдэггүй хуучин системийн өгөгдлийг зөв уншихгүй. Ийм үед тэмдэгт мөрийг хэвлэхэд танихад бэрх тэмдэгт харагдана. Заримдаа ганц хоёр тэмдэгт эвдэрнэ. Заримдаа бичвэр бүхэлдээ уншигдахгүй болно. Жишээлбэл, дараах хоёр CSV тэмдэгт мөр ердийн бус кодчилолтой<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x1</span> <span class="op">&lt;-</span> <span class="st">"text\nEl Ni\xf1o was particularly bad this year"</span></span>
+<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">x1</span><span class="op">)</span><span class="op">$</span><span class="va">text</span></span>
+<span><span class="co">#&gt; [1] "El Ni\xf1o was particularly bad this year"</span></span>
+<span></span>
+<span><span class="va">x2</span> <span class="op">&lt;-</span> <span class="st">"text\n\x82\xb1\x82\xf1\x82\xc9\x82\xbf\x82\xcd"</span></span>
+<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">x2</span><span class="op">)</span><span class="op">$</span><span class="va">text</span></span>
+<span><span class="co">#&gt; [1] "\x82\xb1\x82\xf1\x82ɂ\xbf\x82\xcd"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Үүнийг зөв уншихын тулд кодчиллыг <code>locale</code> аргументаар заана.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">x1</span>, locale <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/locale.html">locale</a></span><span class="op">(</span>encoding <span class="op">=</span> <span class="st">"Latin1"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">text</span></span>
+<span><span class="co">#&gt; [1] "El Niño was particularly bad this year"</span></span>
+<span></span>
+<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">x2</span>, locale <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/locale.html">locale</a></span><span class="op">(</span>encoding <span class="op">=</span> <span class="st">"Shift-JIS"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">text</span></span>
+<span><span class="co">#&gt; [1] "こんにちは"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Зөв кодчиллыг хэрхэн олох вэ? Заримдаа өгөгдлийн баримт бичигт кодчиллыг тэмдэглэсэн байдаг. Гэвч энэ нь ховор тул readr кодчиллыг таамаглахад туслах <code><a href="https://readr.tidyverse.org/reference/encoding.html">guess_encoding()</a></code> функцтэй. Үр дүн нь үргэлж зөв байдаггүй бөгөөд энэ жишээнээс илүү их бичвэртэй үед илүү сайн ажиллана. Гэхдээ эхний баримжаа авахад тустай. Зөв кодчиллыг олохын өмнө хэд хэдэн хувилбар турших шаардлага гарч болно.</p>
+<p>Кодчилол нь өргөн хүрээтэй, нарийн сэдэв бөгөөд энд үндсийг нь л хөндлөө. Дэлгэрэнгүйг <a href="http://kunststube.net/encoding/" class="uri">http://kunststube.net/encoding/</a> хаяг дахь тайлбараас уншиж болно.</p>
+</section><section id="үсгийн-хувилбар" class="level3" data-number="14.6.2"><h3 data-number="14.6.2" class="anchored" data-anchor-id="үсгийн-хувилбар">
+<span class="header-section-number">14.6.2</span> Үсгийн хувилбар</h3>
+<p>Ялгах тэмдэгтэй үсэг хэрэглэдэг хэлэнд үсгийн байрлалыг тогтоохдоо (жишээлбэл, <code><a href="https://stringr.tidyverse.org/reference/str_length.html">str_length()</a></code> ба <code><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub()</a></code> хэрэглэхэд) бэрхшээл гардаг. Ийм үсгийг нэг тэмдэгтээр (жишээлбэл, ü) эсвэл ялгах тэмдэггүй үсгийг (жишээлбэл, u) диакритик тэмдэгтэй (жишээлбэл, ¨) хослуулсан хоёр тэмдэгтээр кодлож болно. Жишээлбэл, дараах код ü үсгийг харагдах байдлаараа ижил хоёр аргаар дүрсэлнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">u</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"\u00fc"</span>, <span class="st">"u\u0308"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view</a></span><span class="op">(</span><span class="va">u</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] │ ü</span></span>
+<span><span class="co">#&gt; [2] │ ü</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Гэвч хоёр тэмдэгт мөр уртаараа болон эхний тэмдэгтээрээ ялгаатай.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_length.html">str_length</a></span><span class="op">(</span><span class="va">u</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1 2</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_sub.html">str_sub</a></span><span class="op">(</span><span class="va">u</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "ü" "u"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Эцэст нь <code>==</code>-ээр харьцуулахад уг хоёр мөр ялгаатай гэж үздэг бол stringr-ийн <code><a href="https://stringr.tidyverse.org/reference/str_equal.html">str_equal()</a></code> функц хоёул ижил харагддагийг танина.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">u</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span> <span class="op">==</span> <span class="va">u</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span>
+<span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_equal.html">str_equal</a></span><span class="op">(</span><span class="va">u</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, <span class="va">u</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section><section id="хэл-ба-бүсийн-тохиргооноос-хамаарах-функц" class="level3" data-number="14.6.3"><h3 data-number="14.6.3" class="anchored" data-anchor-id="хэл-ба-бүсийн-тохиргооноос-хамаарах-функц">
+<span class="header-section-number">14.6.3</span> Хэл ба бүсийн тохиргооноос хамаарах функц</h3>
+<p>stringr-ийн зарим функцийн ажиллагаа <strong>хэл ба бүсийн тохиргооноос</strong> хамаардаг. Энэ тохиргоо хэлийг заахаас гадна тухайн хэлний бүс нутгийн ялгааг харгалзах нэмэлт тодотгол агуулж болно. Тохиргоог жижиг үсгээр бичсэн хэлний товчлолоор заана. Шаардлагатай бол түүний араас <code>_</code> болон том үсгээр бичсэн бүсийн код залгана. Жишээлбэл, “en” нь англи хэл, “en_GB” нь Британи англи хэл, “en_US” нь Америк англи хэлийг заана. Хэлнийхээ кодыг мэдэхгүй бол <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">Wikipedia</a>-гийн жагсаалтаас харж болно. stringr аль тохиргоог дэмждэгийг <code><a href="https://rdrr.io/pkg/stringi/man/stri_locale_list.html">stringi::stri_locale_list()</a></code>-ээр шалгана.</p>
+<p>R-ийн үндсэн тэмдэгт мөрийн функцууд үйлдлийн системийн хэл ба бүсийн тохиргоог автоматаар ашигладаг. Иймээс тэдгээр нь таны хэлэнд хүлээсэн байдлаар ажиллах боловч өөр улсад амьдардаг хүнд кодоо өгөхөд өөрөөр ажиллаж болно. Үүнээс сэргийлж stringr анхдагчаар “en” тохиргооны англи хэлний дүрмийг хэрэглэнэ. Үүнийг өөрчлөхийн тулд <code>locale</code> аргументыг заана. Хэл ба бүсийн тохиргоо үндсэндээ хоёр бүлэг үйлдэлд чухал. Эдгээр нь том, жижиг үсэгт хувиргах ба эрэмбэлэх үйлдэл юм.</p>
+<p>Том, жижиг үсэгт хувиргах дүрэм хэл бүрд ялгаатай. Жишээлбэл, турк хэлэнд цэгтэй болон цэггүй хоёр i байдаг. Эдгээр нь өөр өөр үсэг тул том үсэгт өөр өөрөөр хувирна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/case.html">str_to_upper</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"i"</span>, <span class="st">"ı"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "I" "I"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/case.html">str_to_upper</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"i"</span>, <span class="st">"ı"</span><span class="op">)</span>, locale <span class="op">=</span> <span class="st">"tr"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "İ" "I"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Тэмдэгт мөрийг эрэмбэлэх нь цагаан толгойн дарааллаас хамаарна. Цагаан толгойн дараалал хэл бүрд адилгүй<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>. Жишээлбэл, чех хэлний “ch” нь цагаан толгойд <code>h</code>-ийн дараа ордог нийлмэл үсэг юм.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_order.html">str_sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"c"</span>, <span class="st">"ch"</span>, <span class="st">"h"</span>, <span class="st">"z"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "a"  "c"  "ch" "h"  "z"</span></span>
+<span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_order.html">str_sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"c"</span>, <span class="st">"ch"</span>, <span class="st">"h"</span>, <span class="st">"z"</span><span class="op">)</span>, locale <span class="op">=</span> <span class="st">"cs"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "a"  "c"  "h"  "ch" "z"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://dplyr.tidyverse.org/reference/arrange.html">dplyr::arrange()</a></code>-ээр тэмдэгт мөр эрэмбэлэхэд мөн энэ ялгаа гардаг. Тиймээс уг функц <code>locale</code> аргументтай.</p>
+</section></section><section id="дүгнэлт" class="level2" data-number="14.7"><h2 data-number="14.7" class="anchored" data-anchor-id="дүгнэлт">
+<span class="header-section-number">14.7</span> Дүгнэлт</h2>
+<p>Энэ бүлэгт stringr багцаар тэмдэгт мөр үүсгэх, нэгтгэх, ялган авах аргыг үзэж, англиас бусад хэлний бичвэртэй ажиллахад гарч болох зарим бэрхшээлтэй танилцлаа. Одоо тэмдэгт мөр боловсруулах хамгийн чухал, өргөн боломжтой хэрэгслийн нэг болох тогтмол илэрхийллийг судална. Тогтмол илэрхийлэл нь тэмдэгт мөрийн доторх загварыг товч бөгөөд өргөн хүрээнд илэрхийлэх хэл юм. Үүнийг дараагийн бүлэгт авч үзнэ.</p>
+
+
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Эсвэл R-ийн үндсэн <code><a href="https://rdrr.io/r/base/writeLines.html">writeLines()</a></code> функцийг хэрэглэж болно.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>R-ийн 4.0.0 болон түүнээс хойших хувилбарт боломжтой.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><code><a href="https://stringr.tidyverse.org/reference/str_view.html">str_view()</a></code> нь таб, хоосон зай, тохирсон хэсэг зэргийг өнгөөр мөн ялгадаг. Өнгө одоогоор номд харагдахгүй ч кодыг харилцан үйлдэлтэй горимоор ажиллуулахад харагдана.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>stringr ашиглахгүй бол <code><a href="https://glue.tidyverse.org/reference/glue.html">glue::glue()</a></code>-ээр шууд дуудаж болно.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>R-ийн үндсэн дүйцэх арга нь <code><a href="https://rdrr.io/r/base/paste.html">paste()</a></code>-ийг <code>collapse</code> аргументтай хэрэглэх явдал юм.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Үүнтэй ижил зарчим <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_position()</a></code> болон <code><a href="https://tidyr.tidyverse.org/reference/separate_wider_delim.html">separate_wider_regex()</a></code>-д үйлчилнэ.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Эдгээр бичлэгээс үзэхэд babynames өгөгдөл зай болон холбох зураасыг хасаад, нэрийг 15 үсэгт багтаан тасалсан бололтой.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Энд хоёртын өгөгдлийг тэмдэгт мөрд шууд оруулахын тулд <code>\x</code> тусгай тэмдэглэгээг ашигласан.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Хятад хэл зэрэг цагаан толгойгүй хэлэнд эрэмбэлэх ажиллагаа бүр ч нийлмэл.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/r4ds\.hadley\.nz\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./numbers.html" class="pagination-link" aria-label="Тоонууд">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Тоонууд</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./regexps.html" class="pagination-link" aria-label="Энгийн илэрхийллүүд">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Энгийн илэрхийллүүд</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/strings.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This book was built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>

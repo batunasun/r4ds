@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
+<title>10&nbsp; Өгөгдлийн шинжлэн судлах анализ – R for Data Science (2e)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./communication.html" rel="next">
+<link href="./layers.html" rel="prev">
+<link href="./cover.jpg" rel="icon" type="image/jpeg">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./visualize.html">Дүрслэх</a></li><li class="breadcrumb-item"><a href="./EDA.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">R for Data Science (2e)</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/hadley/r4ds/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface-2e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Хоёр дахь хэвлэлийн өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Удиртгал</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./whole-game.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Ерөнхий тойм</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Ерөнхий тойм">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Өгөгдөл хувиргах</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-style.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ажлын урсгал: кодын хэв маяг</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-tidy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./workflow-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./visualize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Дүрслэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Дүрслэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./layers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EDA.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./communication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Харилцаа холбоо ба танилцуулга</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Хувиргах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Хувиргах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./logicals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Тоонууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./strings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Тэмдэгт мөр</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./regexps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Энгийн илэрхийллүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./factors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datetimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Огноо ба цаг хугацаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./missing-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэгтгэлүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Импортлох</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Импортлох">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./databases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Өгөгдлийн сангууд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Arrow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./rectangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Шаталсан бүтэцтэй өгөгдөл</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webscraping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Веб хуудаснаас өгөгдөл цуглуулах</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./program.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Программчлах</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Программчлах">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Давталт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./base-R.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./communicate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Үр дүнг хүргэх</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Үр дүнг хүргэх">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./quarto-formats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">10.1</span> Удиртгал</a>
+  <ul class="collapse">
+<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB"><span class="header-section-number">10.1.1</span> Урьдчилсан бэлтгэл</a></li>
+  </ul>
+</li>
+  <li><a href="#%D0%B0%D1%81%D1%83%D1%83%D0%BB%D1%82" id="toc-асуулт" class="nav-link" data-scroll-target="#%D0%B0%D1%81%D1%83%D1%83%D0%BB%D1%82"><span class="header-section-number">10.2</span> Асуулт</a></li>
+  <li>
+<a href="#%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">10.3</span> Хэлбэлзэл</a>
+  <ul class="collapse">
+<li><a href="#%D1%82%D2%AF%D0%B3%D1%8D%D1%8D%D0%BC%D1%8D%D0%BB-%D1%83%D1%82%D0%B3%D0%B0" id="toc-түгээмэл-утга" class="nav-link" data-scroll-target="#%D1%82%D2%AF%D0%B3%D1%8D%D1%8D%D0%BC%D1%8D%D0%BB-%D1%83%D1%82%D0%B3%D0%B0"><span class="header-section-number">10.3.1</span> Түгээмэл утга</a></li>
+  <li><a href="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D0%B1%D1%83%D1%81-%D1%83%D1%82%D0%B3%D0%B0" id="toc-хэвийн-бус-утга" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D0%B1%D1%83%D1%81-%D1%83%D1%82%D0%B3%D0%B0"><span class="header-section-number">10.3.2</span> Хэвийн бус утга</a></li>
+  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">10.3.3</span> Дасгал</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-unusual-values-eda" id="toc-sec-unusual-values-eda" class="nav-link" data-scroll-target="#sec-unusual-values-eda"><span class="header-section-number">10.4</span> Хэвийн бус утга</a>
+  <ul class="collapse">
+<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-1" id="toc-дасгал-1" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-1"><span class="header-section-number">10.4.1</span> Дасгал</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D1%85%D0%B0%D0%BC-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-хам-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%85%D0%B0%D0%BC-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">10.5</span> Хам хэлбэлзэл</a>
+  <ul class="collapse">
+<li><a href="#sec-cat-num" id="toc-sec-cat-num" class="nav-link" data-scroll-target="#sec-cat-num"><span class="header-section-number">10.5.1</span> Ангиллын ба тоон хувьсагч</a></li>
+  <li><a href="#%D1%85%D0%BE%D1%91%D1%80-%D0%B0%D0%BD%D0%B3%D0%B8%D0%BB%D0%BB%D1%8B%D0%BD-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87" id="toc-хоёр-ангиллын-хувьсагч" class="nav-link" data-scroll-target="#%D1%85%D0%BE%D1%91%D1%80-%D0%B0%D0%BD%D0%B3%D0%B8%D0%BB%D0%BB%D1%8B%D0%BD-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87"><span class="header-section-number">10.5.2</span> Хоёр ангиллын хувьсагч</a></li>
+  <li><a href="#%D1%85%D0%BE%D1%91%D1%80-%D1%82%D0%BE%D0%BE%D0%BD-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87" id="toc-хоёр-тоон-хувьсагч" class="nav-link" data-scroll-target="#%D1%85%D0%BE%D1%91%D1%80-%D1%82%D0%BE%D0%BE%D0%BD-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87"><span class="header-section-number">10.5.3</span> Хоёр тоон хувьсагч</a></li>
+  </ul>
+</li>
+  <li><a href="#%D0%B7%D2%AF%D0%B9-%D1%82%D0%BE%D0%B3%D1%82%D0%BE%D0%BB-%D0%B1%D0%B0-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80" id="toc-зүй-тогтол-ба-загвар" class="nav-link" data-scroll-target="#%D0%B7%D2%AF%D0%B9-%D1%82%D0%BE%D0%B3%D1%82%D0%BE%D0%BB-%D0%B1%D0%B0-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80"><span class="header-section-number">10.6</span> Зүй тогтол ба загвар</a></li>
+  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">10.7</span> Дүгнэлт</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/EDA.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./visualize.html">Дүрслэх</a></li><li class="breadcrumb-item"><a href="./EDA.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-exploratory-data-analysis" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Өгөгдлийн шинжлэн судлах анализ</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="удиртгал" class="level2" data-number="10.1"><h2 data-number="10.1" class="anchored" data-anchor-id="удиртгал">
+<span class="header-section-number">10.1</span> Удиртгал</h2>
+<p>Энэ бүлэгт өгөгдлийг системтэй судлахын тулд дүрслэл ба хувиргалтыг хэрхэн ашиглахыг үзнэ. Статистикчид үүнийг өгөгдлийн шинжлэн судлах анализ буюу товчоор EDA гэж нэрлэдэг. EDA нь дараах алхмуудыг давтан гүйцэтгэх үйл явц юм.</p>
+<ol type="1">
+<li><p>Өгөгдлийнхөө талаар асуулт дэвшүүлнэ.</p></li>
+<li><p>Өгөгдлөө дүрслэх, хувиргах, загварчлах замаар хариулт хайна.</p></li>
+<li><p>Олж мэдсэн зүйлдээ тулгуурлан асуултаа нарийвчлах, шинэ асуулт дэвшүүлэх, эсвэл хоёуланг нь хийнэ.</p></li>
+</ol>
+<p>EDA нь хатуу дүрмээр зохицуулагддаг албан ёсны үйл явц биш. Энэ нь юуны өмнө өгөгдөлд хандах сэтгэлгээний арга юм. EDA-ийн эхний шатанд төрсөн санаа бүрийг чөлөөтэй шалгаж болно. Зарим санаа үр дүнд хүргэх бол зарим нь цааш ахих боломжгүйг харуулна. Судалгаа ахих тусам цөөн хэдэн ач холбогдолтой ажиглалтыг ялган авч, эцэст нь бичгээр нэгтгэн бусдад танилцуулна.</p>
+<p>Судалгааны үндсэн асуултууд урьдчилан өгөгдсөн байсан ч өгөгдлийн чанарыг заавал нягтлах шаардлагатай тул EDA нь өгөгдлийн аливаа анализын чухал хэсэг юм. Өгөгдөл цэвэрлэх нь EDA-ийн нэг хэрэглээ бөгөөд энэ үед өгөгдөл хүлээлтэд нийцэж байгаа эсэхийг шалгана. Өгөгдөл цэвэрлэхэд EDA-ийн дүрслэл, хувиргалт, загварчлал гэсэн бүх хэрэгслийг ашиглана.</p>
+<section id="урьдчилсан-бэлтгэл" class="level3" data-number="10.1.1"><h3 data-number="10.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл">
+<span class="header-section-number">10.1.1</span> Урьдчилсан бэлтгэл</h3>
+<p>Энэ бүлэгт dplyr болон ggplot2-ийн талаар өмнө сурсан зүйлээ нэгтгэн асуулт дэвшүүлж, өгөгдлөөр хариулаад, үр дүнд нь тулгуурлан шинэ асуулт дэвшүүлнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section><section id="асуулт" class="level2" data-number="10.2"><h2 data-number="10.2" class="anchored" data-anchor-id="асуулт">
+<span class="header-section-number">10.2</span> Асуулт</h2>
+<blockquote class="blockquote">
+<p>«Хэвшмэл статистикийн асуулт гэж үгүй, харин эргэлзээ төрүүлэх хэвшмэл статистикийн арга гэж бий.» — Sir David Cox</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>«Ихэнхдээ бүдэг бадаг байдаг зөв асуултад ойролцоо хариулах нь үргэлж нарийвчлан томьёолж болох буруу асуултад яг таг хариулахаас хавьгүй дээр.» — John Tukey</p>
+</blockquote>
+<p>EDA-ийн зорилго бол өгөгдлөө ойлгох явдал юм. Үүний хамгийн хялбар арга бол судалгааг чиглүүлэх хэрэгсэл болгон асуулт дэвшүүлэх явдал юм. Асуулт нь өгөгдлийн тодорхой хэсэгт анхаарлаа төвлөрүүлж, ямар график байгуулах, ямар загвар тохируулах, ямар хувиргалт хийхийг шийдэхэд тусална.</p>
+<p>EDA нь үндсэндээ бүтээлч үйл явц юм. Ихэнх бүтээлч үйл явцын нэгэн адил <em>чанартай</em> асуулт дэвшүүлэхийн үндэс нь <em>олон</em> асуулт гаргах явдал юм. Өгөгдлөөс ямар дүгнэлт гарч болохыг хараахан мэдэхгүй тул анализын эхэнд учир шалтгааныг тодруулах асуулт дэвшүүлэхэд хэцүү байдаг. Гэвч шинэ асуулт бүр өгөгдлийн өөр нэг талыг харуулж, шинэ зүй тогтол илрүүлэх боломжийг нэмэгдүүлнэ. Асуулт бүрийн хариунд тулгуурлан дараагийн асуултыг дэвшүүлбэл өгөгдлийн хамгийн сонирхолтой хэсгийг хурдан нарийвчлан судалж, эргэцүүлэхэд хүргэх асуултуудыг боловсруулж болно.</p>
+<p>Судалгаагаа чиглүүлэхийн тулд ямар асуулт тавих ёстойг тогтоосон дүрэм байхгүй. Гэхдээ өгөгдөлд зүй тогтол илрүүлэхэд хоёр төрлийн асуулт үргэлж тус болдог. Тэдгээрийг ерөнхийд нь дараах байдлаар томьёолж болно.</p>
+<ol type="1">
+<li><p>Хувьсагч бүрийн утга ямар шинжтэй хэлбэлзэж байна вэ?</p></li>
+<li><p>Хувьсагчдын утга хоорондоо ямар байдлаар хамт хэлбэлзэж байна вэ?</p></li>
+</ol>
+<p>Бүлгийн үлдсэн хэсэгт энэ хоёр асуултыг авч үзнэ. Хэлбэлзэл ба хам хэлбэлзэл гэж юу болохыг тайлбарлаж, асуулт тус бүрд хариулах хэд хэдэн аргыг үзүүлнэ.</p>
+</section><section id="хэлбэлзэл" class="level2" data-number="10.3"><h2 data-number="10.3" class="anchored" data-anchor-id="хэлбэлзэл">
+<span class="header-section-number">10.3</span> Хэлбэлзэл</h2>
+<p><strong>Хэлбэлзэл</strong> гэдэг нь хэмжилт бүрд хувьсагчийн утга өөрчлөгдөх хандлага юм. Үүнийг бодит амьдралд хялбар ажиглаж болно. Тасралтгүй хувьсагчийг хоёр удаа хэмжихэд хоёр өөр үр дүн гарна. Гэрлийн хурд шиг тогтмол хэмжигдэхүүнийг хэмжихэд ч ийм ялгаа гардаг. Хэмжилт бүр бага зэргийн алдаатай бөгөөд уг алдаа хэмжилтээс хэмжилтэд өөрчлөгдөнө. Өөр өөр нэгжийг хэмжихэд (жишээлбэл, хүмүүсийн нүдний өнгийг бүртгэхэд) эсвэл өөр өөр агшинд хэмжихэд (жишээлбэл, электроны энергийн түвшнийг хэмжихэд) хувьсагчийн утга мөн өөр байж болно. Хувьсагч бүр өөрийн хэлбэлзлийн зүй тогтолтой. Уг зүй тогтол нь нэг ажиглалтын давтан хэмжилт болон өөр өөр ажиглалтын хооронд утга хэрхэн ялгаатай байдгийг харуулж болно. Энэ зүй тогтлыг ойлгох хамгийн тохиромжтой арга нь хувьсагчийн утгуудын тархалтыг дүрслэх явдал юм. Үүнийг <a href="#sec-data-visualization-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-data-visualization-д</span></a> үзсэн.</p>
+<p>Судалгаагаа <code>diamonds</code> өгөгдлийн олонлогийн ~54,000 алмазын жин (<code>carat</code>) хэрхэн тархсаныг дүрслэхээс эхэлье. <code>carat</code> нь тоон хувьсагч тул гистограмм ашиглаж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Алмазын каратын гистограмм. x тэнхлэг 0-ээс 4.5, y тэнхлэг 0-ээс 30000 хүртэл байна. Тархалт баруун тийш хазайсан: төв нь 0 байх завсарт маш цөөн, 0.5-д төвлөрсөн завсарт бараг 30000, 1-д төвлөрсөн завсарт ойролцоогоор 15000, 1.5-д төвлөрсөн завсарт хавьгүй цөөн буюу ойролцоогоор 5000 алмаз байна. Үүнээс цааш сүүл үргэлжилнэ." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Хэлбэлзлийг дүрсэлж чаддаг болсон бол графикаас юуг анхаарч харах вэ? Үүний дараа ямар асуулт дэвшүүлэх вэ? Доор графикаас олж болох хамгийн хэрэгтэй мэдээллийн төрлүүдийг тус бүрд нь тавьж болох дараагийн асуултын хамт жагсаав. Үр дүнтэй асуулт дэвшүүлэхдээ сониуч зан (Би юуг илүү сайн мэдэхийг хүсэж байна вэ?) болон шүүмжлэлтэй хандлагаа (Үүнийг хэрхэн буруу ойлгож болох вэ?) аль алийг ашиглаарай.</p>
+<section id="түгээмэл-утга" class="level3" data-number="10.3.1"><h3 data-number="10.3.1" class="anchored" data-anchor-id="түгээмэл-утга">
+<span class="header-section-number">10.3.1</span> Түгээмэл утга</h3>
+<p>Баганан диаграмм болон гистограммд өндөр багана хувьсагчийн түгээмэл утгыг, нам багана ховор утгыг харуулна. Баганагүй байрлал нь өгөгдөлд ажиглагдаагүй утгуудыг заана. Энэ мэдээллээс хэрэгтэй асуулт гаргахын тулд хүлээлтээс зөрсөн бүхнийг ажиглаарай.</p>
+<ul>
+<li><p>Аль утгууд хамгийн түгээмэл байна вэ? Яагаад?</p></li>
+<li><p>Аль утгууд ховор байна вэ? Яагаад? Энэ нь таны хүлээлттэй нийцэж байна уу?</p></li>
+<li><p>Хэвийн бус зүй тогтол ажиглагдаж байна уу? Үүнийг юугаар тайлбарлаж болох вэ?</p></li>
+</ul>
+<p>Жижиг алмазуудын <code>carat</code> хувьсагчийн тархалтыг авч үзье.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">smaller</span> <span class="op">&lt;-</span> <span class="va">diamonds</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">carat</span> <span class="op">&lt;</span> <span class="fl">3</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smaller</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Алмазын каратын гистограмм. x тэнхлэг 0-ээс 3, y тэнхлэг 0-ээс ойролцоогоор 2500 хүртэл байна. Завсрын өргөн маш нарийн (0.01) тул маш олон нарийн баганатай. Тархалт баруун тийш хазайсан бөгөөд олон оргилын дараа баганууд намссаар, дараагийн оргилд огцом өснө." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Энэ гистограммаас хэд хэдэн асуулт урган гарна.</p>
+<ul>
+<li><p>Яагаад бүхэл карат болон каратын түгээмэл бутархай утгатай алмаз илүү олон байна вэ?</p></li>
+<li><p>Яагаад оргил бүрийн баруун талд ойрхон байрлах алмаз зүүн талд ойрхон байрлахаас олон байна вэ?</p></li>
+</ul>
+<p>Дүрслэл нь ажиглалтууд бөөгнөрснийг мөн илрүүлж болно. Ийм бөөгнөрөл нь өгөгдөлд дэд бүлэг байгааг илтгэж болно. Дэд бүлгүүдийг ойлгохын тулд дараах асуултыг тавина.</p>
+<ul>
+<li><p>Дэд бүлэг бүрийн ажиглалтууд юугаараа төстэй вэ?</p></li>
+<li><p>Өөр өөр бөөгнөрлийн ажиглалтууд юугаараа ялгаатай вэ?</p></li>
+<li><p>Бөөгнөрлүүдийг хэрхэн тайлбарлаж, дүрсэлж болох вэ?</p></li>
+<li><p>Харагдаж буй бөөгнөрлүүд яагаад төөрөгдүүлж болох вэ?</p></li>
+</ul>
+<p>Зарим асуултад өгөгдлөөр хариулж болно. Заримд нь тухайн салбарын мэргэжлийн мэдлэг шаардлагатай. Эдгээр асуултын олонх нь хувьсагчдын <em>хоорондын</em> хамаарлыг судлахад хөтөлнө. Жишээлбэл, нэг хувьсагчийн утгууд нөгөө хувьсагчийн зүй тогтлыг тайлбарлаж чадах эсэхийг шалгаж болно. Үүнийг удахгүй авч үзнэ.</p>
+</section><section id="хэвийн-бус-утга" class="level3" data-number="10.3.2"><h3 data-number="10.3.2" class="anchored" data-anchor-id="хэвийн-бус-утга">
+<span class="header-section-number">10.3.2</span> Хэвийн бус утга</h3>
+<p>Хэт ялгарах ажиглалт гэдэг нь өгөгдлийн ерөнхий зүй тогтолтой нийцэхгүй мэт харагдах цэг юм. Ийм ажиглалт заримдаа өгөгдөл оруулах алдаанаас, заримдаа түүвэрт санамсаргүй таарсан захын утгаас үүднэ. Зарим тохиолдолд чухал шинэ зүй тогтлыг илтгэнэ. Өгөгдөл ихтэй үед хэт ялгарах ажиглалтыг гистограммаас олж харахад заримдаа хэцүү байдаг. Жишээлбэл, diamonds өгөгдлийн олонлогийн <code>y</code> хувьсагчийн тархалтыг авч үзье. Хэт ялгарах утга байгааг илтгэх цорын ганц шинж нь x тэнхлэгийн ер бусын өргөн муж юм.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" alt="Алмазын уртын гистограмм. x тэнхлэг 0-ээс 60, y тэнхлэг 0-ээс 12000 хүртэл байна. 5 орчимд оргилтой бөгөөд өгөгдөл бүхэлдээ уг оргилын эргэн тойронд бөөгнөрсөн мэт харагдана." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Түгээмэл завсарт ажиглалт маш олон, ховор завсрын багана маш нам тул ялгаж харахад хэцүү (гэхдээ 0 орчмыг анхааралтай харвал нэг зүйл ажиглагдаж магадгүй). Хэвийн бус утгыг тод харахын тулд <code><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian()</a></code> ашиглан y тэнхлэгийн бага утгын мужийг томруулъя.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram</a></span><span class="op">(</span>binwidth <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian</a></span><span class="op">(</span>ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">50</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Алмазын уртын гистограмм. x тэнхлэг 0-ээс 60, y тэнхлэг 0-ээс 50 хүртэл байна. 5 орчимд оргилтой бөгөөд өгөгдөл бүхэлдээ уг оргилын эргэн тойронд бөөгнөрсөн мэт харагдана. Үүнээс гадна 0-д ойролцоогоор 8 өндөртэй, 30-аас арай дээш болон 60-аас арай доош тус бүр 1 өндөртэй нэг нэг багана байна." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian()</a></code> нь x тэнхлэгийн хэсгийг томруулахад хэрэглэх <code><a href="https://ggplot2.tidyverse.org/reference/lims.html">xlim()</a></code> аргументтай. ggplot2-ийн <code><a href="https://ggplot2.tidyverse.org/reference/lims.html">xlim()</a></code> ба <code><a href="https://ggplot2.tidyverse.org/reference/lims.html">ylim()</a></code> функц нь тухайн хязгаараас гаднах өгөгдлийг хасдагаараа ялгаатай.</p>
+<p>Ингэж томруулахад 0, ~30, ~60 гэсэн гурван хэвийн бус утга харагдана. Тэдгээрийг dplyr-аар ялган авъя.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">unusual</span> <span class="op">&lt;-</span> <span class="va">diamonds</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">y</span> <span class="op">&lt;</span> <span class="fl">3</span> <span class="op">|</span> <span class="va">y</span> <span class="op">&gt;</span> <span class="fl">20</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">price</span>, <span class="va">x</span>, <span class="va">y</span>, <span class="va">z</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span></span>
+<span><span class="va">unusual</span></span>
+<span><span class="co">#&gt; # A tibble: 9 × 4</span></span>
+<span><span class="co">#&gt;   price     x     y     z</span></span>
+<span><span class="co">#&gt;   &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  5139  0      0    0   </span></span>
+<span><span class="co">#&gt; 2  6381  0      0    0   </span></span>
+<span><span class="co">#&gt; 3 12800  0      0    0   </span></span>
+<span><span class="co">#&gt; 4 15686  0      0    0   </span></span>
+<span><span class="co">#&gt; 5 18034  0      0    0   </span></span>
+<span><span class="co">#&gt; 6  2130  0      0    0   </span></span>
+<span><span class="co">#&gt; 7  2130  0      0    0   </span></span>
+<span><span class="co">#&gt; 8  2075  5.15  31.8  5.12</span></span>
+<span><span class="co">#&gt; 9 12210  8.09  58.9  8.06</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>y</code> хувьсагч нь алмазын гурван хэмжээсийн нэгийг миллиметрээр илэрхийлнэ. Алмазын өргөн 0 мм байх боломжгүй тул эдгээр утга буруу байна. EDA хийснээр 0 гэж кодолсон дутуу өгөгдлийг илрүүллээ. Зөвхөн <code>NA</code> утгыг хайсан бол үүнийг олохгүй байв. Цаашдын тооцоог төөрөгдүүлэхээс сэргийлж эдгээр утгыг <code>NA</code> болгон дахин кодолж болно. 32 мм ба 59 мм гэсэн хэмжилт ч үнэмшилгүй байж болох юм. Эдгээр алмаз нэг инчээс урт атлаа хэдэн зуун мянган долларын үнэтэй биш байна.</p>
+<p>Анализыг хэт ялгарах ажиглалтыг оруулж болон хасаж давтан хийх нь зохистой. Хэрэв үр дүнд үзүүлэх нөлөө нь бага, үүссэн шалтгааныг нь тогтоох боломжгүй бол тэдгээрийг хасаад шинжилгээг үргэлжлүүлэх нь үндэслэлтэй. Харин үр дүнд мэдэгдэхүйц нөлөөлж байвал үндэслэлгүйгээр хасаж болохгүй. Үүссэн шалтгааныг (жишээлбэл, өгөгдөл оруулах алдаа) тодруулж, хассан тухайгаа тайланд тусгана.</p>
+</section><section id="дасгал" class="level3" data-number="10.3.3"><h3 data-number="10.3.3" class="anchored" data-anchor-id="дасгал">
+<span class="header-section-number">10.3.3</span> Дасгал</h3>
+<ol type="1">
+<li><p><code>diamonds</code> дахь <code>x</code>, <code>y</code>, <code>z</code> хувьсагч тус бүрийн тархалтыг судал. Юу олж мэдэв? Алмазын аль хэмжээс нь урт, өргөн, гүн болохыг хэрхэн тогтоож болохыг бод.</p></li>
+<li><p><code>price</code> хувьсагчийн тархалтыг судал. Хэвийн бус эсвэл санаанд оромгүй зүйл илрэв үү? (Санамж: <code>binwidth</code> параметрийг анхаарч, өргөн хүрээний утга турш.)</p></li>
+<li><p>Хэдэн алмаз 0.99 карат вэ? Хэд нь 1 карат вэ? Энэ тооны ялгаа юунаас үүссэн гэж үзэж байна вэ?</p></li>
+<li><p>Гистограммын хэсгийг томруулахдаа <code><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian()</a></code> болон <code><a href="https://ggplot2.tidyverse.org/reference/lims.html">xlim()</a></code> эсвэл <code><a href="https://ggplot2.tidyverse.org/reference/lims.html">ylim()</a></code> хэрэглэхэд гарах үр дүнг харьцуул. <code>binwidth</code>-ыг заахгүй бол юу болох вэ? Нэг баганын зөвхөн талыг харуулахаар томруулбал юу болох вэ?</p></li>
+</ol></section></section><section id="sec-unusual-values-eda" class="level2" data-number="10.4"><h2 data-number="10.4" class="anchored" data-anchor-id="sec-unusual-values-eda">
+<span class="header-section-number">10.4</span> Хэвийн бус утга</h2>
+<p>Өгөгдөлд хэвийн бус утга таарч, анализаа шууд үргэлжлүүлэхийг хүсвэл хоёр арга бий.</p>
+<ol type="1">
+<li>
+<p>Хэвийн бус утгатай мөрийг бүхэлд нь хас.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds2</span> <span class="op">&lt;-</span> <span class="va">diamonds</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/between.html">between</a></span><span class="op">(</span><span class="va">y</span>, <span class="fl">3</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Нэг утга хүчингүй гэдэг нь тухайн ажиглалтын бусад утга мөн хүчингүй гэсэн үг биш тул энэ аргыг зөвлөдөггүй. Мөн өгөгдлийн чанар муу бол энэ аргыг хувьсагч бүрд хэрэглэсний дараа анализ хийх өгөгдөл үлдэхгүй байж болно.</p>
+</li>
+<li>
+<p>Хэвийн бус утгыг дутуу утгаар солихыг зөвлөе. Үүнийг хийх хамгийн хялбар арга бол <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code> ашиглан хувьсагчийг өөрчилсөн хувилбараар нь солих явдал юм. Хэвийн бус утгыг <code>NA</code> болгон солиход <code><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else()</a></code> функцийг хэрэглэж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds2</span> <span class="op">&lt;-</span> <span class="va">diamonds</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">y</span> <span class="op">&lt;</span> <span class="fl">3</span> <span class="op">|</span> <span class="va">y</span> <span class="op">&gt;</span> <span class="fl">20</span>, <span class="cn">NA</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+</ol>
+<p>Дутуу утгыг графикийн хаана дүрслэх нь тодорхойгүй тул ggplot2 тэдгээрийг графикт оруулдаггүй бөгөөд хассан тухай анхааруулдаг.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds2</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Removed 9 rows containing missing values or values outside the scale range</span></span>
+<span><span class="co">#&gt; (`geom_point()`).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" alt="Алмазын урт ба өргөний цэгэн диаграмм. Хоёр хувьсагч хүчтэй шугаман хамааралтай. Нэгээс бусад бүх алмазын урт 3-аас их. Хэт ялгарах нэг алмазын урт 0, өргөн нь ойролцоогоор 6.5 байна." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Уг анхааруулгыг харуулахгүй байхын тулд <code>na.rm = TRUE</code> гэж тохируулна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds2</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Заримдаа дутуу утгатай ажиглалт нь утга бүртгэгдсэн ажиглалтаас юугаараа ялгаатайг ойлгох шаардлагатай. Жишээлбэл, <code><a href="https://rdrr.io/pkg/nycflights13/man/flights.html">nycflights13::flights</a></code><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> өгөгдлийн <code>dep_time</code> хувьсагчийн дутуу утга нь нислэг цуцлагдсаныг илтгэнэ. Иймээс цуцлагдсан болон цуцлагдаагүй нислэгийн төлөвлөсөн хөөрөх цагийг харьцуулж болно. Үүний тулд <code><a href="https://rdrr.io/r/base/NA.html">is.na()</a></code> ашиглан <code>dep_time</code> дутуу эсэхийг шалгаж, шинэ хувьсагч үүсгэнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">nycflights13</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/nycflights13/man/flights.html">flights</a></span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    cancelled <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">dep_time</span><span class="op">)</span>,</span>
+<span>    sched_hour <span class="op">=</span> <span class="va">sched_dep_time</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html">%/%</a></span> <span class="fl">100</span>,</span>
+<span>    sched_min <span class="op">=</span> <span class="va">sched_dep_time</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html">%%</a></span> <span class="fl">100</span>,</span>
+<span>    sched_dep_time <span class="op">=</span> <span class="va">sched_hour</span> <span class="op">+</span> <span class="op">(</span><span class="va">sched_min</span> <span class="op">/</span> <span class="fl">60</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">sched_dep_time</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_freqpoly</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">cancelled</span><span class="op">)</span>, binwidth <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" alt="Нислэгийн төлөвлөсөн хөөрөх цагийн давтамжийн олон өнцөгт. Хоёр шугам нь цуцлагдсан болон цуцлагдаагүй нислэгийг илэрхийлнэ. x тэнхлэг 0-ээс 25 минут, y тэнхлэг 0-ээс 10000 хүртэл байна. Цуцлагдаагүй нислэг цуцлагдсанаас хавьгүй олон." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Гэвч цуцлагдаагүй нислэг цуцлагдсан нислэгээс хавьгүй олон тул энэ графикаар харьцуулахад хүндрэлтэй. Дараагийн хэсэгт энэ харьцуулалтыг сайжруулах зарим аргыг авч үзнэ.</p>
+<section id="дасгал-1" class="level3" data-number="10.4.1"><h3 data-number="10.4.1" class="anchored" data-anchor-id="дасгал-1">
+<span class="header-section-number">10.4.1</span> Дасгал</h3>
+<ol type="1">
+<li><p>Гистограммд дутуу утгыг хэрхэн авч үздэг вэ? Баганан диаграммд дутуу утгыг хэрхэн авч үздэг вэ? Гистограмм болон баганан диаграммд дутуу утгыг өөр өөрөөр авч үздэг нь ямар учиртай вэ?</p></li>
+<li><p><code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code> ба <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code> функцэд <code>na.rm = TRUE</code> тохиргоо ямар үйлдэл гүйцэтгэдэг вэ?</p></li>
+<li><p>Нислэг цуцлагдсан эсэхээр өнгө ялгасан <code>scheduled_dep_time</code>-ийн давтамжийн графикийг дахин байгуул. Мөн <code>cancelled</code> хувьсагчаар дэд графикуудад хуваа. Цуцлагдаагүй нислэгийн тоо цуцлагдсан нислэгийнхээс олон байгаагийн нөлөөг багасгахын тулд дэд график үүсгэх функцийн <code>scales</code> аргументын өөр өөр утгыг турш.</p></li>
+</ol></section></section><section id="хам-хэлбэлзэл" class="level2" data-number="10.5"><h2 data-number="10.5" class="anchored" data-anchor-id="хам-хэлбэлзэл">
+<span class="header-section-number">10.5</span> Хам хэлбэлзэл</h2>
+<p>Хэлбэлзэл нь хувьсагчийн <em>доторх</em> өөрчлөлтийг, хам хэлбэлзэл нь хувьсагчдын <em>хоорондын</em> хамаарлыг тодорхойлно. <strong>Хам хэлбэлзэл</strong> гэдэг нь хоёр буюу түүнээс олон хувьсагчийн утга харилцан хамааралтайгаар өөрчлөгдөх хандлага юм. Хам хэлбэлзлийг илрүүлэх хамгийн тохиромжтой арга нь хувьсагчдын хоорондын хамаарлыг дүрслэх явдал юм.</p>
+<section id="sec-cat-num" class="level3" data-number="10.5.1"><h3 data-number="10.5.1" class="anchored" data-anchor-id="sec-cat-num">
+<span class="header-section-number">10.5.1</span> Ангиллын ба тоон хувьсагч</h3>
+<p>Жишээлбэл, алмазын үнэ чанараасаа (<code>cut</code>-аар хэмжинэ) хэрхэн хамаарахыг <code><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_freqpoly()</a></code> ашиглан судалъя.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_freqpoly</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">cut</span><span class="op">)</span>, binwidth <span class="op">=</span> <span class="fl">500</span>, linewidth <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" alt="Алмазын үнийн давтамжийн олон өнцөгт. Зүсэлтийн чанар бүрийг (Fair, Good, Very Good, Premium, Ideal) өөр өнгийн шугамаар дүрсэлжээ. x тэнхлэг 0-ээс 30000, y тэнхлэг 0-ээс 5000 хүртэл байна. Шугамууд ихээхэн давхцаж байгаа нь алмазын үнийн давтамжийн тархалтууд төстэйг илтгэнэ. Ideal ангиллын алмаз 1500 орчимд хамгийн өндөр оргилтой байгаа нь анхаарал татна." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Өгөгдөлд <code>cut</code> нь эрэмбэтэй фактор тул ggplot2 түүнийг эрэмбэтэй өнгөний хуваариар дүрсэлнэ. Эрэмбэтэй факторын талаар <a href="#sec-ordered-factors-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-ordered-factors-д</span></a> дэлгэрүүлнэ.</p>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_freqpoly()</a></code>-ийн анхдагч дүрслэл энд төдийлөн тохиромжгүй. Нийт ажиглалтын тооноос хамаарах өндөр нь <code>cut</code>-ийн ангилал бүрд эрс ялгаатай тул тархалтын хэлбэрийг харьцуулахад хүндрэлтэй.</p>
+<p>Харьцуулалтыг хялбарчлахын тулд y тэнхлэгт дүрслэх хэмжигдэхүүнийг өөрчилнө. Давтамжийн оронд давтамжийн олон өнцөгт бүрийн доорх талбайг нэгтэй тэнцүү болгохоор стандартчилсан <strong>нягтыг</strong> дүрсэлнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">price</span>, y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html">after_stat</a></span><span class="op">(</span><span class="va">density</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_freqpoly</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">cut</span><span class="op">)</span>, binwidth <span class="op">=</span> <span class="fl">500</span>, linewidth <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" alt="Алмазын үнийн нягтын олон өнцөгт. Зүсэлтийн чанар бүрийг (Fair, Good, Very Good, Premium, Ideal) өөр өнгийн шугамаар дүрсэлжээ. x тэнхлэг 0-ээс 20000 хүртэл байна. Шугамууд ихээхэн давхцаж байгаа нь үнийн нягтын тархалтууд төстэйг илтгэнэ. Fair-аас бусад ангилал 1500 орчим үнэд өндөр оргилтой бөгөөд Fair ангиллын алмаз бусдаасаа өндөр дундаж үнэтэй байгаа нь анхаарал татна." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Нягтыг <code>y</code>-д харгалзуулна. Гэвч <code>density</code> нь <code>diamonds</code> өгөгдлийн хувьсагч биш тул эхлээд тооцоолох шаардлагатай. Үүнийг <code><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html">after_stat()</a></code> функцээр гүйцэтгэнэ.</p>
+<p>Графикаас санаанд оромгүй үр дүн харагдана. Хамгийн доод чанарын fair ангиллын алмазын дундаж үнэ хамгийн өндөр мэт байна. Гэхдээ графикт олон шугам давхцдаг тул давтамжийн олон өнцөгтийг тайлбарлахад төвөгтэй байж болох юм.</p>
+<p>Энэ хамаарлыг судлахад зэрэгцүүлэн байрлуулсан хайрцган диаграмм илүү энгийн дүрслэл болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cut</span>, y <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" alt="Алмазын үнийг зүсэлтийн чанараар харуулсан зэрэгцээ хайрцган диаграммууд. Ангилал бүрийн (Fair, Good, Very Good, Premium, Ideal) үнийн тархалт баруун тийш хазайсан. Медианууд ойролцоо бөгөөд Ideal хамгийн бага, Fair хамгийн их медиантай." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Хайрцган диаграмм тархалтын талаар цөөн мэдээлэл өгдөг ч авсаархан тул хооронд нь харьцуулах, нэг графикт олноор нь багтаахад хялбар. Энэ дүрслэл илүү чанартай алмаз ихэвчлэн хямд байдаг гэсэн санаанд оромгүй үр дүнг дэмжиж байна. Үүний шалтгааныг дасгалаар тогтооно.</p>
+<p><code>cut</code> нь эрэмбэтэй фактор юм. fair нь good-оос, good нь very good-оос доогуур чанарыг илэрхийлэх бөгөөд бусад түвшин мөн дараалалтай. Олон ангиллын хувьсагч төрөлхийн эрэмбэгүй байдаг. Ийм үед дүрслэлийг илүү мэдээлэлтэй болгохын тулд түвшний дарааллыг өөрчилж болно. Үүнийг хийх нэг арга бол <code><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder()</a></code> ашиглах явдал юм. Уг функцийг <a href="#sec-modifying-factor-order-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-modifying-factor-order-д</span></a> дэлгэрүүлнэ. Энд хэрэглэхэд тохиромжтой нэг жишээг урьдчилан үзье. Жишээлбэл, <code>mpg</code> өгөгдлийн <code>class</code> хувьсагчийг авч үзье. Хурдны зам дээрх түлшний хэмнэлт автомашины ангилал бүрд хэрхэн ялгаатайг сонирхож болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">class</span>, y <span class="op">=</span> <span class="va">hwy</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" alt="Автомашины хурдны зам дээрх түлшний хэмнэлтийг ангиллаар нь харуулсан зэрэгцээ хайрцган диаграммууд. x тэнхлэгт ангиллууд (2seaters, compact, midsize, minivan, pickup, subcompact, suv) байна." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Зүй тогтлыг илүү тод харахын тулд <code>class</code>-ийн түвшнүүдийг <code>hwy</code>-ийн медианаар эрэмбэлж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder</a></span><span class="op">(</span><span class="va">class</span>, <span class="va">hwy</span>, <span class="va">median</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">hwy</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" alt="Автомашины хурдны зам дээрх түлшний хэмнэлтийг ангиллаар нь харуулсан зэрэгцээ хайрцган диаграммууд. x тэнхлэг дэх ангиллуудыг хэмнэлтийн медианы өсөх дарааллаар эрэмбэлжээ (pickup, suv, minivan, 2seater, subcompact, compact, midsize)." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Хувьсагчийн нэр урт бол <code><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot()</a></code>-ийн дүрслэлийг 90° эргүүлж байрлуулах нь тохиромжтой. Үүнийг x ба y тэнхлэгийн гоо зүйн харгалзааг солих замаар хийж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">hwy</span>, y <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder</a></span><span class="op">(</span><span class="va">class</span>, <span class="va">hwy</span>, <span class="va">median</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" alt="Автомашины хурдны зам дээрх түлшний хэмнэлтийг ангиллаар нь харуулсан зэрэгцээ хайрцган диаграммууд. y тэнхлэг дэх ангиллуудыг хэмнэлтийн медианы өсөх дарааллаар эрэмбэлжээ." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="дасгал-2" class="level4" data-number="10.5.1.1"><h4 data-number="10.5.1.1" class="anchored" data-anchor-id="дасгал-2">
+<span class="header-section-number">10.5.1.1</span> Дасгал</h4>
+<ol type="1">
+<li><p>Сурсан аргаа хэрэглэн цуцлагдсан ба цуцлагдаагүй нислэгийн хөөрөх цагийн дүрслэлийг сайжруул.</p></li>
+<li><p>EDA-д тулгуурлан diamonds өгөгдлийн аль хувьсагч алмазын үнийг таамаглахад хамгийн чухал болохыг тогтоо. Тухайн хувьсагч алмазын зүсэлтийн чанартай ямар хамааралтай вэ? Эдгээр хоёр хамаарал нийлээд чанар муутай алмаз илүү үнэтэй харагдахад яагаад хүргэдэг вэ?</p></li>
+<li><p>x ба y хувьсагчийг солихын оронд босоо хайрцган диаграммд <code><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html">coord_flip()</a></code>-ийг шинэ давхарга болгон нэмж хэвтээ хайрцган диаграмм үүсгэ. Үр дүн нь хувьсагчдыг солихтой хэрхэн харьцуулагдах вэ?</p></li>
+<li><p>Хайрцган диаграммыг одоогийнхоос хавьгүй бага өгөгдлийн олонлогтой ажилладаг үед боловсруулсан тул маш олон хэт ялгарах утга дүрслэгдэх сул талтай. Үүнийг шийдэх нэг арга бол үсгэн утгын диаграмм ашиглах явдал юм. lvplot багцыг суулгаад, зүсэлтийн чанар бүрээр үнийн тархалтыг <code>geom_lv()</code>-ээр дүрсэлж үз. Юу олж мэдэв? Диаграммуудыг хэрхэн тайлбарлах вэ?</p></li>
+<li><p><code>diamonds</code> өгөгдлөөс ангиллын нэг хувьсагч сонгож, алмазын үнийг <code><a href="https://ggplot2.tidyverse.org/reference/geom_violin.html">geom_violin()</a></code>, дэд графикт хуваасан <code><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram()</a></code>, өнгөөр ялгасан <code><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_freqpoly()</a></code>, өнгөөр ялгасан <code><a href="https://ggplot2.tidyverse.org/reference/geom_density.html">geom_density()</a></code> ашиглан тус тус дүрсэл. Дөрвөн графикийн төстэй ба ялгаатай талыг харьцуул. Ангиллын хувьсагчийн түвшин бүрээр тоон хувьсагчийн тархалтыг дүрслэхэд арга бүр ямар давуу болон сул талтай вэ?</p></li>
+<li><p>Өгөгдлийн олонлог бага бол цэгүүдийн давхцлыг багасгаж, тасралтгүй ба ангиллын хувьсагчийн хамаарлыг тод харахад <code><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter()</a></code> заримдаа тустай. ggbeeswarm багцад <code><a href="https://ggplot2.tidyverse.org/reference/geom_jitter.html">geom_jitter()</a></code>-тай төстэй хэд хэдэн арга бий. Тэдгээрийг жагсааж, тус бүрийн үйлдлийг товч тайлбарла.</p></li>
+</ol></section></section><section id="хоёр-ангиллын-хувьсагч" class="level3" data-number="10.5.2"><h3 data-number="10.5.2" class="anchored" data-anchor-id="хоёр-ангиллын-хувьсагч">
+<span class="header-section-number">10.5.2</span> Хоёр ангиллын хувьсагч</h3>
+<p>Ангиллын хувьсагчдын хам хэлбэлзлийг дүрслэхийн тулд тэдгээрийн түвшний хослол бүрд ногдох ажиглалтын тоог олно. Үүнийг хийх нэг арга бол бэлэн <code><a href="https://ggplot2.tidyverse.org/reference/geom_count.html">geom_count()</a></code> функцийг ашиглах явдал юм.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cut</span>, y <span class="op">=</span> <span class="va">color</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_count.html">geom_count</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" alt="Алмазын зүсэлтийн чанар ба өнгөний цэгэн диаграмм. Зүсэлтийн чанар (Fair, Good, Very Good, Premium, Ideal) болон өнгөний (D, E, F, G, G, I, J) түвшний хослол бүрд нэг цэг байна. Цэгийн хэмжээ тухайн хослолын ажиглалтын тоог илэрхийлнэ. Тайлбарт энэ тоо 1000-аас 4000 хүртэл байгааг харуулжээ." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>График дахь тойрог бүрийн хэмжээ тухайн утгын хослол хэдэн удаа ажиглагдсаныг харуулна. Хам хэлбэлзэл нь x-ийн тодорхой утгууд болон y-ийн тодорхой утгуудын хооронд хүчтэй хамаарал байдлаар илэрнэ.</p>
+<p>Эдгээр хувьсагчийн хамаарлыг судлах өөр нэг арга нь dplyr ашиглан ажиглалтыг тоолох явдал юм.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">color</span>, <span class="va">cut</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 35 × 3</span></span>
+<span><span class="co">#&gt;   color cut           n</span></span>
+<span><span class="co">#&gt;   &lt;ord&gt; &lt;ord&gt;     &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 D     Fair        163</span></span>
+<span><span class="co">#&gt; 2 D     Good        662</span></span>
+<span><span class="co">#&gt; 3 D     Very Good  1513</span></span>
+<span><span class="co">#&gt; 4 D     Premium    1603</span></span>
+<span><span class="co">#&gt; 5 D     Ideal      2834</span></span>
+<span><span class="co">#&gt; 6 E     Fair        224</span></span>
+<span><span class="co">#&gt; # ℹ 29 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дараа нь <code><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile()</a></code> болон дүүргэлтийн гоо зүйн харгалзаагаар дүрсэлнэ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">color</span>, <span class="va">cut</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">color</span>, y <span class="op">=</span> <span class="va">cut</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="va">n</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" alt="Алмазын өнгө ба зүсэлтийн чанарын хавтан диаграмм. Хавтан бүр өнгө, зүсэлтийн чанарын нэг хослолыг илэрхийлэх бөгөөд ажиглалтын тоогоор өнгөөр ялгагдана. Ideal ангиллын алмаз бусад ангиллаас олон ба тэдгээрийн дотор G өнгөтэй нь хамгийн олон. Fair ангилал болон I өнгийн алмазын давтамж хамгийн бага." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Ангиллын хувьсагчид эрэмбэгүй бол зүй тогтлыг илүү тод харахын тулд seriation багцаар мөр, баганыг зэрэг дахин эрэмбэлж болно. Том графикийн хувьд харилцан үйлдэлтэй дүрслэл үүсгэдэг heatmaply багцыг туршиж болно.</p>
+<section id="дасгал-3" class="level4" data-number="10.5.2.1"><h4 data-number="10.5.2.1" class="anchored" data-anchor-id="дасгал-3">
+<span class="header-section-number">10.5.2.1</span> Дасгал</h4>
+<ol type="1">
+<li><p>Өнгө бүр дэх зүсэлтийн чанарын тархалт, эсвэл зүсэлтийн чанар бүр дэх өнгөний тархалтыг тод харахын тулд дээрх тооллогын өгөгдлийг хэрхэн дахин хуваарилах вэ?</p></li>
+<li><p>Өнгийг <code>x</code>, <code>cut</code>-ийг <code>fill</code> гоо зүйн үзүүлэлтэд харгалзуулсан хэсэгчилсэн баганан диаграммаас өгөгдлийн талаар ямар өөр мэдээлэл олж авах вэ? Хэсэг бүрд ногдох ажиглалтын тоог бод.</p></li>
+<li><p><code><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile()</a></code>-ийг dplyr-тай хамтатган ашиглаж, нислэгийн хөөрөлтийн дундаж саатал очих газар болон сараар хэрхэн өөрчлөгдөхийг судал. Графикийг уншихад юу хүндрэл учруулж байна вэ? Үүнийг хэрхэн сайжруулах вэ?</p></li>
+</ol></section></section><section id="хоёр-тоон-хувьсагч" class="level3" data-number="10.5.3"><h3 data-number="10.5.3" class="anchored" data-anchor-id="хоёр-тоон-хувьсагч">
+<span class="header-section-number">10.5.3</span> Хоёр тоон хувьсагч</h3>
+<p>Хоёр тоон хувьсагчийн хам хэлбэлзлийг дүрслэх нэг тохиромжтой аргыг өмнө үзсэн. Энэ нь <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point()</a></code> ашиглан цэгэн диаграмм байгуулах арга юм. Хам хэлбэлзэл нь цэгүүдийн байрлалын зүй тогтлоор илэрнэ. Жишээлбэл, алмазын карат ба үнэ эерэг хамааралтай. Карат ихтэй алмазын үнэ өндөр байна. Энэ хамаарал экспоненциал шинжтэй.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smaller</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span>, y <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" alt="Алмазын карат ба үнийн цэгэн диаграмм. Хамаарал нь эерэг, нэлээд хүчтэй, экспоненциал шинжтэй." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>(Энэ хэсэгт алмазын дийлэнхийг бүрдүүлэх 3 каратаас бага жинтэй ажиглалтад төвлөрөхийн тулд <code>smaller</code> өгөгдлийг ашиглана.)</p>
+<p>Өгөгдлийн хэмжээ өсөх тусам цэгүүд давхцаж, жигд хар хэсгүүд үүсэх тул цэгэн диаграммын мэдээлэл багасна. Ингэхэд хоёр хэмжээст хавтгай дахь нягтын ялгаа болон ерөнхий хандлагыг ялгахад хүндрэлтэй. Үүнийг засах нэг аргыг өмнө үзсэн. Тунгалаг байдлыг <code>alpha</code> гоо зүйн үзүүлэлтээр тохируулна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smaller</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span>, y <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" alt="Алмазын карат ба үнийн цэгэн диаграмм. Хамаарал нь эерэг, нэлээд хүчтэй, экспоненциал шинжтэй. Тунгалаг цэгүүд нь бусад хэсгээс илүү олон цэгтэй бөөгнөрлүүдийг харуулна. Хамгийн тод бөөгнөрөл нь 1, 1.5, 2 каратын алмазууд юм." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Гэвч маш том өгөгдлийн олонлогт тунгалаг байдлыг тохируулах нь хүндрэлтэй байж болно. Өөр нэг арга нь утгуудыг завсарт бүлэглэх явдал юм. Өмнө <code><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_histogram()</a></code> болон <code><a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html">geom_freqpoly()</a></code> ашиглан нэг хэмжээсээр бүлэглэсэн. Одоо <code><a href="https://ggplot2.tidyverse.org/reference/geom_bin_2d.html">geom_bin2d()</a></code> болон <code><a href="https://ggplot2.tidyverse.org/reference/geom_hex.html">geom_hex()</a></code> ашиглан хоёр хэмжээсээр бүлэглэхийг үзнэ.</p>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/geom_bin_2d.html">geom_bin2d()</a></code> ба <code><a href="https://ggplot2.tidyverse.org/reference/geom_hex.html">geom_hex()</a></code> нь координатын хавтгайг хоёр хэмжээст нүднүүдэд хувааж, нүд тус бүрд ногдох цэгийн тоог дүүргэлтийн өнгөөр илэрхийлнэ. <code><a href="https://ggplot2.tidyverse.org/reference/geom_bin_2d.html">geom_bin2d()</a></code> тэгш өнцөгт нүд үүсгэнэ. <code><a href="https://ggplot2.tidyverse.org/reference/geom_hex.html">geom_hex()</a></code> зургаан өнцөгт нүд үүсгэнэ. <code><a href="https://ggplot2.tidyverse.org/reference/geom_hex.html">geom_hex()</a></code>-ийг ашиглахын тулд hexbin багцыг суулгана.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smaller</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span>, y <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bin_2d.html">geom_bin2d</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; `stat_bin2d()` using `bins = 30`. Pick better value `binwidth`.</span></span>
+<span></span>
+<span><span class="co"># install.packages("hexbin")</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smaller</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span>, y <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_hex.html">geom_hex</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="EDA_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid" alt="График 1: Карат ба үнийг завсарт бүлэглэсэн нягтын график. График 2: Карат ба үнийг зургаан өнцөгт нүдэнд бүлэглэсэн график. Хоёр графикт карат багатай, хямд алмаз хамгийн өндөр нягттай байгааг харуулна." width="288"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="EDA_files/figure-html/unnamed-chunk-25-2.png" class="img-fluid" alt="График 1: Карат ба үнийг завсарт бүлэглэсэн нягтын график. График 2: Карат ба үнийг зургаан өнцөгт нүдэнд бүлэглэсэн график. Хоёр графикт карат багатай, хямд алмаз хамгийн өндөр нягттай байгааг харуулна." width="288"></p>
+</div>
+</div>
+</div>
+<p>Өөр нэг боломж нь тасралтгүй нэг хувьсагчийг завсарт бүлэглэж, ангиллын хувьсагчтай адил ашиглах явдал юм. Дараа нь ангиллын ба тасралтгүй хувьсагчийг хамтатган дүрслэх өмнө үзсэн аргуудаас сонгож болно. Жишээлбэл, <code>carat</code>-ыг завсарт бүлэглэж, бүлэг бүрийн хайрцган диаграммыг байгуулж болно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smaller</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span>, y <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>group <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/cut_interval.html">cut_width</a></span><span class="op">(</span><span class="va">carat</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Orientation is not uniquely specified when both the x and y aesthetics are</span></span>
+<span><span class="co">#&gt; continuous. Picking default orientation 'x'.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" alt="Алмазын үнийг каратаар харуулсан зэрэгцээ хайрцган диаграммууд. Диаграмм бүр 0.1 каратын өргөнтэй жингийн завсар дахь алмазуудыг илэрхийлнэ. Карат өсөхөд үнийн медиан мөн өснө. 1.5 карат ба түүнээс бага жинтэй алмазын үнийн тархалт баруун тийш хазайсан, 1.5-аас 2 каратынх ойролцоогоор тэгш хэмтэй, түүнээс хүнд алмазынх зүүн тийш хазайсан байна. Жижиг, хямд алмазын өндөр үнийн талд, том, үнэтэй алмазын бага үнийн талд хэт ялгарах утгууд байна." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Дээр хэрэглэсэн <code>cut_width(x, width)</code> нь <code>x</code>-ийг <code>width</code> өргөнтэй завсруудад хуваана. Анхдагч тохиргоогоор ажиглалтын тоо ялгаатай байсан ч хайрцган диаграммууд (хэт ялгарах цэгийн тоог эс тооцвол) ойролцоо харагдана. Иймээс диаграмм бүр өөр өөр тооны цэгийг нэгтгэснийг мэдэхэд хэцүү. Үүнийг илэрхийлэх нэг арга нь <code>varwidth = TRUE</code> гэж өгч, хайрцгийн өргөнийг цэгийн тоонд пропорциональ болгох явдал юм.</p>
+<section id="дасгал-4" class="level4" data-number="10.5.3.1"><h4 data-number="10.5.3.1" class="anchored" data-anchor-id="дасгал-4">
+<span class="header-section-number">10.5.3.1</span> Дасгал</h4>
+<ol type="1">
+<li><p>Нөхцөлт тархалтыг хайрцган диаграммаар нэгтгэн харуулахын оронд давтамжийн олон өнцөгт ашиглаж болно. <code><a href="https://ggplot2.tidyverse.org/reference/cut_interval.html">cut_width()</a></code> ба <code><a href="https://ggplot2.tidyverse.org/reference/cut_interval.html">cut_number()</a></code>-ийн аль нэгийг хэрэглэхэд юуг анхаарах вэ? Энэ сонголт <code>carat</code> ба <code>price</code>-ийн хоёр хэмжээст тархалтын дүрслэлд хэрхэн нөлөөлөх вэ?</p></li>
+<li><p><code>price</code>-ийн бүлэг бүрээр <code>carat</code>-ийн тархалтыг дүрсэл.</p></li>
+<li><p>Маш том алмазын үнийн тархалт жижиг алмазынхаас хэрхэн ялгаатай вэ? Үр дүн таны хүлээлттэй нийцэж байна уу, эсвэл санаанд оромгүй байна уу?</p></li>
+<li><p>Сурсан хоёр аргаа хослуулж, зүсэлтийн чанар, карат, үнийн хамтын тархалтыг дүрсэл.</p></li>
+<li>
+<p>Нэг хэмжээст графикт харагддаггүй хэт ялгарах ажиглалт хоёр хэмжээст графикт илэрч болно. Жишээлбэл, дараах графикийн зарим цэгийн <code>x</code> ба <code>y</code> утга тус тусдаа хэвийн мэт харагдавч хослол нь хэвийн бус тул эдгээр цэг хэт ялгарна. Энэ тохиолдолд цэгэн диаграмм яагаад нүдээр бүлэглэсэн графикаас тохиромжтой вэ?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian</a></span><span class="op">(</span>xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">11</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">11</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+<li>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/cut_interval.html">cut_width()</a></code>-ээр ижил өргөнтэй завсар үүсгэхийн оронд <code><a href="https://ggplot2.tidyverse.org/reference/cut_interval.html">cut_number()</a></code>-ээр ойролцоогоор ижил тооны цэг агуулсан завсар үүсгэж болно. Энэ аргын давуу ба сул тал юу вэ?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">smaller</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span>, y <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>group <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/cut_interval.html">cut_number</a></span><span class="op">(</span><span class="va">carat</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</li>
+</ol></section></section></section><section id="зүй-тогтол-ба-загвар" class="level2" data-number="10.6"><h2 data-number="10.6" class="anchored" data-anchor-id="зүй-тогтол-ба-загвар">
+<span class="header-section-number">10.6</span> Зүй тогтол ба загвар</h2>
+<p>Хоёр хувьсагчийн хооронд системтэй хамаарал байвал тэр нь өгөгдөлд зүй тогтол хэлбэрээр илэрнэ. Зүй тогтол ажиглагдвал дараах асуултыг тавина.</p>
+<ul>
+<li><p>Энэ зүй тогтол санамсаргүй тохиолдлоос үүдсэн байж болох уу?</p></li>
+<li><p>Зүй тогтлоор илэрч буй хамаарлыг хэрхэн тодорхойлох вэ?</p></li>
+<li><p>Уг хамаарал хэр хүчтэй вэ?</p></li>
+<li><p>Өөр ямар хувьсагч хамааралд нөлөөлж болох вэ?</p></li>
+<li><p>Өгөгдлийн дэд бүлэг бүрийг тусад нь авч үзвэл хамаарал өөрчлөгдөх үү?</p></li>
+</ul>
+<p>Өгөгдлийн зүй тогтол нь хувьсагчдын хамаарлын талаар мэдээлэл өгч, хам хэлбэлзлийг илрүүлнэ. Хэлбэлзэл тодорхойгүй байдлыг бий болгодог гэж үзвэл хам хэлбэлзэл түүнийг бууруулна. Хоёр хувьсагч хам хэлбэлзэж байвал нэгийнх нь утгыг ашиглан нөгөөгийнх нь утгыг илүү сайн таамаглаж болно. Хэрэв хам хэлбэлзэл шалтгаант хамаарлаас үүдсэн бол (тусгай тохиолдол) нэг хувьсагчийн утгыг өөрчилж, нөгөө хувьсагчийн утгыг удирдаж болно.</p>
+<p>Загвар нь өгөгдлөөс зүй тогтол ялган авах хэрэгсэл юм. Жишээлбэл, diamonds өгөгдлийг авч үзье. Зүсэлтийн чанар ба карат, мөн карат ба үнэ хоорондоо нягт хамааралтай тул зүсэлтийн чанар ба үнийн хамаарлыг ойлгоход хүндрэлтэй. Үнэ ба каратын хүчтэй хамаарлын нөлөөг загвараар салгавал үлдсэн нарийн ялгааг судалж болно. Дараах код <code>carat</code>-аас <code>price</code>-ийг таамаглах загвар тохируулж, дараа нь үлдэгдлийг (таамагласан ба бодит утгын зөрүүг) тооцоолно. Үлдэгдэл нь каратын нөлөөг салгасны дараах алмазын үнийн талаар мэдээлэл өгнө. <code>price</code> ба <code>carat</code>-ын анхны утгыг шууд хэрэглэхийн оронд эхлээд логарифм авч, хувиргасан утгуудад загвар тохируулна. Дараа нь үлдэгдлийг экспоненциал хувиргалтаар анхны үнийн хуваарьт буцаана.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidymodels.tidymodels.org">tidymodels</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">diamonds</span> <span class="op">&lt;-</span> <span class="va">diamonds</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
+<span>    log_price <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">price</span><span class="op">)</span>,</span>
+<span>    log_carat <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">carat</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="va">diamonds_fit</span> <span class="op">&lt;-</span> <span class="fu">linear_reg</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">fit</span><span class="op">(</span><span class="va">log_price</span> <span class="op">~</span> <span class="va">log_carat</span>, data <span class="op">=</span> <span class="va">diamonds</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">diamonds_aug</span> <span class="op">&lt;-</span> <span class="fu">augment</span><span class="op">(</span><span class="va">diamonds_fit</span>, new_data <span class="op">=</span> <span class="va">diamonds</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>.resid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">.resid</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds_aug</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span>, y <span class="op">=</span> <span class="va">.resid</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" alt="Алмазын карат ба үлдэгдлийн цэгэн диаграмм. x тэнхлэг 0-ээс 5, y тэнхлэг 0-ээс бараг 4 хүртэл байна. Өгөгдлийн ихэнх нь карат болон үлдэгдлийн бага утгын орчимд бөөгнөрсөн. Карат өсөхөд үлдэгдэл буурах тодорхой муруй зүй тогтол харагдана." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Карат ба үнийн хүчтэй хамаарлын нөлөөг салгаснаар зүсэлтийн чанар ба үнийн хамаарал хүлээлттэй нийцэж буйг харж болно. Ижил хэмжээтэй алмазын хувьд чанар сайтай нь илүү үнэтэй байна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds_aug</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cut</span>, y <span class="op">=</span> <span class="va">.resid</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="EDA_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" alt="Үлдэгдлийг зүсэлтийн чанараар харуулсан зэрэгцээ хайрцган диаграммууд. x тэнхлэгт чанарын ангиллууд (Fair-аас Ideal хүртэл) харагдах ба y тэнхлэг 0-ээс бараг 5 хүртэл байна. Медианууд ойролцоогоор 0.75-аас 1.25-ын хооронд, хоорондоо нэлээд төстэй. Үлдэгдлийн тархалт бүр баруун тийш хазайсан бөгөөд өндөр утгын талд олон хэт ялгарах утгатай." width="576"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Өгөгдөл боловсруулах болон програмчлах хэрэгслийг эзэмшсэний дараа загварын мөн чанар, ажиллагааг ойлгоход хялбар байдаг тул энэ номд загварчлалыг авч үзэхгүй.</p>
+</section><section id="дүгнэлт" class="level2" data-number="10.7"><h2 data-number="10.7" class="anchored" data-anchor-id="дүгнэлт">
+<span class="header-section-number">10.7</span> Дүгнэлт</h2>
+<p>Энэ бүлэгт өгөгдлийн хэлбэлзлийг ойлгоход туслах олон аргыг судаллаа. Нэг хувьсагчийг дангаар нь болон хоёр хувьсагчийг хамтатган судлах аргуудыг үзлээ. Өгөгдөл хэдэн арав, хэдэн зуун хувьсагчтай үед эдгээр арга хязгаарлагдмал мэт санагдаж болох ч бусад бүх арга тэдгээр дээр тулгуурладаг.</p>
+<p>Дараагийн бүлэгт үр дүнгээ бусдад танилцуулахад хэрэглэх аргуудыг авч үзнэ.</p>
+
+
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Функц эсвэл өгөгдлийн олонлог аль багцаас ирснийг ил тод заах шаардлагатай үед <code>package::function()</code> эсвэл <code>package::dataset</code> хэлбэрийг ашиглана.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/r4ds\.hadley\.nz\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./layers.html" class="pagination-link" aria-label="Давхарга">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./communication.html" class="pagination-link" aria-label="Харилцаа холбоо ба танилцуулга">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Харилцаа холбоо ба танилцуулга</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Data Science (2e) was written by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/hadley/r4ds/edit/main/EDA.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/hadley/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>This book was built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>
