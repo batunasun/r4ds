@@ -1,0 +1,28 @@
+---
+title: "Очир эрдэнийн хэмжээ"
+date: 2022-09-12
+format: html
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+
+smaller <- diamonds |> 
+  filter(carat <= 2.5)
+```
+
+Бидэнд `r nrow(diamonds)` ширхэг очир эрдэнийн тухай өгөгдөл байна.
+Үүнээс ердөө `r nrow(diamonds) - nrow(smaller)` нь 2.5 каратаас их жинтэй.
+Үлдсэн хэсгийн тархалтыг доор харуулав:
+
+```{r}
+#| label: plot-smaller-diamonds
+#| echo: false
+
+smaller |> 
+  ggplot(aes(x = carat)) + 
+  geom_freqpoly(binwidth = 0.01)
+```
