@@ -13,7 +13,7 @@ library(tidyverse)
 class <- mpg |> filter(class == params$my_class)
 ```
 
-# `r params$my_class` ангиллын автомашины түлшний хэмнэлт
+# Fuel economy for `r params$my_class`s
 
 ```{r}
 #| message: false

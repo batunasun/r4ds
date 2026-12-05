@@ -1,5 +1,5 @@
 ---
-title: "Кодын хэсгүүд"
+title: "Code chunks"
 editor: visual
 ---
 
@@ -13,7 +13,7 @@ editor: visual
 #| label: cars
 ```
 
-# График оруулах
+# Including plots
 
 ```{r}
 #| label: pressure

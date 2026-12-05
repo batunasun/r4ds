@@ -1,45 +1,45 @@
-## Бичвэрийн хэлбэржүүлэлт
+## Text formatting
 
-*налуу* **тод** ~~дарсан~~ `code`
+*italic* **bold** ~~strikeout~~ `code`
 
-дээд индекс^2^ доод индекс~2~
+superscript^2^ subscript~2~
 
-[доогуур зураас]{.underline} [жижиг хэмжээтэй том үсэг]{.smallcaps}
+[underline]{.underline} [small caps]{.smallcaps}
 
-## Гарчиг
+## Headings
 
-# Нэгдүгээр түвшний гарчиг
+# 1st Level Header
 
-## Хоёрдугаар түвшний гарчиг
+## 2nd Level Header
 
-### Гуравдугаар түвшний гарчиг
+### 3rd Level Header
 
-## Жагсаалт
+## Lists
 
--   Тэмдэглэгээт жагсаалтын 1-р зүйл
+-   Bulleted list item 1
 
--   2-р зүйл
+-   Item 2
 
-    -   2a дэд зүйл
+    -   Item 2a
 
-    -   2b дэд зүйл
+    -   Item 2b
 
-1.  Дугаарласан жагсаалтын 1-р зүйл
+1.  Numbered list item 1
 
-2.  2-р зүйл.
-    Гаралтад дугаарууд автоматаар өснө.
+2.  Item 2.
+    The numbers are incremented automatically in the output.
 
-## Холбоос ба зураг
+## Links and images
 
 <http://example.com>
 
-[холбоос бүхий хэллэг](http://example.com)
+[linked phrase](http://example.com)
 
-![Зургийн нэмэлт тайлбар](quarto.png){fig-alt="Quarto-ийн лого болон жижиг үсгээр бичсэн quarto үг"}
+![optional caption text](quarto.png){fig-alt="Quarto logo and the word quarto spelled in small case letters"}
 
-## Хүснэгт
+## Tables
 
-| Эхний гарчиг | Хоёр дахь гарчиг |
+| First Header | Second Header |
 |--------------|---------------|
-| Нүдний агуулга | Нүдний агуулга  |
-| Нүдний агуулга | Нүдний агуулга  |
+| Content Cell | Content Cell  |
+| Content Cell | Content Cell  |

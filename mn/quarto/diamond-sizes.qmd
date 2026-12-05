@@ -1,5 +1,5 @@
 ---
-title: "Очир эрдэнийн хэмжээ"
+title: "Diamond sizes"
 date: 2022-09-12
 format: html
 ---
@@ -14,9 +14,9 @@ smaller <- diamonds |>
   filter(carat <= 2.5)
 ```
 
-Бидэнд `r nrow(diamonds)` ширхэг очир эрдэнийн тухай өгөгдөл байна.
-Үүнээс ердөө `r nrow(diamonds) - nrow(smaller)` нь 2.5 каратаас их жинтэй.
-Үлдсэн хэсгийн тархалтыг доор харуулав:
+We have data about `r nrow(diamonds)` diamonds.
+Only `r nrow(diamonds) - nrow(smaller)` are larger than 2.5 carats.
+The distribution of the remainder is shown below:
 
 ```{r}
 #| label: plot-smaller-diamonds
