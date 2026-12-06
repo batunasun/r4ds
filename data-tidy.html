@@ -538,7 +538,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Ажиглалт бүр нэг мөр байна. Мөр бүр нэг ажиглалт байна.</li>
 <li>Утга бүр нэг нүдэнд байна. Нүд бүр нэг утгатай байна.</li>
 </ol>
-<p>Эдгээр дүрмийг <a href="#fig-tidy-structure" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> зурагт дүрслэв.</p>
+<p>Эдгээр дүрмийг <a href="#fig-tidy-structure" class="quarto-xref">Зураг&nbsp;<span>5.1</span></a> зурагт дүрслэв.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-tidy-structure" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Цэгцтэй өгөгдлийн хүрээг харуулсан гурван хэсэг. Эхнийх нь хувьсагч бүр нэг багана, хоёр дахь нь ажиглалт бүр нэг мөр, гурав дахь нь утга бүр нэг нүд болохыг харуулна.">
@@ -547,7 +547,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <img src="images/tidy-1.png" class="img-fluid figure-img" alt="Цэгцтэй өгөгдлийн хүрээг харуулсан гурван хэсэг. Эхнийх нь хувьсагч бүр нэг багана, хоёр дахь нь ажиглалт бүр нэг мөр, гурав дахь нь утга бүр нэг нүд болохыг харуулна." width="683">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tidy-structure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.1: Дараах гурван дүрэм өгөгдлийн олонлогийг цэгцтэй болгоно: хувьсагчид багана, ажиглалтууд мөр, утгууд нүдэнд байрлана.
+Зураг&nbsp;5.1: Дараах гурван дүрэм өгөгдлийн олонлогийг цэгцтэй болгоно: хувьсагчид багана, ажиглалтууд мөр, утгууд нүдэнд байрлана.
 </figcaption>
 </figure>
 </div>
@@ -714,7 +714,7 @@ Figure&nbsp;5.1: Дараах гурван дүрэм өгөгдлийн оло�
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 2 Pac  Baby Don't Cry (Keep... 2000-02-26       6    94</span></span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 5,301 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Долоо хоногийн дугаарууд нэг хувьсагчид, жагсаалтад эзэлсэн байр нөгөө хувьсагчид төвлөрсөн тул дуунуудын байр хугацааны явцад хэрхэн өөрчлөгдөхийг дүрслэхэд тохиромжтой. Кодыг доор, үр дүнг <a href="#fig-billboard-ranks" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> зурагт үзүүлэв. Маш цөөн дуу эхний 100-д 20 долоо хоногоос удаан багтдаг нь харагдаж байна.</p>
+<p>Долоо хоногийн дугаарууд нэг хувьсагчид, жагсаалтад эзэлсэн байр нөгөө хувьсагчид төвлөрсөн тул дуунуудын байр хугацааны явцад хэрхэн өөрчлөгдөхийг дүрслэхэд тохиромжтой. Кодыг доор, үр дүнг <a href="#fig-billboard-ranks" class="quarto-xref">Зураг&nbsp;<span>5.2</span></a> зурагт үзүүлэв. Маш цөөн дуу эхний 100-д 20 долоо хоногоос удаан багтдаг нь харагдаж байна.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>billboard_longer <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> rank, <span class="at">group =</span> track)) <span class="sc">+</span></span>
@@ -727,7 +727,7 @@ Figure&nbsp;5.1: Дараах гурван дүрэм өгөгдлийн оло�
 <img src="data-tidy_files/figure-html/fig-billboard-ranks-1.png" class="img-fluid figure-img" alt="Хэвтээ тэнхлэгт долоо хоног, босоо тэнхлэгт жагсаалтад эзэлсэн байрыг харуулсан шугаман график. Шугам бүр нэг дууг илэрхийлнэ. Ихэнх дуу байрны дугаар өндөр байхаас эхэлж, хурдан буурч, дараа нь дахин өсөх хандлагатай. 20 долоо хоногоос хойш 50-аас дээш дугаартай байранд байгаа дуу тун цөөн байна." width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-billboard-ranks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.2: Дууны жагсаалтад эзлэх байр хугацааны явцад хэрхэн өөрчлөгдөхийг харуулсан шугаман график.
+Зураг&nbsp;5.2: Дууны жагсаалтад эзлэх байр хугацааны явцад хэрхэн өөрчлөгдөхийг харуулсан шугаман график.
 </figcaption>
 </figure>
 </div>
@@ -763,7 +763,7 @@ Figure&nbsp;5.2: Дууны жагсаалтад эзлэх байр хугац�
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 C     bp1           120</span></span>
 <span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 C     bp2           125</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Өгөгдлийн хэлбэр хэрхэн өөрчлөгдөж байна вэ? Багана бүрийг тусад нь авч үзвэл ойлгоход хялбар. <a href="#fig-pivot-variables" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> зурагт үзүүлснээр анхны өгөгдөлд хэдийн хувьсагч байсан баганын (<code>id</code>) утгуудыг шилжүүлж буй багана тус бүрд нэг удаа давтана.</p>
+<p>Өгөгдлийн хэлбэр хэрхэн өөрчлөгдөж байна вэ? Багана бүрийг тусад нь авч үзвэл ойлгоход хялбар. <a href="#fig-pivot-variables" class="quarto-xref">Зураг&nbsp;<span>5.3</span></a> зурагт үзүүлснээр анхны өгөгдөлд хэдийн хувьсагч байсан баганын (<code>id</code>) утгуудыг шилжүүлж буй багана тус бүрд нэг удаа давтана.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-pivot-variables" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`pivot_longer()` энгийн өгөгдлийн олонлогийг хэрхэн хувиргахыг харуулсан бүдүүвч. &quot;bp1&quot; ба &quot;bp2&quot; гэсэн хоёр баганын хэлбэрийг өөрчилж байгаа тул гаралтад `id` баганын утга (&quot;A&quot;, &quot;B&quot;, &quot;C&quot;) тус бүр хоёр удаа давтагдахыг өнгөөр тодруулжээ.">
@@ -772,13 +772,13 @@ Figure&nbsp;5.2: Дууны жагсаалтад эзлэх байр хугац�
 <img src="diagrams/tidy-data/variables.png" class="img-fluid figure-img" alt="`pivot_longer()` энгийн өгөгдлийн олонлогийг хэрхэн хувиргахыг харуулсан бүдүүвч. &quot;bp1&quot; ба &quot;bp2&quot; гэсэн хоёр баганын хэлбэрийг өөрчилж байгаа тул гаралтад `id` баганын утга (&quot;A&quot;, &quot;B&quot;, &quot;C&quot;) тус бүр хоёр удаа давтагдахыг өнгөөр тодруулжээ." width="515">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.3: Анхнаасаа хувьсагч байсан багануудын утгыг хэлбэрийг нь өөрчлөх багана тус бүрд нэг удаа давтана.
+Зураг&nbsp;5.3: Анхнаасаа хувьсагч байсан багануудын утгыг хэлбэрийг нь өөрчлөх багана тус бүрд нэг удаа давтана.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Баганын нэрс нь <code>names_to</code>-оор нэрлэсэн шинэ хувьсагчийн утгууд болно. Үүнийг <a href="#fig-pivot-names" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> зурагт үзүүлэв. Тэдгээрийг анхны өгөгдлийн мөр тус бүрд нэг удаа давтана.</p>
+<p>Баганын нэрс нь <code>names_to</code>-оор нэрлэсэн шинэ хувьсагчийн утгууд болно. Үүнийг <a href="#fig-pivot-names" class="quarto-xref">Зураг&nbsp;<span>5.4</span></a> зурагт үзүүлэв. Тэдгээрийг анхны өгөгдлийн мөр тус бүрд нэг удаа давтана.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-pivot-names" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`pivot_longer()` энгийн өгөгдлийн олонлогийг хэрхэн хувиргахыг харуулсан бүдүүвч. Баганын нэрс (&quot;bp1&quot; ба &quot;bp2&quot;) шинэ `measurement` баганын утга болохыг өнгөөр тодруулжээ. Оролт гурван мөртэй байсан тул тэдгээрийг гурван удаа давтана.">
@@ -787,13 +787,13 @@ Figure&nbsp;5.3: Анхнаасаа хувьсагч байсан багануу
 <img src="diagrams/tidy-data/column-names.png" class="img-fluid figure-img" alt="`pivot_longer()` энгийн өгөгдлийн олонлогийг хэрхэн хувиргахыг харуулсан бүдүүвч. Баганын нэрс (&quot;bp1&quot; ба &quot;bp2&quot;) шинэ `measurement` баганын утга болохыг өнгөөр тодруулжээ. Оролт гурван мөртэй байсан тул тэдгээрийг гурван удаа давтана." width="515">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.4: Хэлбэрийг нь өөрчлөх багануудын нэрс шинэ баганын утгууд болно. Эдгээр утгыг анхны өгөгдлийн мөр бүрд нэг удаа давтана.
+Зураг&nbsp;5.4: Хэлбэрийг нь өөрчлөх багануудын нэрс шинэ баганын утгууд болно. Эдгээр утгыг анхны өгөгдлийн мөр бүрд нэг удаа давтана.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Нүдний утгууд мөн <code>values_to</code>-оор нэрлэсэн шинэ хувьсагчийн утгууд болно. Тэдгээрийг мөр мөрөөр нь дараалуулан байрлуулна. Энэ үйл явцыг <a href="#fig-pivot-values" class="quarto-xref">Figure&nbsp;<span>5.5</span></a> зурагт үзүүлэв.</p>
+<p>Нүдний утгууд мөн <code>values_to</code>-оор нэрлэсэн шинэ хувьсагчийн утгууд болно. Тэдгээрийг мөр мөрөөр нь дараалуулан байрлуулна. Энэ үйл явцыг <a href="#fig-pivot-values" class="quarto-xref">Зураг&nbsp;<span>5.5</span></a> зурагт үзүүлэв.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-pivot-values" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`pivot_longer()` өгөгдлийг хэрхэн хувиргахыг харуулсан бүдүүвч. Нүдний утгууд (цусны даралтын хэмжилтүүд) шинэ `value` баганын утга болохыг өнгөөр тодруулжээ. Анхны мөрүүдийн (100,120), дараа нь (140,115), эцэст нь (120,125) утгыг мөр мөрөөр цувуулснаар 100-аас эхэлж 125-аар төгсөх багана үүснэ.">
@@ -802,7 +802,7 @@ Figure&nbsp;5.4: Хэлбэрийг нь өөрчлөх багануудын н�
 <img src="diagrams/tidy-data/cell-values.png" class="img-fluid figure-img" alt="`pivot_longer()` өгөгдлийг хэрхэн хувиргахыг харуулсан бүдүүвч. Нүдний утгууд (цусны даралтын хэмжилтүүд) шинэ `value` баганын утга болохыг өнгөөр тодруулжээ. Анхны мөрүүдийн (100,120), дараа нь (140,115), эцэст нь (120,125) утгыг мөр мөрөөр цувуулснаар 100-аас эхэлж 125-аар төгсөх багана үүснэ." width="515">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.5: Утгуудыг давтахгүйгээр тоог нь хадгалж, мөр мөрөөр нь цувуулна.
+Зураг&nbsp;5.5: Утгуудыг давтахгүйгээр тоог нь хадгалж, мөр мөрөөр нь цувуулна.
 </figcaption>
 </figure>
 </div>
@@ -848,7 +848,7 @@ Figure&nbsp;5.5: Утгуудыг давтахгүйгээр тоог нь ха�
 <span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 405,434 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>names_sep</code>-ийн оронд <code>names_pattern</code> ашиглаж болно. Тогтмол илэрхийллийг судалсны дараа (<a href="regexps.html" class="quarto-xref"><span>Chapter 15</span></a>) үүгээр илүү төвөгтэй нэрээс хувьсагчдыг гарган авч болно.</p>
-<p>Үзэл баримтлалын хувьд энэ нь дээр үзсэн энгийн тохиолдлын багахан хувилбар юм. <a href="#fig-pivot-multiple-names" class="quarto-xref">Figure&nbsp;<span>5.6</span></a> зурагт үндсэн санааг үзүүлэв. Анхны баганын нэрс нэг баганад төвлөрөхийн оронд хэд хэдэн баганад хуваагдана. Үүнийг эхлээд хэлбэрийг шилжүүлээд, дараа нь задлах хоёр алхам гэж төсөөлж болно. Гүйцэтгэлийг хурдасгахын тулд хэрэгжилтэд нэг алхмаар хийдэг.</p>
+<p>Үзэл баримтлалын хувьд энэ нь дээр үзсэн энгийн тохиолдлын багахан хувилбар юм. <a href="#fig-pivot-multiple-names" class="quarto-xref">Зураг&nbsp;<span>5.6</span></a> зурагт үндсэн санааг үзүүлэв. Анхны баганын нэрс нэг баганад төвлөрөхийн оронд хэд хэдэн баганад хуваагдана. Үүнийг эхлээд хэлбэрийг шилжүүлээд, дараа нь задлах хоёр алхам гэж төсөөлж болно. Гүйцэтгэлийг хурдасгахын тулд хэрэгжилтэд нэг алхмаар хийдэг.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-pivot-multiple-names" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`names_sep` болон `names_to`-д олон нэр заахад гаралтад олон хувьсагч хэрхэн үүсэхийг өнгөөр харуулсан бүдүүвч. Оролтын &quot;x_1&quot; болон &quot;y_2&quot; хувьсагчийн нэрсийг &quot;_&quot; тэмдгээр задалж, гаралтад нэр ба дугаарын багануудыг үүсгэнэ. Энэ нь `names_to`-д нэг нэр заахтай төстэй боловч гаралтын нэг хувьсагчийг хэд хэдэн хувьсагчид салгажээ.">
@@ -857,7 +857,7 @@ Figure&nbsp;5.5: Утгуудыг давтахгүйгээр тоог нь ха�
 <img src="diagrams/tidy-data/multiple-names.png" class="img-fluid figure-img" alt="`names_sep` болон `names_to`-д олон нэр заахад гаралтад олон хувьсагч хэрхэн үүсэхийг өнгөөр харуулсан бүдүүвч. Оролтын &quot;x_1&quot; болон &quot;y_2&quot; хувьсагчийн нэрсийг &quot;_&quot; тэмдгээр задалж, гаралтад нэр ба дугаарын багануудыг үүсгэнэ. Энэ нь `names_to`-д нэг нэр заахтай төстэй боловч гаралтын нэг хувьсагчийг хэд хэдэн хувьсагчид салгажээ." width="524">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-multiple-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.6: Нэрдээ хэд хэдэн төрлийн мэдээлэл агуулсан багануудын хэлбэрийг өөрчлөхөд баганын нэр бүр гаралтын олон баганын утгыг бүрдүүлнэ.
+Зураг&nbsp;5.6: Нэрдээ хэд хэдэн төрлийн мэдээлэл агуулсан багануудын хэлбэрийг өөрчлөхөд баганын нэр бүр гаралтын олон баганын утгыг бүрдүүлнэ.
 </figcaption>
 </figure>
 </div>
@@ -899,7 +899,7 @@ Figure&nbsp;5.6: Нэрдээ хэд хэдэн төрлийн мэдээлэл 
 <span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Оролтын бүтэц нь дутуу утгуудыг илээр үүсгэдэг тул (жишээлбэл, ганц хүүхэдтэй өрхөд) <code>values_drop_na = TRUE</code>-г дахин ашиглана.</p>
-<p><a href="#fig-pivot-names-and-values" class="quarto-xref">Figure&nbsp;<span>5.7</span></a> зурагт үндсэн санааг илүү энгийн жишээгээр үзүүлэв. <code>names_to</code>-д <code>".value"</code> ашиглахад оролтын баганын нэрс гаралтын утга болон хувьсагчийн нэрийг хоёуланг нь бүрдүүлнэ.</p>
+<p><a href="#fig-pivot-names-and-values" class="quarto-xref">Зураг&nbsp;<span>5.7</span></a> зурагт үндсэн санааг илүү энгийн жишээгээр үзүүлэв. <code>names_to</code>-д <code>".value"</code> ашиглахад оролтын баганын нэрс гаралтын утга болон хувьсагчийн нэрийг хоёуланг нь бүрдүүлнэ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-pivot-names-and-values" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Тусгай &quot;.value&quot; тэмдэглэгээ хэрхэн ажиллахыг өнгөөр харуулсан бүдүүвч. Оролтын нэрс нь &quot;x_1&quot;, &quot;x_2&quot;, &quot;y_1&quot;, &quot;y_2&quot; бөгөөд эхний хэсгийг (&quot;x&quot;, &quot;y&quot;) хувьсагчийн нэр, хоёр дахь хэсгийг (&quot;1&quot;, &quot;2&quot;) шинэ &quot;num&quot; баганын утга болгон ашиглана.">
@@ -908,7 +908,7 @@ Figure&nbsp;5.6: Нэрдээ хэд хэдэн төрлийн мэдээлэл 
 <img src="diagrams/tidy-data/names-and-values.png" class="img-fluid figure-img" alt="Тусгай &quot;.value&quot; тэмдэглэгээ хэрхэн ажиллахыг өнгөөр харуулсан бүдүүвч. Оролтын нэрс нь &quot;x_1&quot;, &quot;x_2&quot;, &quot;y_1&quot;, &quot;y_2&quot; бөгөөд эхний хэсгийг (&quot;x&quot;, &quot;y&quot;) хувьсагчийн нэр, хоёр дахь хэсгийг (&quot;1&quot;, &quot;2&quot;) шинэ &quot;num&quot; баганын утга болгон ашиглана." width="474">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-names-and-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.7: <code>names_to = c(".value", "num")</code> ашиглан хэлбэрийг өөрчлөхөд баганын нэрс хоёр хэсэгт хуваагдана. Эхний хэсэг гаралтын баганын нэрийг (<code>x</code> эсвэл <code>y</code>), хоёр дахь хэсэг <code>num</code> баганын утгыг тодорхойлно.
+Зураг&nbsp;5.7: <code>names_to = c(".value", "num")</code> ашиглан хэлбэрийг өөрчлөхөд баганын нэрс хоёр хэсэгт хуваагдана. Эхний хэсэг гаралтын баганын нэрийг (<code>x</code> эсвэл <code>y</code>), хоёр дахь хэсэг <code>num</code> баганын утгыг тодорхойлно.
 </figcaption>
 </figure>
 </div>

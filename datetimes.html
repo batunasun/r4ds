@@ -510,7 +510,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">today</span>()</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2026-12-06"</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">now</span>()</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2026-12-06 09:43:59 +08"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2026-12-06 10:16:30 +08"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Бусад тохиолдолд, таны огноо/цаг үүсгэх магадлалтай дөрвөн аргыг дараах хэсгүүдэд тайлбарласан болно:</p>
 <ul>
@@ -542,11 +542,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 2022-01-02 2022-01-02 05:12:00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Хэрэв та өмнө нь <strong>ISO8601</strong>-ийн талаар сонсож байгаагүй бол энэ нь огнооны бүрэлдэхүүн хэсгүүдийг хамгийн том нэгжээс нь хамгийн жижиг рүү нь <code>-</code> тэмдэгтээр тусгаарлан зохион байгуулж бичдэг олон улсын стандарт<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> юм. Жишээлбэл, ISO8601 стандартаар 2022 оны 5-р сарын 3-ныг <code>2022-05-03</code> гэж бичнэ. ISO8601 огноо нь мөн цагийг багтааж болох ба энд цаг, минут, секундийг <code>:</code> тэмдэгтээр тусгаарлаж, огноо болон цагийн бүрэлдэхүүн хэсгүүдийг <code>T</code> үсэг эсвэл хоосон зайгаар тусгаарладаг. Жишээлбэл, та 2022 оны 5-р сарын 3-ны өдрийн 16:26 цагийг <code>2022-05-03 16:26</code> эсвэл <code>2022-05-03T16:26</code> гэж бичиж болно.</p>
-<p>Бусад огноо-цагийн форматын хувьд танд <code>col_types</code> дээр нэмэх нь <code>col_date()</code> эсвэл <code>col_datetime()</code>-ийг огноо-цагийн форматын хамт ашиглах шаардлага гарна. readr-ийн ашигладаг огноо-цагийн формат нь олон программчлалын хэл дээр ашиглагддаг стандарт бөгөөд огнооны бүрэлдэхүүн хэсгийг <code>%</code> тэмдэгтийн ард ганц үсэг дагуулж тодорхойлдог. Жишээлбэл, <code>%Y-%m-%d</code> нь жил, <code>-</code>, сар (тоогоор), <code>-</code>, өдөр гэсэн бүтэцтэй огноог заана. Хүснэгт <a href="#tbl-date-formats" class="quarto-xref">Table&nbsp;<span>17.1</span></a> нь бүх сонголтыг жагсаасан болно.</p>
+<p>Бусад огноо-цагийн форматын хувьд танд <code>col_types</code> дээр нэмэх нь <code>col_date()</code> эсвэл <code>col_datetime()</code>-ийг огноо-цагийн форматын хамт ашиглах шаардлага гарна. readr-ийн ашигладаг огноо-цагийн формат нь олон программчлалын хэл дээр ашиглагддаг стандарт бөгөөд огнооны бүрэлдэхүүн хэсгийг <code>%</code> тэмдэгтийн ард ганц үсэг дагуулж тодорхойлдог. Жишээлбэл, <code>%Y-%m-%d</code> нь жил, <code>-</code>, сар (тоогоор), <code>-</code>, өдөр гэсэн бүтэцтэй огноог заана. Хүснэгт <a href="#tbl-date-formats" class="quarto-xref">Хүснэгт&nbsp;<span>17.1</span></a> нь бүх сонголтыг жагсаасан болно.</p>
 <div id="tbl-date-formats" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-date-formats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;17.1: readr-ийн ойлгодог бүх огнооны форматууд
+Хүснэгт&nbsp;17.1: readr-ийн ойлгодог бүх огнооны форматууд
 </figcaption>
 <div aria-describedby="tbl-date-formats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -931,7 +931,7 @@ Table&nbsp;17.1: readr-ийн ойлгодог бүх огнооны форма�
 </div>
 </div>
 </div>
-<p>Тэгвэл яагаад бид бодит хөөрөх цаг дээр тэрхүү зүй тогтлыг харж байна вэ? Хүний цуглуулсан ихэнх өгөгдлийн нэгэн адил <a href="#fig-human-rounding" class="quarto-xref">Figure&nbsp;<span>17.1</span></a> зурагт харуулсанчлан нислэгүүд “сайхан” тэгш цагт хөөрөх хандлага маш хүчтэй байдаг. Хүний үнэлэмж, шийдвэр оролцсон өгөгдөлтэй ажиллах бүрдээ ийм төрлийн зүй тогтолд үргэлж сонор сэрэмжтэй байгаарай!</p>
+<p>Тэгвэл яагаад бид бодит хөөрөх цаг дээр тэрхүү зүй тогтлыг харж байна вэ? Хүний цуглуулсан ихэнх өгөгдлийн нэгэн адил <a href="#fig-human-rounding" class="quarto-xref">Зураг&nbsp;<span>17.1</span></a> зурагт харуулсанчлан нислэгүүд “сайхан” тэгш цагт хөөрөх хандлага маш хүчтэй байдаг. Хүний үнэлэмж, шийдвэр оролцсон өгөгдөлтэй ажиллах бүрдээ ийм төрлийн зүй тогтолд үргэлж сонор сэрэмжтэй байгаарай!</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-human-rounding" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x тэнхлэгт хөөрөх минут (0-60), y тэнхлэгт нислэгийн тоо (0-60000) бүхий шугаман график. Ихэнх нислэг бүтэн цаг (~60,000) эсвэл хагас цаг (~35,000) дээр хөөрөхөөр төлөвлөгдсөн байна. Бусад тохиолдолд бараг бүх нислэг тавын үржвэр минутад хөөрөхөөр төлөвлөгдсөн ба 15, 45, 55 минутад цөөн хэдэн илүү нислэг байна. ">
@@ -940,7 +940,7 @@ Table&nbsp;17.1: readr-ийн ойлгодог бүх огнооны форма�
 <img src="datetimes_files/figure-html/fig-human-rounding-1.png" class="img-fluid figure-img" alt="x тэнхлэгт хөөрөх минут (0-60), y тэнхлэгт нислэгийн тоо (0-60000) бүхий шугаман график. Ихэнх нислэг бүтэн цаг (~60,000) эсвэл хагас цаг (~35,000) дээр хөөрөхөөр төлөвлөгдсөн байна. Бусад тохиолдолд бараг бүх нислэг тавын үржвэр минутад хөөрөхөөр төлөвлөгдсөн ба 15, 45, 55 минутад цөөн хэдэн илүү нислэг байна. " width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-human-rounding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.1: Цаг тутамд хөөрөхөөр төлөвлөсөн нислэгийн тоог харуулсан давтамжийн олон өнцөгт. Та 0 болон 30 зэрэг тэгш тоонууд болон ерөнхийдөө тавд хуваагддаг тоонуудыг илүүд үзэх хүчтэй хандлагыг харж болно.
+Зураг&nbsp;17.1: Цаг тутамд хөөрөхөөр төлөвлөсөн нислэгийн тоог харуулсан давтамжийн олон өнцөгт. Та 0 болон 30 зэрэг тэгш тоонууд болон ерөнхийдөө тавд хуваагддаг тоонуудыг илүүд үзэх хүчтэй хандлагыг харж болно.
 </figcaption>
 </figure>
 </div>

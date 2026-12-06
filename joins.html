@@ -576,7 +576,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>flights$dest</code> нь <code>airports$faa</code> анхдагч түлхүүртэй харгалзах гадаад түлхүүр юм.</li>
 <li><code>flights$origin</code>-<code>flights$time_hour</code> нь <code>weather$origin</code>-<code>weather$time_hour</code> нийлмэл анхдагч түлхүүртэй харгалзах нийлмэл гадаад түлхүүр юм.</li>
 </ul>
-<p>Эдгээр хамаарлыг <a href="#fig-flights-relationships" class="quarto-xref">Figure&nbsp;<span>19.1</span></a> зурагт дүрслэн харуулав.</p>
+<p>Эдгээр хамаарлыг <a href="#fig-flights-relationships" class="quarto-xref">Зураг&nbsp;<span>19.1</span></a> зурагт дүрслэн харуулав.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-flights-relationships" class="quarto-float quarto-figure quarto-figure-center anchored" alt="nycflights13 багцын airports, planes, flights, weather болон airlines өгөгдлийн олонлогуудын хоорондын хамаарал. airports$faa нь flights$origin болон flights$dest-тэй холбогдсон. planes$tailnum нь flights$tailnum-тэй холбогдсон. weather$time_hour болон weather$origin нь хамтдаа flights$time_hour болон flights$origin-тэй холбогдсон. airlines$carrier нь flights$carrier-тэй холбогдсон. airports, planes, airlines, weather өгөгдлийн хүрээнүүдийн хооронд шууд холбоо байхгүй.">
@@ -585,7 +585,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <img src="diagrams/relational.png" class="img-fluid figure-img" alt="nycflights13 багцын airports, planes, flights, weather болон airlines өгөгдлийн олонлогуудын хоорондын хамаарал. airports$faa нь flights$origin болон flights$dest-тэй холбогдсон. planes$tailnum нь flights$tailnum-тэй холбогдсон. weather$time_hour болон weather$origin нь хамтдаа flights$time_hour болон flights$origin-тэй холбогдсон. airlines$carrier нь flights$carrier-тэй холбогдсон. airports, planes, airlines, weather өгөгдлийн хүрээнүүдийн хооронд шууд холбоо байхгүй." width="502">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flights-relationships-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.1: nycflights13 багц дахь таван өгөгдлийн хүрээний хоорондын холбоо. Анхдагч түлхүүрийг бүрдүүлж буй хувьсагчдыг саарал өнгөөр тэмдэглэсэн бөгөөд харгалзах гадаад түлхүүрүүдтэй нь сумаар холбосон болно.
+Зураг&nbsp;19.1: nycflights13 багц дахь таван өгөгдлийн хүрээний хоорондын холбоо. Анхдагч түлхүүрийг бүрдүүлж буй хувьсагчдыг саарал өнгөөр тэмдэглэсэн бөгөөд харгалзах гадаад түлхүүрүүдтэй нь сумаар холбосон болно.
 </figcaption>
 </figure>
 </div>
@@ -668,7 +668,7 @@ Figure&nbsp;19.1: nycflights13 багц дахь таван өгөгдлийн �
 <section id="дасгалууд" class="level3" data-number="19.2.4">
 <h3 data-number="19.2.4" class="anchored" data-anchor-id="дасгалууд"><span class="header-section-number">19.2.4</span> Дасгалууд</h3>
 <ol type="1">
-<li><p>Бид <a href="#fig-flights-relationships" class="quarto-xref">Figure&nbsp;<span>19.1</span></a> зурагт <code>weather</code> болон <code>airports</code> хоёрын хоорондын хамаарлыг зурахаа мартжээ. Энэ ямар хамаарал бөгөөд диаграмм дээр хэрхэн харагдах ёстой вэ?</p></li>
+<li><p>Бид <a href="#fig-flights-relationships" class="quarto-xref">Зураг&nbsp;<span>19.1</span></a> зурагт <code>weather</code> болон <code>airports</code> хоёрын хоорондын хамаарлыг зурахаа мартжээ. Энэ ямар хамаарал бөгөөд диаграмм дээр хэрхэн харагдах ёстой вэ?</p></li>
 <li><p><code>weather</code> хүснэгт нь зөвхөн Нью-Йорк хотын гурван хөөрөх нисэх буудлын мэдээллийг агуулдаг. Хэрэв энэ нь АНУ-ын бүх нисэх буудлын цаг агаарын мэдээллийг агуулсан байсан бол <code>flights</code> хүснэгттэй ямар нэмэлт холбоо үүсгэх байсан бэ?</p></li>
 <li><p><code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, болон <code>origin</code> хувьсагчид нь <code>weather</code> хүснэгтийн хувьд бараг л нийлмэл түлхүүр болдог боловч давхардсан ажиглалттай ганц цаг байдаг. Тэр цагт ямар онцгой зүйл байгааг та олж чадах уу?</p></li>
 <li><p>Жилийн зарим өдрүүд онцгой бөгөөд тэдгээр өдрүүдэд ердийнхөөс цөөн хүн нисдэг гэдгийг бид мэднэ (жишээ нь, Зул сарын баярын өмнөх өдөр болон Зул сарын баярын өдөр). Та тэрхүү өгөгдлийг өгөгдлийн хүрээ болгон хэрхэн илэрхийлэх вэ? Анхдагч түлхүүр нь юу байх вэ? Одоо байгаа өгөгдлийн хүрээнүүдтэй хэрхэн холбогдох вэ?</p></li>
@@ -930,7 +930,7 @@ Figure&nbsp;19.1: nycflights13 багц дахь таван өгөгдлийн �
 </section>
 <section id="нэгтгэлүүд-хэрхэн-ажилладаг-вэ" class="level2" data-number="19.4">
 <h2 data-number="19.4" class="anchored" data-anchor-id="нэгтгэлүүд-хэрхэн-ажилладаг-вэ"><span class="header-section-number">19.4</span> Нэгтгэлүүд хэрхэн ажилладаг вэ?</h2>
-<p>Та нэгтгэлүүдийг хэд хэдэн удаа ашиглаж үзсэн тул одоо <code>x</code>-ийн мөр бүр <code>y</code>-ийн мөрүүдтэй хэрхэн таардаг дээр төвлөрч, тэдгээр нь хэрхэн ажилладаг талаар илүү гүнзгий сурах цаг боллоо. Бид доор тодорхойлсон, <a href="#fig-join-setup" class="quarto-xref">Figure&nbsp;<span>19.2</span></a> зурагт харуулсан энгийн tibble-үүдийг ашиглан нэгтгэлийн харааны дүрслэлийг танилцуулахаас эхэлнэ. Эдгээр жишээнд бид <code>key</code> нэртэй ганц түлхүүр болон ганц утгын багана (<code>val_x</code> ба <code>val_y</code>) ашиглах боловч эдгээр санаа нь олон түлхүүр, олон утгатай тохиолдолд ч мөн адил хэрэгжинэ.</p>
+<p>Та нэгтгэлүүдийг хэд хэдэн удаа ашиглаж үзсэн тул одоо <code>x</code>-ийн мөр бүр <code>y</code>-ийн мөрүүдтэй хэрхэн таардаг дээр төвлөрч, тэдгээр нь хэрхэн ажилладаг талаар илүү гүнзгий сурах цаг боллоо. Бид доор тодорхойлсон, <a href="#fig-join-setup" class="quarto-xref">Зураг&nbsp;<span>19.2</span></a> зурагт харуулсан энгийн tibble-үүдийг ашиглан нэгтгэлийн харааны дүрслэлийг танилцуулахаас эхэлнэ. Эдгээр жишээнд бид <code>key</code> нэртэй ганц түлхүүр болон ганц утгын багана (<code>val_x</code> ба <code>val_y</code>) ашиглах боловч эдгээр санаа нь олон түлхүүр, олон утгатай тохиолдолд ч мөн адил хэрэгжинэ.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>key, <span class="sc">~</span>val_x,</span>
@@ -953,13 +953,13 @@ Figure&nbsp;19.1: nycflights13 багц дахь таван өгөгдлийн �
 <img src="diagrams/join/setup.png" class="img-fluid figure-img" alt="x ба y нь текстэд тайлбарласан агуулга бүхий 2 багана, 3 мөртэй хоёр өгөгдлийн хүрээ юм. Түлхүүрүүдийн утгыг өнгөөр ялгасан: 1 нь ногоон, 2 нь нил ягаан, 3 нь улбар шар, 4 нь шар." width="160">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-setup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.2: Хоёр энгийн хүснэгтийн график дүрслэл. Өнгөт <code>key</code> баганууд нь дэвсгэр өнгийг түлхүүрийн утгатай харгалзуулна. Саарал баганууд нь хамт зөөгдөж буй “утгын” багануудыг илэрхийлнэ.
+Зураг&nbsp;19.2: Хоёр энгийн хүснэгтийн график дүрслэл. Өнгөт <code>key</code> баганууд нь дэвсгэр өнгийг түлхүүрийн утгатай харгалзуулна. Саарал баганууд нь хамт зөөгдөж буй “утгын” багануудыг илэрхийлнэ.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-join-setup2" class="quarto-xref">Figure&nbsp;<span>19.3</span></a> нь бидний харааны дүрслэлийн үндсийг танилцуулж байна. Энэ нь <code>x</code> болон <code>y</code> хоёрын хоорондох бүх боломжит тохирлыг <code>x</code>-ийн мөр бүр болон <code>y</code>-ийн мөр бүрээс татсан шугамуудын огтлолцлоор харуулдаг. Гаралт дахь мөр ба баганууд нь үндсэндээ <code>x</code>-ээр тодорхойлогддог тул <code>x</code> хүснэгт нь хэвтээ байрлалтай бөгөөд гаралттай зэрэгцэж харагдана.</p>
+<p><a href="#fig-join-setup2" class="quarto-xref">Зураг&nbsp;<span>19.3</span></a> нь бидний харааны дүрслэлийн үндсийг танилцуулж байна. Энэ нь <code>x</code> болон <code>y</code> хоёрын хоорондох бүх боломжит тохирлыг <code>x</code>-ийн мөр бүр болон <code>y</code>-ийн мөр бүрээс татсан шугамуудын огтлолцлоор харуулдаг. Гаралт дахь мөр ба баганууд нь үндсэндээ <code>x</code>-ээр тодорхойлогддог тул <code>x</code> хүснэгт нь хэвтээ байрлалтай бөгөөд гаралттай зэрэгцэж харагдана.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-setup2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x ба y нь тэгш өнцөг үүсгэн байрласан бөгөөд x-ээс хэвтээ шугамууд, y-ээс босоо шугамууд сунасан байна. x-д 3 мөр, y-д 3 мөр байгаа нь есөн боломжит тохирлыг илэрхийлэх есөн огтлолцлыг үүсгэнэ.">
@@ -968,13 +968,13 @@ Figure&nbsp;19.2: Хоёр энгийн хүснэгтийн график дүр
 <img src="diagrams/join/setup2.png" class="img-fluid figure-img" alt="x ба y нь тэгш өнцөг үүсгэн байрласан бөгөөд x-ээс хэвтээ шугамууд, y-ээс босоо шугамууд сунасан байна. x-д 3 мөр, y-д 3 мөр байгаа нь есөн боломжит тохирлыг илэрхийлэх есөн огтлолцлыг үүсгэнэ." width="170">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-setup2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.3: Нэгтгэл хэрхэн ажилладгийг ойлгохын тулд боломжит тохирол бүрийг төсөөлөх нь тустай. Энд бид үүнийг холбогч шугамуудын сүлжээгээр харуулав.
+Зураг&nbsp;19.3: Нэгтгэл хэрхэн ажилладгийг ойлгохын тулд боломжит тохирол бүрийг төсөөлөх нь тустай. Энд бид үүнийг холбогч шугамуудын сүлжээгээр харуулав.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Тодорхой нэг төрлийн нэгтгэлийг дүрслэхийн тулд бид тохирлуудыг цэгээр тэмдэглэдэг. Тохирлууд нь гаралтын мөрүүдийг, өөрөөр хэлбэл түлхүүр, x-ийн утгууд болон y-ийн утгуудыг агуулсан шинэ өгөгдлийн хүрээг тодорхойлно. Жишээлбэл, <a href="#fig-join-inner" class="quarto-xref">Figure&nbsp;<span>19.4</span></a> нь түлхүүрүүд тэнцүү байх тохиолдолд л мөрүүдийг авч үлддэг дотоод нэгтгэлийг (inner join) харуулж байна.</p>
+<p>Тодорхой нэг төрлийн нэгтгэлийг дүрслэхийн тулд бид тохирлуудыг цэгээр тэмдэглэдэг. Тохирлууд нь гаралтын мөрүүдийг, өөрөөр хэлбэл түлхүүр, x-ийн утгууд болон y-ийн утгуудыг агуулсан шинэ өгөгдлийн хүрээг тодорхойлно. Жишээлбэл, <a href="#fig-join-inner" class="quarto-xref">Зураг&nbsp;<span>19.4</span></a> нь түлхүүрүүд тэнцүү байх тохиолдолд л мөрүүдийг авч үлддэг дотоод нэгтгэлийг (inner join) харуулж байна.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-inner" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x ба y нь тэгш өнцөг үүсгэн байрлаж, шугамууд нь боломжит тохирлын сүлжээг үүсгэсэн байна. 1 ба 2 түлхүүрүүд x болон y-ийн аль алинд нь байгаа тул цэгээр тэмдэглэсэн тохирол үүснэ. Цэг бүр гаралт дахь нэг мөртэй харгалзах тул үүссэн нэгдсэн өгөгдлийн хүрээ хоёр мөртэй байна.">
@@ -983,7 +983,7 @@ Figure&nbsp;19.3: Нэгтгэл хэрхэн ажилладгийг ойлго�
 <img src="diagrams/join/inner.png" class="img-fluid figure-img" alt="x ба y нь тэгш өнцөг үүсгэн байрлаж, шугамууд нь боломжит тохирлын сүлжээг үүсгэсэн байна. 1 ба 2 түлхүүрүүд x болон y-ийн аль алинд нь байгаа тул цэгээр тэмдэглэсэн тохирол үүснэ. Цэг бүр гаралт дахь нэг мөртэй харгалзах тул үүссэн нэгдсэн өгөгдлийн хүрээ хоёр мөртэй байна." width="363">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-inner-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.4: Дотоод нэгтгэл нь <code>x</code>-ийн мөр бүрийг <code>y</code> дэх ижил <code>key</code> утгатай мөртэй тааруулна. Тохирол бүр гаралт дээр нэг мөр болно.
+Зураг&nbsp;19.4: Дотоод нэгтгэл нь <code>x</code>-ийн мөр бүрийг <code>y</code> дэх ижил <code>key</code> утгатай мөртэй тааруулна. Тохирол бүр гаралт дээр нэг мөр болно.
 </figcaption>
 </figure>
 </div>
@@ -991,7 +991,7 @@ Figure&nbsp;19.4: Дотоод нэгтгэл нь <code>x</code>-ийн мөр 
 </div>
 <p>Бид ижил зарчмуудыг ашиглан өгөгдлийн хүрээнүүдийн дор хаяж нэгэнд нь байгаа ажиглалтуудыг авч үлддэг <strong>гадаад нэгтгэлүүдийг</strong> (outer joins) тайлбарлаж болно. Эдгээр нэгтгэлүүд нь өгөгдлийн хүрээ тус бүрд нэмэлт “виртуал” ажиглалт нэмэх замаар ажилладаг. Энэ ажиглалт нь өөр ямар ч түлхүүр таарахгүй бол таардаг түлхүүртэй бөгөөд утгууд нь <code>NA</code>-ээр дүүргэгдсэн байдаг. Гадаад нэгтгэлийн гурван төрөл бий:</p>
 <ul>
-<li><p><strong>Зүүн нэгтгэл</strong> (left join) нь <code>x</code> дэх бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-left" class="quarto-xref">Figure&nbsp;<span>19.5</span></a>. <code>x</code>-ийн мөр бүр <code>y</code> дэх <code>NA</code> утгатай мөртэй таарах боломжтой тул гаралт дээр хадгалагдан үлдэнэ.</p>
+<li><p><strong>Зүүн нэгтгэл</strong> (left join) нь <code>x</code> дэх бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-left" class="quarto-xref">Зураг&nbsp;<span>19.5</span></a>. <code>x</code>-ийн мөр бүр <code>y</code> дэх <code>NA</code> утгатай мөртэй таарах боломжтой тул гаралт дээр хадгалагдан үлдэнэ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-left" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Дотоод нэгтгэлийг харуулсан өмнөх диаграммтай харьцуулахад y хүснэгт нь x дэх өөр ямар ч мөртэй таараагүй мөртэй таарах NA агуулсан шинэ виртуал мөртэй болсон. Энэ нь гаралт одоо гурван мөртэй болсон гэсэн үг. Энэ виртуал мөртэй таарах key = 3-ын хувьд val_y нь NA утга авна.">
@@ -1000,13 +1000,13 @@ Figure&nbsp;19.4: Дотоод нэгтгэл нь <code>x</code>-ийн мөр 
 <img src="diagrams/join/left.png" class="img-fluid figure-img" alt="Дотоод нэгтгэлийг харуулсан өмнөх диаграммтай харьцуулахад y хүснэгт нь x дэх өөр ямар ч мөртэй таараагүй мөртэй таарах NA агуулсан шинэ виртуал мөртэй болсон. Энэ нь гаралт одоо гурван мөртэй болсон гэсэн үг. Энэ виртуал мөртэй таарах key = 3-ын хувьд val_y нь NA утга авна." width="385">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.5: <code>x</code>-ийн мөр бүр гаралт дээр гарч ирэх зүүн нэгтгэлийн харааны дүрслэл.
+Зураг&nbsp;19.5: <code>x</code>-ийн мөр бүр гаралт дээр гарч ирэх зүүн нэгтгэлийн харааны дүрслэл.
 </figcaption>
 </figure>
 </div>
 </div>
 </div></li>
-<li><p><strong>Баруун нэгтгэл</strong> (right join) нь <code>y</code> дэх бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-right" class="quarto-xref">Figure&nbsp;<span>19.6</span></a>. <code>y</code>-ийн мөр бүр <code>x</code> дэх <code>NA</code> утгатай мөртэй таарах боломжтой тул гаралт дээр хадгалагдан үлдэнэ. Гаралт нь аль болох <code>x</code>-тэй таарч байх бөгөөд <code>y</code>-ийн илүү мөрүүд төгсгөлд нь нэмэгдэнэ.</p>
+<li><p><strong>Баруун нэгтгэл</strong> (right join) нь <code>y</code> дэх бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-right" class="quarto-xref">Зураг&nbsp;<span>19.6</span></a>. <code>y</code>-ийн мөр бүр <code>x</code> дэх <code>NA</code> утгатай мөртэй таарах боломжтой тул гаралт дээр хадгалагдан үлдэнэ. Гаралт нь аль болох <code>x</code>-тэй таарч байх бөгөөд <code>y</code>-ийн илүү мөрүүд төгсгөлд нь нэмэгдэнэ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-right" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Зүүн нэгтгэлийг харуулсан өмнөх диаграммтай харьцуулахад y-ийн мөр бүр x-ээс тохирол олохын тулд x хүснэгт одоо виртуал мөртэй болсон. x-тэй таараагүй y-ийн мөрийн хувьд val_x нь NA агуулна.">
@@ -1015,13 +1015,13 @@ Figure&nbsp;19.5: <code>x</code>-ийн мөр бүр гаралт дээр га
 <img src="diagrams/join/right.png" class="img-fluid figure-img" alt="Зүүн нэгтгэлийг харуулсан өмнөх диаграммтай харьцуулахад y-ийн мөр бүр x-ээс тохирол олохын тулд x хүснэгт одоо виртуал мөртэй болсон. x-тэй таараагүй y-ийн мөрийн хувьд val_x нь NA агуулна." width="380">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-right-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.6: <code>y</code>-ийн мөр бүр гаралт дээр гарч ирэх баруун нэгтгэлийн харааны дүрслэл.
+Зураг&nbsp;19.6: <code>y</code>-ийн мөр бүр гаралт дээр гарч ирэх баруун нэгтгэлийн харааны дүрслэл.
 </figcaption>
 </figure>
 </div>
 </div>
 </div></li>
-<li><p><strong>Бүтэн нэгтгэл</strong> (full join) нь <code>x</code> эсвэл <code>y</code>-д байгаа бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-full" class="quarto-xref">Figure&nbsp;<span>19.7</span></a>. <code>x</code> болон <code>y</code> хоёулаа <code>NA</code> утгатай нөөц мөртэй тул <code>x</code> болон <code>y</code>-ийн мөр бүр гаралт дээр орно. Дахин хэлэхэд гаралт нь <code>x</code>-ийн бүх мөрөөс эхэлж, дараа нь үлдсэн тохироогүй <code>y</code>-ийн мөрүүд орно.</p>
+<li><p><strong>Бүтэн нэгтгэл</strong> (full join) нь <code>x</code> эсвэл <code>y</code>-д байгаа бүх ажиглалтыг авч үлдэнэ, <a href="#fig-join-full" class="quarto-xref">Зураг&nbsp;<span>19.7</span></a>. <code>x</code> болон <code>y</code> хоёулаа <code>NA</code> утгатай нөөц мөртэй тул <code>x</code> болон <code>y</code>-ийн мөр бүр гаралт дээр орно. Дахин хэлэхэд гаралт нь <code>x</code>-ийн бүх мөрөөс эхэлж, дараа нь үлдсэн тохироогүй <code>y</code>-ийн мөрүүд орно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-full" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Одоо x болон y хоёулаа үргэлж таардаг виртуал мөртэй болсон. Үр дүн нь 4 мөртэй байна: val_x ба val_y-ийн бүх утгатай 1, 2, 3, 4 түлхүүрүүд, гэхдээ нөгөө өгөгдлийн хүрээндээ тохирол байхгүй тул key 2, val_y болон key 4, val_x нь NA байна.">
@@ -1030,14 +1030,14 @@ Figure&nbsp;19.6: <code>y</code>-ийн мөр бүр гаралт дээр га
 <img src="diagrams/join/full.png" class="img-fluid figure-img" alt="Одоо x болон y хоёулаа үргэлж таардаг виртуал мөртэй болсон. Үр дүн нь 4 мөртэй байна: val_x ба val_y-ийн бүх утгатай 1, 2, 3, 4 түлхүүрүүд, гэхдээ нөгөө өгөгдлийн хүрээндээ тохирол байхгүй тул key 2, val_y болон key 4, val_x нь NA байна." width="388">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.7: <code>x</code> болон <code>y</code>-ийн мөр бүр гаралт дээр гарч ирэх бүтэн нэгтгэлийн харааны дүрслэл.
+Зураг&nbsp;19.7: <code>x</code> болон <code>y</code>-ийн мөр бүр гаралт дээр гарч ирэх бүтэн нэгтгэлийн харааны дүрслэл.
 </figcaption>
 </figure>
 </div>
 </div>
 </div></li>
 </ul>
-<p>Гадаад нэгтгэлийн төрлүүд хэрхэн ялгагддагийг харуулах өөр нэг арга бол <a href="#fig-join-venn" class="quarto-xref">Figure&nbsp;<span>19.8</span></a> зурагт үзүүлсэн Веннийн диаграмм юм. Гэсэн хэдий ч энэ нь тийм ч сайн дүрслэл биш, учир нь аль мөрүүд хадгалагдаж үлдэхийг сануулж болох ч багануудад юу тохиолдож байгааг харуулж чаддаггүй.</p>
+<p>Гадаад нэгтгэлийн төрлүүд хэрхэн ялгагддагийг харуулах өөр нэг арга бол <a href="#fig-join-venn" class="quarto-xref">Зураг&nbsp;<span>19.8</span></a> зурагт үзүүлсэн Веннийн диаграмм юм. Гэсэн хэдий ч энэ нь тийм ч сайн дүрслэл биш, учир нь аль мөрүүд хадгалагдаж үлдэхийг сануулж болох ч багануудад юу тохиолдож байгааг харуулж чаддаггүй.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-venn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Дотоод, бүтэн, зүүн, баруун нэгтгэлийн Веннийн диаграммууд. Нэгтгэл бүрийг x ба y өгөгдлийн хүрээг илэрхийлэх огтлолцсон хоёр тойргоор дүрсэлсэн бөгөөд баруун талд x, зүүн талд y байна. Сүүдэрлэсэн хэсэг нь нэгтгэлийн үр дүнг илэрхийлнэ.">
@@ -1046,7 +1046,7 @@ Figure&nbsp;19.7: <code>x</code> болон <code>y</code>-ийн мөр бүр 
 <img src="diagrams/join/venn.png" class="img-fluid figure-img" alt="Дотоод, бүтэн, зүүн, баруун нэгтгэлийн Веннийн диаграммууд. Нэгтгэл бүрийг x ба y өгөгдлийн хүрээг илэрхийлэх огтлолцсон хоёр тойргоор дүрсэлсэн бөгөөд баруун талд x, зүүн талд y байна. Сүүдэрлэсэн хэсэг нь нэгтгэлийн үр дүнг илэрхийлнэ." width="385">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-venn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.8: Дотоод, зүүн, баруун болон бүтэн нэгтгэлийн ялгааг харуулсан Веннийн диаграммууд.
+Зураг&nbsp;19.8: Дотоод, зүүн, баруун болон бүтэн нэгтгэлийн ялгааг харуулсан Веннийн диаграммууд.
 </figcaption>
 </figure>
 </div>
@@ -1055,7 +1055,7 @@ Figure&nbsp;19.8: Дотоод, зүүн, баруун болон бүтэн н�
 <p>Энд харуулсан нэгтгэлүүд нь түлхүүрүүд тэнцүү байвал мөрүүд таардаг <strong>тэнцүү</strong> <strong>нэгтгэлүүд</strong> (equi joins) юм. Тэнцүү нэгтгэл нь хамгийн түгээмэл төрөл тул бид ихэвчлэн “тэнцүү” гэх угтварыг орхиж, “тэнцүү дотоод нэгтгэл” гэхээсээ илүү зүгээр л “дотоод нэгтгэл” гэж нэрлэдэг. Бид тэнцүү бус нэгтгэлүүд рүү <a href="#sec-non-equi-joins" class="quarto-xref"><span>Section 19.5</span></a> хэсэгт эргэн орох болно.</p>
 <section id="мөр-тааруулах" class="level3" data-number="19.4.1">
 <h3 data-number="19.4.1" class="anchored" data-anchor-id="мөр-тааруулах"><span class="header-section-number">19.4.1</span> Мөр тааруулах</h3>
-<p>Одоогоор бид <code>x</code>-ийн мөр <code>y</code>-ийн тэг эсвэл нэг мөртэй таарвал юу болохыг судалсан. Хэрэв нэгээс олон мөртэй таарвал яах вэ? Юу болж байгааг ойлгохын тулд эхлээд <code>inner_join()</code> дээр анхаарлаа төвлөрүүлж, <a href="#fig-join-match-types" class="quarto-xref">Figure&nbsp;<span>19.9</span></a> зургийг зуръя.</p>
+<p>Одоогоор бид <code>x</code>-ийн мөр <code>y</code>-ийн тэг эсвэл нэг мөртэй таарвал юу болохыг судалсан. Хэрэв нэгээс олон мөртэй таарвал яах вэ? Юу болж байгааг ойлгохын тулд эхлээд <code>inner_join()</code> дээр анхаарлаа төвлөрүүлж, <a href="#fig-join-match-types" class="quarto-xref">Зураг&nbsp;<span>19.9</span></a> зургийг зуръя.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-match-types" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x нь 1, 2, 3 гэсэн түлхүүрийн утгуудтай, y нь 1, 2, 2 гэсэн түлхүүрийн утгуудтай нэгтгэлийн диаграмм. Түлхүүр 1 нь нэг мөртэй, түлхүүр 2 нь хоёр мөртэй, түлхүүр 3 нь тэг мөртэй таарч байгаа тул гаралт нь гурван мөртэй байна.">
@@ -1064,7 +1064,7 @@ Figure&nbsp;19.8: Дотоод, зүүн, баруун болон бүтэн н�
 <img src="diagrams/join/match-types.png" class="img-fluid figure-img" alt="x нь 1, 2, 3 гэсэн түлхүүрийн утгуудтай, y нь 1, 2, 2 гэсэн түлхүүрийн утгуудтай нэгтгэлийн диаграмм. Түлхүүр 1 нь нэг мөртэй, түлхүүр 2 нь хоёр мөртэй, түлхүүр 3 нь тэг мөртэй таарч байгаа тул гаралт нь гурван мөртэй байна." width="348">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-match-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.9: <code>x</code>-ийн мөр таарч болох гурван арга. <code>x1</code> нь <code>y</code>-ийн нэг мөртэй, <code>x2</code> нь <code>y</code>-ийн хоёр мөртэй, <code>x3</code> нь y-ийн тэг мөртэй таарна. <code>x</code>-д гурван мөр, гаралт дээр гурван мөр байгаа хэдий ч мөрүүдийн хооронд шууд харгалзаа байхгүйг анхаарна уу.
+Зураг&nbsp;19.9: <code>x</code>-ийн мөр таарч болох гурван арга. <code>x1</code> нь <code>y</code>-ийн нэг мөртэй, <code>x2</code> нь <code>y</code>-ийн хоёр мөртэй, <code>x3</code> нь y-ийн тэг мөртэй таарна. <code>x</code>-д гурван мөр, гаралт дээр гурван мөр байгаа хэдий ч мөрүүдийн хооронд шууд харгалзаа байхгүйг анхаарна уу.
 </figcaption>
 </figure>
 </div>
@@ -1103,7 +1103,7 @@ Figure&nbsp;19.9: <code>x</code>-ийн мөр таарч болох гурва�
 </section>
 <section id="шүүгч-нэгтгэлүүд-1" class="level3" data-number="19.4.2">
 <h3 data-number="19.4.2" class="anchored" data-anchor-id="шүүгч-нэгтгэлүүд-1"><span class="header-section-number">19.4.2</span> Шүүгч нэгтгэлүүд</h3>
-<p>Тохирлын тоо нь шүүгч нэгтгэлүүдийн үйл ажиллагааг мөн тодорхойлдог. Хагас нэгтгэл (semi-join) нь <code>y</code>-д нэг эсвэл түүнээс олон тохиролтой <code>x</code>-ийн мөрүүдийг авч үлддэг (<a href="#fig-join-semi" class="quarto-xref">Figure&nbsp;<span>19.10</span></a>). Эсрэг нэгтгэл (anti-join) нь <code>y</code>-д тэг тохиролтой <code>x</code>-ийн мөрүүдийг авч үлддэг (<a href="#fig-join-anti" class="quarto-xref">Figure&nbsp;<span>19.11</span></a>). Аль ч тохиолдолд зөвхөн тохирол байгаа эсэх нь л чухал бөгөөд хэдэн удаа таарч байгаа нь хамаагүй. Энэ нь шүүгч нэгтгэлүүд хувиргагч нэгтгэл шиг мөрүүдийг хэзээ ч хувилдаггүй гэсэн үг юм.</p>
+<p>Тохирлын тоо нь шүүгч нэгтгэлүүдийн үйл ажиллагааг мөн тодорхойлдог. Хагас нэгтгэл (semi-join) нь <code>y</code>-д нэг эсвэл түүнээс олон тохиролтой <code>x</code>-ийн мөрүүдийг авч үлддэг (<a href="#fig-join-semi" class="quarto-xref">Зураг&nbsp;<span>19.10</span></a>). Эсрэг нэгтгэл (anti-join) нь <code>y</code>-д тэг тохиролтой <code>x</code>-ийн мөрүүдийг авч үлддэг (<a href="#fig-join-anti" class="quarto-xref">Зураг&nbsp;<span>19.11</span></a>). Аль ч тохиолдолд зөвхөн тохирол байгаа эсэх нь л чухал бөгөөд хэдэн удаа таарч байгаа нь хамаагүй. Энэ нь шүүгч нэгтгэлүүд хувиргагч нэгтгэл шиг мөрүүдийг хэзээ ч хувилдаггүй гэсэн үг юм.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-semi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Хуучин танил x ба y бүхий нэгтгэлийн диаграмм. Хагас нэгтгэлд зөвхөн тохирол байгаа эсэх нь чухал тул гаралт нь x-тэй ижил багануудыг агуулна.">
@@ -1112,7 +1112,7 @@ Figure&nbsp;19.9: <code>x</code>-ийн мөр таарч болох гурва�
 <img src="diagrams/join/semi.png" class="img-fluid figure-img" alt="Хуучин танил x ба y бүхий нэгтгэлийн диаграмм. Хагас нэгтгэлд зөвхөн тохирол байгаа эсэх нь чухал тул гаралт нь x-тэй ижил багануудыг агуулна." width="318">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-semi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.10: Хагас нэгтгэлд зөвхөн тохирол байх нь л чухал; бусад тохиолдолд <code>y</code> дэх утгууд гаралт дээр нөлөөлөхгүй.
+Зураг&nbsp;19.10: Хагас нэгтгэлд зөвхөн тохирол байх нь л чухал; бусад тохиолдолд <code>y</code> дэх утгууд гаралт дээр нөлөөлөхгүй.
 </figcaption>
 </figure>
 </div>
@@ -1126,7 +1126,7 @@ Figure&nbsp;19.10: Хагас нэгтгэлд зөвхөн тохирол ба�
 <img src="diagrams/join/anti.png" class="img-fluid figure-img" alt="Эсрэг нэгтгэл нь хагас нэгтгэлийн урвуу тул гаралтаас хасагдахыг илэрхийлж тохирлуудыг улаан шугамаар зурсан байна." width="317">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-anti-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.11: Эсрэг нэгтгэл нь хагас нэгтгэлийн урвуу үйлдэл бөгөөд <code>y</code>-д тохиролтой мөрүүдийг <code>x</code>-ээс хасдаг.
+Зураг&nbsp;19.11: Эсрэг нэгтгэл нь хагас нэгтгэлийн урвуу үйлдэл бөгөөд <code>y</code>-д тохиролтой мөрүүдийг <code>x</code>-ээс хасдаг.
 </figcaption>
 </figure>
 </div>
@@ -1137,7 +1137,7 @@ Figure&nbsp;19.11: Эсрэг нэгтгэл нь хагас нэгтгэлий�
 <section id="sec-non-equi-joins" class="level2" data-number="19.5">
 <h2 data-number="19.5" class="anchored" data-anchor-id="sec-non-equi-joins"><span class="header-section-number">19.5</span> Тэнцүү бус нэгтгэлүүд</h2>
 <p>Одоогоор та зөвхөн <code>x</code> түлхүүр <code>y</code> түлхүүртэй тэнцүү үед мөрүүд таардаг тэнцүү нэгтгэлүүдийг л харсан. Одоо бид тэр хязгаарлалтыг суллаж, хос мөр таарч байгаа эсэхийг тодорхойлох бусад аргуудыг авч үзье.</p>
-<p>Гэхдээ үүнийг хийхийн өмнө бид дээр хийсэн нэгэн хялбарчлалыг эргэн харах хэрэгтэй. Тэнцүү нэгтгэлүүдэд <code>x</code> болон <code>y</code> түлхүүрүүд үргэлж тэнцүү байдаг тул бид гаралт дээр зөвхөн нэгийг нь л харуулах шаардлагатай байдаг. Бид dplyr-оос <code>keep = TRUE</code> гэж өгснөөр хоёр түлхүүрийг хоёуланг нь хадгалахыг хүсэж болох ба энэ нь доорх код болон <a href="#fig-inner-both" class="quarto-xref">Figure&nbsp;<span>19.12</span></a> зурагт дахин зурсан <code>inner_join()</code> руу хөтөлнө.</p>
+<p>Гэхдээ үүнийг хийхийн өмнө бид дээр хийсэн нэгэн хялбарчлалыг эргэн харах хэрэгтэй. Тэнцүү нэгтгэлүүдэд <code>x</code> болон <code>y</code> түлхүүрүүд үргэлж тэнцүү байдаг тул бид гаралт дээр зөвхөн нэгийг нь л харуулах шаардлагатай байдаг. Бид dplyr-оос <code>keep = TRUE</code> гэж өгснөөр хоёр түлхүүрийг хоёуланг нь хадгалахыг хүсэж болох ба энэ нь доорх код болон <a href="#fig-inner-both" class="quarto-xref">Зураг&nbsp;<span>19.12</span></a> зурагт дахин зурсан <code>inner_join()</code> руу хөтөлнө.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">|&gt;</span> <span class="fu">inner_join</span>(y, <span class="fu">join_by</span>(key <span class="sc">==</span> key), <span class="at">keep =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 4</span></span>
@@ -1154,13 +1154,13 @@ Figure&nbsp;19.11: Эсрэг нэгтгэл нь хагас нэгтгэлий�
 <img src="diagrams/join/inner-both.png" class="img-fluid figure-img" alt="x ба y хоорондын дотоод нэгтгэлийг харуулсан диаграмм. Үр дүн нь одоо key.x, val_x, key.y, болон val_y гэсэн дөрвөн баганыг агуулна. key.x болон key.y-ийн утгууд ижил тул бид ихэвчлэн зөвхөн нэгийг нь харуулдаг. " width="415">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inner-both-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.12: Гаралт дээр <code>x</code> болон <code>y</code> түлхүүрүүдийг хоёуланг нь харуулсан дотоод нэгтгэл.
+Зураг&nbsp;19.12: Гаралт дээр <code>x</code> болон <code>y</code> түлхүүрүүдийг хоёуланг нь харуулсан дотоод нэгтгэл.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Тэнцүү нэгтгэлээс холдох үед түлхүүрийн утгууд ихэвчлэн өөр байх тул бид түлхүүрүүдийг үргэлж харуулах болно. Жишээлбэл, зөвхөн <code>x$key</code> болон <code>y$key</code> тэнцүү үед тааруулахын оронд <code>x$key</code> нь <code>y$key</code>-ээс их буюу тэнцүү байх үед тааруулж болох бөгөөд энэ нь <a href="#fig-join-gte" class="quarto-xref">Figure&nbsp;<span>19.13</span></a> зурагт харагдаж байна. dplyr-ийн нэгтгэх функцүүд тэнцүү болон тэнцүү бус нэгтгэлийн энэхүү ялгааг ойлгодог тул таныг тэнцүү бус нэгтгэл хийх үед хоёр түлхүүрийг үргэлж харуулах болно.</p>
+<p>Тэнцүү нэгтгэлээс холдох үед түлхүүрийн утгууд ихэвчлэн өөр байх тул бид түлхүүрүүдийг үргэлж харуулах болно. Жишээлбэл, зөвхөн <code>x$key</code> болон <code>y$key</code> тэнцүү үед тааруулахын оронд <code>x$key</code> нь <code>y$key</code>-ээс их буюу тэнцүү байх үед тааруулж болох бөгөөд энэ нь <a href="#fig-join-gte" class="quarto-xref">Зураг&nbsp;<span>19.13</span></a> зурагт харагдаж байна. dplyr-ийн нэгтгэх функцүүд тэнцүү болон тэнцүү бус нэгтгэлийн энэхүү ялгааг ойлгодог тул таныг тэнцүү бус нэгтгэл хийх үед хоёр түлхүүрийг үргэлж харуулах болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-gte" class="quarto-float quarto-figure quarto-figure-center anchored" alt="join_by(key >= key)-ийг харуулсан нэгтгэлийн диаграмм. x-ийн эхний мөр y-ийн нэг мөртэй, хоёр ба гурав дахь мөрүүд тус бүр хоёр мөртэй таарна. Энэ нь гаралт (key.x, key.y) гэсэн дараах хосуудыг агуулсан таван мөртэй байна гэсэн үг: (1, 1), (2, 1), (2, 2), (3, 1), (3, 2).">
@@ -1169,7 +1169,7 @@ Figure&nbsp;19.12: Гаралт дээр <code>x</code> болон <code>y</code
 <img src="diagrams/join/gte.png" class="img-fluid figure-img" alt="join_by(key >= key)-ийг харуулсан нэгтгэлийн диаграмм. x-ийн эхний мөр y-ийн нэг мөртэй, хоёр ба гурав дахь мөрүүд тус бүр хоёр мөртэй таарна. Энэ нь гаралт (key.x, key.y) гэсэн дараах хосуудыг агуулсан таван мөртэй байна гэсэн үг: (1, 1), (2, 1), (2, 2), (3, 1), (3, 2)." width="385">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-gte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.13: <code>x</code> түлхүүр нь <code>y</code> түлхүүрээс их буюу тэнцүү байх ёстой тэнцүү бус нэгтгэл. Олон мөр олон тохирол үүсгэнэ.
+Зураг&nbsp;19.13: <code>x</code> түлхүүр нь <code>y</code> түлхүүрээс их буюу тэнцүү байх ёстой тэнцүү бус нэгтгэл. Олон мөр олон тохирол үүсгэнэ.
 </figcaption>
 </figure>
 </div>
@@ -1185,7 +1185,7 @@ Figure&nbsp;19.13: <code>x</code> түлхүүр нь <code>y</code> түлхү�
 <p>Эдгээрийн тус бүрийг дараах хэсгүүдэд илүү дэлгэрэнгүй тайлбарласан болно.</p>
 <section id="хөндлөн-нэгтгэлүүд" class="level3" data-number="19.5.1">
 <h3 data-number="19.5.1" class="anchored" data-anchor-id="хөндлөн-нэгтгэлүүд"><span class="header-section-number">19.5.1</span> Хөндлөн нэгтгэлүүд</h3>
-<p>Хөндлөн нэгтгэл нь <a href="#fig-join-cross" class="quarto-xref">Figure&nbsp;<span>19.14</span></a> зурагт үзүүлсний дагуу бүх зүйлийг хооронд нь тааруулж, мөрүүдийн Декартын үржвэрийг (Cartesian product) үүсгэдэг. Энэ нь гаралт <code>nrow(x) * nrow(y)</code> мөртэй байна гэсэн үг юм.</p>
+<p>Хөндлөн нэгтгэл нь <a href="#fig-join-cross" class="quarto-xref">Зураг&nbsp;<span>19.14</span></a> зурагт үзүүлсний дагуу бүх зүйлийг хооронд нь тааруулж, мөрүүдийн Декартын үржвэрийг (Cartesian product) үүсгэдэг. Энэ нь гаралт <code>nrow(x) * nrow(y)</code> мөртэй байна гэсэн үг юм.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-cross" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x ба y-ийн хослол бүрд цэг харуулсан нэгтгэлийн диаграмм.">
@@ -1194,7 +1194,7 @@ Figure&nbsp;19.13: <code>x</code> түлхүүр нь <code>y</code> түлхү�
 <img src="diagrams/join/cross.png" class="img-fluid figure-img" alt="x ба y-ийн хослол бүрд цэг харуулсан нэгтгэлийн диаграмм." width="155">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-cross-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.14: Хөндлөн нэгтгэл нь <code>x</code>-ийн мөр бүрийг <code>y</code>-ийн мөр бүртэй тааруулна.
+Зураг&nbsp;19.14: Хөндлөн нэгтгэл нь <code>x</code>-ийн мөр бүрийг <code>y</code>-ийн мөр бүртэй тааруулна.
 </figcaption>
 </figure>
 </div>
@@ -1218,7 +1218,7 @@ Figure&nbsp;19.14: Хөндлөн нэгтгэл нь <code>x</code>-ийн мө
 </section>
 <section id="тэнцэтгэл-бишийн-нэгтгэлүүд" class="level3" data-number="19.5.2">
 <h3 data-number="19.5.2" class="anchored" data-anchor-id="тэнцэтгэл-бишийн-нэгтгэлүүд"><span class="header-section-number">19.5.2</span> Тэнцэтгэл бишийн нэгтгэлүүд</h3>
-<p>Тэнцэтгэл бишийн нэгтгэлүүд нь боломжит тохирлын олонлогийг хязгаарлахын тулд <a href="#fig-join-gte" class="quarto-xref">Figure&nbsp;<span>19.13</span></a> болон <a href="#fig-join-lt" class="quarto-xref">Figure&nbsp;<span>19.15</span></a> зурагт үзүүлсэн шиг <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, эсвэл <code>&gt;</code> тэмдгүүдийг ашигладаг.</p>
+<p>Тэнцэтгэл бишийн нэгтгэлүүд нь боломжит тохирлын олонлогийг хязгаарлахын тулд <a href="#fig-join-gte" class="quarto-xref">Зураг&nbsp;<span>19.13</span></a> болон <a href="#fig-join-lt" class="quarto-xref">Зураг&nbsp;<span>19.15</span></a> зурагт үзүүлсэн шиг <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, эсвэл <code>&gt;</code> тэмдгүүдийг ашигладаг.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-lt" class="quarto-float quarto-figure quarto-figure-center anchored" alt="x өгөгдлийн хүрээг y өгөгдлийн хүрээтэй x-ийн түлхүүр y-ийн түлхүүрээс бага байх нөхцөлөөр нэгтгэсэн тэнцэтгэл бишийн нэгтгэлийн диаграмм. Үр дүнд нь зүүн дээд буланд гурвалжин хэлбэр үүссэн байна.">
@@ -1227,7 +1227,7 @@ Figure&nbsp;19.14: Хөндлөн нэгтгэл нь <code>x</code>-ийн мө
 <img src="diagrams/join/lt.png" class="img-fluid figure-img" alt="x өгөгдлийн хүрээг y өгөгдлийн хүрээтэй x-ийн түлхүүр y-ийн түлхүүрээс бага байх нөхцөлөөр нэгтгэсэн тэнцэтгэл бишийн нэгтгэлийн диаграмм. Үр дүнд нь зүүн дээд буланд гурвалжин хэлбэр үүссэн байна." width="185">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-lt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.15: <code>x</code>-ийн түлхүүр <code>y</code>-ийн түлхүүрээс бага байх мөрүүд дээр <code>x</code>-ийг <code>y</code>-тэй нэгтгэсэн тэнцэтгэл бишийн нэгтгэл. Энэ нь зүүн дээд буланд гурвалжин хэлбэр үүсгэнэ.
+Зураг&nbsp;19.15: <code>x</code>-ийн түлхүүр <code>y</code>-ийн түлхүүрээс бага байх мөрүүд дээр <code>x</code>-ийг <code>y</code>-тэй нэгтгэсэн тэнцэтгэл бишийн нэгтгэл. Энэ нь зүүн дээд буланд гурвалжин хэлбэр үүсгэнэ.
 </figcaption>
 </figure>
 </div>
@@ -1251,7 +1251,7 @@ Figure&nbsp;19.15: <code>x</code>-ийн түлхүүр <code>y</code>-ийн т
 </section>
 <section id="гулсах-нэгтгэлүүд" class="level3" data-number="19.5.3">
 <h3 data-number="19.5.3" class="anchored" data-anchor-id="гулсах-нэгтгэлүүд"><span class="header-section-number">19.5.3</span> Гулсах нэгтгэлүүд</h3>
-<p>Гулсах нэгтгэлүүд нь тэнцэтгэл бишийг хангах <em>бүх</em> мөрийг авахын оронд <a href="#fig-join-closest" class="quarto-xref">Figure&nbsp;<span>19.16</span></a> зурагт үзүүлсний дагуу зөвхөн хамгийн ойрхон мөрийг авдаг тэнцэтгэл бишийн нэгтгэлийн тусгай төрөл юм. Та <code>closest()</code> нэмснээр ямар ч тэнцэтгэл бишийн нэгтгэлийг гулсах нэгтгэл болгон хувиргаж болно. Жишээлбэл, <code>join_by(closest(x &lt;= y))</code> нь x-ээс их буюу тэнцүү хамгийн бага <code>y</code>-ийг тааруулдаг бол <code>join_by(closest(x &gt; y))</code> нь <code>x</code>-ээс бага хамгийн их <code>y</code>-ийг тааруулдаг.</p>
+<p>Гулсах нэгтгэлүүд нь тэнцэтгэл бишийг хангах <em>бүх</em> мөрийг авахын оронд <a href="#fig-join-closest" class="quarto-xref">Зураг&nbsp;<span>19.16</span></a> зурагт үзүүлсний дагуу зөвхөн хамгийн ойрхон мөрийг авдаг тэнцэтгэл бишийн нэгтгэлийн тусгай төрөл юм. Та <code>closest()</code> нэмснээр ямар ч тэнцэтгэл бишийн нэгтгэлийг гулсах нэгтгэл болгон хувиргаж болно. Жишээлбэл, <code>join_by(closest(x &lt;= y))</code> нь x-ээс их буюу тэнцүү хамгийн бага <code>y</code>-ийг тааруулдаг бол <code>join_by(closest(x &gt; y))</code> нь <code>x</code>-ээс бага хамгийн их <code>y</code>-ийг тааруулдаг.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-join-closest" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Гулсах нэгтгэл нь тэнцэтгэл бишийн нэгтгэлийн дэд олонлог тул &quot;хамгийн ойр&quot; биш учраас ашиглагдаагүй зарим тохирлыг саарал өнгөөр бүдгэрүүлсэн байна.">
@@ -1260,7 +1260,7 @@ Figure&nbsp;19.15: <code>x</code>-ийн түлхүүр <code>y</code>-ийн т
 <img src="diagrams/join/closest.png" class="img-fluid figure-img" alt="Гулсах нэгтгэл нь тэнцэтгэл бишийн нэгтгэлийн дэд олонлог тул &quot;хамгийн ойр&quot; биш учраас ашиглагдаагүй зарим тохирлыг саарал өнгөөр бүдгэрүүлсэн байна." width="262">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-join-closest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19.16: Гулсах нэгтгэл нь их буюу тэнцүү тэнцэтгэл бишийн нэгтгэлтэй төстэй боловч зөвхөн эхний утгыг л тааруулна.
+Зураг&nbsp;19.16: Гулсах нэгтгэл нь их буюу тэнцүү тэнцэтгэл бишийн нэгтгэлтэй төстэй боловч зөвхөн эхний утгыг л тааруулна.
 </figcaption>
 </figure>
 </div>

@@ -754,7 +754,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6            558     5     58</span></span>
 <span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 336,770 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Бид үүнийг <a href="logicals.html#sec-logical-summaries" class="quarto-xref"><span>Section 12.4</span></a> хэсгийн <code>mean(is.na(x))</code> аргатай хослуулан өдрийн туршид цуцлагдсан нислэгийн эзлэх хувь хэрхэн өөрчлөгдөж байгааг харж болно. Үр дүнг <a href="#fig-prop-cancelled" class="quarto-xref">Figure&nbsp;<span>13.1</span></a> зурагт харуулав.</p>
+<p>Бид үүнийг <a href="logicals.html#sec-logical-summaries" class="quarto-xref"><span>Section 12.4</span></a> хэсгийн <code>mean(is.na(x))</code> аргатай хослуулан өдрийн туршид цуцлагдсан нислэгийн эзлэх хувь хэрхэн өөрчлөгдөж байгааг харж болно. Үр дүнг <a href="#fig-prop-cancelled" class="quarto-xref">Зураг&nbsp;<span>13.1</span></a> зурагт харуулав.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>flights <span class="sc">|&gt;</span> </span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">hour =</span> sched_dep_time <span class="sc">%/%</span> <span class="dv">100</span>) <span class="sc">|&gt;</span> </span>
@@ -770,7 +770,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <img src="numbers_files/figure-html/fig-prop-cancelled-1.png" class="img-fluid figure-img" alt="Өдрийн туршид цуцлагдсан нислэгийн эзлэх хувь хэрхэн өөрчлөгдөж байгааг харуулсан шугаман график. Эзлэх хувь өглөөний 5 цагт 0.5% орчим багаас эхэлж, өдрийн турш тогтвортой өссөөр оройн 7 цагт 4% хүрч оргилдоо хүрнэ. Үүний дараа цуцлагдсан нислэгийн эзлэх хувь хурдан буурч, шөнө дунд гэхэд 1% орчим болж буурна." width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-prop-cancelled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;13.1: x тэнхлэгт хөөрөхөөр төлөвлөсөн цаг, y тэнхлэгт цуцлагдсан нислэгийн эзлэх хувийг харуулсан шугаман график. Цуцлалт өдрийн турш оройн 8 цаг хүртэл хуримтлагдах хандлагатай байдаг бол маш оройн нислэгүүд цуцлагдах магадлал хамаагүй бага байдаг.
+Зураг&nbsp;13.1: x тэнхлэгт хөөрөхөөр төлөвлөсөн цаг, y тэнхлэгт цуцлагдсан нислэгийн эзлэх хувийг харуулсан шугаман график. Цуцлалт өдрийн турш оройн 8 цаг хүртэл хуримтлагдах хандлагатай байдаг бол маш оройн нислэгүүд цуцлагдах магадлал хамаагүй бага байдаг.
 </figcaption>
 </figure>
 </div>
@@ -880,7 +880,7 @@ Figure&nbsp;13.1: x тэнхлэгт хөөрөхөөр төлөвлөсөн ц�
 <section id="дасгалууд-1" class="level3" data-number="13.4.8">
 <h3 data-number="13.4.8" class="anchored" data-anchor-id="дасгалууд-1"><span class="header-section-number">13.4.8</span> Дасгалууд</h3>
 <ol type="1">
-<li><p><a href="#fig-prop-cancelled" class="quarto-xref">Figure&nbsp;<span>13.1</span></a> зургийг үүсгэхэд ашигласан кодын мөр бүр юу хийж байгааг үгээр тайлбарла.</p></li>
+<li><p><a href="#fig-prop-cancelled" class="quarto-xref">Зураг&nbsp;<span>13.1</span></a> зургийг үүсгэхэд ашигласан кодын мөр бүр юу хийж байгааг үгээр тайлбарла.</p></li>
 <li><p>R ямар тригонометрийн функцүүдийг олгодог вэ? Зарим нэрийг таамаглаж, баримт бичгийг нь хар. Тэдгээр нь градус эсвэл радиан ашигладаг уу?</p></li>
 <li><p>Одоогоор <code>dep_time</code> болон <code>sched_dep_time</code> нь харахад эвтэйхэн боловч үнэхээр тасралтгүй тоонууд биш учраас тооцоолол хийхэд хэцүү байдаг. Та доорх кодыг ажиллуулснаар үндсэн асуудлыг харж болно: цаг бүрийн хооронд зай (завсар) байна.</p>
 <div class="cell">
@@ -1076,7 +1076,7 @@ Figure&nbsp;13.1: x тэнхлэгт хөөрөхөөр төлөвлөсөн ц�
 <section id="төв" class="level3" data-number="13.6.1">
 <h3 data-number="13.6.1" class="anchored" data-anchor-id="төв"><span class="header-section-number">13.6.1</span> Төв</h3>
 <p>Одоог хүртэл бид утгуудын векторын төвийг хураангуйлахын тулд ихэвчлэн <code>mean()</code>-ийг ашигласан. Бидний <a href="data-transform.html#sec-sample-size" class="quarto-xref"><span>Section 3.6</span></a> хэсэгт үзсэнчлэн дундаж нь нийлбэрийг тоонд хуваасан утга учраас цөөн хэдэн ер бусын өндөр эсвэл бага утгад ч мэдрэг байдаг. Өөр нэг хувилбар бол векторын “дунд” орших утгыг буюу утгуудын 50% нь түүнээс дээш, 50% нь түүнээс доош орших утгыг олдог <code>median()</code>-ийг ашиглах явдал юм. Таны сонирхож буй хувьсагчийн тархалтын хэлбэрээс хамааран дундаж эсвэл медиан нь төвийн илүү сайн хэмжүүр байж болно. Жишээлбэл, тэгш хэмтэй тархалтын хувьд бид ерөнхийдөө дундажийг мэдээлдэг бол хазайлттай тархалтын хувьд ихэвчлэн медианыг мэдээлдэг.</p>
-<p><a href="#fig-mean-vs-median" class="quarto-xref">Figure&nbsp;<span>13.2</span></a> нь очих буудал тус бүрийн хөөрөх саатлын дундаж ба медианыг (минутаар) харьцуулсан байна. Нислэгүүд заримдаа олон цагаар хоцорч хөөрдөг боловч хэзээ ч олон цагаар эрт хөөрдөггүй учраас медиан саатал нь дундаж саатлаас үргэлж бага байдаг.</p>
+<p><a href="#fig-mean-vs-median" class="quarto-xref">Зураг&nbsp;<span>13.2</span></a> нь очих буудал тус бүрийн хөөрөх саатлын дундаж ба медианыг (минутаар) харьцуулсан байна. Нислэгүүд заримдаа олон цагаар хоцорч хөөрдөг боловч хэзээ ч олон цагаар эрт хөөрдөггүй учраас медиан саатал нь дундаж саатлаас үргэлж бага байдаг.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>flights <span class="sc">|&gt;</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, month, day) <span class="sc">|&gt;</span></span>
@@ -1096,7 +1096,7 @@ Figure&nbsp;13.1: x тэнхлэгт хөөрөхөөр төлөвлөсөн ц�
 <img src="numbers_files/figure-html/fig-mean-vs-median-1.png" class="img-fluid figure-img" alt="Бүх цэгүүд 45°-ийн шугамаас доогуур унасан нь медиан саатал үргэлж дундаж саатлаас бага байдгийг илтгэнэ. Ихэнх цэгүүд дундаж [0, 20] ба медиан [-5, 5] гэсэн нягт бүсэд бөөгнөрсөн байна. Дундаж саатал өсөх тусам медианы тархалт мөн нэмэгдэнэ. Дундаж ~60, медиан ~30 болон дундаж ~85, медиан ~55 гэсэн хэт хазайсан хоёр цэг байна." width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mean-vs-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;13.2: Өдөр тутмын хөөрөх саатлыг дундажийн оронд медианаар хураангуйлсны ялгааг харуулсан сарнилын диаграмм.
+Зураг&nbsp;13.2: Өдөр тутмын хөөрөх саатлыг дундажийн оронд медианаар хураангуйлсны ялгааг харуулсан сарнилын диаграмм.
 </figcaption>
 </figure>
 </div>
@@ -1151,7 +1151,7 @@ Figure&nbsp;13.2: Өдөр тутмын хөөрөх саатлыг дундаж
 <section id="тархалтууд" class="level3" data-number="13.6.4">
 <h3 data-number="13.6.4" class="anchored" data-anchor-id="тархалтууд"><span class="header-section-number">13.6.4</span> Тархалтууд</h3>
 <p>Дээр тайлбарласан бүх хураангуй статистикууд нь тархалтыг ганц тоо руу бууруулах арга зам гэдгийг санах нь зүйтэй. Энэ нь тэдгээр нь үндсэндээ хураангуйлагч шинжтэй бөгөөд хэрэв та буруу хураангуйг сонговол бүлгүүдийн хоорондох чухал ялгааг амархан алдаж болно гэсэн үг юм. Тийм ч учраас хураангуй статистикуудаа сонгохоосоо өмнө тархалтыг дүрслэн харах нь үргэлж зөв санаа байдаг.</p>
-<p><a href="#fig-flights-dist" class="quarto-xref">Figure&nbsp;<span>13.3</span></a> нь хөөрөх саатлын ерөнхий тархалтыг харуулж байна. Тархалт нь хэт хазайлттай тул өгөгдлийн дийлэнх хэсгийг харахын тулд бид томруулах шаардлагатай болдог. Энэ нь дундаж нь сайн хураангуй байх магадлал багатай бөгөөд бид оронд нь медианыг илүүд үзэж болохыг харуулж байна.</p>
+<p><a href="#fig-flights-dist" class="quarto-xref">Зураг&nbsp;<span>13.3</span></a> нь хөөрөх саатлын ерөнхий тархалтыг харуулж байна. Тархалт нь хэт хазайлттай тул өгөгдлийн дийлэнх хэсгийг харахын тулд бид томруулах шаардлагатай болдог. Энэ нь дундаж нь сайн хураангуй байх магадлал багатай бөгөөд бид оронд нь медианыг илүүд үзэж болохыг харуулж байна.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-flights-dist" class="quarto-float quarto-figure quarto-figure-center anchored" alt="`dep_delay`-ийн хоёр гистограмм. Зүүн талд нь тэгийн орчимд маш том огцом өсөлт байгаа, багануудын өндөр хурдан буурч байгаа, мөн графикийн ихэнх хэсэгт баганууд хэт богино тул харагдахгүй байгаагаас өөр ямар нэгэн зүй тогтол харахад маш хэцүү. Баруун талд хоёр цагаас илүү саатлыг хассан үед огцом өсөлт тэгээс арай доогуур (өөрөөр хэлбэл ихэнх нислэг хэдэн минутын өмнө хөөрдөг) тохиолдож байгааг харж болох ч түүний дараа маш эгц бууралт хэвээр байна. ">
@@ -1160,7 +1160,7 @@ Figure&nbsp;13.2: Өдөр тутмын хөөрөх саатлыг дундаж
 <img src="numbers_files/figure-html/fig-flights-dist-1.png" class="img-fluid figure-img" alt="`dep_delay`-ийн хоёр гистограмм. Зүүн талд нь тэгийн орчимд маш том огцом өсөлт байгаа, багануудын өндөр хурдан буурч байгаа, мөн графикийн ихэнх хэсэгт баганууд хэт богино тул харагдахгүй байгаагаас өөр ямар нэгэн зүй тогтол харахад маш хэцүү. Баруун талд хоёр цагаас илүү саатлыг хассан үед огцом өсөлт тэгээс арай доогуур (өөрөөр хэлбэл ихэнх нислэг хэдэн минутын өмнө хөөрдөг) тохиолдож байгааг харж болох ч түүний дараа маш эгц бууралт хэвээр байна. " width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flights-dist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;13.3: (Зүүн) Бүтэн өгөгдлийн гистограмм нь туйлын хазайлттай тул нарийн ширийн зүйлсийг харахад хэцүү болгож байна. (Баруун) Хоёр цагаас бага саатлыг томруулж харснаар ажиглалтын дийлэнх хэсэгт юу болж байгааг харах боломжтой болно.
+Зураг&nbsp;13.3: (Зүүн) Бүтэн өгөгдлийн гистограмм нь туйлын хазайлттай тул нарийн ширийн зүйлсийг харахад хэцүү болгож байна. (Баруун) Хоёр цагаас бага саатлыг томруулж харснаар ажиглалтын дийлэнх хэсэгт юу болж байгааг харах боломжтой болно.
 </figcaption>
 </figure>
 </div>
