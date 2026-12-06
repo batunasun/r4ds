@@ -4,19 +4,21 @@ project:
 
 book:
   title: "R хэл дээрх өгөгдлийн шинжлэх ухаан"
-  subtitle: "2-р хэвлэлийн монгол орчуулга"
-
+  author:
+    - "Hadley Wickham"
+    - "Mine Çetinkaya-Rundel"
+    - "Garrett Grolemund"
   cover-image: cover.jpg
   favicon: cover.jpg
   site-url: https://meteosociety.org/r4ds/
+  open-graph: true
   other-links:
-      - text: Англи эх хувилбар (R4DS)
-        icon: github
-        href: https://r4ds.hadley.nz/
-
-      - text: "Орчуулгын санал, хүсэлт"
-        icon: envelope
-        href: "mailto:dbatnasan@must.edu.mn"
+    - text: Англи эх хувилбар (R4DS)
+      icon: github
+      href: https://r4ds.hadley.nz/
+    - text: "Орчуулгын санал, хүсэлт"
+      icon: envelope
+      href: "mailto:dbatnasan@must.edu.mn"
 
   chapters:
     - index.qmd
@@ -72,16 +74,20 @@ book:
 
 format:
   html:
-    toc-title: "Гарчиг"
     theme:
       - cosmo
       - r4ds.scss
-    include-in-header: "plausible.html"
+    include-in-header: "plausible.html" # Хэрэв файл байхгүй бол хаалттай хэвээр үлдээнэ үү
     callout-appearance: simple
 
 lang: mn
 
 language:
-  other-links: "Бусад холбоос"
+    toc-title-document: "Гарчиг"
+    other-links-title: "Бусад холбоос"
+    search-text-placeholder: "Хайх..."
+    title-block-author-plural: "Зохиогчид"
+    crossref-fig-title: "Зураг"
+    crossref-tbl-title: "Хүснэгт"
 
 editor: source

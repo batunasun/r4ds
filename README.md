@@ -64,3 +64,9 @@ Then commit and push to atlas.
 
 Please note that r4ds uses a [Contributor Code of Conduct](https://contributor-covenant.org/version/2/0/CODE_OF_CONDUCT.html).
 By contributing to this book, you agree to abide by its terms.
+
+
+quarto render index.qmd
+quarto publish gh-pages --no-render
+
+quarto publish gh-pages
