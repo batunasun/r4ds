@@ -6,6 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Hadley Wickham">
+<meta name="author" content="Mine Çetinkaya-Rundel">
+<meta name="author" content="Garrett Grolemund">
 
 <title>R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
@@ -70,16 +73,20 @@ ul.task-list li input[type="checkbox"] {
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
+    "search-text-placeholder": "Хайх...",
     "search-detached-cancel-button-title": "Cancel",
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
 }</script>
-<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
 
 
-
+<meta property="og:title" content="R хэл дээрх өгөгдлийн шинжлэх ухаан">
+<meta property="og:description" content="2-р хэвлэлийн монгол орчуулга">
+<meta property="og:image" content="https://meteosociety.org/r4ds/cover.jpg">
+<meta property="og:site_name" content="R хэл дээрх өгөгдлийн шинжлэх ухаан">
+<meta property="og:image:height" content="656">
+<meta property="og:image:width" content="500">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -389,7 +396,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#орчуулгын-тухай" id="toc-орчуулгын-тухай" class="nav-link" data-scroll-target="#орчуулгын-тухай">Орчуулгын тухай</a></li>
   </ul></li>
   </ul>
-<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Бусад холбоос</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -404,6 +411,14 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Hadley Wickham </p>
+             <p>Mine Çetinkaya-Rundel </p>
+             <p>Garrett Grolemund </p>
+          </div>
+  </div>
     
   
     
@@ -434,16 +449,18 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://tr.r4ds.hadley.nz">Турк</a></li>
 <li><a href="https://pt.r4ds.hadley.nz">Португал</a></li>
 </ul>
-<p>Номын дасгалуудын санал болгосон хариултыг <a href="https://mine-cetinkaya-rundel.github.io/r4ds-solutions" class="uri">https://mine-cetinkaya-rundel.github.io/r4ds-solutions</a> хаягаас үзэж болно.</p>
+<p>Номын дасгалуудын санал болгосон <a href="https://mine-cetinkaya-rundel.github.io/r4ds-solutions">хариултыг</a> тус хаягаар орж үзэж болно.</p>
 <p>R4DS нь <a href="https://contributor-covenant.org/version/2/0/CODE_OF_CONDUCT.html">Хувь нэмэр оруулагчдын ёс зүйн дүрэм</a>-ийг баримталдгийг анхаарна уу. Та энэ номд хувь нэмэр оруулснаар уг дүрмийг дагаж мөрдөхийг зөвшөөрч байна.</p>
 <hr>
 <section id="орчуулгын-тухай" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="орчуулгын-тухай">Орчуулгын тухай</h2>
 <div class="columns">
-<div class="column" style="width:70%;">
-<p>Энэхүү <strong>“R-ээр өгөгдлийн шинжлэх ухаан хийх нь (2-р хэвлэл)”</strong> орчуулга нь монгол хэлээр өгөгдлийн шинжлэх ухаан, R програмчлалыг бие даан судлах оюутан, судлаач, мэргэжилтнүүдэд зориулагдсан нээлттэй бүтээл юм.</p>
+<div class="column" style="width:68%;">
+<p>Энэхүү <strong>“R хэл дээрх өгөгдлийн шинжлэх ухаан (2-р хэвлэл)”</strong> орчуулга нь монгол хэлээр өгөгдлийн шинжлэх ухаан, R програмчлалыг бие даан судлах оюутан, судлаач, мэргэжилтнүүдэд зориулагдсан нээлттэй бүтээл юм.</p>
 <p>Номын эх бичвэрт зохиогчид өөрсдийгөө нэгдүгээр биеэр (“би”, “бид”) төлөөлүүлэн бичсэн хэсгүүд нь эх номын зохиогчид болох Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нарыг илэрхийлнэ.</p>
-<p>Хэрэв орчуулгын найруулга, нэр томьёо болон техникийн алдаа мадаг анзаарвал e-mail: dbatnasan@must.edu.mn дээр санал хүсэлт илгээнэ үү.</p>
+<p>Хэрэв орчуулгын найруулга, нэр томьёо болон техникийн алдаа мадаг анзаарвал <a href="mailto:dbatnasan@must.edu.mn">dbatnasan@must.edu.mn</a> хаягаар санал хүсэлт илгээнэ үү.</p>
+</div><div class="column" style="width:2%;">
+
 </div><div class="column" style="width:30%;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
