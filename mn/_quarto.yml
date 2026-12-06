@@ -3,27 +3,21 @@ project:
   output-dir: _book
 
 book:
-  title: "R-ээр өгөгдлийн шинжлэх ухаан хийх нь"
-  subtitle: "(2-р хэвлэл)"
-  #author:
-   # - Хэдли Уикхэм
-   #- Майн Чэтинкая-Рундел
-   #- Гарретт Гролемунд
-  reader-mode: true
+  title: "R хэл дээрх өгөгдлийн шинжлэх ухаан"
+  subtitle: "2-р хэвлэлийн монгол орчуулга"
 
-  page-footer:
-    left: |
-      R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел,
-      Гарретт Гролемунд нар бичив.
-    right: |
-      Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.
   cover-image: cover.jpg
   favicon: cover.jpg
   site-url: https://meteosociety.org/r4ds/
-  repo-url: https://github.com/batunasun/r4ds/
-  repo-branch: main
-  repo-subdir: mn
-  repo-actions: [edit, issue]
+  other-links:
+      - text: Англи эх хувилбар (R4DS)
+        icon: github
+        href: https://r4ds.hadley.nz/
+
+      - text: "Орчуулгын санал, хүсэлт"
+        icon: envelope
+        href: "mailto:dbatnasan@must.edu.mn"
+
   chapters:
     - index.qmd
     - preface-2e.qmd
@@ -78,17 +72,16 @@ book:
 
 format:
   html:
+    toc-title: "Гарчиг"
     theme:
       - cosmo
       - r4ds.scss
-    code-link: true
-    other-links:
-      - text: Англи эх хувилбар (R4DS)
-        icon: github
-        href: https://r4ds.hadley.nz/
-    author-meta: "Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund"
     include-in-header: "plausible.html"
     callout-appearance: simple
 
 lang: mn
+
+language:
+  other-links: "Бусад холбоос"
+
 editor: source
