@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>6&nbsp; Ажлын урсгал: скрипт ба төсөл – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>6&nbsp; Ажлын урсгал: скрипт ба төсөл – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,38 +409,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li>
-<a href="#%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82" id="toc-скрипт" class="nav-link active" data-scroll-target="#%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82"><span class="header-section-number">6.1</span> Скрипт</a>
+  <li><a href="#скрипт" id="toc-скрипт" class="nav-link active" data-scroll-target="#скрипт"><span class="header-section-number">6.1</span> Скрипт</a>
   <ul class="collapse">
-<li><a href="#%D0%BA%D0%BE%D0%B4-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D1%83%D1%83%D0%BB%D0%B0%D1%85" id="toc-код-ажиллуулах" class="nav-link" data-scroll-target="#%D0%BA%D0%BE%D0%B4-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D1%83%D1%83%D0%BB%D0%B0%D1%85"><span class="header-section-number">6.1.1</span> Код ажиллуулах</a></li>
-  <li><a href="#rstudio-%D0%B8%D0%B9%D0%BD-%D0%BE%D0%BD%D0%BE%D1%88%D0%B8%D0%BB%D0%B3%D0%BE%D0%BE" id="toc-rstudio-ийн-оношилгоо" class="nav-link" data-scroll-target="#rstudio-%D0%B8%D0%B9%D0%BD-%D0%BE%D0%BD%D0%BE%D1%88%D0%B8%D0%BB%D0%B3%D0%BE%D0%BE"><span class="header-section-number">6.1.2</span> RStudio-ийн оношилгоо</a></li>
-  <li><a href="#%D1%85%D0%B0%D0%B4%D0%B3%D0%B0%D0%BB%D0%B0%D1%85-%D0%B1%D0%B0-%D0%BD%D1%8D%D1%80%D0%BB%D1%8D%D1%85" id="toc-хадгалах-ба-нэрлэх" class="nav-link" data-scroll-target="#%D1%85%D0%B0%D0%B4%D0%B3%D0%B0%D0%BB%D0%B0%D1%85-%D0%B1%D0%B0-%D0%BD%D1%8D%D1%80%D0%BB%D1%8D%D1%85"><span class="header-section-number">6.1.3</span> Хадгалах ба нэрлэх</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#%D1%82%D3%A9%D1%81%D3%A9%D0%BB" id="toc-төсөл" class="nav-link" data-scroll-target="#%D1%82%D3%A9%D1%81%D3%A9%D0%BB"><span class="header-section-number">6.2</span> Төсөл</a>
+  <li><a href="#код-ажиллуулах" id="toc-код-ажиллуулах" class="nav-link" data-scroll-target="#код-ажиллуулах"><span class="header-section-number">6.1.1</span> Код ажиллуулах</a></li>
+  <li><a href="#rstudio-ийн-оношилгоо" id="toc-rstudio-ийн-оношилгоо" class="nav-link" data-scroll-target="#rstudio-ийн-оношилгоо"><span class="header-section-number">6.1.2</span> RStudio-ийн оношилгоо</a></li>
+  <li><a href="#хадгалах-ба-нэрлэх" id="toc-хадгалах-ба-нэрлэх" class="nav-link" data-scroll-target="#хадгалах-ба-нэрлэх"><span class="header-section-number">6.1.3</span> Хадгалах ба нэрлэх</a></li>
+  </ul></li>
+  <li><a href="#төсөл" id="toc-төсөл" class="nav-link" data-scroll-target="#төсөл"><span class="header-section-number">6.2</span> Төсөл</a>
   <ul class="collapse">
-<li><a href="#%D1%88%D0%B8%D0%BD%D0%B6%D0%B8%D0%BB%D0%B3%D1%8D%D1%8D%D0%BD%D0%B8%D0%B9-%D2%AF%D0%BD%D0%B4%D1%81%D1%8D%D0%BD-%D0%B1%D2%AF%D1%80%D1%82%D0%B3%D1%8D%D0%BB-%D1%8E%D1%83-%D0%B1%D0%B0%D0%B9%D1%85-%D0%B2%D1%8D" id="toc-шинжилгээний-үндсэн-бүртгэл-юу-байх-вэ" class="nav-link" data-scroll-target="#%D1%88%D0%B8%D0%BD%D0%B6%D0%B8%D0%BB%D0%B3%D1%8D%D1%8D%D0%BD%D0%B8%D0%B9-%D2%AF%D0%BD%D0%B4%D1%81%D1%8D%D0%BD-%D0%B1%D2%AF%D1%80%D1%82%D0%B3%D1%8D%D0%BB-%D1%8E%D1%83-%D0%B1%D0%B0%D0%B9%D1%85-%D0%B2%D1%8D"><span class="header-section-number">6.2.1</span> Шинжилгээний үндсэн бүртгэл юу байх вэ?</a></li>
-  <li><a href="#%D1%88%D0%B8%D0%BD%D0%B6%D0%B8%D0%BB%D0%B3%D1%8D%D1%8D%D0%B3%D1%8D%D1%8D-%D1%85%D0%B0%D0%B0%D0%BD%D0%B0-%D1%85%D0%B0%D0%B4%D0%B3%D0%B0%D0%BB%D0%B0%D1%85-%D0%B2%D1%8D" id="toc-шинжилгээгээ-хаана-хадгалах-вэ" class="nav-link" data-scroll-target="#%D1%88%D0%B8%D0%BD%D0%B6%D0%B8%D0%BB%D0%B3%D1%8D%D1%8D%D0%B3%D1%8D%D1%8D-%D1%85%D0%B0%D0%B0%D0%BD%D0%B0-%D1%85%D0%B0%D0%B4%D0%B3%D0%B0%D0%BB%D0%B0%D1%85-%D0%B2%D1%8D"><span class="header-section-number">6.2.2</span> Шинжилгээгээ хаана хадгалах вэ?</a></li>
-  <li><a href="#rstudio-%D0%B8%D0%B9%D0%BD-%D1%82%D3%A9%D1%81%D3%A9%D0%BB" id="toc-rstudio-ийн-төсөл" class="nav-link" data-scroll-target="#rstudio-%D0%B8%D0%B9%D0%BD-%D1%82%D3%A9%D1%81%D3%A9%D0%BB"><span class="header-section-number">6.2.3</span> RStudio-ийн төсөл</a></li>
-  <li><a href="#%D1%85%D0%B0%D1%80%D1%8C%D1%86%D0%B0%D0%BD%D0%B3%D1%83%D0%B9-%D0%B1%D0%B0-%D2%AF%D0%BD%D1%8D%D0%BC%D0%BB%D1%8D%D1%85%D2%AF%D0%B9-%D0%B7%D0%B0%D0%BC" id="toc-харьцангуй-ба-үнэмлэхүй-зам" class="nav-link" data-scroll-target="#%D1%85%D0%B0%D1%80%D1%8C%D1%86%D0%B0%D0%BD%D0%B3%D1%83%D0%B9-%D0%B1%D0%B0-%D2%AF%D0%BD%D1%8D%D0%BC%D0%BB%D1%8D%D1%85%D2%AF%D0%B9-%D0%B7%D0%B0%D0%BC"><span class="header-section-number">6.2.4</span> Харьцангуй ба үнэмлэхүй зам</a></li>
+  <li><a href="#шинжилгээний-үндсэн-бүртгэл-юу-байх-вэ" id="toc-шинжилгээний-үндсэн-бүртгэл-юу-байх-вэ" class="nav-link" data-scroll-target="#шинжилгээний-үндсэн-бүртгэл-юу-байх-вэ"><span class="header-section-number">6.2.1</span> Шинжилгээний үндсэн бүртгэл юу байх вэ?</a></li>
+  <li><a href="#шинжилгээгээ-хаана-хадгалах-вэ" id="toc-шинжилгээгээ-хаана-хадгалах-вэ" class="nav-link" data-scroll-target="#шинжилгээгээ-хаана-хадгалах-вэ"><span class="header-section-number">6.2.2</span> Шинжилгээгээ хаана хадгалах вэ?</a></li>
+  <li><a href="#rstudio-ийн-төсөл" id="toc-rstudio-ийн-төсөл" class="nav-link" data-scroll-target="#rstudio-ийн-төсөл"><span class="header-section-number">6.2.3</span> RStudio-ийн төсөл</a></li>
+  <li><a href="#харьцангуй-ба-үнэмлэхүй-зам" id="toc-харьцангуй-ба-үнэмлэхүй-зам" class="nav-link" data-scroll-target="#харьцангуй-ба-үнэмлэхүй-зам"><span class="header-section-number">6.2.4</span> Харьцангуй ба үнэмлэхүй зам</a></li>
+  </ul></li>
+  <li><a href="#дасгал" id="toc-дасгал" class="nav-link" data-scroll-target="#дасгал"><span class="header-section-number">6.3</span> Дасгал</a></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">6.4</span> Дүгнэлт</a></li>
   </ul>
-</li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">6.3</span> Дасгал</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">6.4</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/workflow-scripts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./workflow-scripts.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./workflow-scripts.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-workflow-scripts-projects" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span></h1>
 </div>
 
@@ -448,24 +457,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><p>Энэ бүлэгт кодоо зохион байгуулахад зайлшгүй хэрэгтэй скрипт ба төсөл гэсэн хоёр хэрэгслийг танилцуулна.</p>
-<section id="скрипт" class="level2" data-number="6.1"><h2 data-number="6.1" class="anchored" data-anchor-id="скрипт">
-<span class="header-section-number">6.1</span> Скрипт</h2>
+</header>
+
+
+<p>Энэ бүлэгт кодоо зохион байгуулахад зайлшгүй хэрэгтэй скрипт ба төсөл гэсэн хоёр хэрэгслийг танилцуулна.</p>
+<section id="скрипт" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="скрипт"><span class="header-section-number">6.1</span> Скрипт</h2>
 <p>Өдий хүртэл та кодоо консолоор ажиллуулсан. Эхлэн суралцахад консол тохиромжтой ч ggplot2-аар нарийн график байгуулах, dplyr-ийн урт дамжуулах хэлхээ бичих үед ажиллах зай хурдан давчдана. Илүү зайтай ажиллахын тулд скрипт засварлагч ашиглана. Үүнийг нээхдээ File цэсийг дараад New File, дараа нь R script-ийг сонгох эсвэл Cmd/Ctrl + Shift + N товчны хослолыг хэрэглэнэ. Одоо <a href="#fig-rstudio-script" class="quarto-xref">Figure&nbsp;<span>6.1</span></a> зурагт үзүүлсэн дөрвөн самбар харагдана. Скрипт засварлагч нь кодоо туршихад тохиромжтой. Ямар нэг зүйл өөрчлөхдөө бүх кодыг дахин бичих шаардлагагүй. Скриптээ засаад дахин ажиллуулахад хангалттай. Код хүссэн үр дүнг өгч байвал скрипт файл болгон хадгалж, дараа нь хялбар эргэн ашиглаж болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-rstudio-script" class="quarto-float quarto-figure quarto-figure-center anchored" alt="RStudio IDE-ийн Editor, Console болон Output самбаруудыг тодруулжээ.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rstudio-script-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rstudio-script-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="diagrams/rstudio/script.png" class="img-fluid figure-img" alt="RStudio IDE-ийн Editor, Console болон Output самбаруудыг тодруулжээ." width="521">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstudio-script-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6.1: Скрипт засварлагчийг нээхэд IDE-ийн зүүн дээд хэсэгт шинэ самбар нэмэгдэнэ.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<section id="код-ажиллуулах" class="level3" data-number="6.1.1"><h3 data-number="6.1.1" class="anchored" data-anchor-id="код-ажиллуулах">
-<span class="header-section-number">6.1.1</span> Код ажиллуулах</h3>
+<section id="код-ажиллуулах" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="код-ажиллуулах"><span class="header-section-number">6.1.1</span> Код ажиллуулах</h3>
 <p>Скрипт засварлагч нь ggplot2-ын нарийн график байгуулах, dplyr-ийн дараалсан олон үйлдэл бичихэд тохиромжтой. Үүнийг үр дүнтэй ашиглахын тулд Cmd/Ctrl + Enter гэсэн чухал товчны хослолыг тогтоож аваарай. Уг хослол нь тухайн R илэрхийллийг консолд гүйцэтгэнэ. Жишээлбэл, доорх кодыг авч үзье.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -480,15 +494,17 @@ Figure&nbsp;6.1: Скрипт засварлагчийг нээхэд IDE-ийн
 </div>
 <p>Курсор █ тэмдэг дээр байхад Cmd/Ctrl + Enter дарвал <code>not_cancelled</code>-ийг үүсгэх команд бүхэлдээ ажиллана. Мөн курсор дараагийн өгүүлбэрт (<code>not_cancelled |&gt;</code>-оор эхэлсэн) шилжинэ. Ингэснээр Cmd/Ctrl + Enter-ийг давтан дарж скриптийг эхнээс нь дуустал алхам алхмаар ажиллуулж болно.</p>
 <p>Илэрхийлэл бүрийг тусад нь ажиллуулахаас гадна Cmd/Ctrl + Shift + S дарж скриптийг бүхэлд нь нэг алхмаар гүйцэтгэж болно. Үүнийг тогтмол хийснээр кодын бүх чухал хэсгийг скриптдээ багтаасан эсэхийг шалгана.</p>
-<p>Скриптийн эхэнд хэрэгтэй багцуудаа үргэлж ачаалахыг зөвлөж байна. Ингэснээр кодоо бусадтай хуваалцах үед тэд ямар багц суулгах шаардлагатайгаа шууд харна. Харин бусдад өгөх скриптдээ <code><a href="https://rdrr.io/r/utils/install.packages.html">install.packages()</a></code>-ийг оруулахгүй байхыг анхаарна уу. Скриптийг нягтлалгүй ажиллуулахад бусдын компьютерт өөрчлөлт орох ёсгүй.</p>
+<p>Скриптийн эхэнд хэрэгтэй багцуудаа үргэлж ачаалахыг зөвлөж байна. Ингэснээр кодоо бусадтай хуваалцах үед тэд ямар багц суулгах шаардлагатайгаа шууд харна. Харин бусдад өгөх скриптдээ <code>install.packages()</code>-ийг оруулахгүй байхыг анхаарна уу. Скриптийг нягтлалгүй ажиллуулахад бусдын компьютерт өөрчлөлт орох ёсгүй.</p>
 <p>Дараагийн бүлгүүдийн жишээг скрипт засварлагч дээрээс эхлүүлж, товчны хослолуудыг дадлага болгохыг зөвлөж байна. Яваандаа кодыг ингэж консолд илгээх нь хэвийн дадал болно.</p>
-</section><section id="rstudio-ийн-оношилгоо" class="level3" data-number="6.1.2"><h3 data-number="6.1.2" class="anchored" data-anchor-id="rstudio-ийн-оношилгоо">
-<span class="header-section-number">6.1.2</span> RStudio-ийн оношилгоо</h3>
+</section>
+<section id="rstudio-ийн-оношилгоо" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="rstudio-ийн-оношилгоо"><span class="header-section-number">6.1.2</span> RStudio-ийн оношилгоо</h3>
 <p>Скрипт засварлагчид RStudio синтаксын алдааг улаан долгионт зураасаар тодруулж, хажуугийн зурваст чагт тэмдэг тавина:</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/rstudio-diagnostic.png" class="img-fluid figure-img" alt="Скрипт засварлагчид x y <- 10 гэсэн код байна. Улаан X тэмдэг нь синтаксын алдааг зааж, алдааг мөн улаан долгионт зураасаар тодруулжээ." width="148"></p>
+<figure class="figure">
+<p><img src="screenshots/rstudio-diagnostic.png" class="img-fluid figure-img" alt="Скрипт засварлагчид x y <- 10 гэсэн код байна. Улаан X тэмдэг нь синтаксын алдааг зааж, алдааг мөн улаан долгионт зураасаар тодруулжээ." width="148"></p>
 </figure>
 </div>
 </div>
@@ -497,7 +513,8 @@ Figure&nbsp;6.1: Скрипт засварлагчийг нээхэд IDE-ийн
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/rstudio-diagnostic-tip.png" class="img-fluid figure-img" alt="Скрипт засварлагчид x y <- 10 гэсэн код байна. Улаан X тэмдэг нь синтаксын алдааг зааж, алдааг мөн улаан долгионт зураасаар тодруулжээ. X тэмдэг дээр заагчийг байрлуулахад unexpected token y болон unexpected token <- гэсэн бичвэртэй тайлбар гарна." width="232"></p>
+<figure class="figure">
+<p><img src="screenshots/rstudio-diagnostic-tip.png" class="img-fluid figure-img" alt="Скрипт засварлагчид x y <- 10 гэсэн код байна. Улаан X тэмдэг нь синтаксын алдааг зааж, алдааг мөн улаан долгионт зураасаар тодруулжээ. X тэмдэг дээр заагчийг байрлуулахад unexpected token y болон unexpected token <- гэсэн бичвэртэй тайлбар гарна." width="232"></p>
 </figure>
 </div>
 </div>
@@ -506,13 +523,15 @@ Figure&nbsp;6.1: Скрипт засварлагчийг нээхэд IDE-ийн
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/rstudio-diagnostic-warn.png" class="img-fluid figure-img" alt="Скрипт засварлагчид 3 == NA гэсэн код байна. Шар анхаарлын тэмдэг нь асуудал байж болзошгүйг заана. Тэмдэг дээр заагчийг байрлуулахад use is.na to check whether expression evaluates to NA гэсэн тайлбар гарна." width="439"></p>
+<figure class="figure">
+<p><img src="screenshots/rstudio-diagnostic-warn.png" class="img-fluid figure-img" alt="Скрипт засварлагчид 3 == NA гэсэн код байна. Шар анхаарлын тэмдэг нь асуудал байж болзошгүйг заана. Тэмдэг дээр заагчийг байрлуулахад use is.na to check whether expression evaluates to NA гэсэн тайлбар гарна." width="439"></p>
 </figure>
 </div>
 </div>
 </div>
-</section><section id="хадгалах-ба-нэрлэх" class="level3" data-number="6.1.3"><h3 data-number="6.1.3" class="anchored" data-anchor-id="хадгалах-ба-нэрлэх">
-<span class="header-section-number">6.1.3</span> Хадгалах ба нэрлэх</h3>
+</section>
+<section id="хадгалах-ба-нэрлэх" class="level3" data-number="6.1.3">
+<h3 data-number="6.1.3" class="anchored" data-anchor-id="хадгалах-ба-нэрлэх"><span class="header-section-number">6.1.3</span> Хадгалах ба нэрлэх</h3>
 <p>RStudio-оос гарахад скрипт засварлагчийн агуулга автоматаар хадгалагдаж, дахин нээхэд сэргээгдэнэ. Гэхдээ Untitled1, Untitled2, Untitled3 зэрэг нэрээс зайлсхийж, скриптээ агуулгыг нь илэрхийлэх нэрээр хадгалах нь зүйтэй.</p>
 <p>Файлаа <code>code.R</code> эсвэл <code>myscript.R</code> гэж нэрлэхэд амар боловч тохиромжтой нэрийг нягт бодож сонгоорой. Файл нэрлэх гурван чухал зарчим бий:</p>
 <ol type="1">
@@ -542,27 +561,31 @@ report-2022-03-20.qmd
 report-2022-04-02.qmd
 report-draft-notes.txt</code></pre>
 <p>Үндсэн скриптүүдийг дугаарлавал ажиллуулах дараалал тодорхой болж, нэгэн жигд нэрлэх дүрэм нь файлуудын ялгааг танихад дөхөм болгоно. Зургийн файлуудыг мөн ижил төстэй зарчмаар нэрлэж, тайлангуудыг нэр дэх огноогоор ялган, <code>temp</code>-ийг агуулгыг нь илүү сайн илэрхийлэх <code>report-draft-notes</code> нэрээр сольжээ. Нэг хавтаст олон файл байвал скрипт, зураг зэрэг өөр өөр төрлийн файлыг тус тусын хавтаст зохион байгуулахыг зөвлөж байна.</p>
-</section></section><section id="төсөл" class="level2" data-number="6.2"><h2 data-number="6.2" class="anchored" data-anchor-id="төсөл">
-<span class="header-section-number">6.2</span> Төсөл</h2>
+</section>
+</section>
+<section id="төсөл" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="төсөл"><span class="header-section-number">6.2</span> Төсөл</h2>
 <p>Хэзээ нэгэн цагт та R-ээс гарч, өөр ажил амжуулаад шинжилгээндээ дараа нь эргэн орно. Хэзээ нэгэн цагт хэд хэдэн шинжилгээг зэрэг хийж, тэдгээрийг тусад нь хадгалах хэрэг гарна. Мөн гаднын эх үүсвэрээс өгөгдөл R-д оруулж, R-ээс тоон үр дүн болон зургаа бусдад хүргэх шаардлага гарна.</p>
 <p>Ийм бодит нөхцөлд хоёр шийдвэр гаргах хэрэгтэй:</p>
 <ol type="1">
 <li><p>Шинжилгээний үндсэн бүртгэл юу байх вэ? Хийсэн ажлаа баримтжуулахын тулд юуг урт хугацаанд хадгалах вэ?</p></li>
 <li><p>Шинжилгээгээ хаана хадгалах вэ?</p></li>
 </ol>
-<section id="шинжилгээний-үндсэн-бүртгэл-юу-байх-вэ" class="level3" data-number="6.2.1"><h3 data-number="6.2.1" class="anchored" data-anchor-id="шинжилгээний-үндсэн-бүртгэл-юу-байх-вэ">
-<span class="header-section-number">6.2.1</span> Шинжилгээний үндсэн бүртгэл юу байх вэ?</h3>
+<section id="шинжилгээний-үндсэн-бүртгэл-юу-байх-вэ" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="шинжилгээний-үндсэн-бүртгэл-юу-байх-вэ"><span class="header-section-number">6.2.1</span> Шинжилгээний үндсэн бүртгэл юу байх вэ?</h3>
 <p>Анхлан суралцаж байхдаа шинжилгээний явцад үүсгэсэн бүх объектоо тухайн үеийн Environment самбарт байлгахад болно. Харин том төсөл хэрэгжүүлэх эсвэл бусадтай хамтран ажиллахад хялбар болгохын тулд шинжилгээний үндсэн бүртгэлээ R скриптэд хадгална. R скрипт болон өгөгдлийн файлуудаасаа орчноо дахин үүсгэх боломжтой. Орчин л үлдсэн бол R скриптээ сэргээхэд хавьгүй бэрх. Та олон мөр кодыг ой санамжаараа дахин бичихдээ алдаа гаргах магадлалтай, эсвэл R-ийн командын түүхийг анхааралтай шүүх шаардлагатай болно.</p>
 <p>R скриптээ шинжилгээний үндсэн бүртгэл болгохын тулд RStudio-д ажлын орчныг сесс хооронд хадгалахгүй байх тохиргоо хийхийг зөвлөж байна. Үүнийг <code>usethis::use_blank_slate()</code><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> ажиллуулах эсвэл <a href="#fig-blank-slate" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> зурагт үзүүлсэн тохиргоог дуурайн хийж болно. Эхэндээ энэ нь төвөгтэй санагдаж болно. RStudio-г дахин эхлүүлэхэд өмнөх сессэд ажиллуулсан код сэргэхгүй, үүсгэсэн объект болон уншсан өгөгдлөө шууд ашиглах боломжгүй байна. Гэвч ингэснээр бүх чухал үйлдлээ коддоо оруулж сурах тул урт хугацаанд хүндрэл багасна. Чухал тооцоолол хийснээс гурван сарын дараа зөвхөн үр дүнг нь орчинд хадгалаад, тооцооллыг коддоо бичээгүй байснаа мэдэх нь тун хүндрэлтэй.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-blank-slate" class="quarto-float quarto-figure quarto-figure-center anchored" alt="RStudio-ийн Global Options цонхонд Restore .RData into workspace at startup сонголтыг чагтлаагүй бөгөөд Save workspace to .RData on exit сонголтыг Never гэж тохируулжээ. ">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-blank-slate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-blank-slate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="diagrams/rstudio/clean-slate.png" class="img-fluid figure-img" alt="RStudio-ийн Global Options цонхонд Restore .RData into workspace at startup сонголтыг чагтлаагүй бөгөөд Save workspace to .RData on exit сонголтыг Never гэж тохируулжээ. " width="523">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-blank-slate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6.2: RStudio-ийн сессийг үргэлж цэвэр орчноос эхлүүлэхийн тулд эдгээр тохиргоог сонгоно уу.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
@@ -586,74 +609,84 @@ Figure&nbsp;6.2: RStudio-ийн сессийг үргэлж цэвэр орчн�
 <p>RStudio сервер ашиглахад R-ийн сесс анхдагч тохиргоогоор дахин эхэлдэггүй. RStudio серверийн хөтчийн табыг хаахад R хаагдсан мэт санагдавч сервер ард нь ажиллуулсаар байдаг. Дараагийн удаа эргэн ороход өмнө нь орхисон төлөв хэвээр байна. Иймээс цэвэр орчноос эхлэхийн тулд R-ийг тогтмол дахин эхлүүлэх нь бүр ч чухал.</p>
 </div>
 </div>
-</section><section id="шинжилгээгээ-хаана-хадгалах-вэ" class="level3" data-number="6.2.2"><h3 data-number="6.2.2" class="anchored" data-anchor-id="шинжилгээгээ-хаана-хадгалах-вэ">
-<span class="header-section-number">6.2.2</span> Шинжилгээгээ хаана хадгалах вэ?</h3>
+</section>
+<section id="шинжилгээгээ-хаана-хадгалах-вэ" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="шинжилгээгээ-хаана-хадгалах-вэ"><span class="header-section-number">6.2.2</span> Шинжилгээгээ хаана хадгалах вэ?</h3>
 <p>R-д <strong>ажлын хавтас</strong> гэдэг чухал ойлголт бий. R нь ачаалахыг заасан файлыг уг хавтсаас хайж, хадгалахыг заасан файлыг түүнд байрлуулна. RStudio одоогийн ажлын хавтсыг консолын дээд хэсэгт харуулна:</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/rstudio-wd.png" class="img-fluid figure-img" alt="Console табд одоогийн ажлын хавтсыг ~/Documents/r4ds гэж харуулжээ. " width="321"></p>
+<figure class="figure">
+<p><img src="screenshots/rstudio-wd.png" class="img-fluid figure-img" alt="Console табд одоогийн ажлын хавтсыг ~/Documents/r4ds гэж харуулжээ. " width="321"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>R кодоор ажлын хавтсыг хэвлэхдээ <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> ажиллуулна:</p>
+<p>R кодоор ажлын хавтсыг хэвлэхдээ <code>getwd()</code> ажиллуулна:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/Users/hadley/Documents/r4ds"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "/Users/hadley/Documents/r4ds"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ сессийн ажлын хавтас нь hadley-ийн Documents хавтас доторх r4ds дэд хавтас бөгөөд төслийн үндсэн байрлал гэж ойлгож болно. Таны компьютерын хавтасны бүтэц Hadley-ийнхаас өөр учраас энэ кодыг ажиллуулахад өөр үр дүн гарна.</p>
 <p>R сурч эхлэх үед үндсэн хэрэглэгчийн хавтас, баримт бичгийн хавтас эсвэл компьютерын өөр хавтсыг ажлын хавтас болгоход болно. Гэхдээ та номын хэд хэдэн бүлгийг үзсэн тул анхан шатнаас ахисан байна. Төслүүдээ тус тусын хавтаст зохион байгуулж, төсөл дээр ажиллах үедээ R-ийн ажлын хавтсыг тухайн хавтаст тохируулж хэвшээрэй.</p>
 <p>Ажлын хавтсыг R дотроос тохируулж болох боловч <strong>бид</strong> үүнийг <strong>зөвлөдөггүй</strong>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">setwd</a></span><span class="op">(</span><span class="st">"/path/to/my/CoolProject"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">"/path/to/my/CoolProject"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>R дээрх ажлаа мэргэжлийн түвшинд зохион байгуулахад илүү тохиромжтой арга бий. Энэ нь <strong>RStudio</strong>-ийн <strong>төсөл</strong> ашиглах юм.</p>
-</section><section id="rstudio-ийн-төсөл" class="level3" data-number="6.2.3"><h3 data-number="6.2.3" class="anchored" data-anchor-id="rstudio-ийн-төсөл">
-<span class="header-section-number">6.2.3</span> RStudio-ийн төсөл</h3>
+</section>
+<section id="rstudio-ийн-төсөл" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="rstudio-ийн-төсөл"><span class="header-section-number">6.2.3</span> RStudio-ийн төсөл</h3>
 <p>Тодорхой төсөлтэй холбоотой бүх файл буюу эх өгөгдөл, R скрипт, шинжилгээний үр дүн, зургуудыг нэг хавтаст хадгалах нь үр дүнтэй, түгээмэл дадал тул RStudio нь <strong>төсөл</strong> хэлбэрээр үүнийг дэмждэг. Номын үлдсэн хэсэгт ашиглах төсөл үүсгэе. File &gt; New Project цэсийг дараад <a href="#fig-new-project" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> зурагт үзүүлсэн алхмуудыг дагана уу.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-new-project" class="quarto-float quarto-figure quarto-figure-center anchored" alt="New Project цэсийн гурван дэлгэцийн зураг. Эхний зурагт Create Project цонхны New Directory сонголтыг, хоёр дахь зурагт Project Type цонхны Empty Project сонголтыг сонгожээ. Гурав дахь зурагт Create New Project цонхонд хавтасны нэрийг r4ds гэж өгч, төслийг Desktop-ийн дэд хавтаст үүсгэж байна. ">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-new-project-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-new-project-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="diagrams/new-project.png" class="img-fluid figure-img" alt="New Project цэсийн гурван дэлгэцийн зураг. Эхний зурагт Create Project цонхны New Directory сонголтыг, хоёр дахь зурагт Project Type цонхны Empty Project сонголтыг сонгожээ. Гурав дахь зурагт Create New Project цонхонд хавтасны нэрийг r4ds гэж өгч, төслийг Desktop-ийн дэд хавтаст үүсгэж байна. " width="1172">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-new-project-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6.3: Шинэ төсөл үүсгэхдээ эхлээд (дээд зураг) New Directory, дараа нь (дунд зураг) New Project дээр дарна. Дараа нь (доод зураг) хавтасны буюу төслийн нэрийг оруулж, тохиромжтой байршил сонгоод Create Project дарна.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
 <p>Төслөө <code>r4ds</code> гэж нэрлээд аль дэд хавтаст байрлуулахаа нягт бодоорой. Ойлгомжтой байршилд хадгалахгүй бол дараа нь олоход төвөгтэй.</p>
 <p>Эдгээр алхмыг дуусгахад зөвхөн энэ номд ашиглах RStudio-ийн шинэ төсөлтэй болно. Төслийн үндсэн хавтас одоогийн ажлын хавтас мөн эсэхийг шалгана уу:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] /Users/hadley/Documents/r4ds</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] /Users/hadley/Documents/r4ds</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Одоо дараах командуудыг скрипт засварлагчид оруулаад файлаа “diamonds.R” нэрээр хадгална. Дараа нь “data” нэртэй шинэ хавтас үүсгэнэ. RStudio-ийн Files самбарын New Folder товчоор хавтас үүсгэж болно. Эцэст нь скриптийг бүхэлд нь ажиллуулна. Ингэснээр төслийн хавтаст PNG болон CSV файл хадгалагдана. Үйлдлийн дэлгэрэнгүйг номын дараагийн хэсэгт сурна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">carat</span>, y <span class="op">=</span> <span class="va">price</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_hex.html">geom_hex</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html">ggsave</a></span><span class="op">(</span><span class="st">"diamonds.png"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/write_delim.html">write_csv</a></span><span class="op">(</span><span class="va">diamonds</span>, <span class="st">"data/diamonds.csv"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diamonds, <span class="fu">aes</span>(<span class="at">x =</span> carat, <span class="at">y =</span> price)) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hex</span>()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"diamonds.png"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(diamonds, <span class="st">"data/diamonds.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>RStudio-оос гарна уу. Төслийн хавтсыг нээж, <code>.Rproj</code> файлыг ажиглаарай. Тухайн файлыг давхар дарж төслийг дахин нээнэ. Та орхисон ажлаа үргэлжлүүлэх боломжтой. Ажлын хавтас, командын түүх хэвээр бөгөөд ажиллаж байсан бүх файл нээлттэй байна. Харин дээрх тохиргоог хийсэн бол R-ийн орчин шинээр үүссэн тул тооцооллыг цэвэр орчноос эхлүүлнэ.</p>
 <p>Үйлдлийн системийнхээ хайлтаар <code>diamonds.png</code>-ийг олж, PNG зургийн хамт <em>түүнийг үүсгэсэн скриптийг</em> (<code>diamonds.R</code>) мөн олох боломжтойг анзаараарай. Энэ нь дахин гүйцэтгэхэд чухал давуу тал юм. Хэзээ нэгэн цагт тухайн зургийг дахин үүсгэх эсвэл хэрхэн гарсныг нь мэдэх шаардлага гарна. Зургуудаа хулгана эсвэл түр санах ой ашиглахын оронд <strong>R кодоор</strong> тогтмол файлд хадгалбал өмнөх ажлаа хялбар давтаж чадна.</p>
-</section><section id="харьцангуй-ба-үнэмлэхүй-зам" class="level3" data-number="6.2.4"><h3 data-number="6.2.4" class="anchored" data-anchor-id="харьцангуй-ба-үнэмлэхүй-зам">
-<span class="header-section-number">6.2.4</span> Харьцангуй ба үнэмлэхүй зам</h3>
+</section>
+<section id="харьцангуй-ба-үнэмлэхүй-зам" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="харьцангуй-ба-үнэмлэхүй-зам"><span class="header-section-number">6.2.4</span> Харьцангуй ба үнэмлэхүй зам</h3>
 <p>Төсөл дотор файлын зам заахдаа харьцангуй зам хэрэглээрэй. Эдгээр зам юугаараа ялгаатай вэ? Харьцангуй зам нь ажлын хавтас буюу төслийн үндсэн байршлаас тооцогдоно. Hadley дээр <code>data/diamonds.csv</code> гэж бичихэд энэ нь <code>/Users/hadley/Documents/r4ds/data/diamonds.csv</code> замыг товчилж илэрхийлсэн. Харин Mine энэ кодыг өөрийн компьютерт ажиллуулбал <code>/Users/Mine/Documents/r4ds/data/diamonds.csv</code> замыг заана. Иймээс харьцангуй зам нь R төслийн хавтас хаана байрласнаас үл хамааран ажилладаг.</p>
 <p>Үнэмлэхүй зам ажлын хавтаснаас үл хамааран ижил байршлыг заана. Үйлдлийн системээс хамааран бичлэг нь бага зэрэг ялгаатай. Windows дээр дискний үсэг (жишээлбэл, <code>C:</code>) эсвэл хоёр урвуу ташуу зураасаар (жишээлбэл, <code>\\servername</code>), Mac/Linux дээр ташуу зураас “/”-аар (жишээлбэл, <code>/users/hadley</code>) эхэлнэ. Бусдын компьютерын хавтасны бүтэц таныхтай яг ижил байхгүй тул кодоо хуваалцахын тулд скриптдээ үнэмлэхүй замыг <strong>хэзээ ч</strong> бүү ашигла.</p>
 <p>Үйлдлийн системүүдийн өөр нэг чухал ялгаа нь замын бүрэлдэхүүн хэсгүүдийг хэрхэн тусгаарладгаас харагдана. Mac болон Linux-д ташуу зураас (жишээлбэл, <code>data/diamonds.csv</code>), Windows-д урвуу ташуу зураас (жишээлбэл, <code>data\diamonds.csv</code>) хэрэглэнэ. R нь ашиглаж буй үйлдлийн системээс үл хамааран аль алиныг нь дэмжинэ. Гэхдээ урвуу ташуу зураас R-д тусгай утгатай учраас замд нэгийг оруулахын тулд хоёрыг бичих шаардлагатай. Иймээс Linux/Mac-ийн адил урагш ташуу зураас тогтмол хэрэглэхийг зөвлөж байна.</p>
-</section></section><section id="дасгал" class="level2" data-number="6.3"><h2 data-number="6.3" class="anchored" data-anchor-id="дасгал">
-<span class="header-section-number">6.3</span> Дасгал</h2>
+</section>
+</section>
+<section id="дасгал" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="дасгал"><span class="header-section-number">6.3</span> Дасгал</h2>
 <ol type="1">
 <li><p>RStudio Tips-ийн Twitter хаяг <a href="https://twitter.com/rstudiotips" class="uri">https://twitter.com/rstudiotips</a>-аас сонирхолтой нэг зөвлөмж олно уу. Түүнийг хэрэглэж дадлага хийгээрэй.</p></li>
 <li><p>RStudio-ийн оношилгоо өөр ямар нийтлэг алдааг мэдээлдэг вэ? Хариултаа <a href="https://support.posit.co/hc/en-us/articles/205753617-Code-Diagnostics" class="uri">https://support.posit.co/hc/en-us/articles/205753617-Code-Diagnostics</a> хаягаас олно уу.</p></li>
-</ol></section><section id="дүгнэлт" class="level2" data-number="6.4"><h2 data-number="6.4" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">6.4</span> Дүгнэлт</h2>
+</ol>
+</section>
+<section id="дүгнэлт" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">6.4</span> Дүгнэлт</h2>
 <p>Энэ бүлэгт R кодоо скрипт (файл) болон төсөл (хавтас) хэлбэрээр зохион байгуулж сурлаа. Кодын хэв маягийн адил энэ ажил эхэндээ нэмэлт ачаалал мэт санагдаж болно. Харин олон төсөлд бичсэн код хуримтлагдах тусам ажлаа эхнээс нь зохион байгуулахад зарцуулсан багахан хугацаа цаашид ихээхэн цаг хэмнэдгийг ойлгоно.</p>
 <p>Скрипт болон төсөл ашиглах ажлын урсгалыг дараах байдлаар нэгтгэж болно:</p>
 <ul>
@@ -665,11 +698,17 @@ Figure&nbsp;6.3: Шинэ төсөл үүсгэхдээ эхлээд (дээд �
 <p>Одоогоор бид R багцад дагалддаг өгөгдлийн олонлогтой ажилласан. Урьдчилан бэлтгэсэн өгөгдлөөр дадлага хийхэд энэ нь хялбар ч таны өөрийн өгөгдөл ийм хэлбэрээр бэлэн байхгүй. Иймээс дараагийн бүлэгт readr багц ашиглан дискнээс өгөгдлийг R-ийн сессэд хэрхэн ачаалахыг сурна.</p>
 
 
-</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
 <ol>
 <li id="fn1"><p>Нэрд «final» оруулсан ч дахин засварлах шаардлага гарах нь элбэг. Piled Higher and Deeper комикт энэ тухай <a href="https://phdcomics.com/comics/archive.php?comicid=1531">хошин зурвас</a> бий.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>usethis суулгаагүй бол <code>install.packages("usethis")</code> ашиглан суулгаж болно.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1141,9 +1180,12 @@ Figure&nbsp;6.3: Шинэ төсөл үүсгэхдээ эхлээд (дээд �
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./data-tidy.html" class="pagination-link" aria-label="Өгөгдөл цэгцлэх">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Өгөгдөл цэгцлэх</span></span>
       </a>          
@@ -1155,18 +1197,8 @@ Figure&nbsp;6.3: Шинэ төсөл үүсгэхдээ эхлээд (дээд �
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/workflow-scripts.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

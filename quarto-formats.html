@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>29&nbsp; Quarto-ийн гаралтын хэлбэрүүд – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>29&nbsp; Quarto-ийн гаралтын хэлбэрүүд – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -80,7 +83,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -106,16 +110,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script><link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
-<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><link href="site_libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
-<script src="site_libs/leaflet-1.3.1/leaflet.js"></script><link href="site_libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
-<script src="site_libs/proj4-2.6.2/proj4.min.js"></script><script src="site_libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script><link href="site_libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+
+<link href="site_libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+
+<script src="site_libs/leaflet-1.3.1/leaflet.js"></script>
+
+<link href="site_libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+
+<script src="site_libs/proj4-2.6.2/proj4.min.js"></script>
+
+<script src="site_libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+
+<link href="site_libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+
 <script src="site_libs/leaflet-binding-2.2.3/leaflet.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -126,19 +153,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -148,7 +171,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -174,8 +197,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -224,7 +247,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -233,8 +256,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -253,7 +276,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -262,8 +285,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -312,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -321,8 +344,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -353,7 +376,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -362,8 +385,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -382,7 +405,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -391,8 +414,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -405,33 +428,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li><a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">29.1</span> Удиртгал</a></li>
-  <li><a href="#%D0%B3%D0%B0%D1%80%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE" id="toc-гаралтын-тохиргоо" class="nav-link" data-scroll-target="#%D0%B3%D0%B0%D1%80%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE"><span class="header-section-number">29.2</span> Гаралтын тохиргоо</a></li>
-  <li><a href="#%D0%B1%D0%B0%D1%80%D0%B8%D0%BC%D1%82-%D0%B1%D0%B8%D1%87%D0%B8%D0%B3" id="toc-баримт-бичиг" class="nav-link" data-scroll-target="#%D0%B1%D0%B0%D1%80%D0%B8%D0%BC%D1%82-%D0%B1%D0%B8%D1%87%D0%B8%D0%B3"><span class="header-section-number">29.3</span> Баримт бичиг</a></li>
-  <li><a href="#%D1%82%D0%B0%D0%BD%D0%B8%D0%BB%D1%86%D1%83%D1%83%D0%BB%D0%B3%D0%B0" id="toc-танилцуулга" class="nav-link" data-scroll-target="#%D1%82%D0%B0%D0%BD%D0%B8%D0%BB%D1%86%D1%83%D1%83%D0%BB%D0%B3%D0%B0"><span class="header-section-number">29.4</span> Танилцуулга</a></li>
-  <li>
-<a href="#%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D0%B0%D0%B3%D0%B0%D0%B0" id="toc-интерактив-ажиллагаа" class="nav-link" data-scroll-target="#%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2-%D0%B0%D0%B6%D0%B8%D0%BB%D0%BB%D0%B0%D0%B3%D0%B0%D0%B0"><span class="header-section-number">29.5</span> Интерактив ажиллагаа</a>
+  <li><a href="#удиртгал" id="toc-удиртгал" class="nav-link active" data-scroll-target="#удиртгал"><span class="header-section-number">29.1</span> Удиртгал</a></li>
+  <li><a href="#гаралтын-тохиргоо" id="toc-гаралтын-тохиргоо" class="nav-link" data-scroll-target="#гаралтын-тохиргоо"><span class="header-section-number">29.2</span> Гаралтын тохиргоо</a></li>
+  <li><a href="#баримт-бичиг" id="toc-баримт-бичиг" class="nav-link" data-scroll-target="#баримт-бичиг"><span class="header-section-number">29.3</span> Баримт бичиг</a></li>
+  <li><a href="#танилцуулга" id="toc-танилцуулга" class="nav-link" data-scroll-target="#танилцуулга"><span class="header-section-number">29.4</span> Танилцуулга</a></li>
+  <li><a href="#интерактив-ажиллагаа" id="toc-интерактив-ажиллагаа" class="nav-link" data-scroll-target="#интерактив-ажиллагаа"><span class="header-section-number">29.5</span> Интерактив ажиллагаа</a>
   <ul class="collapse">
-<li><a href="#htmlwidgets" id="toc-htmlwidgets" class="nav-link" data-scroll-target="#htmlwidgets"><span class="header-section-number">29.5.1</span> htmlwidgets</a></li>
+  <li><a href="#htmlwidgets" id="toc-htmlwidgets" class="nav-link" data-scroll-target="#htmlwidgets"><span class="header-section-number">29.5.1</span> htmlwidgets</a></li>
   <li><a href="#shiny" id="toc-shiny" class="nav-link" data-scroll-target="#shiny"><span class="header-section-number">29.5.2</span> Shiny</a></li>
+  </ul></li>
+  <li><a href="#вебсайт-ба-ном" id="toc-вебсайт-ба-ном" class="nav-link" data-scroll-target="#вебсайт-ба-ном"><span class="header-section-number">29.6</span> Вебсайт ба ном</a></li>
+  <li><a href="#бусад-хэлбэр" id="toc-бусад-хэлбэр" class="nav-link" data-scroll-target="#бусад-хэлбэр"><span class="header-section-number">29.7</span> Бусад хэлбэр</a></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">29.8</span> Дүгнэлт</a></li>
   </ul>
-</li>
-  <li><a href="#%D0%B2%D0%B5%D0%B1%D1%81%D0%B0%D0%B9%D1%82-%D0%B1%D0%B0-%D0%BD%D0%BE%D0%BC" id="toc-вебсайт-ба-ном" class="nav-link" data-scroll-target="#%D0%B2%D0%B5%D0%B1%D1%81%D0%B0%D0%B9%D1%82-%D0%B1%D0%B0-%D0%BD%D0%BE%D0%BC"><span class="header-section-number">29.6</span> Вебсайт ба ном</a></li>
-  <li><a href="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80" id="toc-бусад-хэлбэр" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80"><span class="header-section-number">29.7</span> Бусад хэлбэр</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">29.8</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/quarto-formats.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./communicate.html">Үр дүнг хүргэх</a></li><li class="breadcrumb-item"><a href="./quarto-formats.html"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./communicate.html">Үр дүнг хүргэх</a></li><li class="breadcrumb-item"><a href="./quarto-formats.html"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-quarto-formats" class="quarto-section-identifier"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Quarto-ийн гаралтын хэлбэрүүд</span></span></h1>
 </div>
 
@@ -446,28 +473,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><section id="удиртгал" class="level2" data-number="29.1"><h2 data-number="29.1" class="anchored" data-anchor-id="удиртгал">
-<span class="header-section-number">29.1</span> Удиртгал</h2>
+</header>
+
+
+<section id="удиртгал" class="level2" data-number="29.1">
+<h2 data-number="29.1" class="anchored" data-anchor-id="удиртгал"><span class="header-section-number">29.1</span> Удиртгал</h2>
 <p>Өмнө нь Quarto ашиглан HTML баримт бичиг үүсгэхийг үзсэн. Энэ бүлэгт Quarto-гоор үүсгэж болох бусад олон төрлийн гаралтаас заримыг нь товч танилцуулна.</p>
 <p>Баримт бичгийн гаралтын хэлбэрийг хоёр аргаар тогтоож болно:</p>
 <ol type="1">
-<li>
-<p>YAML толгой хэсгийг өөрчлөн байнгын тохиргоо хийх:</p>
+<li><p>YAML толгой хэсгийг өөрчлөн байнгын тохиргоо хийх:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Diamond sizes"</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</li>
-<li>
-<p><code><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html">quarto::quarto_render()</a></code>-ийг гараар дуудаж, тухайн гүйцэтгэлд тохируулах:</p>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><code>quarto::quarto_render()</code>-ийг гараар дуудаж, тухайн гүйцэтгэлд тохируулах:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">quarto</span><span class="fu">::</span><span class="fu"><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html">quarto_render</a></span><span class="op">(</span><span class="st">"diamond-sizes.qmd"</span>, output_format <span class="op">=</span> <span class="st">"docx"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>quarto<span class="sc">::</span><span class="fu">quarto_render</span>(<span class="st">"diamond-sizes.qmd"</span>, <span class="at">output_format =</span> <span class="st">"docx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>output_format</code> аргумент утгуудын жагсаалт авч болдог тул нэг эхээс олон төрлийн гаралтыг кодоор үүсгэхэд энэ арга тохиромжтой.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">quarto</span><span class="fu">::</span><span class="fu"><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html">quarto_render</a></span><span class="op">(</span><span class="st">"diamond-sizes.qmd"</span>, output_format <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"docx"</span>, <span class="st">"pdf"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-</ol></section><section id="гаралтын-тохиргоо" class="level2" data-number="29.2"><h2 data-number="29.2" class="anchored" data-anchor-id="гаралтын-тохиргоо">
-<span class="header-section-number">29.2</span> Гаралтын тохиргоо</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>quarto<span class="sc">::</span><span class="fu">quarto_render</span>(<span class="st">"diamond-sizes.qmd"</span>, <span class="at">output_format =</span> <span class="fu">c</span>(<span class="st">"docx"</span>, <span class="st">"pdf"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+</section>
+<section id="гаралтын-тохиргоо" class="level2" data-number="29.2">
+<h2 data-number="29.2" class="anchored" data-anchor-id="гаралтын-тохиргоо"><span class="header-section-number">29.2</span> Гаралтын тохиргоо</h2>
 <p>Quarto олон төрлийн гаралтын хэлбэрийг дэмждэг. Бүрэн жагсаалтыг <a href="https://quarto.org/docs/output-formats/all-formats.html" class="uri">https://quarto.org/docs/output-formats/all-formats.html</a> хаягаас үзнэ үү. Олон хэлбэрт нийтлэг тохиргоо бий (жишээлбэл, агуулгын хүснэгт оруулах <code>toc: true</code>). Зарим тохиргоо зөвхөн тодорхой хэлбэрт үйлчилдэг (жишээлбэл, <code>code-fold: true</code> нь HTML гаралтын кодын хэсгийг <code>&lt;details&gt;</code> таг дотор эвхэж, уншигч шаардлагатай үед дэлгэх боломж олгоно. Энэ тохиргоо PDF болон Word баримт бичигт үйлчлэхгүй).</p>
 <p>Анхдагч тохиргоог өөрчлөхийн тулд <code>format</code> талбарыг дэлгэрүүлэн бичнэ. Жишээлбэл, хуудсыг гүйлгэхэд харагдсаар байдаг агуулгын хүснэгттэй <code>html</code> үүсгэхдээ дараах тохиргоог хэрэглэнэ:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
@@ -484,10 +512,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Анхдагч тохиргоог хэвээр ашиглах үед хэрэглэх тусгай синтаксыг (<code>pdf: default</code>) анзаараарай.</p>
 <p>Баримт бичгийн YAML-д заасан бүх хэлбэрээр гаралт үүсгэхийн тулд <code>output_format = "all"</code> гэж зааж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">quarto</span><span class="fu">::</span><span class="fu"><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html">quarto_render</a></span><span class="op">(</span><span class="st">"diamond-sizes.qmd"</span>, output_format <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>quarto<span class="sc">::</span><span class="fu">quarto_render</span>(<span class="st">"diamond-sizes.qmd"</span>, <span class="at">output_format =</span> <span class="st">"all"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="баримт-бичиг" class="level2" data-number="29.3"><h2 data-number="29.3" class="anchored" data-anchor-id="баримт-бичиг">
-<span class="header-section-number">29.3</span> Баримт бичиг</h2>
+</section>
+<section id="баримт-бичиг" class="level2" data-number="29.3">
+<h2 data-number="29.3" class="anchored" data-anchor-id="баримт-бичиг"><span class="header-section-number">29.3</span> Баримт бичиг</h2>
 <p>Өмнөх бүлэгт анхдагч <code>html</code> гаралтыг голлон авч үзсэн. Үүнтэй төстэй тохиргоогоор хэд хэдэн төрлийн баримт бичиг үүсгэж болно. Жишээлбэл:</p>
 <ul>
 <li><p><code>pdf</code> нь нээлттэй эхийн баримт бичиг өрөх систем болох LaTeX-ийг ашиглан PDF үүсгэнэ. Үүний тулд LaTeX суулгасан байх шаардлагатай. Суулгаагүй бол RStudio мэдэгдэнэ.</p></li>
@@ -504,8 +533,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">code</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section><section id="танилцуулга" class="level2" data-number="29.4"><h2 data-number="29.4" class="anchored" data-anchor-id="танилцуулга">
-<span class="header-section-number">29.4</span> Танилцуулга</h2>
+</section>
+<section id="танилцуулга" class="level2" data-number="29.4">
+<h2 data-number="29.4" class="anchored" data-anchor-id="танилцуулга"><span class="header-section-number">29.4</span> Танилцуулга</h2>
 <p>Quarto ашиглан танилцуулга бэлтгэж болно. Keynote эсвэл PowerPoint-той харьцуулахад харагдах байдлыг нарийн тохируулах боломж бага боловч R кодын үр дүнг танилцуулгад автоматаар оруулах нь ихээхэн цаг хэмнэнэ. Агуулгыг слайдуудад хуваахдаа хоёрдугаар түвшний (<code>##</code>) гарчиг бүрээр шинэ слайд эхлүүлнэ. Нэгдүгээр түвшний (<code>#</code>) гарчиг нь шинэ хэсгийг эхлүүлж, анхдагч тохиргоогоор гарчгийг төвд байрлуулсан тусгай слайд үүсгэнэ.</p>
 <p>Quarto дараах зэрэг танилцуулгын хэлбэрийг дэмждэг:</p>
 <ol type="1">
@@ -514,18 +544,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><code>beamer</code> - LaTeX Beamer ашигласан PDF танилцуулга.</p></li>
 </ol>
 <p>Quarto-гоор танилцуулга бэлтгэх талаар <a href="https://quarto.org/docs/presentations/">https://quarto.org/docs/presentations</a> хаягаас дэлгэрүүлэн уншина уу.</p>
-</section><section id="интерактив-ажиллагаа" class="level2" data-number="29.5"><h2 data-number="29.5" class="anchored" data-anchor-id="интерактив-ажиллагаа">
-<span class="header-section-number">29.5</span> Интерактив ажиллагаа</h2>
+</section>
+<section id="интерактив-ажиллагаа" class="level2" data-number="29.5">
+<h2 data-number="29.5" class="anchored" data-anchor-id="интерактив-ажиллагаа"><span class="header-section-number">29.5</span> Интерактив ажиллагаа</h2>
 <p>Бусад HTML баримт бичгийн адил Quarto-гоор үүсгэсэн HTML баримт бичигт интерактив бүрэлдэхүүн оруулж болно. Энд Quarto баримт бичигт интерактив ажиллагаа нэмэх htmlwidgets болон Shiny гэсэн хоёр аргыг танилцуулна.</p>
-<section id="htmlwidgets" class="level3" data-number="29.5.1"><h3 data-number="29.5.1" class="anchored" data-anchor-id="htmlwidgets">
-<span class="header-section-number">29.5.1</span> htmlwidgets</h3>
+<section id="htmlwidgets" class="level3" data-number="29.5.1">
+<h3 data-number="29.5.1" class="anchored" data-anchor-id="htmlwidgets"><span class="header-section-number">29.5.1</span> htmlwidgets</h3>
 <p>HTML нь интерактив хэлбэр бөгөөд интерактив HTML дүрслэл үүсгэдэг R функцүүд болох <strong>htmlwidgets</strong>-ийг ашиглан энэ боломжийг хэрэглэж болно. Жишээлбэл, доорх <strong>leaflet</strong> газрын зургийг авч үзье. Энэ хуудсыг вебээр үзэж байгаа бол газрын зургийг чирж, томруулж, жижигрүүлж болно. Хэвлэмэл номд ийм үйлдэл хийх боломжгүй тул Quarto хөдөлгөөнгүй дэлгэцийн зургийг автоматаар оруулна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://rstudio.github.io/leaflet/">leaflet</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rstudio.github.io/leaflet/reference/leaflet.html">leaflet</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rstudio.github.io/leaflet/reference/map-methods.html">setView</a></span><span class="op">(</span><span class="fl">174.764</span>, <span class="op">-</span><span class="fl">36.877</span>, zoom <span class="op">=</span> <span class="fl">16</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://rstudio.github.io/leaflet/reference/map-layers.html">addTiles</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rstudio.github.io/leaflet/reference/map-layers.html">addMarkers</a></span><span class="op">(</span><span class="fl">174.764</span>, <span class="op">-</span><span class="fl">36.877</span>, popup <span class="op">=</span> <span class="st">"Maungawhau"</span><span class="op">)</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">leaflet</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setView</span>(<span class="fl">174.764</span>, <span class="sc">-</span><span class="fl">36.877</span>, <span class="at">zoom =</span> <span class="dv">16</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">addTiles</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">addMarkers</span>(<span class="fl">174.764</span>, <span class="sc">-</span><span class="fl">36.877</span>, <span class="at">popup =</span> <span class="st">"Maungawhau"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="leaflet html-widget html-fill-item" id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:100%;height:433px;"></div>
 <script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"setView":[[-36.877,174.764],16,[]],"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addMarkers","args":[-36.877,174.764,null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},"Maungawhau",null,null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[-36.877,-36.877],"lng":[174.764,174.764]}},"evals":[],"jsHooks":[]}</script>
@@ -540,8 +571,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Урсгалын болон зангилаа-холбоосын энгийн диаграммд зориулсан <a href="https://rich-iannone.github.io/DiagrammeR"><strong>DiagrammeR</strong></a>.</p></li>
 </ul>
 <p>htmlwidgets-ийн тухай дэлгэрэнгүй болон тэдгээрийг нийлүүлдэг багцуудын бүрэн жагсаалтыг <a href="https://www.htmlwidgets.org" class="uri">https://www.htmlwidgets.org</a> хаягаас үзнэ үү.</p>
-</section><section id="shiny" class="level3" data-number="29.5.2"><h3 data-number="29.5.2" class="anchored" data-anchor-id="shiny">
-<span class="header-section-number">29.5.2</span> Shiny</h3>
+</section>
+<section id="shiny" class="level3" data-number="29.5.2">
+<h3 data-number="29.5.2" class="anchored" data-anchor-id="shiny"><span class="header-section-number">29.5.2</span> Shiny</h3>
 <p>htmlwidgets нь <strong>хэрэглэгчийн талд</strong> интерактив ажиллагаа хангадаг. Бүх үйлдэл R-ээс үл хамааран хөтөч дотор явагдана. Иймээс HTML файлыг R-тэй холбох шаардлагагүйгээр түгээж болно. Гэхдээ боломжууд нь HTML болон JavaScript-д хэрэгжүүлсэн үйлдлээр хязгаарлагдана. Өөр нэг арга нь R кодоор интерактив ажиллагаа үүсгэх боломж олгодог <strong>shiny</strong> багцыг ашиглах юм.</p>
 <p>Quarto баримт бичгээс Shiny код дуудахын тулд YAML толгой хэсэгт <code>server: shiny</code> нэмнэ:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Shiny Web App"</span></span>
@@ -549,15 +581,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">server</span><span class="kw">:</span><span class="at"> shiny</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Дараа нь оролт үүсгэх функцүүдээр баримт бичигт интерактив бүрэлдэхүүн нэмнэ:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/">shiny</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">textInput</span><span class="op">(</span><span class="st">"name"</span>, <span class="st">"What is your name?"</span><span class="op">)</span></span>
-<span><span class="fu">numericInput</span><span class="op">(</span><span class="st">"age"</span>, <span class="st">"How old are you?"</span>, <span class="cn">NA</span>, min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">150</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(shiny)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">textInput</span>(<span class="st">"name"</span>, <span class="st">"What is your name?"</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">numericInput</span>(<span class="st">"age"</span>, <span class="st">"How old are you?"</span>, <span class="cn">NA</span>, <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">150</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="quarto/quarto-shiny.png" class="img-fluid figure-img" alt="Дээр доор байрласан хоёр оролтын нүд. Дээд талынх нь &quot;What is your name?&quot;, доод талынх нь &quot;How old are you?&quot; гэсэн бичигтэй." width="650"></p>
+<figure class="figure">
+<p><img src="quarto/quarto-shiny.png" class="img-fluid figure-img" alt="Дээр доор байрласан хоёр оролтын нүд. Дээд талынх нь &quot;What is your name?&quot;, доод талынх нь &quot;How old are you?&quot; гэсэн бичигтэй." width="650"></p>
 </figure>
 </div>
 </div>
@@ -566,16 +599,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Дараа нь утгуудад <code>input$name</code> болон <code>input$age</code>-аар хандаж болно. Эдгээр утга өөрчлөгдөх бүрд тэдгээрийг ашигладаг код автоматаар дахин ажиллана.</p>
 <p>Shiny-ийн харилцан үйлдэл <strong>серверийн талд</strong> явагддаг тул энд ажиллаж буй аппыг үзүүлэх боломжгүй. Та JavaScript мэдэхгүйгээр интерактив апп бичиж болох ч ажиллуулахад сервер шаардлагатай. Иймээс Shiny аппыг цахимаар ашиглуулахын тулд Shiny сервер хэрэгтэй. Өөрийн компьютерт апп ажиллуулахад Shiny серверийг автоматаар тохируулна. Уг интерактив агуулгыг нийтэд цахимаар хүргэх бол олон нийтэд нээлттэй Shiny сервер шаардлагатай. Shiny баримт бичигт R-ийн бүх боломжийг ашиглаж болох бөгөөд үүний тулд R ажиллаж байх ёстой.</p>
 <p>Shiny-г дэлгэрүүлэн судлахдаа Hadley Wickham-ийн Mastering Shiny номыг уншихыг зөвлөж байна. <a href="https://mastering-shiny.org/">https://mastering-shiny.org</a>.</p>
-</section></section><section id="вебсайт-ба-ном" class="level2" data-number="29.6"><h2 data-number="29.6" class="anchored" data-anchor-id="вебсайт-ба-ном">
-<span class="header-section-number">29.6</span> Вебсайт ба ном</h2>
+</section>
+</section>
+<section id="вебсайт-ба-ном" class="level2" data-number="29.6">
+<h2 data-number="29.6" class="anchored" data-anchor-id="вебсайт-ба-ном"><span class="header-section-number">29.6</span> Вебсайт ба ном</h2>
 <p>Нэмэлт тохиргоо хийснээр Quarto ашиглан бүрэн хэмжээний вебсайт эсвэл ном үүсгэж болно:</p>
 <ul>
 <li><p><code>.qmd</code> файлуудаа нэг хавтаст байрлуулна. <code>index.qmd</code> нүүр хуудас болно.</p></li>
-<li>
-<p>Сайтын навигацыг тодорхойлох <code>_quarto.yml</code> нэртэй YAML файл нэмнэ. Уг файлд <code>project</code>-ийн төрлийг <code>book</code> эсвэл <code>website</code> гэж заана. Жишээлбэл:</p>
+<li><p>Сайтын навигацыг тодорхойлох <code>_quarto.yml</code> нэртэй YAML файл нэмнэ. Уг файлд <code>project</code>-ийн төрлийг <code>book</code> эсвэл <code>website</code> гэж заана. Жишээлбэл:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> book</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</li>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> book</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ul>
 <p>Жишээлбэл, дараах <code>_quarto.yml</code> файл нь <code>index.qmd</code> (нүүр хуудас), <code>viridis-colors.qmd</code>, <code>terrain-colors.qmd</code> гэсэн гурван эх файлаас вебсайт үүсгэнэ.</p>
 <div class="cell">
@@ -613,18 +646,20 @@ format:
   pdf: default
   epub: default</code></pre>
 </div>
-<p>Вебсайт болон ном бэлтгэхдээ RStudio төсөл ашиглахыг зөвлөж байна. RStudio нь <code>_quarto.yml</code> файлаар төслийн төрлийг таньж, вебсайт болон номыг үүсгэж, урьдчилан харахад зориулсан Build табыг хөгжүүлэлтийн орчинд нэмнэ. Вебсайт болон номыг <code><a href="https://quarto-dev.github.io/quarto-r/reference/quarto_render.html">quarto::quarto_render()</a></code> ашиглан мөн үүсгэж болно.</p>
+<p>Вебсайт болон ном бэлтгэхдээ RStudio төсөл ашиглахыг зөвлөж байна. RStudio нь <code>_quarto.yml</code> файлаар төслийн төрлийг таньж, вебсайт болон номыг үүсгэж, урьдчилан харахад зориулсан Build табыг хөгжүүлэлтийн орчинд нэмнэ. Вебсайт болон номыг <code>quarto::quarto_render()</code> ашиглан мөн үүсгэж болно.</p>
 <p>Quarto-ийн вебсайтын талаар <a href="https://quarto.org/docs/websites" class="uri">https://quarto.org/docs/websites</a>, номын талаар <a href="https://quarto.org/docs/books" class="uri">https://quarto.org/docs/books</a> хаягаас дэлгэрүүлэн уншина уу.</p>
-</section><section id="бусад-хэлбэр" class="level2" data-number="29.7"><h2 data-number="29.7" class="anchored" data-anchor-id="бусад-хэлбэр">
-<span class="header-section-number">29.7</span> Бусад хэлбэр</h2>
+</section>
+<section id="бусад-хэлбэр" class="level2" data-number="29.7">
+<h2 data-number="29.7" class="anchored" data-anchor-id="бусад-хэлбэр"><span class="header-section-number">29.7</span> Бусад хэлбэр</h2>
 <p>Quarto үүнээс олон гаралтын хэлбэрийг дэмждэг:</p>
 <ul>
 <li><p>Quarto-ийн сэтгүүлийн загвар ашиглан эрдэм шинжилгээний өгүүлэл бичиж болно: <a href="https://quarto.org/docs/journals/templates.html" class="uri">https://quarto.org/docs/journals/templates.html</a>.</p></li>
 <li><p><code>format: ipynb</code> тохиргоогоор Quarto баримт бичгийг Jupyter Notebooks хэлбэрээр гаргаж болно: <a href="https://quarto.org/docs/reference/formats/ipynb.html" class="uri">https://quarto.org/docs/reference/formats/ipynb.html</a>.</p></li>
 </ul>
 <p>Бусад хэлбэрийн жагсаалтыг <a href="https://quarto.org/docs/output-formats/all-formats.html" class="uri">https://quarto.org/docs/output-formats/all-formats.html</a> хаягаас үзнэ үү.</p>
-</section><section id="дүгнэлт" class="level2" data-number="29.8"><h2 data-number="29.8" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">29.8</span> Дүгнэлт</h2>
+</section>
+<section id="дүгнэлт" class="level2" data-number="29.8">
+<h2 data-number="29.8" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">29.8</span> Дүгнэлт</h2>
 <p>Энэ бүлэгт Quarto ашиглан үр дүнгээ хүргэх олон аргыг танилцууллаа. Үүнд хөдөлгөөнгүй болон интерактив баримт бичиг, танилцуулга, вебсайт, ном багтана.</p>
 <p>Эдгээр хэлбэрээр мэдээллийг үр дүнтэй хүргэх талаар цааш судлахад дараах эх сурвалжуудыг санал болгож байна:</p>
 <ul>
@@ -636,7 +671,10 @@ format:
 </ul>
 
 
-</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1108,9 +1146,12 @@ format:
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./quarto.html" class="pagination-link" aria-label="Quarto">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span>
       </a>          
@@ -1119,18 +1160,8 @@ format:
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/quarto-formats.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

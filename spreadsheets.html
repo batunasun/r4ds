@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>20&nbsp; Хүснэгтэн мэдээлэл – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>20&nbsp; Хүснэгтэн мэдээлэл – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,46 +409,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li><a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">20.1</span> Удиртгал</a></li>
-  <li>
-<a href="#excel" id="toc-excel" class="nav-link" data-scroll-target="#excel"><span class="header-section-number">20.2</span> Excel</a>
+  <li><a href="#удиртгал" id="toc-удиртгал" class="nav-link active" data-scroll-target="#удиртгал"><span class="header-section-number">20.1</span> Удиртгал</a></li>
+  <li><a href="#excel" id="toc-excel" class="nav-link" data-scroll-target="#excel"><span class="header-section-number">20.2</span> Excel</a>
   <ul class="collapse">
-<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB" id="toc-урьдчилсан-нөхцөл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB"><span class="header-section-number">20.2.1</span> Урьдчилсан нөхцөл</a></li>
-  <li><a href="#%D1%8D%D1%85%D0%BB%D1%8D%D1%85" id="toc-эхлэх" class="nav-link" data-scroll-target="#%D1%8D%D1%85%D0%BB%D1%8D%D1%85"><span class="header-section-number">20.2.2</span> Эхлэх</a></li>
+  <li><a href="#урьдчилсан-нөхцөл" id="toc-урьдчилсан-нөхцөл" class="nav-link" data-scroll-target="#урьдчилсан-нөхцөл"><span class="header-section-number">20.2.1</span> Урьдчилсан нөхцөл</a></li>
+  <li><a href="#эхлэх" id="toc-эхлэх" class="nav-link" data-scroll-target="#эхлэх"><span class="header-section-number">20.2.2</span> Эхлэх</a></li>
   <li><a href="#sec-reading-spreadsheets-excel" id="toc-sec-reading-spreadsheets-excel" class="nav-link" data-scroll-target="#sec-reading-spreadsheets-excel"><span class="header-section-number">20.2.3</span> Excel хүснэгт унших</a></li>
-  <li><a href="#%D0%B0%D0%B6%D0%BB%D1%8B%D0%BD-%D1%85%D1%83%D1%83%D0%B4%D1%81%D1%83%D1%83%D0%B4%D1%8B%D0%B3-%D1%83%D0%BD%D1%88%D0%B8%D1%85" id="toc-ажлын-хуудсуудыг-унших" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%BB%D1%8B%D0%BD-%D1%85%D1%83%D1%83%D0%B4%D1%81%D1%83%D1%83%D0%B4%D1%8B%D0%B3-%D1%83%D0%BD%D1%88%D0%B8%D1%85"><span class="header-section-number">20.2.4</span> Ажлын хуудсуудыг унших</a></li>
-  <li><a href="#%D1%85%D1%83%D1%83%D0%B4%D0%B0%D1%81%D0%BD%D1%8B-%D1%85%D1%8D%D1%81%D0%B3%D0%B8%D0%B9%D0%B3-%D1%83%D0%BD%D1%88%D0%B8%D1%85" id="toc-хуудасны-хэсгийг-унших" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%83%D0%B4%D0%B0%D1%81%D0%BD%D1%8B-%D1%85%D1%8D%D1%81%D0%B3%D0%B8%D0%B9%D0%B3-%D1%83%D0%BD%D1%88%D0%B8%D1%85"><span class="header-section-number">20.2.5</span> Хуудасны хэсгийг унших</a></li>
-  <li><a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%82%D3%A9%D1%80%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-өгөгдлийн-төрлүүд" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%82%D3%A9%D1%80%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">20.2.6</span> Өгөгдлийн төрлүүд</a></li>
+  <li><a href="#ажлын-хуудсуудыг-унших" id="toc-ажлын-хуудсуудыг-унших" class="nav-link" data-scroll-target="#ажлын-хуудсуудыг-унших"><span class="header-section-number">20.2.4</span> Ажлын хуудсуудыг унших</a></li>
+  <li><a href="#хуудасны-хэсгийг-унших" id="toc-хуудасны-хэсгийг-унших" class="nav-link" data-scroll-target="#хуудасны-хэсгийг-унших"><span class="header-section-number">20.2.5</span> Хуудасны хэсгийг унших</a></li>
+  <li><a href="#өгөгдлийн-төрлүүд" id="toc-өгөгдлийн-төрлүүд" class="nav-link" data-scroll-target="#өгөгдлийн-төрлүүд"><span class="header-section-number">20.2.6</span> Өгөгдлийн төрлүүд</a></li>
   <li><a href="#sec-writing-to-excel" id="toc-sec-writing-to-excel" class="nav-link" data-scroll-target="#sec-writing-to-excel"><span class="header-section-number">20.2.7</span> Excel рүү бичих</a></li>
-  <li><a href="#%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D0%B3%D0%B0%D1%80%D0%B0%D0%BB%D1%82" id="toc-форматлагдсан-гаралт" class="nav-link" data-scroll-target="#%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D0%B3%D0%B0%D1%80%D0%B0%D0%BB%D1%82"><span class="header-section-number">20.2.8</span> Форматлагдсан гаралт</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4" id="toc-дасгалууд" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4"><span class="header-section-number">20.2.9</span> Дасгалууд</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#google-sheets" id="toc-google-sheets" class="nav-link" data-scroll-target="#google-sheets"><span class="header-section-number">20.3</span> Google Sheets</a>
+  <li><a href="#форматлагдсан-гаралт" id="toc-форматлагдсан-гаралт" class="nav-link" data-scroll-target="#форматлагдсан-гаралт"><span class="header-section-number">20.2.8</span> Форматлагдсан гаралт</a></li>
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд"><span class="header-section-number">20.2.9</span> Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#google-sheets" id="toc-google-sheets" class="nav-link" data-scroll-target="#google-sheets"><span class="header-section-number">20.3</span> Google Sheets</a>
   <ul class="collapse">
-<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB-1" id="toc-урьдчилсан-нөхцөл-1" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB-1"><span class="header-section-number">20.3.1</span> Урьдчилсан нөхцөл</a></li>
-  <li><a href="#%D1%8D%D1%85%D0%BB%D1%8D%D1%85-1" id="toc-эхлэх-1" class="nav-link" data-scroll-target="#%D1%8D%D1%85%D0%BB%D1%8D%D1%85-1"><span class="header-section-number">20.3.2</span> Эхлэх</a></li>
-  <li><a href="#google-sheets-%D1%83%D0%BD%D1%88%D0%B8%D1%85" id="toc-google-sheets-унших" class="nav-link" data-scroll-target="#google-sheets-%D1%83%D0%BD%D1%88%D0%B8%D1%85"><span class="header-section-number">20.3.3</span> Google Sheets унших</a></li>
-  <li><a href="#google-sheets-%D1%80%D2%AF%D2%AF-%D0%B1%D0%B8%D1%87%D0%B8%D1%85" id="toc-google-sheets-рүү-бичих" class="nav-link" data-scroll-target="#google-sheets-%D1%80%D2%AF%D2%AF-%D0%B1%D0%B8%D1%87%D0%B8%D1%85"><span class="header-section-number">20.3.4</span> Google Sheets рүү бичих</a></li>
-  <li><a href="#%D0%B1%D0%B0%D1%82%D0%B0%D0%BB%D0%B3%D0%B0%D0%B0%D0%B6%D1%83%D1%83%D0%BB%D0%B0%D0%BB%D1%82" id="toc-баталгаажуулалт" class="nav-link" data-scroll-target="#%D0%B1%D0%B0%D1%82%D0%B0%D0%BB%D0%B3%D0%B0%D0%B0%D0%B6%D1%83%D1%83%D0%BB%D0%B0%D0%BB%D1%82"><span class="header-section-number">20.3.5</span> Баталгаажуулалт</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4-1"><span class="header-section-number">20.3.6</span> Дасгалууд</a></li>
+  <li><a href="#урьдчилсан-нөхцөл-1" id="toc-урьдчилсан-нөхцөл-1" class="nav-link" data-scroll-target="#урьдчилсан-нөхцөл-1"><span class="header-section-number">20.3.1</span> Урьдчилсан нөхцөл</a></li>
+  <li><a href="#эхлэх-1" id="toc-эхлэх-1" class="nav-link" data-scroll-target="#эхлэх-1"><span class="header-section-number">20.3.2</span> Эхлэх</a></li>
+  <li><a href="#google-sheets-унших" id="toc-google-sheets-унших" class="nav-link" data-scroll-target="#google-sheets-унших"><span class="header-section-number">20.3.3</span> Google Sheets унших</a></li>
+  <li><a href="#google-sheets-рүү-бичих" id="toc-google-sheets-рүү-бичих" class="nav-link" data-scroll-target="#google-sheets-рүү-бичих"><span class="header-section-number">20.3.4</span> Google Sheets рүү бичих</a></li>
+  <li><a href="#баталгаажуулалт" id="toc-баталгаажуулалт" class="nav-link" data-scroll-target="#баталгаажуулалт"><span class="header-section-number">20.3.5</span> Баталгаажуулалт</a></li>
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1"><span class="header-section-number">20.3.6</span> Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">20.4</span> Дүгнэлт</a></li>
   </ul>
-</li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">20.4</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/spreadsheets.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./import.html">Импортлох</a></li><li class="breadcrumb-item"><a href="./spreadsheets.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./import.html">Импортлох</a></li><li class="breadcrumb-item"><a href="./spreadsheets.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-import-spreadsheets" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></h1>
 </div>
 
@@ -456,313 +465,319 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><section id="удиртгал" class="level2" data-number="20.1"><h2 data-number="20.1" class="anchored" data-anchor-id="удиртгал">
-<span class="header-section-number">20.1</span> Удиртгал</h2>
+</header>
+
+
+<section id="удиртгал" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="удиртгал"><span class="header-section-number">20.1</span> Удиртгал</h2>
 <p><a href="data-import.html" class="quarto-xref"><span>Chapter 7</span></a> хэсэгт та <code>.csv</code> болон <code>.tsv</code> зэрэг энгийн бичвэрийн файлуудаас өгөгдөл импортлох талаар сурсан. Одоо Excel хүснэгт эсвэл Google Sheet зэрэг хүснэгтэн программаас (spreadsheet) өгөгдлийг хэрхэн гаргаж авахыг сурах цаг боллоо. Энэ нь таны <a href="data-import.html" class="quarto-xref"><span>Chapter 7</span></a> хэсэгт сурсан зүйлс дээр тулгуурлах боловч хүснэгтэн мэдээллээс өгөгдөл авч ажиллахад гардаг нэмэлт анхаарах зүйлс болон төвөгтэй байдлуудыг мөн авч үзэх болно.</p>
 <p>Хэрэв та болон таны хамтран ажиллагчид өгөгдлийг эмх цэгцэд оруулахдаа хүснэгтэн программ ашигладаг бол Карл Броман (Karl Broman) болон Кара Ву (Kara Woo) нарын “Data Organization in Spreadsheets” өгүүллийг уншихыг бид хатуу зөвлөж байна: <a href="https://doi.org/10.1080/00031305.2017.1375989" class="uri">https://doi.org/10.1080/00031305.2017.1375989</a>. Энэхүү өгүүлэлд тусгагдсан шилдэг туршлагууд нь таныг шинжилгээ хийх, дүрслэн харуулах зорилгоор хүснэгтэн программаас R руу өгөгдөл импортлох үед гарах олон толгойны өвчнөөс сэргийлэх болно.</p>
-</section><section id="excel" class="level2" data-number="20.2"><h2 data-number="20.2" class="anchored" data-anchor-id="excel">
-<span class="header-section-number">20.2</span> Excel</h2>
+</section>
+<section id="excel" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="excel"><span class="header-section-number">20.2</span> Excel</h2>
 <p>Microsoft Excel нь өгөгдлийг хүснэгтийн файлууд доторх ажлын хуудсуудад (worksheets) зохион байгуулдаг өргөн хэрэглэгддэг хүснэгтэн программ хангамж юм.</p>
-<section id="урьдчилсан-нөхцөл" class="level3" data-number="20.2.1"><h3 data-number="20.2.1" class="anchored" data-anchor-id="урьдчилсан-нөхцөл">
-<span class="header-section-number">20.2.1</span> Урьдчилсан нөхцөл</h3>
+<section id="урьдчилсан-нөхцөл" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="урьдчилсан-нөхцөл"><span class="header-section-number">20.2.1</span> Урьдчилсан нөхцөл</h3>
 <p>Энэ хэсэгт та <strong>readxl</strong> багцын тусламжтайгаар Excel хүснэгтээс R руу өгөгдөл хэрхэн ачаалахыг сурна. Энэ багц нь үндсэн tidyverse-ийн бүрэлдэхүүнд ордоггүй тул та үүнийг ил тодоор ачаалах шаардлагатай боловч tidyverse багцыг суулгах үед автоматаар суусан байдаг. Дараа нь бид Excel хүснэгт үүсгэх боломжийг олгодог writexl багцыг мөн ашиглах болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://readxl.tidyverse.org">readxl</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ropensci.r-universe.dev/writexl">writexl</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(writexl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="эхлэх" class="level3" data-number="20.2.2"><h3 data-number="20.2.2" class="anchored" data-anchor-id="эхлэх">
-<span class="header-section-number">20.2.2</span> Эхлэх</h3>
+</section>
+<section id="эхлэх" class="level3" data-number="20.2.2">
+<h3 data-number="20.2.2" class="anchored" data-anchor-id="эхлэх"><span class="header-section-number">20.2.2</span> Эхлэх</h3>
 <p>readxl-ийн ихэнх функцүүд Excel хүснэгтүүдийг R руу ачаалах боломжийг олгодог:</p>
 <ul>
-<li>
-<code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_xls()</a></code> нь <code>xls</code> форматтай Excel файлуудыг уншдаг.</li>
-<li>
-<code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_xlsx()</a></code> нь <code>xlsx</code> форматтай Excel файлуудыг уншдаг.</li>
-<li>
-<code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> нь <code>xls</code> болон <code>xlsx</code> форматын аль алинтай нь ажиллаж чадна. Энэ нь оролтод үндэслэн файлын төрлийг таамагладаг.</li>
+<li><code>read_xls()</code> нь <code>xls</code> форматтай Excel файлуудыг уншдаг.</li>
+<li><code>read_xlsx()</code> нь <code>xlsx</code> форматтай Excel файлуудыг уншдаг.</li>
+<li><code>read_excel()</code> нь <code>xls</code> болон <code>xlsx</code> форматын аль алинтай нь ажиллаж чадна. Энэ нь оролтод үндэслэн файлын төрлийг таамагладаг.</li>
 </ul>
-<p>Эдгээр функцүүд нь бидний өмнө нь бусад төрлийн файлуудыг уншихад танилцуулсан <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code>, <code><a href="https://readr.tidyverse.org/reference/read_table.html">read_table()</a></code> гэх мэт функцүүдтэй яг ижил синтакстай. Бүлгийн үлдсэн хэсэгт бид <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code>-ийг ашиглах дээр голлон анхаарах болно.</p>
-</section><section id="sec-reading-spreadsheets-excel" class="level3" data-number="20.2.3"><h3 data-number="20.2.3" class="anchored" data-anchor-id="sec-reading-spreadsheets-excel">
-<span class="header-section-number">20.2.3</span> Excel хүснэгт унших</h3>
+<p>Эдгээр функцүүд нь бидний өмнө нь бусад төрлийн файлуудыг уншихад танилцуулсан <code>read_csv()</code>, <code>read_table()</code> гэх мэт функцүүдтэй яг ижил синтакстай. Бүлгийн үлдсэн хэсэгт бид <code>read_excel()</code>-ийг ашиглах дээр голлон анхаарах болно.</p>
+</section>
+<section id="sec-reading-spreadsheets-excel" class="level3" data-number="20.2.3">
+<h3 data-number="20.2.3" class="anchored" data-anchor-id="sec-reading-spreadsheets-excel"><span class="header-section-number">20.2.3</span> Excel хүснэгт унших</h3>
 <p><a href="#fig-students-excel" class="quarto-xref">Figure&nbsp;<span>20.1</span></a> нь бидний R руу унших гэж буй хүснэгт Excel дээр хэрхэн харагдахыг харуулж байна. Энэхүү хүснэгтийг <a href="https://docs.google.com/spreadsheets/d/1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w/" class="uri">https://docs.google.com/spreadsheets/d/1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w/</a> хаягаас Excel файл хэлбэрээр татаж авах боломжтой.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-students-excel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Excel дээрх students хүснэгтийн харагдац. Хүснэгт нь 6 оюутны тухай мэдээлэл буюу тэдний ID, бүтэн нэр, дуртай хоол, хоолны төлөвлөгөө, болон насыг агуулна.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-students-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-students-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="screenshots/import-spreadsheets-students.png" class="img-fluid figure-img" alt="Excel дээрх students хүснэгтийн харагдац. Хүснэгт нь 6 оюутны тухай мэдээлэл буюу тэдний ID, бүтэн нэр, дуртай хоол, хоолны төлөвлөгөө, болон насыг агуулна." width="1200">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-students-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20.1: Excel дэх students.xlsx нэртэй хүснэгт.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p><code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code>-ийн эхний аргумент нь унших файлын зам (path) юм.</p>
+<p><code>read_excel()</code>-ийн эхний аргумент нь унших файлын зам (path) юм.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"data/students.xlsx"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/students.xlsx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> нь файлыг tibble хэлбэрээр уншина.</p>
+<p><code>read_excel()</code> нь файлыг tibble хэлбэрээр уншина.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   `Student ID` `Full Name`      favourite.food     mealPlan            AGE  </span></span>
-<span><span class="co">#&gt;          &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1            1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2            2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3            3 Jayendra Lyne    N/A                Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4            4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5            5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6            6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>students</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   `Student ID` `Full Name`      favourite.food     mealPlan            AGE  </span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1            1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2            2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3            3 Jayendra Lyne    N/A                Breakfast and lunch 7    </span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4            4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5            5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6            6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Өгөгдөлд зургаан оюутан, оюутан бүрд таван хувьсагч байна. Гэсэн хэдий ч энэ өгөгдлийн олонлогт бидний шийдвэрлэх шаардлагатай цөөн хэдэн зүйл бий:</p>
 <ol type="1">
-<li>
-<p>Баганын нэрс нь эмх замбараагүй байна. Та нэгдмэл форматыг баримталсан баганын нэрсийг өгч болно; бид <code>col_names</code> аргументыг ашиглан <code>snake_case</code>-ийг зөвлөж байна.</p>
+<li><p>Баганын нэрс нь эмх замбараагүй байна. Та нэгдмэл форматыг баримталсан баганын нэрсийг өгч болно; бид <code>col_names</code> аргументыг ашиглан <code>snake_case</code>-ийг зөвлөж байна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span></span>
-<span>  <span class="st">"data/students.xlsx"</span>,</span>
-<span>  col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 7 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 Student ID Full Name        favourite.food     mealPlan            AGE  </span></span>
-<span><span class="co">#&gt; 2 1          Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 3 2          Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 4 3          Jayendra Lyne    N/A                Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 5 4          Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 6 5          Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 7 6          Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_excel</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data/students.xlsx"</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="fu">c</span>(<span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 7 × 5</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;      &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Student ID Full Name        favourite.food     mealPlan            AGE  </span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 1          Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 2          Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 3          Jayendra Lyne    N/A                Breakfast and lunch 7    </span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 4          Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 5          Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7 6          Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Харамсалтай нь энэ нь асуудлыг бүрэн шийдэж чадсангүй. Бид одоо хүссэн хувьсагчийн нэрстэй болсон ч өмнө нь толгой мөр (header row) байсан зүйл одоо өгөгдлийн эхний ажиглалт болж харагдаж байна. Та <code>skip</code> аргументыг ашиглан тэр мөрийг ил тодоор алгасаж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span></span>
-<span>  <span class="st">"data/students.xlsx"</span>,</span>
-<span>  col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span><span class="op">)</span>,</span>
-<span>  skip <span class="op">=</span> <span class="fl">1</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    N/A                Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-<li>
-<p><code>favourite_food</code> баганад ажиглалтуудын нэг нь “боломжгүй” (not available) гэсэн утгатай <code>N/A</code> байгаа боловч одоогоор үүнийг <code>NA</code> гэж танихгүй байна (энэхүү <code>N/A</code> болон жагсаалтын дөрөв дэх оюутны нас хоёрын ялгааг анзаарна уу). Та <code>na</code> аргументын тусламжтайгаар аль тэмдэгт мөрүүдийг <code>NA</code> гэж танихыг зааж өгч болно. Анхдагч байдлаар зөвхөн <code>""</code> (хоосон тэмдэгт мөр, эсвэл хүснэгтээс унших тохиолдолд хоосон нүд эсвэл <code>=NA()</code> томьёотой нүд) нь <code>NA</code> гэж танигддаг.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_excel</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data/students.xlsx"</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="fu">c</span>(<span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">skip =</span> <span class="dv">1</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    N/A                Breakfast and lunch 7    </span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p><code>favourite_food</code> баганад ажиглалтуудын нэг нь “боломжгүй” (not available) гэсэн утгатай <code>N/A</code> байгаа боловч одоогоор үүнийг <code>NA</code> гэж танихгүй байна (энэхүү <code>N/A</code> болон жагсаалтын дөрөв дэх оюутны нас хоёрын ялгааг анзаарна уу). Та <code>na</code> аргументын тусламжтайгаар аль тэмдэгт мөрүүдийг <code>NA</code> гэж танихыг зааж өгч болно. Анхдагч байдлаар зөвхөн <code>""</code> (хоосон тэмдэгт мөр, эсвэл хүснэгтээс унших тохиолдолд хоосон нүд эсвэл <code>=NA()</code> томьёотой нүд) нь <code>NA</code> гэж танигддаг.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span></span>
-<span>  <span class="st">"data/students.xlsx"</span>,</span>
-<span>  col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span><span class="op">)</span>,</span>
-<span>  skip <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">""</span>, <span class="st">"N/A"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-<li>
-<p>Үлдсэн өөр нэг асуудал бол <code>age</code>-ийг тэмдэгт хувьсагч (character variable) болгон уншсан явдал бөгөөд үнэндээ энэ нь тоон төрөлтэй байх ёстой. Энгийн бичвэрийн файлуудаас өгөгдөл унших <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> болон түүний нөхдийн нэгэн адил та <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code>-д <code>col_types</code> аргумент өгч, уншиж буй хувьсагчдынхаа баганын төрлийг зааж өгч болно. Гэхдээ синтакс нь бага зэрэг өөр. Таны сонголтууд нь <code>"skip"</code>, <code>"guess"</code>, <code>"logical"</code>, <code>"numeric"</code>, <code>"date"</code>, <code>"text"</code> эсвэл <code>"list"</code> байна.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_excel</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data/students.xlsx"</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="fu">c</span>(<span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">skip =</span> <span class="dv">1</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">na =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"N/A"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Үлдсэн өөр нэг асуудал бол <code>age</code>-ийг тэмдэгт хувьсагч (character variable) болгон уншсан явдал бөгөөд үнэндээ энэ нь тоон төрөлтэй байх ёстой. Энгийн бичвэрийн файлуудаас өгөгдөл унших <code>read_csv()</code> болон түүний нөхдийн нэгэн адил та <code>read_excel()</code>-д <code>col_types</code> аргумент өгч, уншиж буй хувьсагчдынхаа баганын төрлийг зааж өгч болно. Гэхдээ синтакс нь бага зэрэг өөр. Таны сонголтууд нь <code>"skip"</code>, <code>"guess"</code>, <code>"logical"</code>, <code>"numeric"</code>, <code>"date"</code>, <code>"text"</code> эсвэл <code>"list"</code> байна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span></span>
-<span>  <span class="st">"data/students.xlsx"</span>,</span>
-<span>  col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span><span class="op">)</span>,</span>
-<span>  skip <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">""</span>, <span class="st">"N/A"</span><span class="op">)</span>,</span>
-<span>  col_types <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"numeric"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>, <span class="st">"numeric"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Expecting numeric in E6 / R6C5: got 'five'</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch    NA</span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_excel</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data/students.xlsx"</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="fu">c</span>(<span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span>),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">skip =</span> <span class="dv">1</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">na =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"N/A"</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">c</span>(<span class="st">"numeric"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>, <span class="st">"numeric"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: Expecting numeric in E6 / R6C5: got 'five'</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;dbl&gt;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch    NA</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Гэсэн хэдий ч энэ нь мөн л хүссэн үр дүнг яг таг гаргасангүй. <code>age</code>-ийг тоон төрөлтэй байх ёстой гэж зааснаар бид тоон бус бичвэр бүхий ганц нүдийг (<code>five</code> гэдэг утгатай байсан) <code>NA</code> болгож хувиргалаа. Энэ тохиолдолд бид насыг <code>"text"</code> болгон уншаад, өгөгдөл R-д ачаалагдсаны дараа өөрчлөлт хийх хэрэгтэй.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span></span>
-<span>  <span class="st">"data/students.xlsx"</span>,</span>
-<span>  col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span><span class="op">)</span>,</span>
-<span>  skip <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">""</span>, <span class="st">"N/A"</span><span class="op">)</span>,</span>
-<span>  col_types <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"numeric"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>, <span class="st">"text"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">students</span> <span class="op">&lt;-</span> <span class="va">students</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    age <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">age</span> <span class="op">==</span> <span class="st">"five"</span>, <span class="st">"5"</span>, <span class="va">age</span><span class="op">)</span>,</span>
-<span>    age <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="va">students</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"data/students.xlsx"</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="fu">c</span>(<span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">skip =</span> <span class="dv">1</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">na =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"N/A"</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">c</span>(<span class="st">"numeric"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>, <span class="st">"text"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> students <span class="sc">|&gt;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">age =</span> <span class="fu">if_else</span>(age <span class="sc">==</span> <span class="st">"five"</span>, <span class="st">"5"</span>, age),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">age =</span> <span class="fu">parse_number</span>(age)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>students</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;dbl&gt;</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
 </ol>
 <p>Өгөгдлийг яг хүссэн форматаараа ачаалахын тулд бидэнд олон алхам болон туршилт-алдааны (trial-and-error) үйл явц шаардагдсан бөгөөд энэ нь санаанд оромгүй зүйл биш юм. Өгөгдлийн шинжлэх ухаан бол давтагдах үйл явц бөгөөд хүмүүс хүснэгтэн программд өгөгдөл оруулахдаа зөвхөн өгөгдөл хадгалах бус, мөн хуваалцах, харилцах зорилгоор ашигладаг учраас бусад энгийн бичвэрийн, тэгш өнцөгт өгөгдлийн файлуудтай харьцуулахад хүснэгтэн программаас өгөгдөл унших үед энэхүү давталтын үйл явц улам бүр уйтгартай болж болдог.</p>
 <p>Та өгөгдлийг ачаалж, харж үзэхээс нааш яг ямар харагдахыг мэдэх ямар ч арга байхгүй. За, үнэндээ нэг арга бий. Та файлыг Excel дээр нээж, шагайж харж болно. Хэрэв та тэгэхээр шийдсэн бол анхны өгөгдлийн файлыг хөндөлгүй орхиж, тэрхүү хөндөгдөөгүй файлаас R руу уншихын зэрэгцээ интерактив байдлаар нээж үзэхийн тулд Excel файлын хуулбарыг үүсгэхийг бид зөвлөж байна. Энэ нь таныг шалгаж үзэх явцдаа хүснэгт дэх ямар нэгэн зүйлийг санамсаргүйгээр дарж бичихээс сэргийлнэ. Та мөн бидний энд хийсэн зүйлийг хийхээс бүү ай: өгөгдлийг ачаал, шагайж хар, кодоо тохируул, дахин ачаал, тэгээд үр дүндээ сэтгэл хангалуун болтлоо давт.</p>
-</section><section id="ажлын-хуудсуудыг-унших" class="level3" data-number="20.2.4"><h3 data-number="20.2.4" class="anchored" data-anchor-id="ажлын-хуудсуудыг-унших">
-<span class="header-section-number">20.2.4</span> Ажлын хуудсуудыг унших</h3>
+</section>
+<section id="ажлын-хуудсуудыг-унших" class="level3" data-number="20.2.4">
+<h3 data-number="20.2.4" class="anchored" data-anchor-id="ажлын-хуудсуудыг-унших"><span class="header-section-number">20.2.4</span> Ажлын хуудсуудыг унших</h3>
 <p>Хүснэгтэн мэдээллийг энгийн файлуудаас ялгадаг чухал шинж чанар бол ажлын хуудас (worksheets) гэж нэрлэгддэг олон хуудасны ойлголт юм. <a href="#fig-penguins-islands" class="quarto-xref">Figure&nbsp;<span>20.2</span></a> нь олон ажлын хуудастай Excel хүснэгтийг харуулж байна. Өгөгдөл нь <strong>palmerpenguins</strong> багцаас гаралтай бөгөөд та энэхүү хүснэгтийг <a href="https://docs.google.com/spreadsheets/d/1aFu8lnD_g0yjF5O-K6SFgSEWiHPpgvFCF0NY9D6LXnY/" class="uri">https://docs.google.com/spreadsheets/d/1aFu8lnD_g0yjF5O-K6SFgSEWiHPpgvFCF0NY9D6LXnY/</a> хаягаас Excel файл хэлбэрээр татаж авах боломжтой. Ажлын хуудас бүр өгөгдөл цуглуулсан өөр өөр арлын оцон шувуудын тухай мэдээллийг агуулдаг.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-penguins-islands" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Excel дээрх penguins хүснэгтийн харагдац. Хүснэгт нь гурван ажлын хуудастай: Torgersen Island, Biscoe Island, болон Dream Island.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-penguins-islands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-penguins-islands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="screenshots/import-spreadsheets-penguins-islands.png" class="img-fluid figure-img" alt="Excel дээрх penguins хүснэгтийн харагдац. Хүснэгт нь гурван ажлын хуудастай: Torgersen Island, Biscoe Island, болон Dream Island." width="1514">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-penguins-islands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20.2: Гурван ажлын хуудас агуулсан Excel дэх penguins.xlsx нэртэй хүснэгт.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p>Та <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> доторх <code>sheet</code> аргументын тусламжтайгаар хүснэгтээс ганц ажлын хуудсыг уншиж болно. Бидний одоог хүртэл найдаж байсан анхдагч утга нь эхний хуудас юм.</p>
+<p>Та <code>read_excel()</code> доторх <code>sheet</code> аргументын тусламжтайгаар хүснэгтээс ганц ажлын хуудсыг уншиж болно. Бидний одоог хүртэл найдаж байсан анхдагч утга нь эхний хуудас юм.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"data/penguins.xlsx"</span>, sheet <span class="op">=</span> <span class="st">"Torgersen Island"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 52 × 8</span></span>
-<span><span class="co">#&gt;   species island    bill_length_mm     bill_depth_mm      flipper_length_mm</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;     &lt;chr&gt;              &lt;chr&gt;              &lt;chr&gt;            </span></span>
-<span><span class="co">#&gt; 1 Adelie  Torgersen 39.1               18.7               181              </span></span>
-<span><span class="co">#&gt; 2 Adelie  Torgersen 39.5               17.399999999999999 186              </span></span>
-<span><span class="co">#&gt; 3 Adelie  Torgersen 40.299999999999997 18                 195              </span></span>
-<span><span class="co">#&gt; 4 Adelie  Torgersen NA                 NA                 NA               </span></span>
-<span><span class="co">#&gt; 5 Adelie  Torgersen 36.700000000000003 19.3               193              </span></span>
-<span><span class="co">#&gt; 6 Adelie  Torgersen 39.299999999999997 20.6               190              </span></span>
-<span><span class="co">#&gt; # ℹ 46 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 3 more variables: body_mass_g &lt;chr&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_excel</span>(<span class="st">"data/penguins.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Torgersen Island"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 52 × 8</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   species island    bill_length_mm     bill_depth_mm      flipper_length_mm</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;     &lt;chr&gt;              &lt;chr&gt;              &lt;chr&gt;            </span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Adelie  Torgersen 39.1               18.7               181              </span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Adelie  Torgersen 39.5               17.399999999999999 186              </span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Adelie  Torgersen 40.299999999999997 18                 195              </span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Adelie  Torgersen NA                 NA                 NA               </span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Adelie  Torgersen 36.700000000000003 19.3               193              </span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Adelie  Torgersen 39.299999999999997 20.6               190              </span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 46 more rows</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: body_mass_g &lt;chr&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Тоон өгөгдөл агуулсан мэт харагдах зарим хувьсагчид нь <code>"NA"</code> гэх тэмдэгт мөрийг жинхэнэ <code>NA</code> гэж таниагүйгээс болж тэмдэгт (character) хэлбэрээр уншигдсан байна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">penguins_torgersen</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"data/penguins.xlsx"</span>, sheet <span class="op">=</span> <span class="st">"Torgersen Island"</span>, na <span class="op">=</span> <span class="st">"NA"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">penguins_torgersen</span></span>
-<span><span class="co">#&gt; # A tibble: 52 × 8</span></span>
-<span><span class="co">#&gt;   species island    bill_length_mm bill_depth_mm flipper_length_mm</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Adelie  Torgersen           39.1          18.7               181</span></span>
-<span><span class="co">#&gt; 2 Adelie  Torgersen           39.5          17.4               186</span></span>
-<span><span class="co">#&gt; 3 Adelie  Torgersen           40.3          18                 195</span></span>
-<span><span class="co">#&gt; 4 Adelie  Torgersen           NA            NA                  NA</span></span>
-<span><span class="co">#&gt; 5 Adelie  Torgersen           36.7          19.3               193</span></span>
-<span><span class="co">#&gt; 6 Adelie  Torgersen           39.3          20.6               190</span></span>
-<span><span class="co">#&gt; # ℹ 46 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 3 more variables: body_mass_g &lt;dbl&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>penguins_torgersen <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/penguins.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Torgersen Island"</span>, <span class="at">na =</span> <span class="st">"NA"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>penguins_torgersen</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 52 × 8</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   species island    bill_length_mm bill_depth_mm flipper_length_mm</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Adelie  Torgersen           39.1          18.7               181</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Adelie  Torgersen           39.5          17.4               186</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Adelie  Torgersen           40.3          18                 195</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Adelie  Torgersen           NA            NA                  NA</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Adelie  Torgersen           36.7          19.3               193</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Adelie  Torgersen           39.3          20.6               190</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 46 more rows</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: body_mass_g &lt;dbl&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Эсвэл та Excel хүснэгт дэх бүх ажлын хуудасны мэдээллийг авахын тулд <code><a href="https://readxl.tidyverse.org/reference/excel_sheets.html">excel_sheets()</a></code>-ийг ашиглаж, дараа нь сонирхсон хуудсаа (хуудсуудаа) уншиж болно.</p>
+<p>Эсвэл та Excel хүснэгт дэх бүх ажлын хуудасны мэдээллийг авахын тулд <code>excel_sheets()</code>-ийг ашиглаж, дараа нь сонирхсон хуудсаа (хуудсуудаа) уншиж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readxl.tidyverse.org/reference/excel_sheets.html">excel_sheets</a></span><span class="op">(</span><span class="st">"data/penguins.xlsx"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Torgersen Island" "Biscoe Island"    "Dream Island"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">excel_sheets</span>(<span class="st">"data/penguins.xlsx"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Torgersen Island" "Biscoe Island"    "Dream Island"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Ажлын хуудсуудын нэрийг мэдсэний дараа та тэдгээрийг <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> ашиглан тус тусад нь уншиж болно.</p>
+<p>Ажлын хуудсуудын нэрийг мэдсэний дараа та тэдгээрийг <code>read_excel()</code> ашиглан тус тусад нь уншиж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">penguins_biscoe</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"data/penguins.xlsx"</span>, sheet <span class="op">=</span> <span class="st">"Biscoe Island"</span>, na <span class="op">=</span> <span class="st">"NA"</span><span class="op">)</span></span>
-<span><span class="va">penguins_dream</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"data/penguins.xlsx"</span>, sheet <span class="op">=</span> <span class="st">"Dream Island"</span>, na <span class="op">=</span> <span class="st">"NA"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>penguins_biscoe <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/penguins.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Biscoe Island"</span>, <span class="at">na =</span> <span class="st">"NA"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>penguins_dream  <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"data/penguins.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Dream Island"</span>, <span class="at">na =</span> <span class="st">"NA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ тохиолдолд оцон шувуудын бүрэн өгөгдлийн олонлог хүснэгтийн гурван ажлын хуудсаар тархсан байна. Ажлын хуудас бүр ижил тооны баганатай боловч өөр өөр тооны мөртэй.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">penguins_torgersen</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 52  8</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">penguins_biscoe</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 168   8</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">penguins_dream</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 124   8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(penguins_torgersen)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 52  8</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(penguins_biscoe)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 168   8</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(penguins_dream)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 124   8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Бид тэдгээрийг <code><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows()</a></code> ашиглан нэгтгэж чадна.</p>
+<p>Бид тэдгээрийг <code>bind_rows()</code> ашиглан нэгтгэж чадна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">penguins</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">penguins_torgersen</span>, <span class="va">penguins_biscoe</span>, <span class="va">penguins_dream</span><span class="op">)</span></span>
-<span><span class="va">penguins</span></span>
-<span><span class="co">#&gt; # A tibble: 344 × 8</span></span>
-<span><span class="co">#&gt;   species island    bill_length_mm bill_depth_mm flipper_length_mm</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Adelie  Torgersen           39.1          18.7               181</span></span>
-<span><span class="co">#&gt; 2 Adelie  Torgersen           39.5          17.4               186</span></span>
-<span><span class="co">#&gt; 3 Adelie  Torgersen           40.3          18                 195</span></span>
-<span><span class="co">#&gt; 4 Adelie  Torgersen           NA            NA                  NA</span></span>
-<span><span class="co">#&gt; 5 Adelie  Torgersen           36.7          19.3               193</span></span>
-<span><span class="co">#&gt; 6 Adelie  Torgersen           39.3          20.6               190</span></span>
-<span><span class="co">#&gt; # ℹ 338 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 3 more variables: body_mass_g &lt;dbl&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(penguins_torgersen, penguins_biscoe, penguins_dream)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>penguins</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 344 × 8</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   species island    bill_length_mm bill_depth_mm flipper_length_mm</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Adelie  Torgersen           39.1          18.7               181</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Adelie  Torgersen           39.5          17.4               186</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Adelie  Torgersen           40.3          18                 195</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Adelie  Torgersen           NA            NA                  NA</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Adelie  Torgersen           36.7          19.3               193</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Adelie  Torgersen           39.3          20.6               190</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 338 more rows</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: body_mass_g &lt;dbl&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><a href="iteration.html" class="quarto-xref"><span>Chapter 26</span></a> хэсэгт бид ийм төрлийн ажлыг давтагдсан кодгүйгээр хийх аргуудын талаар ярилцах болно.</p>
-</section><section id="хуудасны-хэсгийг-унших" class="level3" data-number="20.2.5"><h3 data-number="20.2.5" class="anchored" data-anchor-id="хуудасны-хэсгийг-унших">
-<span class="header-section-number">20.2.5</span> Хуудасны хэсгийг унших</h3>
+</section>
+<section id="хуудасны-хэсгийг-унших" class="level3" data-number="20.2.5">
+<h3 data-number="20.2.5" class="anchored" data-anchor-id="хуудасны-хэсгийг-унших"><span class="header-section-number">20.2.5</span> Хуудасны хэсгийг унших</h3>
 <p>Олон хүмүүс Excel хүснэгтийг өгөгдөл хадгалахаас гадна танилцуулга хийхэд ашигладаг тул хүснэгтээс R руу уншихыг хүссэн өгөгдлийн хэсэг биш нүдний бичвэрүүд тааралдах нь нэлээд түгээмэл байдаг. <a href="#fig-deaths-excel" class="quarto-xref">Figure&nbsp;<span>20.3</span></a> нь яг тийм хүснэгтийг харуулж байна: хуудасны голд өгөгдлийн хүрээ шиг харагдах зүйл байгаа боловч өгөгдлийн дээр болон доор байрлах нүднүүдэд илүүц бичвэрүүд байна.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-deaths-excel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Excel дээрх deaths хүснэгтийн харагдац. Хүснэгтийн дээд талд өгөгдлийн бус мэдээлэл агуулсан дөрвөн мөр бий; эдгээр дээд дөрвөн мөрийн нүднүүдэд 'For the sake of consistency in the data layout, which is really a beautiful thing, I will keep making notes up here.' гэсэн бичвэр тархсан байна. Дараа нь 10 алдартай хүний нас баралтын тухай мэдээлэл, түүний дотор тэдний нэр, мэргэжил, нас, хүүхэдтэй эсэх, төрсөн болон нас барсан огноог багтаасан өгөгдлийн хүрээ байна. Доод талд нь өгөгдлийн бус мэдээлэл бүхий дахин дөрвөн мөр бий; эдгээр доод дөрвөн мөрийн нүднүүдэд 'This has been really fun, but we're signing off now!' гэсэн бичвэр тархсан байна.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-deaths-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-deaths-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="screenshots/import-spreadsheets-deaths.png" class="img-fluid figure-img" alt="Excel дээрх deaths хүснэгтийн харагдац. Хүснэгтийн дээд талд өгөгдлийн бус мэдээлэл агуулсан дөрвөн мөр бий; эдгээр дээд дөрвөн мөрийн нүднүүдэд 'For the sake of consistency in the data layout, which is really a beautiful thing, I will keep making notes up here.' гэсэн бичвэр тархсан байна. Дараа нь 10 алдартай хүний нас баралтын тухай мэдээлэл, түүний дотор тэдний нэр, мэргэжил, нас, хүүхэдтэй эсэх, төрсөн болон нас барсан огноог багтаасан өгөгдлийн хүрээ байна. Доод талд нь өгөгдлийн бус мэдээлэл бүхий дахин дөрвөн мөр бий; эдгээр доод дөрвөн мөрийн нүднүүдэд 'This has been really fun, but we're signing off now!' гэсэн бичвэр тархсан байна." width="1614">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deaths-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20.3: Excel дэх deaths.xlsx нэртэй хүснэгт.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p>Энэ хүснэгт нь readxl багцад өгөгдсөн жишээ хүснэгтүүдийн нэг юм. Та багц суусан хавтас дотроос өөрийн систем дээрх хүснэгтийн байршлыг олохын тулд <code><a href="https://readxl.tidyverse.org/reference/readxl_example.html">readxl_example()</a></code> функцийг ашиглаж болно. Энэ функц нь хүснэгтийн замыг буцаадаг бөгөөд та үүнийг ердийнхөөрөө <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> дотор ашиглаж болно.</p>
+<p>Энэ хүснэгт нь readxl багцад өгөгдсөн жишээ хүснэгтүүдийн нэг юм. Та багц суусан хавтас дотроос өөрийн систем дээрх хүснэгтийн байршлыг олохын тулд <code>readxl_example()</code> функцийг ашиглаж болно. Энэ функц нь хүснэгтийн замыг буцаадаг бөгөөд та үүнийг ердийнхөөрөө <code>read_excel()</code> дотор ашиглаж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">deaths_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readxl.tidyverse.org/reference/readxl_example.html">readxl_example</a></span><span class="op">(</span><span class="st">"deaths.xlsx"</span><span class="op">)</span></span>
-<span><span class="va">deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="va">deaths_path</span><span class="op">)</span></span>
-<span><span class="co">#&gt; New names:</span></span>
-<span><span class="co">#&gt; • `` -&gt; `...2`</span></span>
-<span><span class="co">#&gt; • `` -&gt; `...3`</span></span>
-<span><span class="co">#&gt; • `` -&gt; `...4`</span></span>
-<span><span class="co">#&gt; • `` -&gt; `...5`</span></span>
-<span><span class="co">#&gt; • `` -&gt; `...6`</span></span>
-<span><span class="va">deaths</span></span>
-<span><span class="co">#&gt; # A tibble: 18 × 6</span></span>
-<span><span class="co">#&gt;   `Lots of people`    ...2       ...3  ...4     ...5          ...6           </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;               &lt;chr&gt;      &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;         &lt;chr&gt;          </span></span>
-<span><span class="co">#&gt; 1 simply cannot resi… &lt;NA&gt;       &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          some notes     </span></span>
-<span><span class="co">#&gt; 2 at                  the        top   &lt;NA&gt;     of            their spreadsh…</span></span>
-<span><span class="co">#&gt; 3 or                  merging    &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          cells          </span></span>
-<span><span class="co">#&gt; 4 Name                Profession Age   Has kids Date of birth Date of death  </span></span>
-<span><span class="co">#&gt; 5 David Bowie         musician   69    TRUE     17175         42379          </span></span>
-<span><span class="co">#&gt; 6 Carrie Fisher       actor      60    TRUE     20749         42731          </span></span>
-<span><span class="co">#&gt; # ℹ 12 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>deaths_path <span class="ot">&lt;-</span> <span class="fu">readxl_example</span>(<span class="st">"deaths.xlsx"</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>deaths <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(deaths_path)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; New names:</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • `` -&gt; `...2`</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • `` -&gt; `...3`</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • `` -&gt; `...4`</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • `` -&gt; `...5`</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; • `` -&gt; `...6`</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>deaths</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 18 × 6</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   `Lots of people`    ...2       ...3  ...4     ...5          ...6           </span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;               &lt;chr&gt;      &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;         &lt;chr&gt;          </span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 simply cannot resi… &lt;NA&gt;       &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          some notes     </span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 at                  the        top   &lt;NA&gt;     of            their spreadsh…</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 or                  merging    &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;          cells          </span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Name                Profession Age   Has kids Date of birth Date of death  </span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 David Bowie         musician   69    TRUE     17175         42379          </span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Carrie Fisher       actor      60    TRUE     20749         42731          </span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 12 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Дээд талын гурван мөр болон доод талын дөрвөн мөр нь өгөгдлийн хүрээний хэсэг биш юм. <code>skip</code> болон <code>n_max</code> аргументуудыг ашиглан эдгээр илүүц мөрүүдийг арилгах боломжтой боловч бид нүдний муж (cell ranges) ашиглахыг зөвлөж байна. Excel дээр зүүн дээд нүд нь <code>A1</code> байдаг. Та багануудын дагуу баруун тийш шилжих тусам нүдний шошго цагаан толгойн дарааллаар доошилно, өөрөөр хэлбэл <code>B1</code>, <code>C1</code> гэх мэт. Харин баганын дагуу доош шилжих тусам нүдний шошго дахь тоо нэмэгдэнэ, өөрөөр хэлбэл <code>A2</code>, <code>A3</code> гэх мэт.</p>
 <p>Энд бидний уншихыг хүсэж буй өгөгдөл <code>A5</code> нүднээс эхэлж, <code>F15</code> нүдэнд дуусна. Хүснэгтийн тэмдэглэгээгээр энэ нь <code>A5:F15</code> бөгөөд бид үүнийг <code>range</code> аргументад өгнө:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="va">deaths_path</span>, range <span class="op">=</span> <span class="st">"A5:F15"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 10 × 6</span></span>
-<span><span class="co">#&gt;   Name          Profession   Age `Has kids` `Date of birth`    </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;         &lt;chr&gt;      &lt;dbl&gt; &lt;lgl&gt;      &lt;dttm&gt;             </span></span>
-<span><span class="co">#&gt; 1 David Bowie   musician      69 TRUE       1947-01-08 00:00:00</span></span>
-<span><span class="co">#&gt; 2 Carrie Fisher actor         60 TRUE       1956-10-21 00:00:00</span></span>
-<span><span class="co">#&gt; 3 Chuck Berry   musician      90 TRUE       1926-10-18 00:00:00</span></span>
-<span><span class="co">#&gt; 4 Bill Paxton   actor         61 TRUE       1955-05-17 00:00:00</span></span>
-<span><span class="co">#&gt; 5 Prince        musician      57 TRUE       1958-06-07 00:00:00</span></span>
-<span><span class="co">#&gt; 6 Alan Rickman  actor         69 FALSE      1946-02-21 00:00:00</span></span>
-<span><span class="co">#&gt; # ℹ 4 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 1 more variable: `Date of death` &lt;dttm&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_excel</span>(deaths_path, <span class="at">range =</span> <span class="st">"A5:F15"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 6</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Name          Profession   Age `Has kids` `Date of birth`    </span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;         &lt;chr&gt;      &lt;dbl&gt; &lt;lgl&gt;      &lt;dttm&gt;             </span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 David Bowie   musician      69 TRUE       1947-01-08 00:00:00</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Carrie Fisher actor         60 TRUE       1956-10-21 00:00:00</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Chuck Berry   musician      90 TRUE       1926-10-18 00:00:00</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Bill Paxton   actor         61 TRUE       1955-05-17 00:00:00</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Prince        musician      57 TRUE       1958-06-07 00:00:00</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Alan Rickman  actor         69 FALSE      1946-02-21 00:00:00</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 4 more rows</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: `Date of death` &lt;dttm&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="өгөгдлийн-төрлүүд" class="level3" data-number="20.2.6"><h3 data-number="20.2.6" class="anchored" data-anchor-id="өгөгдлийн-төрлүүд">
-<span class="header-section-number">20.2.6</span> Өгөгдлийн төрлүүд</h3>
+</section>
+<section id="өгөгдлийн-төрлүүд" class="level3" data-number="20.2.6">
+<h3 data-number="20.2.6" class="anchored" data-anchor-id="өгөгдлийн-төрлүүд"><span class="header-section-number">20.2.6</span> Өгөгдлийн төрлүүд</h3>
 <p>CSV файлуудад бүх утга тэмдэгт мөр (strings) байдаг. Энэ нь өгөгдлийн мөн чанарт тийм ч үнэн зөв биш боловч энгийн: бүх зүйл тэмдэгт мөр.</p>
 <p>Excel хүснэгтүүд дэх суурь өгөгдөл нь илүү төвөгтэй байдаг. Нэг нүд дөрвөн зүйлийн аль нэг нь байж болно:</p>
 <ul>
@@ -784,63 +799,68 @@ Figure&nbsp;20.3: Excel дэх deaths.xlsx нэртэй хүснэгт.
 </div>
 </div>
 </div>
-</section><section id="sec-writing-to-excel" class="level3" data-number="20.2.7"><h3 data-number="20.2.7" class="anchored" data-anchor-id="sec-writing-to-excel">
-<span class="header-section-number">20.2.7</span> Excel рүү бичих</h3>
+</section>
+<section id="sec-writing-to-excel" class="level3" data-number="20.2.7">
+<h3 data-number="20.2.7" class="anchored" data-anchor-id="sec-writing-to-excel"><span class="header-section-number">20.2.7</span> Excel рүү бичих</h3>
 <p>Дараа нь бид гадагш нь бичиж болох жижиг өгөгдлийн хүрээ үүсгэе. <code>item</code> нь фактор (factor), харин <code>quantity</code> нь бүхэл тоо болохыг анхаарна уу.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bake_sale</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  item     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"brownie"</span>, <span class="st">"cupcake"</span>, <span class="st">"cookie"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  quantity <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">5</span>, <span class="fl">8</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">bake_sale</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;   item    quantity</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;      &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 brownie       10</span></span>
-<span><span class="co">#&gt; 2 cupcake        5</span></span>
-<span><span class="co">#&gt; 3 cookie         8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>bake_sale <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">item     =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"brownie"</span>, <span class="st">"cupcake"</span>, <span class="st">"cookie"</span>)),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">quantity =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">8</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>bake_sale</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   item    quantity</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;      &lt;dbl&gt;</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 brownie       10</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 cupcake        5</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 cookie         8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Та <a href="https://docs.ropensci.org/writexl/">writexl багцын</a> <code><a href="https://docs.ropensci.org/writexl/reference/write_xlsx.html">write_xlsx()</a></code> функцийг ашиглан өгөгдлийг диск рүү Excel файл болгон буцааж бичиж болно:</p>
+<p>Та <a href="https://docs.ropensci.org/writexl/">writexl багцын</a> <code>write_xlsx()</code> функцийг ашиглан өгөгдлийг диск рүү Excel файл болгон буцааж бичиж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://docs.ropensci.org/writexl/reference/write_xlsx.html">write_xlsx</a></span><span class="op">(</span><span class="va">bake_sale</span>, path <span class="op">=</span> <span class="st">"data/bake-sale.xlsx"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_xlsx</span>(bake_sale, <span class="at">path =</span> <span class="st">"data/bake-sale.xlsx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><a href="#fig-bake-sale-excel" class="quarto-xref">Figure&nbsp;<span>20.4</span></a> нь өгөгдөл Excel дээр хэрхэн харагдахыг харуулж байна. Баганын нэрс багтсан бөгөөд тодруулсан (bold) байгааг анхаарна уу. <code>col_names</code> болон <code>format_headers</code> аргументуудыг <code>FALSE</code> болгож тохируулснаар эдгээрийг унтрааж болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-bake-sale-excel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Өмнө нь үүсгэсэн bake_sale өгөгдлийн хүрээ Excel дээр харагдаж байна.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bake-sale-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bake-sale-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="screenshots/import-spreadsheets-bake-sale.png" class="img-fluid figure-img" alt="Өмнө нь үүсгэсэн bake_sale өгөгдлийн хүрээ Excel дээр харагдаж байна." width="917">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bake-sale-excel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20.4: Excel дэх bake-sale.xlsx нэртэй хүснэгт.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
 <p>Яг CSV-ээс уншихтай адил өгөгдлийг буцааж унших үед өгөгдлийн төрлийн тухай мэдээлэл алдагддаг. Энэ нь Excel файлуудыг завсрын үр дүнг хадгалахад (caching) мөн найдваргүй болгодог. Өөр хувилбаруудыг <a href="data-import.html#sec-writing-to-a-file" class="quarto-xref"><span>Section 7.5</span></a> хэсгээс харна уу.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"data/bake-sale.xlsx"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;   item    quantity</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 brownie       10</span></span>
-<span><span class="co">#&gt; 2 cupcake        5</span></span>
-<span><span class="co">#&gt; 3 cookie         8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_excel</span>(<span class="st">"data/bake-sale.xlsx"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   item    quantity</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 brownie       10</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 cupcake        5</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 cookie         8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="форматлагдсан-гаралт" class="level3" data-number="20.2.8"><h3 data-number="20.2.8" class="anchored" data-anchor-id="форматлагдсан-гаралт">
-<span class="header-section-number">20.2.8</span> Форматлагдсан гаралт</h3>
+</section>
+<section id="форматлагдсан-гаралт" class="level3" data-number="20.2.8">
+<h3 data-number="20.2.8" class="anchored" data-anchor-id="форматлагдсан-гаралт"><span class="header-section-number">20.2.8</span> Форматлагдсан гаралт</h3>
 <p>writexl багц нь энгийн Excel хүснэгт бичих хөнгөн шийдэл боловч хэрэв та хүснэгт доторх хуудсууд руу бичих болон загварчлах (styling) зэрэг нэмэлт боломжуудыг сонирхож байвал <a href="https://ycphs.github.io/openxlsx">openxlsx багцыг</a> ашиглахыг хүсэх байх. Бид энд энэ багцыг ашиглах нарийн ширийн зүйлс рүү орохгүй боловч openxlsx ашиглан R-аас Excel рүү бичсэн өгөгдлийг цаашид форматлах боломжуудын талаар өргөн хүрээтэй хэлэлцүүлгийг <a href="https://ycphs.github.io/openxlsx/articles/Formatting.html" class="uri">https://ycphs.github.io/openxlsx/articles/Formatting.html</a> хаягаас уншихыг зөвлөж байна.</p>
 <p>Энэ багц нь tidyverse-ийн нэг хэсэг биш тул функцүүд болон ажлын урсгал нь танил бус санагдаж магадгүй гэдгийг анхаарна уу. Жишээлбэл, функцийн нэрс нь camelCase байдаг, олон функцийг дамжуулах хоолойд нэгтгэх боломжгүй, мөн аргументууд нь tidyverse-д байдгаас өөр дараалалтай байдаг. Гэсэн хэдий ч энэ нь зүгээр. Таны R-ийн мэдлэг болон хэрэглээ энэ номоос хальж өргөжих тусам R хэл дээр тодорхой зорилгод хүрэхийн тулд ашиглаж болох янз бүрийн R багцуудад хэрэглэгддэг олон өөр загвартай тааралдах болно. Шинэ багцад ашиглагдаж буй код бичих загвартай танилцах сайн арга бол синтакс болон гаралтын форматыг мэдрэхийн тулд функцийн баримт бичигт өгөгдсөн жишээнүүдийг ажиллуулах, мөн багцтай хамт ирдэг аливаа танилцуулга өгүүллүүдийг (vignettes) унших явдал юм.</p>
-</section><section id="дасгалууд" class="level3" data-number="20.2.9"><h3 data-number="20.2.9" class="anchored" data-anchor-id="дасгалууд">
-<span class="header-section-number">20.2.9</span> Дасгалууд</h3>
+</section>
+<section id="дасгалууд" class="level3" data-number="20.2.9">
+<h3 data-number="20.2.9" class="anchored" data-anchor-id="дасгалууд"><span class="header-section-number">20.2.9</span> Дасгалууд</h3>
 <ol type="1">
-<li>
-<p>Excel файл дотор дараах өгөгдлийн олонлогийг үүсгэж <code>survey.xlsx</code> нэрээр хадгал. Эсвэл та үүнийг <a href="https://docs.google.com/spreadsheets/d/1yc5gL-a2OOBr8M7B3IsDNX5uR17vBHOyWZq6xSTG2G8">эндээс</a> Excel файл хэлбэрээр татаж авч болно.</p>
+<li><p>Excel файл дотор дараах өгөгдлийн олонлогийг үүсгэж <code>survey.xlsx</code> нэрээр хадгал. Эсвэл та үүнийг <a href="https://docs.google.com/spreadsheets/d/1yc5gL-a2OOBr8M7B3IsDNX5uR17vBHOyWZq6xSTG2G8">эндээс</a> Excel файл хэлбэрээр татаж авч болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/import-spreadsheets-survey.png" class="img-fluid figure-img" alt="3 багана (group, subgroup, болон id), 12 мөр бүхий хүснэгт. group багана хоёр утгатай: 1 (нэгтгэсэн 7 мөрийг хамарсан) болон 2 (нэгтгэсэн 5 мөрийг хамарсан). subgroup багана дөрвөн утгатай: A (нэгтгэсэн 3 мөрийг хамарсан), B (нэгтгэсэн 4 мөрийг хамарсан), A (нэгтгэсэн 2 мөрийг хамарсан), болон B (нэгтгэсэн 3 мөрийг хамарсан). id багана 1-ээс 12 хүртэлх арван хоёр утгатай." width="263"></p>
+<figure class="figure">
+<p><img src="screenshots/import-spreadsheets-survey.png" class="img-fluid figure-img" alt="3 багана (group, subgroup, болон id), 12 мөр бүхий хүснэгт. group багана хоёр утгатай: 1 (нэгтгэсэн 7 мөрийг хамарсан) болон 2 (нэгтгэсэн 5 мөрийг хамарсан). subgroup багана дөрвөн утгатай: A (нэгтгэсэн 3 мөрийг хамарсан), B (нэгтгэсэн 4 мөрийг хамарсан), A (нэгтгэсэн 2 мөрийг хамарсан), болон B (нэгтгэсэн 3 мөрийг хамарсан). id багана 1-ээс 12 хүртэлх арван хоёр утгатай." width="263"></p>
 </figure>
 </div>
 </div>
@@ -856,14 +876,13 @@ Figure&nbsp;20.4: Excel дэх bake-sale.xlsx нэртэй хүснэгт.
 #&gt; 4 4              2
 #&gt; 5 5              2
 #&gt; 6 6             NA</code></pre>
-</div>
-</li>
-<li>
-<p>Өөр нэг Excel файл дотор дараах өгөгдлийн олонлогийг үүсгэж <code>roster.xlsx</code> нэрээр хадгал. Эсвэл та үүнийг <a href="https://docs.google.com/spreadsheets/d/1LgZ0Bkg9d_NK8uTdP2uHXm07kAlwx8-Ictf8NocebIE">эндээс</a> Excel файл хэлбэрээр татаж авч болно.</p>
+</div></li>
+<li><p>Өөр нэг Excel файл дотор дараах өгөгдлийн олонлогийг үүсгэж <code>roster.xlsx</code> нэрээр хадгал. Эсвэл та үүнийг <a href="https://docs.google.com/spreadsheets/d/1LgZ0Bkg9d_NK8uTdP2uHXm07kAlwx8-Ictf8NocebIE">эндээс</a> Excel файл хэлбэрээр татаж авч болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/import-spreadsheets-roster.png" class="img-fluid figure-img" alt="3 багана (group, subgroup, болон id), 12 мөр бүхий хүснэгт. group багана хоёр утгатай: 1 (нэгтгэсэн 7 мөрийг хамарсан) болон 2 (нэгтгэсэн 5 мөрийг хамарсан). subgroup багана дөрвөн утгатай: A (нэгтгэсэн 3 мөрийг хамарсан), B (нэгтгэсэн 4 мөрийг хамарсан), A (нэгтгэсэн 2 мөрийг хамарсан), болон B (нэгтгэсэн 3 мөрийг хамарсан). id багана 1-ээс 12 хүртэлх арван хоёр утгатай." width="255"></p>
+<figure class="figure">
+<p><img src="screenshots/import-spreadsheets-roster.png" class="img-fluid figure-img" alt="3 багана (group, subgroup, болон id), 12 мөр бүхий хүснэгт. group багана хоёр утгатай: 1 (нэгтгэсэн 7 мөрийг хамарсан) болон 2 (нэгтгэсэн 5 мөрийг хамарсан). subgroup багана дөрвөн утгатай: A (нэгтгэсэн 3 мөрийг хамарсан), B (нэгтгэсэн 4 мөрийг хамарсан), A (нэгтгэсэн 2 мөрийг хамарсан), болон B (нэгтгэсэн 3 мөрийг хамарсан). id багана 1-ээс 12 хүртэлх арван хоёр утгатай." width="255"></p>
 </figure>
 </div>
 </div>
@@ -885,14 +904,13 @@ Figure&nbsp;20.4: Excel дэх bake-sale.xlsx нэртэй хүснэгт.
 #&gt; 10     2 B           10
 #&gt; 11     2 B           11
 #&gt; 12     2 B           12</code></pre>
-</div>
-</li>
-<li>
-<p>Шинэ Excel файл дотор дараах өгөгдлийн олонлогийг үүсгэж <code>sales.xlsx</code> нэрээр хадгал. Эсвэл та үүнийг <a href="https://docs.google.com/spreadsheets/d/1oCqdXUNO8JR3Pca8fHfiz_WXWxMuZAp3YiYFaKze5V0">эндээс</a> Excel файл хэлбэрээр татаж авч болно.</p>
+</div></li>
+<li><p>Шинэ Excel файл дотор дараах өгөгдлийн олонлогийг үүсгэж <code>sales.xlsx</code> нэрээр хадгал. Эсвэл та үүнийг <a href="https://docs.google.com/spreadsheets/d/1oCqdXUNO8JR3Pca8fHfiz_WXWxMuZAp3YiYFaKze5V0">эндээс</a> Excel файл хэлбэрээр татаж авч болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/import-spreadsheets-sales.png" class="img-fluid figure-img" alt="2 багана, 13 мөр бүхий хүснэгт. Эхний хоёр мөрөнд хуудасны тухай мэдээлэл агуулсан бичвэр байна. 1-р мөрөнд &quot;This file contains information on sales&quot; гэж бичжээ. 2-р мөрөнд &quot;Data are organized by brand name, and for each brand, we have the ID number for the item sold, and how many are sold.&quot; гэж бичжээ. Дараа нь хоёр хоосон мөр, тэгээд 9 мөр өгөгдөл байна." width="317"></p>
+<figure class="figure">
+<p><img src="screenshots/import-spreadsheets-sales.png" class="img-fluid figure-img" alt="2 багана, 13 мөр бүхий хүснэгт. Эхний хоёр мөрөнд хуудасны тухай мэдээлэл агуулсан бичвэр байна. 1-р мөрөнд &quot;This file contains information on sales&quot; гэж бичжээ. 2-р мөрөнд &quot;Data are organized by brand name, and for each brand, we have the ID number for the item sold, and how many are sold.&quot; гэж бичжээ. Дараа нь хоёр хоосон мөр, тэгээд 9 мөр өгөгдөл байна." width="317"></p>
 </figure>
 </div>
 </div>
@@ -924,149 +942,158 @@ Figure&nbsp;20.4: Excel дэх bake-sale.xlsx нэртэй хүснэгт.
 #&gt; 5 Brand 2  2156     3
 #&gt; 6 Brand 2  3987     6
 #&gt; 7 Brand 2  3216     5</code></pre>
-</div>
-</li>
+</div></li>
 <li><p><code>bake_sale</code> өгөгдлийн хүрээг дахин бүтээж, openxlsx багцын <code>write.xlsx()</code> функцийг ашиглан Excel файл руу бич.</p></li>
-<li><p><a href="data-import.html" class="quarto-xref"><span>Chapter 7</span></a> хэсэгт та баганын нэрсийг snake case болгон хувиргах <code><a href="https://sfirke.github.io/janitor/reference/clean_names.html">janitor::clean_names()</a></code> функцийн талаар сурсан. Энэ хэсгийн эхэнд бидний танилцуулсан <code>students.xlsx</code> файлыг уншиж, баганын нэрсийг “цэвэрлэхийн” тулд энэ функцийг ашигла.</p></li>
-<li><p>Хэрэв та <code>.xlsx</code> өргөтгөлтэй файлыг <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_xls()</a></code>-ээр уншихыг оролдвол юу болох вэ?</p></li>
-</ol></section></section><section id="google-sheets" class="level2" data-number="20.3"><h2 data-number="20.3" class="anchored" data-anchor-id="google-sheets">
-<span class="header-section-number">20.3</span> Google Sheets</h2>
+<li><p><a href="data-import.html" class="quarto-xref"><span>Chapter 7</span></a> хэсэгт та баганын нэрсийг snake case болгон хувиргах <code>janitor::clean_names()</code> функцийн талаар сурсан. Энэ хэсгийн эхэнд бидний танилцуулсан <code>students.xlsx</code> файлыг уншиж, баганын нэрсийг “цэвэрлэхийн” тулд энэ функцийг ашигла.</p></li>
+<li><p>Хэрэв та <code>.xlsx</code> өргөтгөлтэй файлыг <code>read_xls()</code>-ээр уншихыг оролдвол юу болох вэ?</p></li>
+</ol>
+</section>
+</section>
+<section id="google-sheets" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="google-sheets"><span class="header-section-number">20.3</span> Google Sheets</h2>
 <p>Google Sheets бол өргөн хэрэглэгддэг өөр нэг хүснэгтэн программ юм. Энэ нь үнэ төлбөргүй бөгөөд вэбд суурилсан байдаг. Яг Excel-тэй адил Google Sheets дээр өгөгдлийг хүснэгтийн файлууд доторх ажлын хуудсуудад (мөн sheets гэж нэрлэдэг) зохион байгуулдаг.</p>
-<section id="урьдчилсан-нөхцөл-1" class="level3" data-number="20.3.1"><h3 data-number="20.3.1" class="anchored" data-anchor-id="урьдчилсан-нөхцөл-1">
-<span class="header-section-number">20.3.1</span> Урьдчилсан нөхцөл</h3>
+<section id="урьдчилсан-нөхцөл-1" class="level3" data-number="20.3.1">
+<h3 data-number="20.3.1" class="anchored" data-anchor-id="урьдчилсан-нөхцөл-1"><span class="header-section-number">20.3.1</span> Урьдчилсан нөхцөл</h3>
 <p>Энэ хэсэг мөн хүснэгтэн мэдээлэл дээр төвлөрөх боловч энэ удаад та <strong>googlesheets4</strong> багцын тусламжтайгаар Google Sheet-ээс өгөгдөл ачаалах болно. Энэ багц нь мөн үндсэн tidyverse-ийн бүрэлдэхүүнд ордоггүй тул та үүнийг ил тодоор ачаалах шаардлагатай.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://googlesheets4.tidyverse.org">googlesheets4</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(googlesheets4)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Багцын нэрийн талаарх товч тэмдэглэл: googlesheets4 нь Google Sheets-д R интерфейс олгохын тулд <a href="https://developers.google.com/sheets/api/">Sheets API v4</a>-ийн v4 хувилбарыг ашигладаг тул ийм нэртэй болсон.</p>
-</section><section id="эхлэх-1" class="level3" data-number="20.3.2"><h3 data-number="20.3.2" class="anchored" data-anchor-id="эхлэх-1">
-<span class="header-section-number">20.3.2</span> Эхлэх</h3>
-<p>googlesheets4 багцын үндсэн функц бол URL эсвэл файлын ID-аас Google Sheet-ийг уншдаг <code><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet()</a></code> юм. Энэ функц нь мөн <code><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">range_read()</a></code> нэрээр танигдсан байдаг.</p>
-<p>Та мөн <code><a href="https://googlesheets4.tidyverse.org/reference/gs4_create.html">gs4_create()</a></code> ашиглан цоо шинэ хуудас үүсгэх эсвэл <code><a href="https://googlesheets4.tidyverse.org/reference/sheet_write.html">sheet_write()</a></code> болон түүний нөхдийн тусламжтайгаар одоо байгаа хуудас руу бичих боломжтой.</p>
-<p>Энэ хэсэгт бид Excel болон Google Sheets-ээс өгөгдөл унших ажлын урсгалын ижил төстэй болон ялгаатай талуудыг тодруулахын тулд Excel хэсэгт ашигласан яг ижил өгөгдлийн олонлогуудтай ажиллах болно. readxl болон googlesheets4 багцууд хоёулаа <a href="data-import.html" class="quarto-xref"><span>Chapter 7</span></a> хэсэгт таны харсан <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> функцээр хангадаг readr багцын ажиллагааг дуурайлган бүтээгдсэн. Тиймээс олон даалгаврыг зүгээр л <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code>-ийг <code><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet()</a></code>-ээр солих замаар гүйцэтгэж болно. Гэсэн хэдий ч Excel болон Google Sheets нь яг ижилхэн ажилладаггүй тул бусад даалгавруудад функцийн дуудалтыг цааш нь шинэчлэх шаардлага гарч болзошгүйг та харах болно.</p>
-</section><section id="google-sheets-унших" class="level3" data-number="20.3.3"><h3 data-number="20.3.3" class="anchored" data-anchor-id="google-sheets-унших">
-<span class="header-section-number">20.3.3</span> Google Sheets унших</h3>
+</section>
+<section id="эхлэх-1" class="level3" data-number="20.3.2">
+<h3 data-number="20.3.2" class="anchored" data-anchor-id="эхлэх-1"><span class="header-section-number">20.3.2</span> Эхлэх</h3>
+<p>googlesheets4 багцын үндсэн функц бол URL эсвэл файлын ID-аас Google Sheet-ийг уншдаг <code>read_sheet()</code> юм. Энэ функц нь мөн <code>range_read()</code> нэрээр танигдсан байдаг.</p>
+<p>Та мөн <code>gs4_create()</code> ашиглан цоо шинэ хуудас үүсгэх эсвэл <code>sheet_write()</code> болон түүний нөхдийн тусламжтайгаар одоо байгаа хуудас руу бичих боломжтой.</p>
+<p>Энэ хэсэгт бид Excel болон Google Sheets-ээс өгөгдөл унших ажлын урсгалын ижил төстэй болон ялгаатай талуудыг тодруулахын тулд Excel хэсэгт ашигласан яг ижил өгөгдлийн олонлогуудтай ажиллах болно. readxl болон googlesheets4 багцууд хоёулаа <a href="data-import.html" class="quarto-xref"><span>Chapter 7</span></a> хэсэгт таны харсан <code>read_csv()</code> функцээр хангадаг readr багцын ажиллагааг дуурайлган бүтээгдсэн. Тиймээс олон даалгаврыг зүгээр л <code>read_excel()</code>-ийг <code>read_sheet()</code>-ээр солих замаар гүйцэтгэж болно. Гэсэн хэдий ч Excel болон Google Sheets нь яг ижилхэн ажилладаггүй тул бусад даалгавруудад функцийн дуудалтыг цааш нь шинэчлэх шаардлага гарч болзошгүйг та харах болно.</p>
+</section>
+<section id="google-sheets-унших" class="level3" data-number="20.3.3">
+<h3 data-number="20.3.3" class="anchored" data-anchor-id="google-sheets-унших"><span class="header-section-number">20.3.3</span> Google Sheets унших</h3>
 <p><a href="#fig-students-googlesheets" class="quarto-xref">Figure&nbsp;<span>20.5</span></a> нь бидний R руу унших гэж буй хүснэгт Google Sheets дээр хэрхэн харагдахыг харуулж байна. Энэ нь Excel-ийн оронд Google Sheet-д хадгалагдсаныг эс тооцвол <a href="#fig-students-excel" class="quarto-xref">Figure&nbsp;<span>20.1</span></a> дээрхтэй яг ижил өгөгдлийн олонлог юм.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-students-googlesheets" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Google Sheets дээрх students хүснэгтийн харагдац. Хүснэгт нь 6 оюутны тухай мэдээлэл буюу тэдний ID, бүтэн нэр, дуртай хоол, хоолны төлөвлөгөө, болон насыг агуулна.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-students-googlesheets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-students-googlesheets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="screenshots/import-googlesheets-students.png" class="img-fluid figure-img" alt="Google Sheets дээрх students хүснэгтийн харагдац. Хүснэгт нь 6 оюутны тухай мэдээлэл буюу тэдний ID, бүтэн нэр, дуртай хоол, хоолны төлөвлөгөө, болон насыг агуулна." width="986">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-students-googlesheets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20.5: Хөтчийн цонхон дахь students нэртэй Google Sheet.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p><code><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet()</a></code>-ийн эхний аргумент нь унших файлын URL бөгөөд энэ нь tibble буцаана:<br><a href="https://docs.google.com/spreadsheets/d/1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w" class="uri">https://docs.google.com/spreadsheets/d/1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w</a>. Эдгээр URL-уудтай ажиллахад тийм ч таатай биш тул та хуудсыг ихэвчлэн ID-аар нь тодорхойлохыг хүсэх болно.</p>
+<p><code>read_sheet()</code>-ийн эхний аргумент нь унших файлын URL бөгөөд энэ нь tibble буцаана:<br>
+<a href="https://docs.google.com/spreadsheets/d/1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w" class="uri">https://docs.google.com/spreadsheets/d/1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w</a>. Эдгээр URL-уудтай ажиллахад тийм ч таатай биш тул та хуудсыг ихэвчлэн ID-аар нь тодорхойлохыг хүсэх болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/gs4_deauth.html">gs4_deauth</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gs4_deauth</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students_sheet_id</span> <span class="op">&lt;-</span> <span class="st">"1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w"</span></span>
-<span><span class="va">students</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet</a></span><span class="op">(</span><span class="va">students_sheet_id</span><span class="op">)</span></span>
-<span><span class="co">#&gt; ✔ Reading from students.</span></span>
-<span><span class="co">#&gt; ✔ Range "Sheet1".</span></span>
-<span><span class="va">students</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   `Student ID` `Full Name`      favourite.food     mealPlan            AGE   </span></span>
-<span><span class="co">#&gt;          &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;list&gt;</span></span>
-<span><span class="co">#&gt; 1            1 Sunil Huffmann   Strawberry yoghurt Lunch only          &lt;dbl&gt; </span></span>
-<span><span class="co">#&gt; 2            2 Barclay Lynn     French fries       Lunch only          &lt;dbl&gt; </span></span>
-<span><span class="co">#&gt; 3            3 Jayendra Lyne    N/A                Breakfast and lunch &lt;dbl&gt; </span></span>
-<span><span class="co">#&gt; 4            4 Leon Rossini     Anchovies          Lunch only          &lt;NULL&gt;</span></span>
-<span><span class="co">#&gt; 5            5 Chidiegwu Dunkel Pizza              Breakfast and lunch &lt;chr&gt; </span></span>
-<span><span class="co">#&gt; 6            6 Güvenç Attila    Ice cream          Lunch only          &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>students_sheet_id <span class="ot">&lt;-</span> <span class="st">"1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w"</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read_sheet</span>(students_sheet_id)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ Reading from students.</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ Range "Sheet1".</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>students</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   `Student ID` `Full Name`      favourite.food     mealPlan            AGE   </span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;list&gt;</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1            1 Sunil Huffmann   Strawberry yoghurt Lunch only          &lt;dbl&gt; </span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2            2 Barclay Lynn     French fries       Lunch only          &lt;dbl&gt; </span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3            3 Jayendra Lyne    N/A                Breakfast and lunch &lt;dbl&gt; </span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4            4 Leon Rossini     Anchovies          Lunch only          &lt;NULL&gt;</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5            5 Chidiegwu Dunkel Pizza              Breakfast and lunch &lt;chr&gt; </span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6            6 Güvenç Attila    Ice cream          Lunch only          &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Яг <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> дээр хийсний адил бид <code><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet()</a></code>-д баганын нэрс, NA тэмдэгт мөрүүд, мөн баганын төрлүүдийг өгч болно.</p>
+<p>Яг <code>read_excel()</code> дээр хийсний адил бид <code>read_sheet()</code>-д баганын нэрс, NA тэмдэгт мөрүүд, мөн баганын төрлүүдийг өгч болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet</a></span><span class="op">(</span></span>
-<span>  <span class="va">students_sheet_id</span>,</span>
-<span>  col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span><span class="op">)</span>,</span>
-<span>  skip <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">""</span>, <span class="st">"N/A"</span><span class="op">)</span>,</span>
-<span>  col_types <span class="op">=</span> <span class="st">"dcccc"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; ✔ Reading from students.</span></span>
-<span><span class="co">#&gt; ✔ Range "2:10000000".</span></span>
-<span></span>
-<span><span class="va">students</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read_sheet</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  students_sheet_id,</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="fu">c</span>(<span class="st">"student_id"</span>, <span class="st">"full_name"</span>, <span class="st">"favourite_food"</span>, <span class="st">"meal_plan"</span>, <span class="st">"age"</span>),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">skip =</span> <span class="dv">1</span>,</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">na =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"N/A"</span>),</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="st">"dcccc"</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ Reading from students.</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ Range "2:10000000".</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>students</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Бид энд богино код ашиглан баганын төрлүүдийг бага зэрэг өөрөөр тодорхойлсныг анхаарна уу. Жишээлбэл, “dcccc” гэдэг нь нэг давхар нарийвчлалтай тоон багана, дараа нь дөрвөн тэмдэгт багана гэсэн үг юм.</p>
 <p>Google Sheets-ээс тусдаа хуудсуудыг мөн унших боломжтой. <a href="https://pos.it/r4ds-penguins">penguins Google Sheet</a>-ээс “Torgersen Island” хуудсыг уншицгаая:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">penguins_sheet_id</span> <span class="op">&lt;-</span> <span class="st">"1aFu8lnD_g0yjF5O-K6SFgSEWiHPpgvFCF0NY9D6LXnY"</span></span>
-<span><span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet</a></span><span class="op">(</span><span class="va">penguins_sheet_id</span>, sheet <span class="op">=</span> <span class="st">"Torgersen Island"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; ✔ Reading from penguins.</span></span>
-<span><span class="co">#&gt; ✔ Range "'Torgersen Island'".</span></span>
-<span><span class="co">#&gt; # A tibble: 52 × 8</span></span>
-<span><span class="co">#&gt;   species island    bill_length_mm bill_depth_mm flipper_length_mm</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;     &lt;list&gt;         &lt;list&gt;        &lt;list&gt;           </span></span>
-<span><span class="co">#&gt; 1 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
-<span><span class="co">#&gt; 2 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
-<span><span class="co">#&gt; 3 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
-<span><span class="co">#&gt; 4 Adelie  Torgersen &lt;chr [1]&gt;      &lt;chr [1]&gt;     &lt;chr [1]&gt;        </span></span>
-<span><span class="co">#&gt; 5 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
-<span><span class="co">#&gt; 6 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
-<span><span class="co">#&gt; # ℹ 46 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 3 more variables: body_mass_g &lt;list&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>penguins_sheet_id <span class="ot">&lt;-</span> <span class="st">"1aFu8lnD_g0yjF5O-K6SFgSEWiHPpgvFCF0NY9D6LXnY"</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read_sheet</span>(penguins_sheet_id, <span class="at">sheet =</span> <span class="st">"Torgersen Island"</span>)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ Reading from penguins.</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ Range "'Torgersen Island'".</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 52 × 8</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   species island    bill_length_mm bill_depth_mm flipper_length_mm</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;     &lt;list&gt;         &lt;list&gt;        &lt;list&gt;           </span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Adelie  Torgersen &lt;chr [1]&gt;      &lt;chr [1]&gt;     &lt;chr [1]&gt;        </span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Adelie  Torgersen &lt;dbl [1]&gt;      &lt;dbl [1]&gt;     &lt;dbl [1]&gt;        </span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 46 more rows</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: body_mass_g &lt;list&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Та <code><a href="https://googlesheets4.tidyverse.org/reference/sheet_properties.html">sheet_names()</a></code> ашиглан Google Sheet доторх бүх хуудасны жагсаалтыг авч болно:</p>
+<p>Та <code>sheet_names()</code> ашиглан Google Sheet доторх бүх хуудасны жагсаалтыг авч болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/sheet_properties.html">sheet_names</a></span><span class="op">(</span><span class="va">penguins_sheet_id</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Torgersen Island" "Biscoe Island"    "Dream Island"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sheet_names</span>(penguins_sheet_id)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Torgersen Island" "Biscoe Island"    "Dream Island"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Эцэст нь, яг <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code>-ийн нэгэн адил бид <code><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet()</a></code> дотор <code>range</code>-ийг тодорхойлсноор Google Sheet-ийн тодорхой хэсгийг уншиж болно. Мөн бид доор googlesheets4 багцтай хамт ирдэг жишээ Google Sheet-ийг олохын тулд <code><a href="https://googlesheets4.tidyverse.org/reference/gs4_examples.html">gs4_example()</a></code> функцийг ашиглаж байгааг анхаарна уу.</p>
+<p>Эцэст нь, яг <code>read_excel()</code>-ийн нэгэн адил бид <code>read_sheet()</code> дотор <code>range</code>-ийг тодорхойлсноор Google Sheet-ийн тодорхой хэсгийг уншиж болно. Мөн бид доор googlesheets4 багцтай хамт ирдэг жишээ Google Sheet-ийг олохын тулд <code>gs4_example()</code> функцийг ашиглаж байгааг анхаарна уу.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">deaths_url</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/gs4_examples.html">gs4_example</a></span><span class="op">(</span><span class="st">"deaths"</span><span class="op">)</span></span>
-<span><span class="va">deaths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet</a></span><span class="op">(</span><span class="va">deaths_url</span>, range <span class="op">=</span> <span class="st">"A5:F15"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; ✔ Reading from deaths.</span></span>
-<span><span class="co">#&gt; ✔ Range "A5:F15".</span></span>
-<span><span class="va">deaths</span></span>
-<span><span class="co">#&gt; # A tibble: 10 × 6</span></span>
-<span><span class="co">#&gt;   Name          Profession   Age `Has kids` `Date of birth`    </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;         &lt;chr&gt;      &lt;dbl&gt; &lt;lgl&gt;      &lt;dttm&gt;             </span></span>
-<span><span class="co">#&gt; 1 David Bowie   musician      69 TRUE       1947-01-08 00:00:00</span></span>
-<span><span class="co">#&gt; 2 Carrie Fisher actor         60 TRUE       1956-10-21 00:00:00</span></span>
-<span><span class="co">#&gt; 3 Chuck Berry   musician      90 TRUE       1926-10-18 00:00:00</span></span>
-<span><span class="co">#&gt; 4 Bill Paxton   actor         61 TRUE       1955-05-17 00:00:00</span></span>
-<span><span class="co">#&gt; 5 Prince        musician      57 TRUE       1958-06-07 00:00:00</span></span>
-<span><span class="co">#&gt; 6 Alan Rickman  actor         69 FALSE      1946-02-21 00:00:00</span></span>
-<span><span class="co">#&gt; # ℹ 4 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 1 more variable: `Date of death` &lt;dttm&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>deaths_url <span class="ot">&lt;-</span> <span class="fu">gs4_example</span>(<span class="st">"deaths"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>deaths <span class="ot">&lt;-</span> <span class="fu">read_sheet</span>(deaths_url, <span class="at">range =</span> <span class="st">"A5:F15"</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ Reading from deaths.</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✔ Range "A5:F15".</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>deaths</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 6</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Name          Profession   Age `Has kids` `Date of birth`    </span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;         &lt;chr&gt;      &lt;dbl&gt; &lt;lgl&gt;      &lt;dttm&gt;             </span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 David Bowie   musician      69 TRUE       1947-01-08 00:00:00</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Carrie Fisher actor         60 TRUE       1956-10-21 00:00:00</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Chuck Berry   musician      90 TRUE       1926-10-18 00:00:00</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Bill Paxton   actor         61 TRUE       1955-05-17 00:00:00</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Prince        musician      57 TRUE       1958-06-07 00:00:00</span></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Alan Rickman  actor         69 FALSE      1946-02-21 00:00:00</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 4 more rows</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: `Date of death` &lt;dttm&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="google-sheets-рүү-бичих" class="level3" data-number="20.3.4"><h3 data-number="20.3.4" class="anchored" data-anchor-id="google-sheets-рүү-бичих">
-<span class="header-section-number">20.3.4</span> Google Sheets рүү бичих</h3>
-<p>Та <code><a href="https://googlesheets4.tidyverse.org/reference/sheet_write.html">write_sheet()</a></code> ашиглан R-аас Google Sheets рүү бичиж болно. Эхний аргумент нь бичих өгөгдлийн хүрээ, харин хоёр дахь аргумент нь бичих Google Sheet-ийн нэр (эсвэл бусад танигч) юм:</p>
+</section>
+<section id="google-sheets-рүү-бичих" class="level3" data-number="20.3.4">
+<h3 data-number="20.3.4" class="anchored" data-anchor-id="google-sheets-рүү-бичих"><span class="header-section-number">20.3.4</span> Google Sheets рүү бичих</h3>
+<p>Та <code>write_sheet()</code> ашиглан R-аас Google Sheets рүү бичиж болно. Эхний аргумент нь бичих өгөгдлийн хүрээ, харин хоёр дахь аргумент нь бичих Google Sheet-ийн нэр (эсвэл бусад танигч) юм:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/sheet_write.html">write_sheet</a></span><span class="op">(</span><span class="va">bake_sale</span>, ss <span class="op">=</span> <span class="st">"bake-sale"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_sheet</span>(bake_sale, <span class="at">ss =</span> <span class="st">"bake-sale"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Хэрэв та өгөгдлөө Google Sheet доторх тодорхой (ажлын) хуудас руу бичихийг хүсвэл үүнийг <code>sheet</code> аргументаар мөн зааж өгч болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://googlesheets4.tidyverse.org/reference/sheet_write.html">write_sheet</a></span><span class="op">(</span><span class="va">bake_sale</span>, ss <span class="op">=</span> <span class="st">"bake-sale"</span>, sheet <span class="op">=</span> <span class="st">"Sales"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_sheet</span>(bake_sale, <span class="at">ss =</span> <span class="st">"bake-sale"</span>, <span class="at">sheet =</span> <span class="st">"Sales"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="баталгаажуулалт" class="level3" data-number="20.3.5"><h3 data-number="20.3.5" class="anchored" data-anchor-id="баталгаажуулалт">
-<span class="header-section-number">20.3.5</span> Баталгаажуулалт</h3>
-<p>Та Google бүртгэлээрээ баталгаажуулалт хийхгүйгээр болон <code><a href="https://googlesheets4.tidyverse.org/reference/gs4_deauth.html">gs4_deauth()</a></code> ашиглан нийтийн Google Sheet-ээс уншиж болох ч хувийн хуудас унших эсвэл хуудас руу бичихэд googlesheets4 <em>таны</em> Google Sheets-ийг харах, удирдах боломжтой байхын тулд баталгаажуулалт шаардлагатай.</p>
-<p>Баталгаажуулалт шаардсан хуудсыг уншихыг оролдох үед googlesheets4 таныг Google бүртгэлээрээ нэвтэрч, таны өмнөөс Google Sheets-тэй ажиллах зөвшөөрөл олгохыг хүссэн цонх бүхий вэб хөтөч рүү чиглүүлэх болно. Гэсэн хэдий ч хэрэв та тодорхой Google бүртгэл, баталгаажуулалтын хүрээ (scope) гэх мэтийг зааж өгөхийг хүсвэл <code><a href="https://googlesheets4.tidyverse.org/reference/gs4_auth.html">gs4_auth()</a></code> ашиглан хийж болно, жишээ нь <code>gs4_auth(email = "mine@example.com")</code> гэвэл тодорхой имэйлтэй холбоотой токенийг ашиглахыг албадна. Баталгаажуулалтын талаарх дэлгэрэнгүй мэдээллийг googlesheets4 auth танилцуулга баримт бичгээс уншихыг бид зөвлөж байна: <a href="https://googlesheets4.tidyverse.org/articles/auth.html" class="uri">https://googlesheets4.tidyverse.org/articles/auth.html</a>.</p>
-</section><section id="дасгалууд-1" class="level3" data-number="20.3.6"><h3 data-number="20.3.6" class="anchored" data-anchor-id="дасгалууд-1">
-<span class="header-section-number">20.3.6</span> Дасгалууд</h3>
+</section>
+<section id="баталгаажуулалт" class="level3" data-number="20.3.5">
+<h3 data-number="20.3.5" class="anchored" data-anchor-id="баталгаажуулалт"><span class="header-section-number">20.3.5</span> Баталгаажуулалт</h3>
+<p>Та Google бүртгэлээрээ баталгаажуулалт хийхгүйгээр болон <code>gs4_deauth()</code> ашиглан нийтийн Google Sheet-ээс уншиж болох ч хувийн хуудас унших эсвэл хуудас руу бичихэд googlesheets4 <em>таны</em> Google Sheets-ийг харах, удирдах боломжтой байхын тулд баталгаажуулалт шаардлагатай.</p>
+<p>Баталгаажуулалт шаардсан хуудсыг уншихыг оролдох үед googlesheets4 таныг Google бүртгэлээрээ нэвтэрч, таны өмнөөс Google Sheets-тэй ажиллах зөвшөөрөл олгохыг хүссэн цонх бүхий вэб хөтөч рүү чиглүүлэх болно. Гэсэн хэдий ч хэрэв та тодорхой Google бүртгэл, баталгаажуулалтын хүрээ (scope) гэх мэтийг зааж өгөхийг хүсвэл <code>gs4_auth()</code> ашиглан хийж болно, жишээ нь <code>gs4_auth(email = "mine@example.com")</code> гэвэл тодорхой имэйлтэй холбоотой токенийг ашиглахыг албадна. Баталгаажуулалтын талаарх дэлгэрэнгүй мэдээллийг googlesheets4 auth танилцуулга баримт бичгээс уншихыг бид зөвлөж байна: <a href="https://googlesheets4.tidyverse.org/articles/auth.html" class="uri">https://googlesheets4.tidyverse.org/articles/auth.html</a>.</p>
+</section>
+<section id="дасгалууд-1" class="level3" data-number="20.3.6">
+<h3 data-number="20.3.6" class="anchored" data-anchor-id="дасгалууд-1"><span class="header-section-number">20.3.6</span> Дасгалууд</h3>
 <ol type="1">
-<li><p>Бүлгийн эхэнд гарсан <code>students</code> өгөгдлийн олонлогийг Excel болон Google Sheets-ийн аль алинаас нь <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> ба <code><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet()</a></code> функцүүдэд нэмэлт аргумент өгөхгүйгээр унш. R-д үүссэн өгөгдлийн хүрээнүүд нь яг ижил байна уу? Хэрэв үгүй бол тэдгээр нь юугаараа ялгаатай байна вэ?</p></li>
+<li><p>Бүлгийн эхэнд гарсан <code>students</code> өгөгдлийн олонлогийг Excel болон Google Sheets-ийн аль алинаас нь <code>read_excel()</code> ба <code>read_sheet()</code> функцүүдэд нэмэлт аргумент өгөхгүйгээр унш. R-д үүссэн өгөгдлийн хүрээнүүд нь яг ижил байна уу? Хэрэв үгүй бол тэдгээр нь юугаараа ялгаатай байна вэ?</p></li>
 <li><p><a href="https://pos.it/r4ds-survey" class="uri">https://pos.it/r4ds-survey</a> хаягаас survey нэртэй Google Sheet-ийг <code>survey_id</code>-г тэмдэгт хувьсагч, <code>n_pets</code>-ийг тоон хувьсагч болгон унш.</p></li>
-<li>
-<p><a href="https://pos.it/r4ds-roster" class="uri">https://pos.it/r4ds-roster</a> хаягаас roster нэртэй Google Sheet-ийг унш. Үүссэн өгөгдлийн хүрээг <code>roster</code> гэж нэрлэх ёстой бөгөөд дараах байдалтай харагдах ёстой.</p>
+<li><p><a href="https://pos.it/r4ds-roster" class="uri">https://pos.it/r4ds-roster</a> хаягаас roster нэртэй Google Sheet-ийг унш. Үүссэн өгөгдлийн хүрээг <code>roster</code> гэж нэрлэх ёстой бөгөөд дараах байдалтай харагдах ёстой.</p>
 <div class="cell">
 <pre><code>#&gt; # A tibble: 12 × 3
 #&gt;    group subgroup    id
@@ -1083,16 +1110,21 @@ Figure&nbsp;20.5: Хөтчийн цонхон дахь students нэртэй Goo
 #&gt; 10     2 B           10
 #&gt; 11     2 B           11
 #&gt; 12     2 B           12</code></pre>
-</div>
-</li>
-</ol></section></section><section id="дүгнэлт" class="level2" data-number="20.4"><h2 data-number="20.4" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">20.4</span> Дүгнэлт</h2>
-<p>Microsoft Excel болон Google Sheets нь хамгийн алдартай хүснэгтэн системүүдийн хоёр нь юм. Excel болон Google Sheets файлуудад хадгалагдсан өгөгдөлтэй R-аас шууд харьцах чадвартай байх нь супер хүч юм! Энэ бүлэгт та readxl багцын <code><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel()</a></code> функцээр Excel-ээс, googlesheets4 багцын <code><a href="https://googlesheets4.tidyverse.org/reference/range_read.html">read_sheet()</a></code> функцээр Google Sheets-ээс өгөгдлийг R руу хэрхэн уншихыг сурлаа. Эдгээр функцүүд нь хоорондоо маш төстэй ажилладаг бөгөөд баганын нэрс, NA тэмдэгт мөрүүд, уншиж буй файлын эхнээс алгасах мөрүүдийг зааж өгөх зэрэгт ижил төстэй аргументуудтай байдаг. Нэмж дурдахад хоёр функц хоёулаа хүснэгтээс ганц хуудсыг унших боломжийг олгодог.</p>
-<p>Нөгөөтэйгүүр, Excel файл руу бичихэд өөр багц болон функц (<code><a href="https://docs.ropensci.org/writexl/reference/write_xlsx.html">writexl::write_xlsx()</a></code>) шаардлагатай байдаг бол Google Sheet руу googlesheets4 багцын <code><a href="https://googlesheets4.tidyverse.org/reference/sheet_write.html">write_sheet()</a></code> функцээр бичиж болно.</p>
+</div></li>
+</ol>
+</section>
+</section>
+<section id="дүгнэлт" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">20.4</span> Дүгнэлт</h2>
+<p>Microsoft Excel болон Google Sheets нь хамгийн алдартай хүснэгтэн системүүдийн хоёр нь юм. Excel болон Google Sheets файлуудад хадгалагдсан өгөгдөлтэй R-аас шууд харьцах чадвартай байх нь супер хүч юм! Энэ бүлэгт та readxl багцын <code>read_excel()</code> функцээр Excel-ээс, googlesheets4 багцын <code>read_sheet()</code> функцээр Google Sheets-ээс өгөгдлийг R руу хэрхэн уншихыг сурлаа. Эдгээр функцүүд нь хоорондоо маш төстэй ажилладаг бөгөөд баганын нэрс, NA тэмдэгт мөрүүд, уншиж буй файлын эхнээс алгасах мөрүүдийг зааж өгөх зэрэгт ижил төстэй аргументуудтай байдаг. Нэмж дурдахад хоёр функц хоёулаа хүснэгтээс ганц хуудсыг унших боломжийг олгодог.</p>
+<p>Нөгөөтэйгүүр, Excel файл руу бичихэд өөр багц болон функц (<code>writexl::write_xlsx()</code>) шаардлагатай байдаг бол Google Sheet руу googlesheets4 багцын <code>write_sheet()</code> функцээр бичиж болно.</p>
 <p>Дараагийн бүлэгт та өөр нэг өгөгдлийн эх сурвалж болон тэрхүү эх сурвалжаас R руу хэрхэн өгөгдөл унших талаар суралцах болно: өгөгдлийн сангууд (databases).</p>
 
 
-</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1564,9 +1596,12 @@ Figure&nbsp;20.5: Хөтчийн цонхон дахь students нэртэй Goo
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./import.html" class="pagination-link" aria-label="Импортлох">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Импортлох</span>
       </a>          
@@ -1578,18 +1613,8 @@ Figure&nbsp;20.5: Хөтчийн цонхон дахь students нэртэй Goo
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/spreadsheets.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

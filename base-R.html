@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>27&nbsp; Суурь R-ийн гарын авлага – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>27&nbsp; Суурь R-ийн гарын авлага – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,47 +409,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li>
-<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">27.1</span> Удиртгал</a>
+  <li><a href="#удиртгал" id="toc-удиртгал" class="nav-link active" data-scroll-target="#удиртгал"><span class="header-section-number">27.1</span> Удиртгал</a>
   <ul class="collapse">
-<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB" id="toc-урьдчилсан-нөхцөл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB"><span class="header-section-number">27.1.1</span> Урьдчилсан нөхцөл</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#sec-subset-many" id="toc-sec-subset-many" class="nav-link" data-scroll-target="#sec-subset-many"><span class="header-section-number">27.2</span> <code>[</code> ашиглан олон элемент сонгох</a>
+  <li><a href="#урьдчилсан-нөхцөл" id="toc-урьдчилсан-нөхцөл" class="nav-link" data-scroll-target="#урьдчилсан-нөхцөл"><span class="header-section-number">27.1.1</span> Урьдчилсан нөхцөл</a></li>
+  </ul></li>
+  <li><a href="#sec-subset-many" id="toc-sec-subset-many" class="nav-link" data-scroll-target="#sec-subset-many"><span class="header-section-number">27.2</span> <code>[</code> ашиглан олон элемент сонгох</a>
   <ul class="collapse">
-<li><a href="#%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BE%D0%BE%D1%81-%D0%B4%D1%8D%D0%B4-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3-%D2%AF%D2%AF%D1%81%D0%B3%D1%8D%D1%85" id="toc-вектороос-дэд-олонлог-үүсгэх" class="nav-link" data-scroll-target="#%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BE%D0%BE%D1%81-%D0%B4%D1%8D%D0%B4-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3-%D2%AF%D2%AF%D1%81%D0%B3%D1%8D%D1%85"><span class="header-section-number">27.2.1</span> Вектороос дэд олонлог үүсгэх</a></li>
-  <li><a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D2%AF%D1%80%D1%8D%D1%8D%D0%BD%D1%8D%D1%8D%D1%81-%D0%B4%D1%8D%D0%B4-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3-%D2%AF%D2%AF%D1%81%D0%B3%D1%8D%D1%85" id="toc-өгөгдлийн-хүрээнээс-дэд-олонлог-үүсгэх" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D2%AF%D1%80%D1%8D%D1%8D%D0%BD%D1%8D%D1%8D%D1%81-%D0%B4%D1%8D%D0%B4-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3-%D2%AF%D2%AF%D1%81%D0%B3%D1%8D%D1%85"><span class="header-section-number">27.2.2</span> Өгөгдлийн хүрээнээс дэд олонлог үүсгэх</a></li>
-  <li><a href="#dplyr-%D1%82%D1%8D%D0%B9-%D0%B4%D2%AF%D0%B9%D1%86%D1%8D%D1%85-%D1%85%D1%83%D0%B2%D0%B8%D0%BB%D0%B1%D0%B0%D1%80%D1%83%D1%83%D0%B4" id="toc-dplyr-тэй-дүйцэх-хувилбарууд" class="nav-link" data-scroll-target="#dplyr-%D1%82%D1%8D%D0%B9-%D0%B4%D2%AF%D0%B9%D1%86%D1%8D%D1%85-%D1%85%D1%83%D0%B2%D0%B8%D0%BB%D0%B1%D0%B0%D1%80%D1%83%D1%83%D0%B4"><span class="header-section-number">27.2.3</span> dplyr-тэй дүйцэх хувилбарууд</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4" id="toc-дасгалууд" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4"><span class="header-section-number">27.2.4</span> Дасгалууд</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#sec-subset-one" id="toc-sec-subset-one" class="nav-link" data-scroll-target="#sec-subset-one"><span class="header-section-number">27.3</span> <code>$</code> болон <code>[[</code> ашиглан ганц элемент сонгох</a>
+  <li><a href="#вектороос-дэд-олонлог-үүсгэх" id="toc-вектороос-дэд-олонлог-үүсгэх" class="nav-link" data-scroll-target="#вектороос-дэд-олонлог-үүсгэх"><span class="header-section-number">27.2.1</span> Вектороос дэд олонлог үүсгэх</a></li>
+  <li><a href="#өгөгдлийн-хүрээнээс-дэд-олонлог-үүсгэх" id="toc-өгөгдлийн-хүрээнээс-дэд-олонлог-үүсгэх" class="nav-link" data-scroll-target="#өгөгдлийн-хүрээнээс-дэд-олонлог-үүсгэх"><span class="header-section-number">27.2.2</span> Өгөгдлийн хүрээнээс дэд олонлог үүсгэх</a></li>
+  <li><a href="#dplyr-тэй-дүйцэх-хувилбарууд" id="toc-dplyr-тэй-дүйцэх-хувилбарууд" class="nav-link" data-scroll-target="#dplyr-тэй-дүйцэх-хувилбарууд"><span class="header-section-number">27.2.3</span> dplyr-тэй дүйцэх хувилбарууд</a></li>
+  <li><a href="#дасгалууд" id="toc-дасгалууд" class="nav-link" data-scroll-target="#дасгалууд"><span class="header-section-number">27.2.4</span> Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#sec-subset-one" id="toc-sec-subset-one" class="nav-link" data-scroll-target="#sec-subset-one"><span class="header-section-number">27.3</span> <code>$</code> болон <code>[[</code> ашиглан ганц элемент сонгох</a>
   <ul class="collapse">
-<li><a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D2%AF%D1%80%D1%8D%D1%8D%D0%BD%D2%AF%D2%AF%D0%B4" id="toc-өгөгдлийн-хүрээнүүд" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D2%AF%D1%80%D1%8D%D1%8D%D0%BD%D2%AF%D2%AF%D0%B4"><span class="header-section-number">27.3.1</span> Өгөгдлийн хүрээнүүд</a></li>
-  <li><a href="#tibble-%D2%AF%D2%AF%D0%B4" id="toc-tibble-үүд" class="nav-link" data-scroll-target="#tibble-%D2%AF%D2%AF%D0%B4"><span class="header-section-number">27.3.2</span> Tibble-үүд</a></li>
-  <li><a href="#%D0%B6%D0%B0%D0%B3%D1%81%D0%B0%D0%B0%D0%BB%D1%82%D1%83%D1%83%D0%B4" id="toc-жагсаалтууд" class="nav-link" data-scroll-target="#%D0%B6%D0%B0%D0%B3%D1%81%D0%B0%D0%B0%D0%BB%D1%82%D1%83%D1%83%D0%B4"><span class="header-section-number">27.3.3</span> Жагсаалтууд</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB%D1%83%D1%83%D0%B4-1"><span class="header-section-number">27.3.4</span> Дасгалууд</a></li>
+  <li><a href="#өгөгдлийн-хүрээнүүд" id="toc-өгөгдлийн-хүрээнүүд" class="nav-link" data-scroll-target="#өгөгдлийн-хүрээнүүд"><span class="header-section-number">27.3.1</span> Өгөгдлийн хүрээнүүд</a></li>
+  <li><a href="#tibble-үүд" id="toc-tibble-үүд" class="nav-link" data-scroll-target="#tibble-үүд"><span class="header-section-number">27.3.2</span> Tibble-үүд</a></li>
+  <li><a href="#жагсаалтууд" id="toc-жагсаалтууд" class="nav-link" data-scroll-target="#жагсаалтууд"><span class="header-section-number">27.3.3</span> Жагсаалтууд</a></li>
+  <li><a href="#дасгалууд-1" id="toc-дасгалууд-1" class="nav-link" data-scroll-target="#дасгалууд-1"><span class="header-section-number">27.3.4</span> Дасгалууд</a></li>
+  </ul></li>
+  <li><a href="#apply-бүлийн-функцүүд" id="toc-apply-бүлийн-функцүүд" class="nav-link" data-scroll-target="#apply-бүлийн-функцүүд"><span class="header-section-number">27.4</span> Apply бүлийн функцүүд</a></li>
+  <li><a href="#for-давталтууд" id="toc-for-давталтууд" class="nav-link" data-scroll-target="#for-давталтууд"><span class="header-section-number">27.5</span> <code>for</code> давталтууд</a></li>
+  <li><a href="#графикууд" id="toc-графикууд" class="nav-link" data-scroll-target="#графикууд"><span class="header-section-number">27.6</span> Графикууд</a></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">27.7</span> Дүгнэлт</a></li>
   </ul>
-</li>
-  <li><a href="#apply-%D0%B1%D2%AF%D0%BB%D0%B8%D0%B9%D0%BD-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D2%AF%D2%AF%D0%B4" id="toc-apply-бүлийн-функцүүд" class="nav-link" data-scroll-target="#apply-%D0%B1%D2%AF%D0%BB%D0%B8%D0%B9%D0%BD-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D2%AF%D2%AF%D0%B4"><span class="header-section-number">27.4</span> Apply бүлийн функцүүд</a></li>
-  <li><a href="#for-%D0%B4%D0%B0%D0%B2%D1%82%D0%B0%D0%BB%D1%82%D1%83%D1%83%D0%B4" id="toc-for-давталтууд" class="nav-link" data-scroll-target="#for-%D0%B4%D0%B0%D0%B2%D1%82%D0%B0%D0%BB%D1%82%D1%83%D1%83%D0%B4"><span class="header-section-number">27.5</span> <code>for</code> давталтууд</a></li>
-  <li><a href="#%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D1%83%D1%83%D0%B4" id="toc-графикууд" class="nav-link" data-scroll-target="#%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D1%83%D1%83%D0%B4"><span class="header-section-number">27.6</span> Графикууд</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">27.7</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/base-R.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./program.html">Программчлах</a></li><li class="breadcrumb-item"><a href="./base-R.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./program.html">Программчлах</a></li><li class="breadcrumb-item"><a href="./base-R.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-base-r" class="quarto-section-identifier"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Суурь R-ийн гарын авлага</span></span></h1>
 </div>
 
@@ -457,456 +464,458 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><section id="удиртгал" class="level2" data-number="27.1"><h2 data-number="27.1" class="anchored" data-anchor-id="удиртгал">
-<span class="header-section-number">27.1</span> Удиртгал</h2>
+</header>
+
+
+<section id="удиртгал" class="level2" data-number="27.1">
+<h2 data-number="27.1" class="anchored" data-anchor-id="удиртгал"><span class="header-section-number">27.1</span> Удиртгал</h2>
 <p>Программчлалын хэсгийг өндөрлөхийн тулд бид энэ номд бусад байдлаар хөндөөгүй суурь R-ийн хамгийн чухал функцүүдтэй товч танилцах аялал хийх болно. Та программчлалыг илүү гүнзгий хийх тусам эдгээр хэрэгслүүд онцгой тустай байх бөгөөд бодит амьдрал дээр тааралдах кодуудыг уншиж ойлгоход тань тусална.</p>
-<p>Өгөгдлийн шинжлэх ухааны асуудлыг шийдвэрлэх цорын ганц арга зам нь tidyverse биш гэдгийг танд сануулахад энэ нь тохиромжтой газар юм. tidyverse багцууд нь нэгдмэл дизайны философийг хуваалцаж, функцүүдийн хоорондын уялдаа холбоог нэмэгдүүлэн, шинэ функц эсвэл багц бүрийг сурах, ашиглахад арай хялбар болгодог учраас бид энэ номд tidyverse-ийг заадаг. Суурь R-ийг ашиглахгүйгээр tidyverse-ийг ашиглах боломжгүй тул бид үнэн хэрэгтээ танд суурь R-ийн <strong>маш олон</strong> функцийг аль хэдийн заасан: багц ачаалах <code><a href="https://rdrr.io/r/base/library.html">library()</a></code>-аас эхлээд тоон хураангуй гаргах <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code> ба <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>, цаашлаад factor, date, POSIXct өгөгдлийн төрлүүд, мөн мэдээж <code>+</code>, <code>-</code>, <code>/</code>, <code>*</code>, <code>|</code>, <code>&amp;</code>, <code>!</code> зэрэг бүх үндсэн операторууд орно. Бидний одоог хүртэл анхаарал хандуулаагүй зүйл бол суурь R-ийн ажлын урсгал тул бид энэ бүлэгт тэдгээрийн цөөн хэдэн хэсгийг онцлон харуулах болно.</p>
+<p>Өгөгдлийн шинжлэх ухааны асуудлыг шийдвэрлэх цорын ганц арга зам нь tidyverse биш гэдгийг танд сануулахад энэ нь тохиромжтой газар юм. tidyverse багцууд нь нэгдмэл дизайны философийг хуваалцаж, функцүүдийн хоорондын уялдаа холбоог нэмэгдүүлэн, шинэ функц эсвэл багц бүрийг сурах, ашиглахад арай хялбар болгодог учраас бид энэ номд tidyverse-ийг заадаг. Суурь R-ийг ашиглахгүйгээр tidyverse-ийг ашиглах боломжгүй тул бид үнэн хэрэгтээ танд суурь R-ийн <strong>маш олон</strong> функцийг аль хэдийн заасан: багц ачаалах <code>library()</code>-аас эхлээд тоон хураангуй гаргах <code>sum()</code> ба <code>mean()</code>, цаашлаад factor, date, POSIXct өгөгдлийн төрлүүд, мөн мэдээж <code>+</code>, <code>-</code>, <code>/</code>, <code>*</code>, <code>|</code>, <code>&amp;</code>, <code>!</code> зэрэг бүх үндсэн операторууд орно. Бидний одоог хүртэл анхаарал хандуулаагүй зүйл бол суурь R-ийн ажлын урсгал тул бид энэ бүлэгт тэдгээрийн цөөн хэдэн хэсгийг онцлон харуулах болно.</p>
 <p>Та энэ номыг уншсаны дараа суурь R, data.table болон бусад багцуудыг ашиглан ижил асуудлыг шийдвэрлэх өөр аргуудыг сурах болно. Ялангуяа Stack Overflow ашиглаж байгаа бол бусдын бичсэн R кодыг уншиж эхлэхэд эдгээр өөр аргуудтай эргэлзээгүй тулгарах болно. Олон янзын аргыг хослуулан код бичих нь 100% зүгээр бөгөөд өөрөөр хэлэхийг хэнд ч бүү зөвшөөрөөрэй!</p>
 <p>Энэ бүлэгт бид дөрвөн томоохон сэдэв дээр төвлөрнө: <code>[</code> ашиглан дэд олонлог үүсгэх, <code>[[</code> болон <code>$</code> ашиглан дэд олонлог үүсгэх, apply бүлийн функцүүд, мөн <code>for</code> давталтууд. Төгсгөлд нь бид график байгуулах хоёр үндсэн функцийн талаар товч ярилцах болно.</p>
-<section id="урьдчилсан-нөхцөл" class="level3" data-number="27.1.1"><h3 data-number="27.1.1" class="anchored" data-anchor-id="урьдчилсан-нөхцөл">
-<span class="header-section-number">27.1.1</span> Урьдчилсан нөхцөл</h3>
+<section id="урьдчилсан-нөхцөл" class="level3" data-number="27.1.1">
+<h3 data-number="27.1.1" class="anchored" data-anchor-id="урьдчилсан-нөхцөл"><span class="header-section-number">27.1.1</span> Урьдчилсан нөхцөл</h3>
 <p>Энэ хэсэг суурь R дээр төвлөрдөг тул бодит урьдчилсан нөхцөл байхгүй боловч зарим ялгааг тайлбарлахын тулд бид tidyverse-ийг ачаалах болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section><section id="sec-subset-many" class="level2" data-number="27.2"><h2 data-number="27.2" class="anchored" data-anchor-id="sec-subset-many">
-<span class="header-section-number">27.2</span> <code>[</code> ашиглан олон элемент сонгох</h2>
+</section>
+</section>
+<section id="sec-subset-many" class="level2" data-number="27.2">
+<h2 data-number="27.2" class="anchored" data-anchor-id="sec-subset-many"><span class="header-section-number">27.2</span> <code>[</code> ашиглан олон элемент сонгох</h2>
 <p><code>[</code> нь вектор болон өгөгдлийн хүрээнээс дэд бүрэлдэхүүн хэсгүүдийг гаргаж авахад ашиглагддаг бөгөөд <code>x[i]</code> эсвэл <code>x[i, j]</code> хэлбэрээр дуудагддаг. Энэ хэсэгт бид танд <code>[</code>-ийн хүч чадлыг танилцуулах бөгөөд эхлээд үүнийг вектортой хэрхэн ашиглахыг, дараа нь ижил зарчмууд өгөгдлийн хүрээ зэрэг хоёр хэмжээст (2d) бүтцүүдэд хэрхэн шууд өргөжин хэрэгжихийг харуулна. Дараа нь бид dplyr-ийн янз бүрийн үйл үгс хэрхэн <code>[</code>-ийн тусгай тохиолдлууд болдгийг харуулснаар таны мэдлэгийг бататгахад туслах болно.</p>
-<section id="вектороос-дэд-олонлог-үүсгэх" class="level3" data-number="27.2.1"><h3 data-number="27.2.1" class="anchored" data-anchor-id="вектороос-дэд-олонлог-үүсгэх">
-<span class="header-section-number">27.2.1</span> Вектороос дэд олонлог үүсгэх</h3>
+<section id="вектороос-дэд-олонлог-үүсгэх" class="level3" data-number="27.2.1">
+<h3 data-number="27.2.1" class="anchored" data-anchor-id="вектороос-дэд-олонлог-үүсгэх"><span class="header-section-number">27.2.1</span> Вектороос дэд олонлог үүсгэх</h3>
 <p>Вектороос дэд олонлог үүсгэх буюу <code>x[i]</code> дэх <code>i</code> байж болох таван үндсэн төрөл байдаг:</p>
 <ol type="1">
-<li>
-<p><strong>Эерэг бүхэл тоонуудын вектор.</strong> Эерэг бүхэл тоонуудаар дэд олонлог үүсгэх нь тухайн байрлал дахь элементүүдийг авч үлддэг:</p>
+<li><p><strong>Эерэг бүхэл тоонуудын вектор.</strong> Эерэг бүхэл тоонуудаар дэд олонлог үүсгэх нь тухайн байрлал дахь элементүүдийг авч үлддэг:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"one"</span>, <span class="st">"two"</span>, <span class="st">"three"</span>, <span class="st">"four"</span>, <span class="st">"five"</span><span class="op">)</span></span>
-<span><span class="va">x</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] "three" "two"   "five"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"one"</span>, <span class="st">"two"</span>, <span class="st">"three"</span>, <span class="st">"four"</span>, <span class="st">"five"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>x[<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">5</span>)]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "three" "two"   "five"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Байрлалыг давтсанаар та оролтоосоо урт гаралт үүсгэж болох бөгөөд энэ нь “дэд олонлог үүсгэх” гэх нэр томьёог бага зэрэг оновчгүй болгодог.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">5</span>, <span class="fl">5</span>, <span class="fl">5</span>, <span class="fl">2</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] "one"  "one"  "five" "five" "five" "two"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-<li>
-<p><strong>Сөрөг бүхэл тоонуудын вектор.</strong> Сөрөг утгууд нь заасан байрлал дахь элементүүдийг хасдаг:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">2</span>)]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "one"  "one"  "five" "five" "five" "two"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p><strong>Сөрөг бүхэл тоонуудын вектор.</strong> Сөрөг утгууд нь заасан байрлал дахь элементүүдийг хасдаг:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">3</span>, <span class="op">-</span><span class="fl">5</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] "two"  "four"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-<li>
-<p><strong>Логик вектор.</strong> Логик вектороор дэд олонлог үүсгэх нь <code>TRUE</code> утгатай харгалзах бүх утгыг авч үлддэг. Энэ нь харьцуулах функцүүдтэй хослуулан ашиглахад хамгийн их тустай байдаг.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>x[<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">5</span>)]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "two"  "four"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p><strong>Логик вектор.</strong> Логик вектороор дэд олонлог үүсгэх нь <code>TRUE</code> утгатай харгалзах бүх утгыг авч үлддэг. Энэ нь харьцуулах функцүүдтэй хослуулан ашиглахад хамгийн их тустай байдаг.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">3</span>, <span class="cn">NA</span>, <span class="fl">5</span>, <span class="fl">8</span>, <span class="fl">1</span>, <span class="cn">NA</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># All non-missing values of x</span></span>
-<span><span class="va">x</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] 10  3  5  8  1</span></span>
-<span></span>
-<span><span class="co"># All even (or missing!) values of x</span></span>
-<span><span class="va">x</span><span class="op">[</span><span class="va">x</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html">%%</a></span> <span class="fl">2</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] 10 NA  8 NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">3</span>, <span class="cn">NA</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">1</span>, <span class="cn">NA</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># All non-missing values of x</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>x[<span class="sc">!</span><span class="fu">is.na</span>(x)]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 10  3  5  8  1</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># All even (or missing!) values of x</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>x[x <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 10 NA  8 NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code>-ээс ялгаатай нь <code>NA</code> индексүүд гаралт дээр <code>NA</code> хэлбэрээр багтах болно.</p>
-</li>
-<li>
-<p><strong>Тэмдэгт вектор.</strong> Хэрэв танд нэрлэсэн вектор байгаа бол тэмдэгт вектороор дэд олонлог үүсгэж болно:</p>
+<p><code>filter()</code>-ээс ялгаатай нь <code>NA</code> индексүүд гаралт дээр <code>NA</code> хэлбэрээр багтах болно.</p></li>
+<li><p><strong>Тэмдэгт вектор.</strong> Хэрэв танд нэрлэсэн вектор байгаа бол тэмдэгт вектороор дэд олонлог үүсгэж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>abc <span class="op">=</span> <span class="fl">1</span>, def <span class="op">=</span> <span class="fl">2</span>, xyz <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="va">x</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"xyz"</span>, <span class="st">"def"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; xyz def </span></span>
-<span><span class="co">#&gt;   5   2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">abc =</span> <span class="dv">1</span>, <span class="at">def =</span> <span class="dv">2</span>, <span class="at">xyz =</span> <span class="dv">5</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>x[<span class="fu">c</span>(<span class="st">"xyz"</span>, <span class="st">"def"</span>)]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; xyz def </span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   5   2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Эерэг бүхэл тоонуудаар дэд олонлог үүсгэдгийн адил та тусдаа бичлэгүүдийг хувилахын тулд тэмдэгт вектор ашиглаж болно.</p>
-</li>
+<p>Эерэг бүхэл тоонуудаар дэд олонлог үүсгэдгийн адил та тусдаа бичлэгүүдийг хувилахын тулд тэмдэгт вектор ашиглаж болно.</p></li>
 <li><p><strong>Юу ч бичихгүй байх.</strong> Дэд олонлог үүсгэх сүүлийн төрөл бол юу ч бичихгүй байх буюу <code>x[]</code> бөгөөд энэ нь <code>x</code>-ийг бүхэлд нь буцаадаг. Энэ нь вектороос дэд олонлог үүсгэхэд ашиггүй боловч удахгүй харахын адил tibble зэрэг 2 хэмжээст бүтцүүдээс дэд олонлог үүсгэхэд хэрэг болдог.</p></li>
-</ol></section><section id="өгөгдлийн-хүрээнээс-дэд-олонлог-үүсгэх" class="level3" data-number="27.2.2"><h3 data-number="27.2.2" class="anchored" data-anchor-id="өгөгдлийн-хүрээнээс-дэд-олонлог-үүсгэх">
-<span class="header-section-number">27.2.2</span> Өгөгдлийн хүрээнээс дэд олонлог үүсгэх</h3>
+</ol>
+</section>
+<section id="өгөгдлийн-хүрээнээс-дэд-олонлог-үүсгэх" class="level3" data-number="27.2.2">
+<h3 data-number="27.2.2" class="anchored" data-anchor-id="өгөгдлийн-хүрээнээс-дэд-олонлог-үүсгэх"><span class="header-section-number">27.2.2</span> Өгөгдлийн хүрээнээс дэд олонлог үүсгэх</h3>
 <p>Өгөгдлийн хүрээтэй хамт <code>[</code>-ийг ашиглах хэд хэдэн өөр арга<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> байдаг ч хамгийн чухал арга нь <code>df[rows, cols]</code> ашиглан мөр ба баганыг бие даан сонгох явдал юм. Энд <code>rows</code> болон <code>cols</code> нь дээр тайлбарласан векторууд байна. Жишээлбэл, <code>df[rows, ]</code> болон <code>df[, cols]</code> нь нөгөө хэмжээсийг хэвээр хадгалахын тулд хоосон дэд олонлогийг ашиглан зөвхөн мөр эсвэл зөвхөн баганыг сонгодог.</p>
 <p>Энд хэд хэдэн жишээ байна:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, </span>
-<span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"e"</span>, <span class="st">"f"</span><span class="op">)</span>, </span>
-<span>  z <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Select first row and second column</span></span>
-<span><span class="va">df</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 1</span></span>
-<span><span class="co">#&gt;   y    </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 a</span></span>
-<span></span>
-<span><span class="co"># Select all rows and columns x and y</span></span>
-<span><span class="va">df</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span> , <span class="st">"y"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;       x y    </span></span>
-<span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1     1 a    </span></span>
-<span><span class="co">#&gt; 2     2 e    </span></span>
-<span><span class="co">#&gt; 3     3 f</span></span>
-<span></span>
-<span><span class="co"># Select rows where `x` is greater than 1 and all columns</span></span>
-<span><span class="va">df</span><span class="op">[</span><span class="va">df</span><span class="op">$</span><span class="va">x</span> <span class="op">&gt;</span> <span class="fl">1</span>, <span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 3</span></span>
-<span><span class="co">#&gt;       x y         z</span></span>
-<span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     2 e     0.834</span></span>
-<span><span class="co">#&gt; 2     3 f     0.601</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, </span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"e"</span>, <span class="st">"f"</span>), </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">z =</span> <span class="fu">runif</span>(<span class="dv">3</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Select first row and second column</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>df[<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 1</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   y    </span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 a</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Select all rows and columns x and y</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>df[, <span class="fu">c</span>(<span class="st">"x"</span> , <span class="st">"y"</span>)]</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x y    </span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1 a    </span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2 e    </span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     3 f</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Select rows where `x` is greater than 1 and all columns</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>x <span class="sc">&gt;</span> <span class="dv">1</span>, ]</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x y         z</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     2 e     0.834</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     3 f     0.601</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Бид удахгүй <code>$</code> рүү эргэн орох боловч <code>df$x</code> юу хийдгийг та хам сэдвээс нь таамаглаж чадах байх: энэ нь <code>df</code>-ээс <code>x</code> хувьсагчийг гаргаж авдаг. <code>[</code> нь цэгцтэй үнэлгээ (tidy evaluation) ашигладаггүй тул <code>x</code> хувьсагчийн эх сурвалжийг тодорхой зааж өгөх шаардлагатай учраас бид энд үүнийг ашиглах хэрэгтэй болдог.</p>
 <p><code>[</code>-ийн тухайд tibble болон өгөгдлийн хүрээ хоёрын хооронд чухал ялгаа бий. Энэ номд бид ихэвчлэн өгөгдлийн хүрээ мөн боловч таны амьдралыг арай хялбар болгохын тулд зарим үйлдлийг өөрчилсөн tibble-үүдийг ашигласан. Ихэнх газарт та “tibble” болон “өгөгдлийн хүрээ” гэдгийг сольж хэрэглэж болох тул бид R-ийн суурилагдсан өгөгдлийн хүрээнд онцгой анхаарал хандуулахыг хүссэн үедээ <code>data.frame</code> гэж бичих болно. Хэрэв <code>df</code> нь <code>data.frame</code> бол <code>cols</code> нь ганц багана сонговол <code>df[, cols]</code> нь вектор буцаах ба харин нэгээс олон багана сонговол өгөгдлийн хүрээ буцаана. Хэрэв <code>df</code> нь tibble бол <code>[</code> нь үргэлж tibble буцаах болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="va">df1</span><span class="op">[</span>, <span class="st">"x"</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] 1 2 3</span></span>
-<span></span>
-<span><span class="va">df2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="va">df2</span><span class="op">[</span>, <span class="st">"x"</span><span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 1</span></span>
-<span><span class="co">#&gt;       x</span></span>
-<span><span class="co">#&gt;   &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1     1</span></span>
-<span><span class="co">#&gt; 2     2</span></span>
-<span><span class="co">#&gt; 3     3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df1 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>df1[, <span class="st">"x"</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1 2 3</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>df2[, <span class="st">"x"</span>]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 1</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>data.frame</code>-тэй ажиллах үеийн энэхүү хоёрдмол байдлаас зайлсхийх нэг арга бол <code>drop = FALSE</code>-ийг тодорхой зааж өгөх явдал юм:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df1</span><span class="op">[</span>, <span class="st">"x"</span> , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
-<span><span class="co">#&gt;   x</span></span>
-<span><span class="co">#&gt; 1 1</span></span>
-<span><span class="co">#&gt; 2 2</span></span>
-<span><span class="co">#&gt; 3 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df1[, <span class="st">"x"</span> , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   x</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 1</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 2</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="dplyr-тэй-дүйцэх-хувилбарууд" class="level3" data-number="27.2.3"><h3 data-number="27.2.3" class="anchored" data-anchor-id="dplyr-тэй-дүйцэх-хувилбарууд">
-<span class="header-section-number">27.2.3</span> dplyr-тэй дүйцэх хувилбарууд</h3>
+</section>
+<section id="dplyr-тэй-дүйцэх-хувилбарууд" class="level3" data-number="27.2.3">
+<h3 data-number="27.2.3" class="anchored" data-anchor-id="dplyr-тэй-дүйцэх-хувилбарууд"><span class="header-section-number">27.2.3</span> dplyr-тэй дүйцэх хувилбарууд</h3>
 <p>dplyr-ийн хэд хэдэн үйл үгс нь <code>[</code>-ийн тусгай тохиолдлууд юм:</p>
 <ul>
-<li>
-<p><code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code> нь орхигдсон утгуудыг хасахад анхаарч логик вектороор мөрүүдийг сонгохтой дүйцнэ:</p>
+<li><p><code>filter()</code> нь орхигдсон утгуудыг хасахад анхаарч логик вектороор мөрүүдийг сонгохтой дүйцнэ:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="cn">NA</span><span class="op">)</span>, </span>
-<span>  y <span class="op">=</span> <span class="va">letters</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, </span>
-<span>  z <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># same as</span></span>
-<span><span class="va">df</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">x</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">df</span><span class="op">$</span><span class="va">x</span> <span class="op">&gt;</span> <span class="fl">1</span>, <span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="cn">NA</span>), </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">z =</span> <span class="fu">runif</span>(<span class="dv">5</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> <span class="fu">filter</span>(x <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># same as</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>df[<span class="sc">!</span><span class="fu">is.na</span>(df<span class="sc">$</span>x) <span class="sc">&amp;</span> df<span class="sc">$</span>x <span class="sc">&gt;</span> <span class="dv">1</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Бодит амьдрал дээрх өөр нэг түгээмэл арга бол орхигдсон утгуудыг хасдаг дагалдах үйлчлэлийнх нь төлөө <code><a href="https://rdrr.io/r/base/which.html">which()</a></code>-ийг ашиглах явдал юм: <code>df[which(df$x &gt; 1), ]</code>.</p>
-</li>
-<li>
-<p><code><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange()</a></code> нь ихэвчлэн <code><a href="https://rdrr.io/r/base/order.html">order()</a></code>-оор үүсгэгдсэн бүхэл тоон вектороор мөрүүдийг сонгохтой дүйцнэ:</p>
+<p>Бодит амьдрал дээрх өөр нэг түгээмэл арга бол орхигдсон утгуудыг хасдаг дагалдах үйлчлэлийнх нь төлөө <code>which()</code>-ийг ашиглах явдал юм: <code>df[which(df$x &gt; 1), ]</code>.</p></li>
+<li><p><code>arrange()</code> нь ихэвчлэн <code>order()</code>-оор үүсгэгдсэн бүхэл тоон вектороор мөрүүдийг сонгохтой дүйцнэ:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html">arrange</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># same as</span></span>
-<span><span class="va">df</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">x</span>, <span class="va">df</span><span class="op">$</span><span class="va">y</span><span class="op">)</span>, <span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> <span class="fu">arrange</span>(x, y)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># same as</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>df[<span class="fu">order</span>(df<span class="sc">$</span>x, df<span class="sc">$</span>y), ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Та бүх баганыг буурах дарааллаар эрэмбэлэхийн тулд <code>order(decreasing = TRUE)</code>-г, эсвэл багануудыг тус тусад нь буурах дарааллаар эрэмбэлэхийн тулд <code>-rank(col)</code>-ийг ашиглаж болно.</p>
-</li>
-<li>
-<p><code><a href="https://dplyr.tidyverse.org/reference/select.html">select()</a></code> болон <code><a href="https://dplyr.tidyverse.org/reference/relocate.html">relocate()</a></code> хоёулаа тэмдэгт вектороор багануудыг сонгохтой төстэй:</p>
+<p>Та бүх баганыг буурах дарааллаар эрэмбэлэхийн тулд <code>order(decreasing = TRUE)</code>-г, эсвэл багануудыг тус тусад нь буурах дарааллаар эрэмбэлэхийн тулд <code>-rank(col)</code>-ийг ашиглаж болно.</p></li>
+<li><p><code>select()</code> болон <code>relocate()</code> хоёулаа тэмдэгт вектороор багануудыг сонгохтой төстэй:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">z</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># same as</span></span>
-<span><span class="va">df</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"z"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> <span class="fu">select</span>(x, z)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># same as</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>df[, <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"z"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
 </ul>
-<p>Суурь R нь мөн <code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code> болон <code><a href="https://dplyr.tidyverse.org/reference/select.html">select()</a></code><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>-ийн боломжуудыг хослуулсан <code><a href="https://rdrr.io/r/base/subset.html">subset()</a></code> хэмээх функцээр хангадаг:</p>
+<p>Суурь R нь мөн <code>filter()</code> болон <code>select()</code><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>-ийн боломжуудыг хослуулсан <code>subset()</code> хэмээх функцээр хангадаг:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">z</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
-<span><span class="co">#&gt;   y           z</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 a     0.157  </span></span>
-<span><span class="co">#&gt; 2 b     0.00740</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> </span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(x <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(y, z)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   y           z</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;   &lt;dbl&gt;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 a     0.157  </span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 b     0.00740</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># same as</span></span>
-<span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;</span> <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">y</span>, <span class="va">z</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># same as</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> <span class="fu">subset</span>(x <span class="sc">&gt;</span> <span class="dv">1</span>, <span class="fu">c</span>(y, z))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ функц нь dplyr-ийн ихэнх синтаксийн урам зориг, эх үндэс болсон юм.</p>
-</section><section id="дасгалууд" class="level3" data-number="27.2.4"><h3 data-number="27.2.4" class="anchored" data-anchor-id="дасгалууд">
-<span class="header-section-number">27.2.4</span> Дасгалууд</h3>
+</section>
+<section id="дасгалууд" class="level3" data-number="27.2.4">
+<h3 data-number="27.2.4" class="anchored" data-anchor-id="дасгалууд"><span class="header-section-number">27.2.4</span> Дасгалууд</h3>
 <ol type="1">
-<li>
-<p>Оролтод вектор авч дараах зүйлсийг буцаадаг функцүүдийг бүтээ:</p>
+<li><p>Оролтод вектор авч дараах зүйлсийг буцаадаг функцүүдийг бүтээ:</p>
 <ol type="a">
 <li>Тэгш дугаартай байрлал дахь элементүүд.</li>
 <li>Хамгийн сүүлийн утгаас бусад бүх элемент.</li>
 <li>Зөвхөн тэгш утгууд (мөн орхигдсон утгагүй).</li>
+</ol></li>
+<li><p>Яагаад <code>x[-which(x &gt; 0)]</code> нь <code>x[x &lt;= 0]</code>-тэй ижил биш байдаг вэ? <code>which()</code>-ийн баримт бичгийг уншиж, учрыг нь олохын тулд зарим туршилт хий.</p></li>
 </ol>
-</li>
-<li><p>Яагаад <code>x[-which(x &gt; 0)]</code> нь <code>x[x &lt;= 0]</code>-тэй ижил биш байдаг вэ? <code><a href="https://rdrr.io/r/base/which.html">which()</a></code>-ийн баримт бичгийг уншиж, учрыг нь олохын тулд зарим туршилт хий.</p></li>
-</ol></section></section><section id="sec-subset-one" class="level2" data-number="27.3"><h2 data-number="27.3" class="anchored" data-anchor-id="sec-subset-one">
-<span class="header-section-number">27.3</span> <code>$</code> болон <code>[[</code> ашиглан ганц элемент сонгох</h2>
+</section>
+</section>
+<section id="sec-subset-one" class="level2" data-number="27.3">
+<h2 data-number="27.3" class="anchored" data-anchor-id="sec-subset-one"><span class="header-section-number">27.3</span> <code>$</code> болон <code>[[</code> ашиглан ганц элемент сонгох</h2>
 <p>Олон элемент сонгодог <code>[</code> нь ганц элемент гаргаж авдаг <code>[[</code> болон <code>$</code>-тэй хосолдог. Энэ хэсэгт бид өгөгдлийн хүрээнээс багануудыг гаргаж авахын тулд <code>[[</code> болон <code>$</code>-ийг хэрхэн ашиглахыг харуулж, <code>data.frame</code> болон tibble хоёрын хоорондох хэд хэдэн ялгааг хэлэлцэж, жагсаалттай хамт ашиглах үеийн <code>[</code> болон <code>[[</code>-ийн зарим чухал ялгааг онцлон тэмдэглэх болно.</p>
-<section id="өгөгдлийн-хүрээнүүд" class="level3" data-number="27.3.1"><h3 data-number="27.3.1" class="anchored" data-anchor-id="өгөгдлийн-хүрээнүүд">
-<span class="header-section-number">27.3.1</span> Өгөгдлийн хүрээнүүд</h3>
+<section id="өгөгдлийн-хүрээнүүд" class="level3" data-number="27.3.1">
+<h3 data-number="27.3.1" class="anchored" data-anchor-id="өгөгдлийн-хүрээнүүд"><span class="header-section-number">27.3.1</span> Өгөгдлийн хүрээнүүд</h3>
 <p><code>[[</code> болон <code>$</code>-ийг өгөгдлийн хүрээнээс багана гаргаж авахад ашиглаж болно. <code>[[</code> нь байрлал эсвэл нэрээр хандаж чаддаг бол <code>$</code> нь нэрээр хандахад мэргэшсэн байдаг:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
-<span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">21</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># by position</span></span>
-<span><span class="va">tb</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] 1 2 3 4</span></span>
-<span></span>
-<span><span class="co"># by name</span></span>
-<span><span class="va">tb</span><span class="op">[[</span><span class="st">"x"</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] 1 2 3 4</span></span>
-<span><span class="va">tb</span><span class="op">$</span><span class="va">x</span></span>
-<span><span class="co">#&gt; [1] 1 2 3 4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>tb <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">21</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># by position</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>tb[[<span class="dv">1</span>]]</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1 2 3 4</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co"># by name</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>tb[[<span class="st">"x"</span>]]</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1 2 3 4</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>tb<span class="sc">$</span>x</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1 2 3 4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Тэдгээрийг мөн <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code>-ийн суурь R хувилбар болгон шинэ багана үүсгэхэд ашиглаж болно:</p>
+<p>Тэдгээрийг мөн <code>mutate()</code>-ийн суурь R хувилбар болгон шинэ багана үүсгэхэд ашиглаж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tb</span><span class="op">$</span><span class="va">z</span> <span class="op">&lt;-</span> <span class="va">tb</span><span class="op">$</span><span class="va">x</span> <span class="op">+</span> <span class="va">tb</span><span class="op">$</span><span class="va">y</span></span>
-<span><span class="va">tb</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
-<span><span class="co">#&gt;       x     y     z</span></span>
-<span><span class="co">#&gt;   &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1    10    11</span></span>
-<span><span class="co">#&gt; 2     2     4     6</span></span>
-<span><span class="co">#&gt; 3     3     1     4</span></span>
-<span><span class="co">#&gt; 4     4    21    25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>tb<span class="sc">$</span>z <span class="ot">&lt;-</span> tb<span class="sc">$</span>x <span class="sc">+</span> tb<span class="sc">$</span>y</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tb</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 3</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x     y     z</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1    10    11</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2     4     6</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     3     1     4</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4     4    21    25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Шинэ багана үүсгэх <code><a href="https://rdrr.io/r/base/transform.html">transform()</a></code>, <code><a href="https://rdrr.io/r/base/with.html">with()</a></code>, болон <code><a href="https://rdrr.io/r/base/with.html">within()</a></code> зэрэг суурь R-ийн хэд хэдэн өөр аргууд байдаг. Хэдли (Hadley) цөөн хэдэн жишээг <a href="https://gist.github.com/hadley/1986a273e384fb2d4d752c18ed71bedf" class="uri">https://gist.github.com/hadley/1986a273e384fb2d4d752c18ed71bedf</a> хаягт цуглуулсан.</p>
-<p>Хурдан хураангуй тооцоолол хийх үед <code>$</code>-ийг шууд ашиглах нь эвтэйхэн байдаг. Жишээлбэл, хэрэв та зүгээр л хамгийн том алмаазын хэмжээ эсвэл <code>cut</code>-ийн боломжит утгуудыг олохыг хүсвэл <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> ашиглах шаардлагагүй:</p>
+<p>Шинэ багана үүсгэх <code>transform()</code>, <code>with()</code>, болон <code>within()</code> зэрэг суурь R-ийн хэд хэдэн өөр аргууд байдаг. Хэдли (Hadley) цөөн хэдэн жишээг <a href="https://gist.github.com/hadley/1986a273e384fb2d4d752c18ed71bedf" class="uri">https://gist.github.com/hadley/1986a273e384fb2d4d752c18ed71bedf</a> хаягт цуглуулсан.</p>
+<p>Хурдан хураангуй тооцоолол хийх үед <code>$</code>-ийг шууд ашиглах нь эвтэйхэн байдаг. Жишээлбэл, хэрэв та зүгээр л хамгийн том алмаазын хэмжээ эсвэл <code>cut</code>-ийн боломжит утгуудыг олохыг хүсвэл <code>summarize()</code> ашиглах шаардлагагүй:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">diamonds</span><span class="op">$</span><span class="va">carat</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 5.01</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">diamonds</span><span class="op">$</span><span class="va">cut</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Fair"      "Good"      "Very Good" "Premium"   "Ideal"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(diamonds<span class="sc">$</span>carat)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 5.01</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(diamonds<span class="sc">$</span>cut)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Fair"      "Good"      "Very Good" "Premium"   "Ideal"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>dplyr нь мөн <a href="data-transform.html" class="quarto-xref"><span>Chapter 3</span></a> хэсэгт дурдаагүй <code>[[</code>/<code>$</code>-тай дүйцэх функцээр хангадаг: <code><a href="https://dplyr.tidyverse.org/reference/pull.html">pull()</a></code>. <code><a href="https://dplyr.tidyverse.org/reference/pull.html">pull()</a></code> нь хувьсагчийн нэр эсвэл хувьсагчийн байрлалыг авч зөвхөн тэр баганыг буцаадаг. Энэ нь бид дээрх кодыг дамжуулах хоолой ашиглахаар дахин бичиж болно гэсэн үг юм:</p>
+<p>dplyr нь мөн <a href="data-transform.html" class="quarto-xref"><span>Chapter 3</span></a> хэсэгт дурдаагүй <code>[[</code>/<code>$</code>-тай дүйцэх функцээр хангадаг: <code>pull()</code>. <code>pull()</code> нь хувьсагчийн нэр эсвэл хувьсагчийн байрлалыг авч зөвхөн тэр баганыг буцаадаг. Энэ нь бид дээрх кодыг дамжуулах хоолой ашиглахаар дахин бичиж болно гэсэн үг юм:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html">pull</a></span><span class="op">(</span><span class="va">carat</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 5.01</span></span>
-<span></span>
-<span><span class="va">diamonds</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html">pull</a></span><span class="op">(</span><span class="va">cut</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Fair"      "Good"      "Very Good" "Premium"   "Ideal"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>diamonds <span class="sc">|&gt;</span> <span class="fu">pull</span>(carat) <span class="sc">|&gt;</span> <span class="fu">max</span>()</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 5.01</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>diamonds <span class="sc">|&gt;</span> <span class="fu">pull</span>(cut) <span class="sc">|&gt;</span> <span class="fu">levels</span>()</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Fair"      "Good"      "Very Good" "Premium"   "Ideal"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="tibble-үүд" class="level3" data-number="27.3.2"><h3 data-number="27.3.2" class="anchored" data-anchor-id="tibble-үүд">
-<span class="header-section-number">27.3.2</span> Tibble-үүд</h3>
+</section>
+<section id="tibble-үүд" class="level3" data-number="27.3.2">
+<h3 data-number="27.3.2" class="anchored" data-anchor-id="tibble-үүд"><span class="header-section-number">27.3.2</span> Tibble-үүд</h3>
 <p><code>$</code>-ийн тухайд tibble болон суурь <code>data.frame</code> хоёрын хооронд хэд хэдэн чухал ялгаа бий. Өгөгдлийн хүрээнүүд нь аливаа хувьсагчийн нэрийн угтварыг тааруулдаг (үүнийг <strong>хэсэгчилсэн тааруулалт</strong> гэж нэрлэдэг) бөгөөд багана байхгүй байсан ч гомдоллодоггүй:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>x1 <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">x</span></span>
-<span><span class="co">#&gt; [1] 1</span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">z</span></span>
-<span><span class="co">#&gt; NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x1 =</span> <span class="dv">1</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>x</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>z</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Tibble-үүд илүү хатуу байдаг: тэдгээр нь зөвхөн хувьсагчийн нэрийг яг таг тааруулдаг бөгөөд хэрэв таны хандахыг оролдож буй багана байхгүй бол анхааруулга өгөх болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x1 <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">tb</span><span class="op">$</span><span class="va">x</span></span>
-<span><span class="co">#&gt; Warning: Unknown or uninitialised column: `x`.</span></span>
-<span><span class="co">#&gt; NULL</span></span>
-<span><span class="va">tb</span><span class="op">$</span><span class="va">z</span></span>
-<span><span class="co">#&gt; Warning: Unknown or uninitialised column: `z`.</span></span>
-<span><span class="co">#&gt; NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>tb <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x1 =</span> <span class="dv">1</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>tb<span class="sc">$</span>x</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: Unknown or uninitialised column: `x`.</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; NULL</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>tb<span class="sc">$</span>z</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: Unknown or uninitialised column: `z`.</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ шалтгааны улмаас бид заримдаа tibble-үүдийг залхуу бас ууртай (lazy and surly) гэж хошигнодог: тэд бага ажил хийж, илүү их гомдоллодог.</p>
-</section><section id="жагсаалтууд" class="level3" data-number="27.3.3"><h3 data-number="27.3.3" class="anchored" data-anchor-id="жагсаалтууд">
-<span class="header-section-number">27.3.3</span> Жагсаалтууд</h3>
+</section>
+<section id="жагсаалтууд" class="level3" data-number="27.3.3">
+<h3 data-number="27.3.3" class="anchored" data-anchor-id="жагсаалтууд"><span class="header-section-number">27.3.3</span> Жагсаалтууд</h3>
 <p><code>[[</code> болон <code>$</code> нь жагсаалтуудтай ажиллахад мөн үнэхээр чухал бөгөөд тэдгээр нь <code>[</code>-ээс хэрхэн ялгагддагийг ойлгох нь чухал юм. <code>l</code> нэртэй жагсаалтаар ялгааг нь жишээлэн харуулъя:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>  a <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, </span>
-<span>  b <span class="op">=</span> <span class="st">"a string"</span>, </span>
-<span>  c <span class="op">=</span> <span class="va">pi</span>, </span>
-<span>  d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>l <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">a =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, </span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">b =</span> <span class="st">"a string"</span>, </span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">c =</span> pi, </span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">d =</span> <span class="fu">list</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">5</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>
-<p><code>[</code> нь дэд жагсаалтыг гаргаж авдаг. Та хэдэн элемент гаргаж авснаас үл хамааран үр дүн нь үргэлж жагсаалт байх болно.</p>
+<li><p><code>[</code> нь дэд жагсаалтыг гаргаж авдаг. Та хэдэн элемент гаргаж авснаас үл хамааран үр дүн нь үргэлж жагсаалт байх болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">l</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; List of 2</span></span>
-<span><span class="co">#&gt;  $ a: int [1:3] 1 2 3</span></span>
-<span><span class="co">#&gt;  $ b: chr "a string"</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">l</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; List of 1</span></span>
-<span><span class="co">#&gt;  $ a: int [1:3] 1 2 3</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">l</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; List of 1</span></span>
-<span><span class="co">#&gt;  $ d:List of 2</span></span>
-<span><span class="co">#&gt;   ..$ : num -1</span></span>
-<span><span class="co">#&gt;   ..$ : num -5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(l[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>])</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; List of 2</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ a: int [1:3] 1 2 3</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ b: chr "a string"</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(l[<span class="dv">1</span>])</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; List of 1</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ a: int [1:3] 1 2 3</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(l[<span class="dv">4</span>])</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; List of 1</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ d:List of 2</span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ..$ : num -1</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   ..$ : num -5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Векторуудын нэгэн адил та логик, бүхэл тоон эсвэл тэмдэгт вектороор дэд олонлог үүсгэж болно.</p>
-</li>
-<li>
-<p><code>[[</code> болон <code>$</code> нь жагсаалтаас ганц бүрэлдэхүүн хэсгийг гаргаж авдаг. Тэдгээр нь жагсаалтаас шатлалын нэг түвшнийг хасдаг.</p>
+<p>Векторуудын нэгэн адил та логик, бүхэл тоон эсвэл тэмдэгт вектороор дэд олонлог үүсгэж болно.</p></li>
+<li><p><code>[[</code> болон <code>$</code> нь жагсаалтаас ганц бүрэлдэхүүн хэсгийг гаргаж авдаг. Тэдгээр нь жагсаалтаас шатлалын нэг түвшнийг хасдаг.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">l</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  int [1:3] 1 2 3</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">l</span><span class="op">[[</span><span class="fl">4</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; List of 2</span></span>
-<span><span class="co">#&gt;  $ : num -1</span></span>
-<span><span class="co">#&gt;  $ : num -5</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">l</span><span class="op">$</span><span class="va">a</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  int [1:3] 1 2 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(l[[<span class="dv">1</span>]])</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  int [1:3] 1 2 3</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(l[[<span class="dv">4</span>]])</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; List of 2</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ : num -1</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ : num -5</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(l<span class="sc">$</span>a)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  int [1:3] 1 2 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
 </ul>
 <p><code>[[</code> нь жагсаалтын гүн рүү нэвтэрдэг бол <code>[</code> нь шинэ, жижиг жагсаалт буцаадаг учраас <code>[</code> болон <code>[[</code> хоёрын ялгаа жагсаалтын хувьд онцгой чухал юм. Ялгааг нь санахад тань туслахын тулд <a href="#fig-pepper" class="quarto-xref">Figure&nbsp;<span>27.1</span></a> зурагт харуулсан ер бусын перцний савыг харна уу. Хэрэв энэ перцний сав нь таны <code>pepper</code> жагсаалт бол <code>pepper[1]</code> нь дотроо ганц уут перц агуулсан перцний сав юм. <code>pepper[2]</code> нь яг ижил харагдах боловч хоёр дахь уутыг агуулна. <code>pepper[1:2]</code> нь хоёр уут перц агуулсан перцний сав байх болно. Харин <code>pepper[[1]]</code> нь перцний уутыг өөрийг нь гаргаж авна.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-pepper" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Гурван гэрэл зураг. Зүүн талд дотроо хэд хэдэн уут перцтэй шилэн сав, дунд нь нэг уут перцтэй ижил сав, баруун талд нь нэг уут перц байна.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-pepper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pepper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="diagrams/pepper.png" class="img-fluid figure-img" style="width:100.0%" alt="Гурван гэрэл зураг. Зүүн талд дотроо хэд хэдэн уут перцтэй шилэн сав, дунд нь нэг уут перцтэй ижил сав, баруун талд нь нэг уут перц байна.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pepper-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;27.1: (Зүүн) Хэдлигийн нэг удаа зочид буудлын өрөөнөөсөө олсон перцний сав. (Дунд) <code>pepper[1]</code>. (Баруун) <code>pepper[[1]]</code>
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
 <p>Өгөгдлийн хүрээтэй хамт 1 хэмжээст <code>[</code> ашиглах үед яг ижил зарчим үйлчилнэ: <code>df["x"]</code> нь нэг баганатай өгөгдлийн хүрээ буцаадаг бол <code>df[["x"]]</code> нь вектор буцаадаг.</p>
-</section><section id="дасгалууд-1" class="level3" data-number="27.3.4"><h3 data-number="27.3.4" class="anchored" data-anchor-id="дасгалууд-1">
-<span class="header-section-number">27.3.4</span> Дасгалууд</h3>
+</section>
+<section id="дасгалууд-1" class="level3" data-number="27.3.4">
+<h3 data-number="27.3.4" class="anchored" data-anchor-id="дасгалууд-1"><span class="header-section-number">27.3.4</span> Дасгалууд</h3>
 <ol type="1">
 <li><p>Векторын уртаас их эерэг бүхэл тоотой хамт <code>[[</code> ашиглахад юу болох вэ? Байхгүй нэрээр дэд олонлог үүсгэхэд юу болох вэ?</p></li>
 <li><p><code>pepper[[1]][1]</code> юу байх вэ? Харин <code>pepper[[1]][[1]]</code> юу байх вэ?</p></li>
-</ol></section></section><section id="apply-бүлийн-функцүүд" class="level2" data-number="27.4"><h2 data-number="27.4" class="anchored" data-anchor-id="apply-бүлийн-функцүүд">
-<span class="header-section-number">27.4</span> Apply бүлийн функцүүд</h2>
-<p><a href="iteration.html" class="quarto-xref"><span>Chapter 26</span></a> хэсэгт та <code><a href="https://dplyr.tidyverse.org/reference/across.html">dplyr::across()</a></code> болон map бүлийн функцүүд зэрэг давталт хийх tidyverse аргуудыг сурсан. Энэ хэсэгт та тэдгээрийн суурь хувилбар болох <strong>apply бүлийн</strong> талаар сурах болно. Энэ хүрээнд apply болон map нь ижил утгатай: хоёулаа векторын элемент бүрд функцийг хэрэглэхийг хэлнэ. Энд бид танд бодит амьдрал дээр тэдгээрийг таньж чаддаг болгох үүднээс энэ бүлийн товч тоймыг хүргэх болно.</p>
-<p>Энэ бүлийн хамгийн чухал гишүүн бол <code><a href="https://purrr.tidyverse.org/reference/map.html">purrr::map()</a></code><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>-тэй маш төстэй <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> юм. Үнэн хэрэгтээ бид <code><a href="https://purrr.tidyverse.org/reference/map.html">map()</a></code>-ийн илүү дэвшилтэт боломжуудыг ашиглаагүй тул та <a href="iteration.html" class="quarto-xref"><span>Chapter 26</span></a> хэсэг дэх <code><a href="https://purrr.tidyverse.org/reference/map.html">map()</a></code> дуудалт бүрийг <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>-аар орлуулж болно.</p>
-<p>Суурь R-д <code><a href="https://dplyr.tidyverse.org/reference/across.html">across()</a></code>-той яг таг дүйцэх функц байхгүй боловч та <code>[</code>-ийг <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>-тай хамт ашигласнаар үүнд дөхөж очиж чадна. Өгөгдлийн хүрээнүүд нь үндсэндээ багануудын жагсаалт байдаг тул өгөгдлийн хүрээн дээр <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>-ийг дуудах нь багана бүрд тухайн функцийг хэрэгжүүлдэг учраас энэ нь ажилладаг.</p>
+</ol>
+</section>
+</section>
+<section id="apply-бүлийн-функцүүд" class="level2" data-number="27.4">
+<h2 data-number="27.4" class="anchored" data-anchor-id="apply-бүлийн-функцүүд"><span class="header-section-number">27.4</span> Apply бүлийн функцүүд</h2>
+<p><a href="iteration.html" class="quarto-xref"><span>Chapter 26</span></a> хэсэгт та <code>dplyr::across()</code> болон map бүлийн функцүүд зэрэг давталт хийх tidyverse аргуудыг сурсан. Энэ хэсэгт та тэдгээрийн суурь хувилбар болох <strong>apply бүлийн</strong> талаар сурах болно. Энэ хүрээнд apply болон map нь ижил утгатай: хоёулаа векторын элемент бүрд функцийг хэрэглэхийг хэлнэ. Энд бид танд бодит амьдрал дээр тэдгээрийг таньж чаддаг болгох үүднээс энэ бүлийн товч тоймыг хүргэх болно.</p>
+<p>Энэ бүлийн хамгийн чухал гишүүн бол <code>purrr::map()</code><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>-тэй маш төстэй <code>lapply()</code> юм. Үнэн хэрэгтээ бид <code>map()</code>-ийн илүү дэвшилтэт боломжуудыг ашиглаагүй тул та <a href="iteration.html" class="quarto-xref"><span>Chapter 26</span></a> хэсэг дэх <code>map()</code> дуудалт бүрийг <code>lapply()</code>-аар орлуулж болно.</p>
+<p>Суурь R-д <code>across()</code>-той яг таг дүйцэх функц байхгүй боловч та <code>[</code>-ийг <code>lapply()</code>-тай хамт ашигласнаар үүнд дөхөж очиж чадна. Өгөгдлийн хүрээнүүд нь үндсэндээ багануудын жагсаалт байдаг тул өгөгдлийн хүрээн дээр <code>lapply()</code>-ийг дуудах нь багана бүрд тухайн функцийг хэрэгжүүлдэг учраас энэ нь ажилладаг.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1</span>, b <span class="op">=</span> <span class="fl">2</span>, c <span class="op">=</span> <span class="st">"a"</span>, d <span class="op">=</span> <span class="st">"b"</span>, e <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># First find numeric columns</span></span>
-<span><span class="va">num_cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">is.numeric</span><span class="op">)</span></span>
-<span><span class="va">num_cols</span></span>
-<span><span class="co">#&gt;     a     b     c     d     e </span></span>
-<span><span class="co">#&gt;  TRUE  TRUE FALSE FALSE  TRUE</span></span>
-<span></span>
-<span><span class="co"># Then transform each column with lapply() then replace the original values</span></span>
-<span><span class="va">df</span><span class="op">[</span>, <span class="va">num_cols</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="va">df</span><span class="op">[</span>, <span class="va">num_cols</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="va">x</span> <span class="op">*</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="va">df</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
-<span><span class="co">#&gt;       a     b c     d         e</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     2     4 a     b         8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">a =</span> <span class="dv">1</span>, <span class="at">b =</span> <span class="dv">2</span>, <span class="at">c =</span> <span class="st">"a"</span>, <span class="at">d =</span> <span class="st">"b"</span>, <span class="at">e =</span> <span class="dv">4</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># First find numeric columns</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>num_cols <span class="ot">&lt;-</span> <span class="fu">sapply</span>(df, is.numeric)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>num_cols</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     a     b     c     d     e </span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  TRUE  TRUE FALSE FALSE  TRUE</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Then transform each column with lapply() then replace the original values</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>df[, num_cols] <span class="ot">&lt;-</span> <span class="fu">lapply</span>(df[, num_cols, <span class="at">drop =</span> <span class="cn">FALSE</span>], \(x) x <span class="sc">*</span> <span class="dv">2</span>)</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>df</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       a     b c     d         e</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     2     4 a     b         8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Дээрх код нь <code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code> хэмээх шинэ функц ашигласан байна. Энэ нь <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>-тай төстэй боловч үр дүнг нь үргэлж хялбарчлахыг (simplify) оролддог тул нэрэндээ <code>s</code> үсэгтэй бөгөөд энд жагсаалтын оронд логик вектор үүсгэж байна. Хялбарчлал нь бүтэлгүйтэж танд санаанд оромгүй төрөл өгөх магадлалтай тул бид үүнийг программчлалд ашиглахыг зөвлөдөггүй боловч интерактив байдлаар ашиглахад ихэвчлэн зүгээр байдаг. purrr-д бидний <a href="iteration.html" class="quarto-xref"><span>Chapter 26</span></a> хэсэгт дурдаагүй <code><a href="https://purrr.tidyverse.org/reference/map.html">map_vec()</a></code> хэмээх ижил төстэй функц байдаг.</p>
-<p>Суурь R нь векторт хэрэглэх буюу <strong>v</strong>ector apply гэдгийн товчлол болох <code><a href="https://rdrr.io/r/base/lapply.html">vapply()</a></code> хэмээх <code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code>-ийн илүү хатуу хувилбарыг олгодог. Энэ нь хүлээгдэж буй төрлийг зааж өгдөг нэмэлт аргумент авдаг бөгөөд оролтоос үл хамааран хялбарчлал ижил замаар явагдахыг баталгаажуулдаг. Жишээлбэл, бид дээрх <code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code> дуудалтыг <code><a href="https://rdrr.io/r/base/numeric.html">is.numeric()</a></code> нь 1 урттай логик вектор буцаана гэж хүлээж байгаагаа зааж өгсөн энэхүү <code><a href="https://rdrr.io/r/base/lapply.html">vapply()</a></code>-аар орлуулж болно:</p>
+<p>Дээрх код нь <code>sapply()</code> хэмээх шинэ функц ашигласан байна. Энэ нь <code>lapply()</code>-тай төстэй боловч үр дүнг нь үргэлж хялбарчлахыг (simplify) оролддог тул нэрэндээ <code>s</code> үсэгтэй бөгөөд энд жагсаалтын оронд логик вектор үүсгэж байна. Хялбарчлал нь бүтэлгүйтэж танд санаанд оромгүй төрөл өгөх магадлалтай тул бид үүнийг программчлалд ашиглахыг зөвлөдөггүй боловч интерактив байдлаар ашиглахад ихэвчлэн зүгээр байдаг. purrr-д бидний <a href="iteration.html" class="quarto-xref"><span>Chapter 26</span></a> хэсэгт дурдаагүй <code>map_vec()</code> хэмээх ижил төстэй функц байдаг.</p>
+<p>Суурь R нь векторт хэрэглэх буюу <strong>v</strong>ector apply гэдгийн товчлол болох <code>vapply()</code> хэмээх <code>sapply()</code>-ийн илүү хатуу хувилбарыг олгодог. Энэ нь хүлээгдэж буй төрлийг зааж өгдөг нэмэлт аргумент авдаг бөгөөд оролтоос үл хамааран хялбарчлал ижил замаар явагдахыг баталгаажуулдаг. Жишээлбэл, бид дээрх <code>sapply()</code> дуудалтыг <code>is.numeric()</code> нь 1 урттай логик вектор буцаана гэж хүлээж байгаагаа зааж өгсөн энэхүү <code>vapply()</code>-аар орлуулж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">is.numeric</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     a     b     c     d     e </span></span>
-<span><span class="co">#&gt;  TRUE  TRUE FALSE FALSE  TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vapply</span>(df, is.numeric, <span class="fu">logical</span>(<span class="dv">1</span>))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     a     b     c     d     e </span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  TRUE  TRUE FALSE FALSE  TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://rdrr.io/r/base/lapply.html">sapply()</a></code> болон <code><a href="https://rdrr.io/r/base/lapply.html">vapply()</a></code> хоёрын ялгаа нь функц дотор байх үедээ үнэхээр чухал байдаг (учир нь энэ нь ер бусын оролтод функцийн тэсвэртэй байх чадварт асар их нөлөө үзүүлдэг), харин өгөгдлийн шинжилгээнд тийм ч их хамаатай байдаггүй.</p>
-<p>Apply бүлийн өөр нэг чухал гишүүн бол ганц бүлэглэсэн хураангуйг тооцоолдог <code><a href="https://rdrr.io/r/base/tapply.html">tapply()</a></code> юм:</p>
+<p><code>sapply()</code> болон <code>vapply()</code> хоёрын ялгаа нь функц дотор байх үедээ үнэхээр чухал байдаг (учир нь энэ нь ер бусын оролтод функцийн тэсвэртэй байх чадварт асар их нөлөө үзүүлдэг), харин өгөгдлийн шинжилгээнд тийм ч их хамаатай байдаггүй.</p>
+<p>Apply бүлийн өөр нэг чухал гишүүн бол ганц бүлэглэсэн хураангуйг тооцоолдог <code>tapply()</code> юм:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">diamonds</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">cut</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>price <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">price</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 5 × 2</span></span>
-<span><span class="co">#&gt;   cut       price</span></span>
-<span><span class="co">#&gt;   &lt;ord&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Fair      4359.</span></span>
-<span><span class="co">#&gt; 2 Good      3929.</span></span>
-<span><span class="co">#&gt; 3 Very Good 3982.</span></span>
-<span><span class="co">#&gt; 4 Premium   4584.</span></span>
-<span><span class="co">#&gt; 5 Ideal     3458.</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html">tapply</a></span><span class="op">(</span><span class="va">diamonds</span><span class="op">$</span><span class="va">price</span>, <span class="va">diamonds</span><span class="op">$</span><span class="va">cut</span>, <span class="va">mean</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      Fair      Good Very Good   Premium     Ideal </span></span>
-<span><span class="co">#&gt;  4358.758  3928.864  3981.760  4584.258  3457.542</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>diamonds <span class="sc">|&gt;</span> </span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(cut) <span class="sc">|&gt;</span> </span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">price =</span> <span class="fu">mean</span>(price))</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 5 × 2</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   cut       price</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;ord&gt;     &lt;dbl&gt;</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Fair      4359.</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Good      3929.</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Very Good 3982.</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Premium   4584.</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Ideal     3458.</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(diamonds<span class="sc">$</span>price, diamonds<span class="sc">$</span>cut, mean)</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      Fair      Good Very Good   Premium     Ideal </span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  4358.758  3928.864  3981.760  4584.258  3457.542</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Харамсалтай нь <code><a href="https://rdrr.io/r/base/tapply.html">tapply()</a></code> нь үр дүнгээ нэрлэсэн вектор хэлбэрээр буцаадаг бөгөөд хэрэв та олон хураангуй болон бүлэглэх хувьсагчдыг нэг өгөгдлийн хүрээнд цуглуулахыг хүсвэл бага зэрэг уран гимнастик хийх шаардлагатай болдог (үүнийг хийхгүйгээр зүгээр л чөлөөтэй хөвөх векторуудтай ажиллах боломжтой нь мэдээж боловч бидний туршлагаас харахад энэ нь зүгээр л ажлыг хойшлуулдаг). Хэрэв та бусад бүлэглэсэн хураангуйг гүйцэтгэхийн тулд <code><a href="https://rdrr.io/r/base/tapply.html">tapply()</a></code> эсвэл бусад суурь аргуудыг хэрхэн ашиглаж болохыг харахыг хүсвэл Хэдли цөөн хэдэн аргыг <a href="https://gist.github.com/hadley/c430501804349d382ce90754936ab8ec">нэгэн gist дээр</a> цуглуулсан байна.</p>
-<p>Apply бүлийн сүүлчийн гишүүн бол матриц болон массивтай ажилладаг үндсэн <code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code> функц юм. Ялангуяа <code>lapply(df, something)</code> хийхийн удаан бөгөөд аюултай байж болзошгүй арга болох <code>apply(df, 2, something)</code>-ээс болгоомжлоорой. Бид ихэвчлэн матриц бус өгөгдлийн хүрээтэй ажилладаг учраас энэ нь өгөгдлийн шинжлэх ухаанд ховор тохиолддог.</p>
-</section><section id="for-давталтууд" class="level2" data-number="27.5"><h2 data-number="27.5" class="anchored" data-anchor-id="for-давталтууд">
-<span class="header-section-number">27.5</span> <code>for</code> давталтууд</h2>
+<p>Харамсалтай нь <code>tapply()</code> нь үр дүнгээ нэрлэсэн вектор хэлбэрээр буцаадаг бөгөөд хэрэв та олон хураангуй болон бүлэглэх хувьсагчдыг нэг өгөгдлийн хүрээнд цуглуулахыг хүсвэл бага зэрэг уран гимнастик хийх шаардлагатай болдог (үүнийг хийхгүйгээр зүгээр л чөлөөтэй хөвөх векторуудтай ажиллах боломжтой нь мэдээж боловч бидний туршлагаас харахад энэ нь зүгээр л ажлыг хойшлуулдаг). Хэрэв та бусад бүлэглэсэн хураангуйг гүйцэтгэхийн тулд <code>tapply()</code> эсвэл бусад суурь аргуудыг хэрхэн ашиглаж болохыг харахыг хүсвэл Хэдли цөөн хэдэн аргыг <a href="https://gist.github.com/hadley/c430501804349d382ce90754936ab8ec">нэгэн gist дээр</a> цуглуулсан байна.</p>
+<p>Apply бүлийн сүүлчийн гишүүн бол матриц болон массивтай ажилладаг үндсэн <code>apply()</code> функц юм. Ялангуяа <code>lapply(df, something)</code> хийхийн удаан бөгөөд аюултай байж болзошгүй арга болох <code>apply(df, 2, something)</code>-ээс болгоомжлоорой. Бид ихэвчлэн матриц бус өгөгдлийн хүрээтэй ажилладаг учраас энэ нь өгөгдлийн шинжлэх ухаанд ховор тохиолддог.</p>
+</section>
+<section id="for-давталтууд" class="level2" data-number="27.5">
+<h2 data-number="27.5" class="anchored" data-anchor-id="for-давталтууд"><span class="header-section-number">27.5</span> <code>for</code> давталтууд</h2>
 <p><code>for</code> давталтууд нь apply болон map бүлийн аль аль нь цаанаа ашигладаг давталтын үндсэн барилгын блок юм. <code>for</code> давталтууд нь таныг илүү туршлагатай R программч болох тусам сурахад чухал ач холбогдолтой хүчирхэг бөгөөд ерөнхий хэрэгслүүд юм. <code>for</code> давталтын үндсэн бүтэц дараах байдалтай харагдана:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">element</span> <span class="kw">in</span> <span class="va">vector</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="co"># do something with element</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (element <span class="cf">in</span> vector) {</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># do something with element</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>for</code> давталтын хамгийн шууд хэрэглээ бол <code><a href="https://purrr.tidyverse.org/reference/map.html">walk()</a></code>-тэй ижил үр дүнд хүрэх буюу жагсаалтын элемент бүр дээр дагалдах үйлчлэлтэй ямар нэгэн функцийг дуудах явдал юм. Жишээлбэл, <a href="iteration.html#sec-save-database" class="quarto-xref"><span>Section 26.4.1</span></a> хэсэгт <code><a href="https://purrr.tidyverse.org/reference/map.html">walk()</a></code> ашиглахын оронд:</p>
+<p><code>for</code> давталтын хамгийн шууд хэрэглээ бол <code>walk()</code>-тэй ижил үр дүнд хүрэх буюу жагсаалтын элемент бүр дээр дагалдах үйлчлэлтэй ямар нэгэн функцийг дуудах явдал юм. Жишээлбэл, <a href="iteration.html#sec-save-database" class="quarto-xref"><span>Section 26.4.1</span></a> хэсэгт <code>walk()</code> ашиглахын оронд:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">paths</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">walk</a></span><span class="op">(</span><span class="va">append_file</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>paths <span class="sc">|&gt;</span> <span class="fu">walk</span>(append_file)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Бид <code>for</code> давталт ашиглаж болох байсан:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">path</span> <span class="kw">in</span> <span class="va">paths</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu">append_file</span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (path <span class="cf">in</span> paths) {</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">append_file</span>(path)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Хэрэв та <code>for</code> давталтын гаралтыг хадгалахыг хүсвэл, жишээ нь бидний <a href="iteration.html" class="quarto-xref"><span>Chapter 26</span></a> хэсэгт хийсэн шиг хавтас доторх бүх excel файлыг унших үед зүйлс арай илүү төвөгтэй болдог:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">paths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html">dir</a></span><span class="op">(</span><span class="st">"data/gapminder"</span>, pattern <span class="op">=</span> <span class="st">"\\.xlsx$"</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="va">paths</span>, <span class="fu">readxl</span><span class="fu">::</span><span class="va"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>paths <span class="ot">&lt;-</span> <span class="fu">dir</span>(<span class="st">"data/gapminder"</span>, <span class="at">pattern =</span> <span class="st">"</span><span class="sc">\\</span><span class="st">.xlsx$"</span>, <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">map</span>(paths, readxl<span class="sc">::</span>read_excel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Таны ашиглаж болох цөөн хэдэн өөр арга байдаг боловч гаралт ямар харагдахыг урьдчилан тодорхой зааж өгөхийг бид зөвлөж байна. Энэ тохиолдолд бидэнд <code>paths</code>-тэй ижил урттай жагсаалт хэрэгтэй болох ба үүнийг бид <code><a href="https://rdrr.io/r/base/vector.html">vector()</a></code> ашиглан үүсгэж болно:</p>
+<p>Таны ашиглаж болох цөөн хэдэн өөр арга байдаг боловч гаралт ямар харагдахыг урьдчилан тодорхой зааж өгөхийг бид зөвлөж байна. Энэ тохиолдолд бидэнд <code>paths</code>-тэй ижил урттай жагсаалт хэрэгтэй болох ба үүнийг бид <code>vector()</code> ашиглан үүсгэж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">vector</a></span><span class="op">(</span><span class="st">"list"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">paths</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">"list"</span>, <span class="fu">length</span>(paths))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Дараа нь <code>paths</code>-ийн элементүүд дээгүүр давтахын оронд бид тэдгээрийн индексүүд дээгүүр давтах бөгөөд <code>paths</code>-ийн элемент бүрд нэг индекс үүсгэхийн тулд <code><a href="https://rdrr.io/r/base/seq.html">seq_along()</a></code>-ийг ашиглана:</p>
+<p>Дараа нь <code>paths</code>-ийн элементүүд дээгүүр давтахын оронд бид тэдгээрийн индексүүд дээгүүр давтах бөгөөд <code>paths</code>-ийн элемент бүрд нэг индекс үүсгэхийн тулд <code>seq_along()</code>-ийг ашиглана:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">paths</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1]  1  2  3  4  5  6  7  8  9 10 11 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq_along</span>(paths)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  1  2  3  4  5  6  7  8  9 10 11 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Оролт дахь байрлал бүрийг гаралт дахь харгалзах байрлалтай холбох боломжийг олгодог учраас индексүүдийг ашиглах нь чухал юм:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">paths</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">files</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu">readxl</span><span class="fu">::</span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="va">paths</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(paths)) {</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  files[[i]] <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(paths[[i]])</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Tibble-үүдийн жагсаалтыг ганц tibble болгон нэгтгэхийн тулд та <code><a href="https://rdrr.io/r/base/do.call.html">do.call()</a></code> + <code><a href="https://rdrr.io/r/base/cbind.html">rbind()</a></code>-ийг ашиглаж болно:</p>
+<p>Tibble-үүдийн жагсаалтыг ганц tibble болгон нэгтгэхийн тулд та <code>do.call()</code> + <code>rbind()</code>-ийг ашиглаж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="va">files</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 1,704 × 5</span></span>
-<span><span class="co">#&gt;   country     continent lifeExp      pop gdpPercap</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Afghanistan Asia         28.8  8425333      779.</span></span>
-<span><span class="co">#&gt; 2 Albania     Europe       55.2  1282697     1601.</span></span>
-<span><span class="co">#&gt; 3 Algeria     Africa       43.1  9279525     2449.</span></span>
-<span><span class="co">#&gt; 4 Angola      Africa       30.0  4232095     3521.</span></span>
-<span><span class="co">#&gt; 5 Argentina   Americas     62.5 17876956     5911.</span></span>
-<span><span class="co">#&gt; 6 Australia   Oceania      69.1  8691212    10040.</span></span>
-<span><span class="co">#&gt; # ℹ 1,698 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">do.call</span>(rbind, files)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,704 × 5</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   country     continent lifeExp      pop gdpPercap</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Afghanistan Asia         28.8  8425333      779.</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Albania     Europe       55.2  1282697     1601.</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Algeria     Africa       43.1  9279525     2449.</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Angola      Africa       30.0  4232095     3521.</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Argentina   Americas     62.5 17876956     5911.</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Australia   Oceania      69.1  8691212    10040.</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,698 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Жагсаалт үүсгэж, үр дүнгээ явц дунд нь хадгалахын оронд ашиглах илүү энгийн арга бол өгөгдлийн хүрээг хэсэг хэсгээр нь угсрах явдал юм:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="cn">NULL</span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">path</span> <span class="kw">in</span> <span class="va">paths</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">out</span>, <span class="fu">readxl</span><span class="fu">::</span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="va">path</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (path <span class="cf">in</span> paths) {</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">rbind</span>(out, readxl<span class="sc">::</span><span class="fu">read_excel</span>(path))</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Вектор маш урт болох үед энэ нь маш удаан болдог учраас бид энэ загвараас зайлсхийхийг зөвлөж байна. Энэ бол <code>for</code> давталтууд удаан байдаг гэх тасралтгүй яригддаг цуу ярианы эх сурвалж юм: давталтууд удаан биш, харин векторыг давталт бүрд сунгаж өсгөх нь удаан байдаг.</p>
-</section><section id="графикууд" class="level2" data-number="27.6"><h2 data-number="27.6" class="anchored" data-anchor-id="графикууд">
-<span class="header-section-number">27.6</span> Графикууд</h2>
+</section>
+<section id="графикууд" class="level2" data-number="27.6">
+<h2 data-number="27.6" class="anchored" data-anchor-id="графикууд"><span class="header-section-number">27.6</span> Графикууд</h2>
 <p>Бусад тохиолдолд tidyverse ашигладаггүй олон R хэрэглэгчид ч ухаалаг анхдагч тохиргоо, автомат тайлбар, орчин үеийн харагдах байдал зэрэг ашигтай боломжуудаас нь болж график зурахдаа ggplot2-ийг илүүд үздэг. Гэсэн хэдий ч суурь R-ийн график байгуулах функцүүд нь маш товчхон буюу энгийн хайгуулын график зурахад маш бага бичих шаардлагатай учраас ашигтай хэвээр байна.</p>
-<p>Бодит амьдрал дээр таны харах суурь графикийн хоёр үндсэн төрөл байдаг: тус бүрдээ <code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code> болон <code><a href="https://rdrr.io/r/graphics/hist.html">hist()</a></code> функцээр зурагддаг сарнилын диаграмм болон гистограмм. diamonds өгөгдлийн олонлогоос авсан хурдан жишээ энд байна:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Left</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">diamonds</span><span class="op">$</span><span class="va">carat</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Right</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">diamonds</span><span class="op">$</span><span class="va">carat</span>, <span class="va">diamonds</span><span class="op">$</span><span class="va">price</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Бодит амьдрал дээр таны харах суурь графикийн хоёр үндсэн төрөл байдаг: тус бүрдээ <code>plot()</code> болон <code>hist()</code> функцээр зурагддаг сарнилын диаграмм болон гистограмм. diamonds өгөгдлийн олонлогоос авсан хурдан жишээ энд байна:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Left</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(diamonds<span class="sc">$</span>carat)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Right</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(diamonds<span class="sc">$</span>carat, diamonds<span class="sc">$</span>price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
@@ -918,18 +927,25 @@ Figure&nbsp;27.1: (Зүүн) Хэдлигийн нэг удаа зочид бу�
 </div>
 </div>
 <p>Суурь график байгуулах функцүүд нь векторуудтай ажилладаг тул та <code>$</code> эсвэл өөр ямар нэгэн арга ашиглан өгөгдлийн хүрээнээс багануудыг гаргаж авах хэрэгтэй гэдгийг анхаарна уу.</p>
-</section><section id="дүгнэлт" class="level2" data-number="27.7"><h2 data-number="27.7" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">27.7</span> Дүгнэлт</h2>
+</section>
+<section id="дүгнэлт" class="level2" data-number="27.7">
+<h2 data-number="27.7" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">27.7</span> Дүгнэлт</h2>
 <p>Энэ бүлэгт бид танд дэд олонлог үүсгэх болон давталт хийхэд тустай суурь R-ийн сонгомол функцүүдийг харууллаа. Суурь R-ийн функцүүд нь өгөгдлийн хүрээ болон ямар нэгэн баганын тодорхойлолтыг бус, харин тусдаа векторуудыг авдаг учраас номын бусад хэсэгт авч үзсэн аргуудтай харьцуулахад “өгөгдлийн хүрээ”-ний гэхээсээ илүү “вектор”-ын шинж чанартай байдаг. Энэ нь программчлахад амьдралыг ихэвчлэн хялбар болгодог бөгөөд таныг илүү олон функц бичиж, өөрийн багцуудыг бичиж эхлэх үед улам бүр чухал болдог.</p>
 <p>Энэ бүлгээр номын программчлалын хэсэг өндөрлөж байна. Та зүгээр л R ашигладаг өгөгдлийн судлаач бус, харин R хэл дээр <em>программчилж</em> чаддаг өгөгдлийн судлаач болох аялалдаа бат бөх эхлэлийг тавилаа. Эдгээр бүлгүүд таны программчлалын сонирхлыг өдөөсөн бөгөөд та энэ номоос гадна илүү ихийг сурахыг тэсэн ядан хүлээж байгаа гэдэгт бид найдаж байна.</p>
 
 
-</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
 <ol>
 <li id="fn1"><p>Өгөгдлийн хүрээг нэг хэмжээст объект шиг хэрхэн дэд олонлог болгон хуваах болон матрицаар хэрхэн дэд олонлог үүсгэхийг үзэхийн тулд <a href="https://adv-r.hadley.nz/subsetting.html#subset-multiple" class="uri">https://adv-r.hadley.nz/subsetting.html#subset-multiple</a> хаягаар орж уншина уу.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Гэхдээ энэ нь бүлэглэсэн өгөгдлийн хүрээг өөрөөр боловсруулдаггүй бөгөөд <code><a href="https://tidyselect.r-lib.org/reference/starts_with.html">starts_with()</a></code> зэрэг сонголтын туслах функцүүдийг дэмждэггүй.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Гэхдээ энэ нь бүлэглэсэн өгөгдлийн хүрээг өөрөөр боловсруулдаггүй бөгөөд <code>starts_with()</code> зэрэг сонголтын туслах функцүүдийг дэмждэггүй.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>Энэ нь зүгээр л явцын мөр болон алдаа гарсан тохиолдолд аль элемент асуудал үүсгэснийг мэдээлэх зэрэг эвтэйхэн боломжуудаар дутмаг байдаг.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1401,9 +1417,12 @@ Figure&nbsp;27.1: (Зүүн) Хэдлигийн нэг удаа зочид бу�
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./iteration.html" class="pagination-link" aria-label="Давталт">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Давталт</span></span>
       </a>          
@@ -1415,18 +1434,8 @@ Figure&nbsp;27.1: (Зүүн) Хэдлигийн нэг удаа зочид бу�
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/base-R.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

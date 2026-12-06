@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>16&nbsp; Фактор – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>16&nbsp; Фактор – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,46 +409,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li>
-<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">16.1</span> Удиртгал</a>
+  <li><a href="#удиртгал" id="toc-удиртгал" class="nav-link active" data-scroll-target="#удиртгал"><span class="header-section-number">16.1</span> Удиртгал</a>
   <ul class="collapse">
-<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB"><span class="header-section-number">16.1.1</span> Урьдчилсан бэлтгэл</a></li>
-  </ul>
-</li>
-  <li><a href="#%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D1%8B%D0%BD-%D2%AF%D0%BD%D0%B4%D1%8D%D1%81" id="toc-факторын-үндэс" class="nav-link" data-scroll-target="#%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D1%8B%D0%BD-%D2%AF%D0%BD%D0%B4%D1%8D%D1%81"><span class="header-section-number">16.2</span> Факторын үндэс</a></li>
-  <li>
-<a href="#general-social-survey" id="toc-general-social-survey" class="nav-link" data-scroll-target="#general-social-survey"><span class="header-section-number">16.3</span> General Social Survey</a>
+  <li><a href="#урьдчилсан-бэлтгэл" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#урьдчилсан-бэлтгэл"><span class="header-section-number">16.1.1</span> Урьдчилсан бэлтгэл</a></li>
+  </ul></li>
+  <li><a href="#факторын-үндэс" id="toc-факторын-үндэс" class="nav-link" data-scroll-target="#факторын-үндэс"><span class="header-section-number">16.2</span> Факторын үндэс</a></li>
+  <li><a href="#general-social-survey" id="toc-general-social-survey" class="nav-link" data-scroll-target="#general-social-survey"><span class="header-section-number">16.3</span> General Social Survey</a>
   <ul class="collapse">
-<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">16.3.1</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#sec-modifying-factor-order" id="toc-sec-modifying-factor-order" class="nav-link" data-scroll-target="#sec-modifying-factor-order"><span class="header-section-number">16.4</span> Факторын дарааллыг өөрчлөх</a>
+  <li><a href="#дасгал" id="toc-дасгал" class="nav-link" data-scroll-target="#дасгал"><span class="header-section-number">16.3.1</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#sec-modifying-factor-order" id="toc-sec-modifying-factor-order" class="nav-link" data-scroll-target="#sec-modifying-factor-order"><span class="header-section-number">16.4</span> Факторын дарааллыг өөрчлөх</a>
   <ul class="collapse">
-<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-1" id="toc-дасгал-1" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-1"><span class="header-section-number">16.4.1</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D1%8B%D0%BD-%D1%82%D2%AF%D0%B2%D1%88%D0%BD%D0%B8%D0%B9%D0%B3-%D3%A9%D3%A9%D1%80%D1%87%D0%BB%D3%A9%D1%85" id="toc-факторын-түвшнийг-өөрчлөх" class="nav-link" data-scroll-target="#%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D1%8B%D0%BD-%D1%82%D2%AF%D0%B2%D1%88%D0%BD%D0%B8%D0%B9%D0%B3-%D3%A9%D3%A9%D1%80%D1%87%D0%BB%D3%A9%D1%85"><span class="header-section-number">16.5</span> Факторын түвшнийг өөрчлөх</a>
+  <li><a href="#дасгал-1" id="toc-дасгал-1" class="nav-link" data-scroll-target="#дасгал-1"><span class="header-section-number">16.4.1</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#факторын-түвшнийг-өөрчлөх" id="toc-факторын-түвшнийг-өөрчлөх" class="nav-link" data-scroll-target="#факторын-түвшнийг-өөрчлөх"><span class="header-section-number">16.5</span> Факторын түвшнийг өөрчлөх</a>
   <ul class="collapse">
-<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-2" id="toc-дасгал-2" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-2"><span class="header-section-number">16.5.1</span> Дасгал</a></li>
-  </ul>
-</li>
+  <li><a href="#дасгал-2" id="toc-дасгал-2" class="nav-link" data-scroll-target="#дасгал-2"><span class="header-section-number">16.5.1</span> Дасгал</a></li>
+  </ul></li>
   <li><a href="#sec-ordered-factors" id="toc-sec-ordered-factors" class="nav-link" data-scroll-target="#sec-ordered-factors"><span class="header-section-number">16.6</span> Эрэмбэтэй фактор</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">16.7</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/factors.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">16.7</span> Дүгнэлт</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./factors.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./factors.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-factors" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Фактор</span></span></h1>
 </div>
 
@@ -456,241 +461,247 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><section id="удиртгал" class="level2" data-number="16.1"><h2 data-number="16.1" class="anchored" data-anchor-id="удиртгал">
-<span class="header-section-number">16.1</span> Удиртгал</h2>
+</header>
+
+
+<section id="удиртгал" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="удиртгал"><span class="header-section-number">16.1</span> Удиртгал</h2>
 <p>Факторыг авч болох утгууд нь тогтсон, урьдчилан мэдэгдэж буй ангиллын хувьсагчдыг илэрхийлэхэд ашигладаг. Мөн тэмдэгт векторын утгуудыг цагаан толгойн дарааллаас өөрөөр харуулахад тустай.</p>
-<p>Эхлээд өгөгдлийн шинжилгээнд фактор яагаад хэрэгтэйг<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, <code><a href="https://rdrr.io/r/base/factor.html">factor()</a></code> ашиглан хэрхэн үүсгэхийг үзнэ. Дараа нь туршилт хийхэд тохиромжтой олон ангиллын хувьсагч агуулсан <code>gss_cat</code> өгөгдлийн олонлогтой танилцана. Тухайн өгөгдлийг ашиглан факторын түвшний дараалал, утгыг өөрчлөх дадлага хийгээд, эцэст нь эрэмбэтэй факторыг авч үзнэ.</p>
-<section id="урьдчилсан-бэлтгэл" class="level3" data-number="16.1.1"><h3 data-number="16.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл">
-<span class="header-section-number">16.1.1</span> Урьдчилсан бэлтгэл</h3>
+<p>Эхлээд өгөгдлийн шинжилгээнд фактор яагаад хэрэгтэйг<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, <code>factor()</code> ашиглан хэрхэн үүсгэхийг үзнэ. Дараа нь туршилт хийхэд тохиромжтой олон ангиллын хувьсагч агуулсан <code>gss_cat</code> өгөгдлийн олонлогтой танилцана. Тухайн өгөгдлийг ашиглан факторын түвшний дараалал, утгыг өөрчлөх дадлага хийгээд, эцэст нь эрэмбэтэй факторыг авч үзнэ.</p>
+<section id="урьдчилсан-бэлтгэл" class="level3" data-number="16.1.1">
+<h3 data-number="16.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл"><span class="header-section-number">16.1.1</span> Урьдчилсан бэлтгэл</h3>
 <p>R-ийн суурь орчин фактор үүсгэж, өөрчлөх үндсэн хэрэгслүүдтэй. Бид тэдгээрийг tidyverse-ийн үндсэн багцуудын нэг болох <strong>forcats</strong>-аар өргөтгөнө. Ангиллын буюу англиар <strong>cat</strong>egorical хувьсагчтай ажиллахад зориулсан уг багц фактор боловсруулах олон туслах функц агуулдаг. forcats нэр нь factors үгийн үсгүүдийг сэлгэснээр үүссэн.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section><section id="факторын-үндэс" class="level2" data-number="16.2"><h2 data-number="16.2" class="anchored" data-anchor-id="факторын-үндэс">
-<span class="header-section-number">16.2</span> Факторын үндэс</h2>
+</section>
+</section>
+<section id="факторын-үндэс" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="факторын-үндэс"><span class="header-section-number">16.2</span> Факторын үндэс</h2>
 <p>Сарыг бүртгэдэг хувьсагч байна гэж төсөөлье:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Dec"</span>, <span class="st">"Apr"</span>, <span class="st">"Jan"</span>, <span class="st">"Mar"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Dec"</span>, <span class="st">"Apr"</span>, <span class="st">"Jan"</span>, <span class="st">"Mar"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ хувьсагчийг тэмдэгт мөрөөр хадгалахад хоёр асуудал гарна:</p>
 <ol type="1">
-<li>
-<p>Боломжит сар ердөө арван хоёр боловч нэрийг буруу бичихээс сэргийлэх шалгалт байхгүй:</p>
+<li><p>Боломжит сар ердөө арван хоёр боловч нэрийг буруу бичихээс сэргийлэх шалгалт байхгүй:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Dec"</span>, <span class="st">"Apr"</span>, <span class="st">"Jam"</span>, <span class="st">"Mar"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-<li>
-<p>Утгууд сарыг илэрхийлэх зохистой дарааллаар эрэмбэлэгдэхгүй:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Dec"</span>, <span class="st">"Apr"</span>, <span class="st">"Jam"</span>, <span class="st">"Mar"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Утгууд сарыг илэрхийлэх зохистой дарааллаар эрэмбэлэгдэхгүй:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="va">x1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Apr" "Dec" "Jan" "Mar"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(x1)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Apr" "Dec" "Jan" "Mar"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
 </ol>
 <p>Эдгээр асуудлыг хоёуланг нь фактороор шийдвэрлэнэ. Фактор үүсгэхийн тулд эхлээд зөвшөөрөгдөх <strong>түвшнүүдийн</strong> жагсаалтыг бэлтгэнэ:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">month_levels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
-<span>  <span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>, <span class="st">"Apr"</span>, <span class="st">"May"</span>, <span class="st">"Jun"</span>,</span>
-<span>  <span class="st">"Jul"</span>, <span class="st">"Aug"</span>, <span class="st">"Sep"</span>, <span class="st">"Oct"</span>, <span class="st">"Nov"</span>, <span class="st">"Dec"</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>month_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>, <span class="st">"Apr"</span>, <span class="st">"May"</span>, <span class="st">"Jun"</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Jul"</span>, <span class="st">"Aug"</span>, <span class="st">"Sep"</span>, <span class="st">"Oct"</span>, <span class="st">"Nov"</span>, <span class="st">"Dec"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Дараа нь фактор үүсгэж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">x1</span>, levels <span class="op">=</span> <span class="va">month_levels</span><span class="op">)</span></span>
-<span><span class="va">y1</span></span>
-<span><span class="co">#&gt; [1] Dec Apr Jan Mar</span></span>
-<span><span class="co">#&gt; Levels: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="va">y1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] Jan Mar Apr Dec</span></span>
-<span><span class="co">#&gt; Levels: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>y1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(x1, <span class="at">levels =</span> month_levels)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>y1</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] Dec Apr Jan Mar</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(y1)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] Jan Mar Apr Dec</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Жагсаасан түвшнүүдэд ороогүй утгууд мэдэгдэлгүйгээр NA болж хувирна:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">x2</span>, levels <span class="op">=</span> <span class="va">month_levels</span><span class="op">)</span></span>
-<span><span class="va">y2</span></span>
-<span><span class="co">#&gt; [1] Dec  Apr  &lt;NA&gt; Mar </span></span>
-<span><span class="co">#&gt; Levels: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>y2 <span class="ot">&lt;-</span> <span class="fu">factor</span>(x2, <span class="at">levels =</span> month_levels)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y2</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] Dec  Apr  &lt;NA&gt; Mar </span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Ийм хөрвүүлэлт эрсдэлтэй санагдвал <code><a href="https://forcats.tidyverse.org/reference/fct.html">forcats::fct()</a></code> ашиглаж болно:</p>
+<p>Ийм хөрвүүлэлт эрсдэлтэй санагдвал <code>forcats::fct()</code> ашиглаж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct.html">fct</a></span><span class="op">(</span><span class="va">x2</span>, levels <span class="op">=</span> <span class="va">month_levels</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Error in `fct()`:</span></span>
-<span><span class="co">#&gt; ! All values of `x` must appear in `levels` or `na`</span></span>
-<span><span class="co">#&gt; ℹ Missing level: "Jam"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>y2 <span class="ot">&lt;-</span> <span class="fu">fct</span>(x2, <span class="at">levels =</span> month_levels)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error in `fct()`:</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! All values of `x` must appear in `levels` or `na`</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ℹ Missing level: "Jam"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Түвшнүүдийг заагаагүй бол өгөгдөлд байгаа утгуудыг цагаан толгойн дарааллаар авна:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">x1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] Dec Apr Jan Mar</span></span>
-<span><span class="co">#&gt; Levels: Apr Dec Jan Mar</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">factor</span>(x1)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] Dec Apr Jan Mar</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: Apr Dec Jan Mar</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Компьютер бүр тэмдэгт мөрийг ижил дүрмээр эрэмбэлдэггүй тул цагаан толгойн дараалалд найдах нь бага зэрэг эрсдэлтэй. Тиймээс <code><a href="https://forcats.tidyverse.org/reference/fct.html">forcats::fct()</a></code> утгуудыг өгөгдөлд анх таарсан дарааллаар нь эрэмбэлдэг:</p>
+<p>Компьютер бүр тэмдэгт мөрийг ижил дүрмээр эрэмбэлдэггүй тул цагаан толгойн дараалалд найдах нь бага зэрэг эрсдэлтэй. Тиймээс <code>forcats::fct()</code> утгуудыг өгөгдөлд анх таарсан дарааллаар нь эрэмбэлдэг:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://forcats.tidyverse.org/reference/fct.html">fct</a></span><span class="op">(</span><span class="va">x1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] Dec Apr Jan Mar</span></span>
-<span><span class="co">#&gt; Levels: Dec Apr Jan Mar</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fct</span>(x1)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] Dec Apr Jan Mar</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: Dec Apr Jan Mar</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Зөвшөөрөгдөх түвшнүүдийг шууд авах шаардлагатай бол <code><a href="https://rdrr.io/r/base/levels.html">levels()</a></code> ашиглана:</p>
+<p>Зөвшөөрөгдөх түвшнүүдийг шууд авах шаардлагатай бол <code>levels()</code> ашиглана:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">y2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(y2)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1] "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>readr-аар өгөгдөл уншихдаа мөн <code><a href="https://readr.tidyverse.org/reference/parse_factor.html">col_factor()</a></code>-оор фактор үүсгэж болно:</p>
+<p>readr-аар өгөгдөл уншихдаа мөн <code>col_factor()</code>-оор фактор үүсгэж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">csv</span> <span class="op">&lt;-</span> <span class="st">"</span></span>
-<span><span class="st">month,value</span></span>
-<span><span class="st">Jan,12</span></span>
-<span><span class="st">Feb,56</span></span>
-<span><span class="st">Mar,12"</span></span>
-<span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">csv</span>, col_types <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/cols.html">cols</a></span><span class="op">(</span>month <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_factor.html">col_factor</a></span><span class="op">(</span><span class="va">month_levels</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: The `file` argument of `read_csv()` should use `I()` for literal data as of</span></span>
-<span><span class="co">#&gt; readr 2.2.0.</span></span>
-<span><span class="co">#&gt;   </span></span>
-<span><span class="co">#&gt;   # Bad (for example):</span></span>
-<span><span class="co">#&gt;   read_csv("x,y\n1,2")</span></span>
-<span><span class="co">#&gt;   </span></span>
-<span><span class="co">#&gt;   # Good:</span></span>
-<span><span class="co">#&gt;   read_csv(I("x,y\n1,2"))</span></span>
-<span><span class="va">df</span><span class="op">$</span><span class="va">month</span></span>
-<span><span class="co">#&gt; [1] Jan Feb Mar</span></span>
-<span><span class="co">#&gt; Levels: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>csv <span class="ot">&lt;-</span> <span class="st">"</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="st">month,value</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="st">Jan,12</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="st">Feb,56</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="st">Mar,12"</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(csv, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">month =</span> <span class="fu">col_factor</span>(month_levels)))</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: The `file` argument of `read_csv()` should use `I()` for literal data as of</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; readr 2.2.0.</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   </span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   # Bad (for example):</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   read_csv("x,y\n1,2")</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   </span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   # Good:</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   read_csv(I("x,y\n1,2"))</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>month</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] Jan Feb Mar</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="general-social-survey" class="level2" data-number="16.3"><h2 data-number="16.3" class="anchored" data-anchor-id="general-social-survey">
-<span class="header-section-number">16.3</span> General Social Survey</h2>
-<p>Бүлгийн үлдсэн хэсэгт <code><a href="https://forcats.tidyverse.org/reference/gss_cat.html">forcats::gss_cat</a></code>-ийг ашиглана. Энэ нь Чикагогийн их сургуулийн дэргэдэх бие даасан судалгааны байгууллага NORC-оос АНУ-д олон жил явуулж буй <a href="https://gss.norc.org">General Social Survey</a> судалгааны түүвэр юм. Судалгаа олон мянган асуулттай тул Hadley фактортой ажиллахад түгээмэл тулгардаг асуудлыг харуулах цөөн асуултыг <code>gss_cat</code>-д сонгон оруулжээ.</p>
+</section>
+<section id="general-social-survey" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="general-social-survey"><span class="header-section-number">16.3</span> General Social Survey</h2>
+<p>Бүлгийн үлдсэн хэсэгт <code>forcats::gss_cat</code>-ийг ашиглана. Энэ нь Чикагогийн их сургуулийн дэргэдэх бие даасан судалгааны байгууллага NORC-оос АНУ-д олон жил явуулж буй <a href="https://gss.norc.org">General Social Survey</a> судалгааны түүвэр юм. Судалгаа олон мянган асуулттай тул Hadley фактортой ажиллахад түгээмэл тулгардаг асуудлыг харуулах цөөн асуултыг <code>gss_cat</code>-д сонгон оруулжээ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span></span>
-<span><span class="co">#&gt; # A tibble: 21,483 × 9</span></span>
-<span><span class="co">#&gt;    year marital         age race  rincome        partyid           </span></span>
-<span><span class="co">#&gt;   &lt;int&gt; &lt;fct&gt;         &lt;int&gt; &lt;fct&gt; &lt;fct&gt;          &lt;fct&gt;             </span></span>
-<span><span class="co">#&gt; 1  2000 Never married    26 White $8000 to 9999  Ind,near rep      </span></span>
-<span><span class="co">#&gt; 2  2000 Divorced         48 White $8000 to 9999  Not str republican</span></span>
-<span><span class="co">#&gt; 3  2000 Widowed          67 White Not applicable Independent       </span></span>
-<span><span class="co">#&gt; 4  2000 Never married    39 White Not applicable Ind,near rep      </span></span>
-<span><span class="co">#&gt; 5  2000 Divorced         25 White Not applicable Not str democrat  </span></span>
-<span><span class="co">#&gt; 6  2000 Married          25 White $20000 - 24999 Strong democrat   </span></span>
-<span><span class="co">#&gt; # ℹ 21,477 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 3 more variables: relig &lt;fct&gt;, denom &lt;fct&gt;, tvhours &lt;int&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>gss_cat</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 21,483 × 9</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    year marital         age race  rincome        partyid           </span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;fct&gt;         &lt;int&gt; &lt;fct&gt; &lt;fct&gt;          &lt;fct&gt;             </span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  2000 Never married    26 White $8000 to 9999  Ind,near rep      </span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  2000 Divorced         48 White $8000 to 9999  Not str republican</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  2000 Widowed          67 White Not applicable Independent       </span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  2000 Never married    39 White Not applicable Ind,near rep      </span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  2000 Divorced         25 White Not applicable Not str democrat  </span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  2000 Married          25 White $20000 - 24999 Strong democrat   </span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 21,477 more rows</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: relig &lt;fct&gt;, denom &lt;fct&gt;, tvhours &lt;int&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>(Энэ өгөгдлийн олонлог багцад агуулагддаг тул хувьсагчдын талаарх дэлгэрэнгүйг <code><a href="https://forcats.tidyverse.org/reference/gss_cat.html">?gss_cat</a></code>-аар үзэж болно.)</p>
-<p>Факторууд tibble дотор хадгалагдсан үед түвшнүүдийг нь шууд харахад амаргүй. Тэдгээрийг харах нэг арга бол <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code> ашиглах юм:</p>
+<p>(Энэ өгөгдлийн олонлог багцад агуулагддаг тул хувьсагчдын талаарх дэлгэрэнгүйг <code>?gss_cat</code>-аар үзэж болно.)</p>
+<p>Факторууд tibble дотор хадгалагдсан үед түвшнүүдийг нь шууд харахад амаргүй. Тэдгээрийг харах нэг арга бол <code>count()</code> ашиглах юм:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">race</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;   race      n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Other  1959</span></span>
-<span><span class="co">#&gt; 2 Black  3129</span></span>
-<span><span class="co">#&gt; 3 White 16395</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(race)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   race      n</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt; &lt;int&gt;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Other  1959</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Black  3129</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 White 16395</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Фактортой ажиллахад түвшний дарааллыг өөрчлөх, түвшний утгыг өөрчлөх гэсэн хоёр үйлдэл хамгийн түгээмэл. Эдгээрийг дараах хэсгүүдэд тайлбарлана.</p>
-<section id="дасгал" class="level3" data-number="16.3.1"><h3 data-number="16.3.1" class="anchored" data-anchor-id="дасгал">
-<span class="header-section-number">16.3.1</span> Дасгал</h3>
+<section id="дасгал" class="level3" data-number="16.3.1">
+<h3 data-number="16.3.1" class="anchored" data-anchor-id="дасгал"><span class="header-section-number">16.3.1</span> Дасгал</h3>
 <ol type="1">
 <li><p><code>rincome</code> буюу мэдээлсэн орлогын тархалтыг судална уу. Анхдагч баганан графикийг ойлгоход юу хүндрэл учруулж байна вэ? Графикийг хэрхэн сайжруулж болох вэ?</p></li>
 <li><p>Энэ судалгаанд <code>relig</code>-ийн аль утга хамгийн түгээмэл вэ? <code>partyid</code>-ийн аль утга хамгийн түгээмэл вэ?</p></li>
 <li><p><code>denom</code> буюу шашны урсгалын ангилал нь <code>relig</code>-ийн аль утгад хамаарах вэ? Үүнийг хүснэгтээр хэрхэн тогтоох вэ? Дүрслэлээр хэрхэн тогтоох вэ?</p></li>
-</ol></section></section><section id="sec-modifying-factor-order" class="level2" data-number="16.4"><h2 data-number="16.4" class="anchored" data-anchor-id="sec-modifying-factor-order">
-<span class="header-section-number">16.4</span> Факторын дарааллыг өөрчлөх</h2>
+</ol>
+</section>
+</section>
+<section id="sec-modifying-factor-order" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="sec-modifying-factor-order"><span class="header-section-number">16.4</span> Факторын дарааллыг өөрчлөх</h2>
 <p>Дүрслэл дэх факторын түвшний дарааллыг өөрчлөх нь олон тохиолдолд тустай. Жишээлбэл, хүмүүсийн өдөрт телевиз үзэх дундаж цагийг шашны бүлгээр харьцуулан судлахыг хүсэж байна гэж төсөөлье:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">relig_summary</span> <span class="op">&lt;-</span> <span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">relig</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span></span>
-<span>    tvhours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">tvhours</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">relig_summary</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tvhours</span>, y <span class="op">=</span> <span class="va">relig</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>relig_summary <span class="ot">&lt;-</span> gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(relig) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">tvhours =</span> <span class="fu">mean</span>(tvhours, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>()</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(relig_summary, <span class="fu">aes</span>(<span class="at">x =</span> tvhours, <span class="at">y =</span> relig)) <span class="sc">+</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="factors_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" alt="Хэвтээ тэнхлэгт tvhours, босоо тэнхлэгт шашныг харуулсан цэгэн график. Босоо тэнхлэгийн дараалал дурын мэт харагдах тул ерөнхий зүй тогтлыг олж харахад бэрх." width="576"></p>
+<figure class="figure">
+<p><img src="factors_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" alt="Хэвтээ тэнхлэгт tvhours, босоо тэнхлэгт шашныг харуулсан цэгэн график. Босоо тэнхлэгийн дараалал дурын мэт харагдах тул ерөнхий зүй тогтлыг олж харахад бэрх." width="576"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Ерөнхий зүй тогтол харагдахгүй байгаа тул энэ графикийг уншихад бэрх. <code><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder()</a></code> ашиглан <code>relig</code>-ийн түвшнүүдийг эрэмбэлж, графикийг сайжруулж болно. <code><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder()</a></code> гурван аргумент авна:</p>
+<p>Ерөнхий зүй тогтол харагдахгүй байгаа тул энэ графикийг уншихад бэрх. <code>fct_reorder()</code> ашиглан <code>relig</code>-ийн түвшнүүдийг эрэмбэлж, графикийг сайжруулж болно. <code>fct_reorder()</code> гурван аргумент авна:</p>
 <ul>
-<li>
-<code>.f</code> нь түвшний дарааллыг нь өөрчлөх фактор.</li>
-<li>
-<code>.x</code> нь түвшнүүдийг эрэмбэлэхэд ашиглах тоон вектор.</li>
-<li>
-<code>.fun</code> нь <code>.f</code>-ийн нэг утгад <code>.x</code>-ийн хэд хэдэн утга харгалзахад хэрэглэдэг, өгч болох нэмэлт функц. Анхдагч утга нь <code>median</code>.</li>
+<li><code>.f</code> нь түвшний дарааллыг нь өөрчлөх фактор.</li>
+<li><code>.x</code> нь түвшнүүдийг эрэмбэлэхэд ашиглах тоон вектор.</li>
+<li><code>.fun</code> нь <code>.f</code>-ийн нэг утгад <code>.x</code>-ийн хэд хэдэн утга харгалзахад хэрэглэдэг, өгч болох нэмэлт функц. Анхдагч утга нь <code>median</code>.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">relig_summary</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tvhours</span>, y <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder</a></span><span class="op">(</span><span class="va">relig</span>, <span class="va">tvhours</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(relig_summary, <span class="fu">aes</span>(<span class="at">x =</span> tvhours, <span class="at">y =</span> <span class="fu">fct_reorder</span>(relig, tvhours))) <span class="sc">+</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="factors_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" alt="Дээрхтэй ижил цэгэн график боловч шашныг tvhours-ийн өсөх дарааллаар харуулжээ. &quot;Other eastern&quot; хамгийн цөөн буюу 2-оос бага tvhours-тэй, харин &quot;Don't know&quot; хамгийн их буюу 5-аас их утгатай." width="576"></p>
+<figure class="figure">
+<p><img src="factors_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" alt="Дээрхтэй ижил цэгэн график боловч шашныг tvhours-ийн өсөх дарааллаар харуулжээ. &quot;Other eastern&quot; хамгийн цөөн буюу 2-оос бага tvhours-тэй, харин &quot;Don't know&quot; хамгийн их буюу 5-аас их утгатай." width="576"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Шашны ангиллыг дахин эрэмбэлснээр «Don’t know» ангиллын хүмүүс телевиз хавьгүй олон цаг үздэг, харин хиндү болон дорнын бусад шашинтай хүмүүс харьцангуй цөөн цаг үздэг нь тодорхой харагдана.</p>
-<p>Илүү нарийн хувиргалт хийхдээ тэдгээрийг <code><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes()</a></code>-аас гаргаж, тусдаа <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code> алхам болгохыг зөвлөж байна. Жишээлбэл, дээрх графикийг дараах байдлаар дахин бичиж болно:</p>
+<p>Илүү нарийн хувиргалт хийхдээ тэдгээрийг <code>aes()</code>-аас гаргаж, тусдаа <code>mutate()</code> алхам болгохыг зөвлөж байна. Жишээлбэл, дээрх графикийг дараах байдлаар дахин бичиж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">relig_summary</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    relig <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder</a></span><span class="op">(</span><span class="va">relig</span>, <span class="va">tvhours</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">tvhours</span>, y <span class="op">=</span> <span class="va">relig</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>relig_summary <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">relig =</span> <span class="fu">fct_reorder</span>(relig, tvhours)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> tvhours, <span class="at">y =</span> relig)) <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Мэдээлсэн орлогын түвшин бүрээр дундаж нас хэрхэн ялгаатайг харуулах ижил төстэй график байгуулбал ямар үр дүн гарах вэ?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">rincome_summary</span> <span class="op">&lt;-</span> <span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">rincome</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span></span>
-<span>    age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">rincome_summary</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age</span>, y <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder</a></span><span class="op">(</span><span class="va">rincome</span>, <span class="va">age</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>rincome_summary <span class="ot">&lt;-</span> gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(rincome) <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">age =</span> <span class="fu">mean</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>()</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(rincome_summary, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> <span class="fu">fct_reorder</span>(rincome, age))) <span class="sc">+</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="factors_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" alt="Хэвтээ тэнхлэгт нас, босоо тэнхлэгт орлогыг харуулсан цэгэн график. Орлогыг дундаж насны дарааллаар эрэмбэлсэн нь төдийлөн утгагүй байна. Босоо тэнхлэгийн нэг хэсэгт $6000-6999, дараа нь <$1000, түүний дараа $8000-9999 гэж байрлажээ." width="576"></p>
+<figure class="figure">
+<p><img src="factors_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" alt="Хэвтээ тэнхлэгт нас, босоо тэнхлэгт орлогыг харуулсан цэгэн график. Орлогыг дундаж насны дарааллаар эрэмбэлсэн нь төдийлөн утгагүй байна. Босоо тэнхлэгийн нэг хэсэгт $6000-6999, дараа нь <$1000, түүний дараа $8000-9999 гэж байрлажээ." width="576"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Энд түвшнийг дур мэдэн дахин эрэмбэлэх нь зохимжгүй. Учир нь <code>rincome</code>-ийн түвшин утга бүхий тогтсон дараалалтай. <code><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder()</a></code>-ийг түвшнүүд нь утга бүхий дараалалгүй факторт хэрэглээрэй.</p>
-<p>Харин «Not applicable» түвшнийг бусад тусгай түвшинтэй хамт эхэнд шилжүүлэх нь зүйтэй. Үүний тулд <code><a href="https://forcats.tidyverse.org/reference/fct_relevel.html">fct_relevel()</a></code> ашиглаж болно. Уг функц эхлээд <code>.f</code> факторыг, дараа нь жагсаалтын эхэнд шилжүүлэх дурын тооны түвшнийг авна.</p>
+<p>Энд түвшнийг дур мэдэн дахин эрэмбэлэх нь зохимжгүй. Учир нь <code>rincome</code>-ийн түвшин утга бүхий тогтсон дараалалтай. <code>fct_reorder()</code>-ийг түвшнүүд нь утга бүхий дараалалгүй факторт хэрэглээрэй.</p>
+<p>Харин «Not applicable» түвшнийг бусад тусгай түвшинтэй хамт эхэнд шилжүүлэх нь зүйтэй. Үүний тулд <code>fct_relevel()</code> ашиглаж болно. Уг функц эхлээд <code>.f</code> факторыг, дараа нь жагсаалтын эхэнд шилжүүлэх дурын тооны түвшнийг авна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">rincome_summary</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age</span>, y <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_relevel.html">fct_relevel</a></span><span class="op">(</span><span class="va">rincome</span>, <span class="st">"Not applicable"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(rincome_summary, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> <span class="fu">fct_relevel</span>(rincome, <span class="st">"Not applicable"</span>))) <span class="sc">+</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="factors_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" alt="Ижил цэгэн график боловч &quot;Not Applicable&quot;-ийг босоо тэнхлэгийн доод хэсэгт харуулжээ. Ерөнхийдөө орлого ба нас эерэг хамааралтай бөгөөд хамгийн өндөр дундаж настай орлогын ангилал нь &quot;Not applicable&quot; юм." width="576"></p>
+<figure class="figure">
+<p><img src="factors_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" alt="Ижил цэгэн график боловч &quot;Not Applicable&quot;-ийг босоо тэнхлэгийн доод хэсэгт харуулжээ. Ерөнхийдөө орлого ба нас эерэг хамааралтай бөгөөд хамгийн өндөр дундаж настай орлогын ангилал нь &quot;Not applicable&quot; юм." width="576"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>«Not applicable» ангиллын дундаж нас яагаад ийм өндөр байна гэж та бодож байна вэ?</p>
 <p>График дээр шугамуудыг өнгөөр ялгахдаа өөр нэг эрэмбэлэлтийн аргыг ашиглаж болно. <code>fct_reorder2(.f, .x, .y)</code> нь <code>.x</code>-ийн хамгийн их утгуудад харгалзах <code>.y</code> утгаар <code>.f</code> факторын түвшнийг дахин эрэмбэлнэ. Ингэснээр графикийн баруун зах дахь шугамын өнгөний дараалал таних тайлбарын дараалалтай таарч, уншихад хялбар болно.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">by_age</span> <span class="op">&lt;-</span> <span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">age</span>, <span class="va">marital</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    prop <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">by_age</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age</span>, y <span class="op">=</span> <span class="va">prop</span>, color <span class="op">=</span> <span class="va">marital</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html">scale_color_brewer</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"Set1"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">by_age</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age</span>, y <span class="op">=</span> <span class="va">prop</span>, color <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_reorder.html">fct_reorder2</a></span><span class="op">(</span><span class="va">marital</span>, <span class="va">age</span>, <span class="va">prop</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html">scale_color_brewer</a></span><span class="op">(</span>palette <span class="op">=</span> <span class="st">"Set1"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"marital"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>by_age <span class="ot">&lt;-</span> gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(age)) <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(age, marital) <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(age) <span class="sc">|&gt;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">prop =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(by_age, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> prop, <span class="at">color =</span> marital)) <span class="sc">+</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">"Set1"</span>)</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(by_age, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> prop, <span class="at">color =</span> <span class="fu">fct_reorder2</span>(marital, age, prop))) <span class="sc">+</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette =</span> <span class="st">"Set1"</span>) <span class="sc">+</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">color =</span> <span class="st">"marital"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
@@ -701,147 +712,154 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Эцэст нь баганан графикт <code><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_infreq()</a></code> ашиглан түвшнийг давтамжийн буурах дарааллаар эрэмбэлж болно. Нэмэлт хувьсагч шаардахгүй тул энэ нь дахин эрэмбэлэх хамгийн энгийн арга юм. Хамгийн их утгатай баганыг баруун талд байрлуулахаар давтамжийн өсөх дараалал хэрэгтэй бол уг функцийг <code><a href="https://forcats.tidyverse.org/reference/fct_rev.html">fct_rev()</a></code>-тэй хослуулна.</p>
+<p>Эцэст нь баганан графикт <code>fct_infreq()</code> ашиглан түвшнийг давтамжийн буурах дарааллаар эрэмбэлж болно. Нэмэлт хувьсагч шаардахгүй тул энэ нь дахин эрэмбэлэх хамгийн энгийн арга юм. Хамгийн их утгатай баганыг баруун талд байрлуулахаар давтамжийн өсөх дараалал хэрэгтэй бол уг функцийг <code>fct_rev()</code>-тэй хослуулна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>marital <span class="op">=</span> <span class="va">marital</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html">fct_infreq</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_rev.html">fct_rev</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">marital</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_bar</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">marital =</span> marital <span class="sc">|&gt;</span> <span class="fu">fct_infreq</span>() <span class="sc">|&gt;</span> <span class="fu">fct_rev</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> marital)) <span class="sc">+</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="factors_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" alt="Гэрлэлтийн байдлыг хамгийн цөөнөөс хамгийн олон давтамжтай хүртэл эрэмбэлсэн баганан график: хариулаагүй (~0), тусдаа амьдардаг (~1,000), бэлэвсэн (~2,000), салсан (~3,000), огт гэрлээгүй (~5,000), гэрлэсэн (~10,000)." width="576"></p>
+<figure class="figure">
+<p><img src="factors_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" alt="Гэрлэлтийн байдлыг хамгийн цөөнөөс хамгийн олон давтамжтай хүртэл эрэмбэлсэн баганан график: хариулаагүй (~0), тусдаа амьдардаг (~1,000), бэлэвсэн (~2,000), салсан (~3,000), огт гэрлээгүй (~5,000), гэрлэсэн (~10,000)." width="576"></p>
 </figure>
 </div>
 </div>
 </div>
-<section id="дасгал-1" class="level3" data-number="16.4.1"><h3 data-number="16.4.1" class="anchored" data-anchor-id="дасгал-1">
-<span class="header-section-number">16.4.1</span> Дасгал</h3>
+<section id="дасгал-1" class="level3" data-number="16.4.1">
+<h3 data-number="16.4.1" class="anchored" data-anchor-id="дасгал-1"><span class="header-section-number">16.4.1</span> Дасгал</h3>
 <ol type="1">
 <li><p><code>tvhours</code>-д бодитой эсэх нь эргэлзээтэй өндөр утгууд байна. Дундаж нь энэ өгөгдлийг хураангуйлахад тохиромжтой юу?</p></li>
 <li><p><code>gss_cat</code>-ийн фактор бүрийн түвшний дараалал дурын эсвэл утга бүхий дараалал эсэхийг тогтооно уу.</p></li>
 <li><p>«Not applicable»-ийг түвшний жагсаалтын эхэнд шилжүүлэхэд яагаад графикийн доод хэсэгт очсон бэ?</p></li>
-</ol></section></section><section id="факторын-түвшнийг-өөрчлөх" class="level2" data-number="16.5"><h2 data-number="16.5" class="anchored" data-anchor-id="факторын-түвшнийг-өөрчлөх">
-<span class="header-section-number">16.5</span> Факторын түвшнийг өөрчлөх</h2>
-<p>Түвшний дарааллыг өөрчлөхөөс гадна утгыг нь өөрчилж болно. Ингэснээр нийтлэх материалын шошгыг тодорхой болгох, ерөнхий тойм дүрслэлд зориулан түвшнүүдийг нэгтгэх боломжтой. Хамгийн өргөн хэрэглээтэй, уян хатан хэрэгсэл нь <code><a href="https://forcats.tidyverse.org/reference/fct_recode.html">fct_recode()</a></code> юм. Уг функцээр түвшин бүрийн утгыг дахин кодолж, өөрчилж болно. Жишээлбэл, <code>gss_cat</code> өгөгдлийн хүрээний <code>partyid</code> хувьсагчийг авч үзье:</p>
+</ol>
+</section>
+</section>
+<section id="факторын-түвшнийг-өөрчлөх" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="факторын-түвшнийг-өөрчлөх"><span class="header-section-number">16.5</span> Факторын түвшнийг өөрчлөх</h2>
+<p>Түвшний дарааллыг өөрчлөхөөс гадна утгыг нь өөрчилж болно. Ингэснээр нийтлэх материалын шошгыг тодорхой болгох, ерөнхий тойм дүрслэлд зориулан түвшнүүдийг нэгтгэх боломжтой. Хамгийн өргөн хэрэглээтэй, уян хатан хэрэгсэл нь <code>fct_recode()</code> юм. Уг функцээр түвшин бүрийн утгыг дахин кодолж, өөрчилж болно. Жишээлбэл, <code>gss_cat</code> өгөгдлийн хүрээний <code>partyid</code> хувьсагчийг авч үзье:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">partyid</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 10 × 2</span></span>
-<span><span class="co">#&gt;   partyid                n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;              &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 No answer            154</span></span>
-<span><span class="co">#&gt; 2 Don't know             1</span></span>
-<span><span class="co">#&gt; 3 Other party          393</span></span>
-<span><span class="co">#&gt; 4 Strong republican   2314</span></span>
-<span><span class="co">#&gt; 5 Not str republican  3032</span></span>
-<span><span class="co">#&gt; 6 Ind,near rep        1791</span></span>
-<span><span class="co">#&gt; # ℹ 4 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>gss_cat <span class="sc">|&gt;</span> <span class="fu">count</span>(partyid)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 2</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   partyid                n</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;              &lt;int&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 No answer            154</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Don't know             1</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Other party          393</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Strong republican   2314</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Not str republican  3032</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Ind,near rep        1791</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 4 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Түвшний нэрс товч бөгөөд нэгэн жигд бус байна. Тэдгээрийг дэлгэрүүлж, ижил бүтэцтэй болгоё. Tidyverse-ийн нэр солих, дахин кодлох ихэнх функцийн адил шинэ утгыг зүүн талд, хуучин утгыг баруун талд бичнэ:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    partyid <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_recode.html">fct_recode</a></span><span class="op">(</span><span class="va">partyid</span>,</span>
-<span>      <span class="st">"Republican, strong"</span>    <span class="op">=</span> <span class="st">"Strong republican"</span>,</span>
-<span>      <span class="st">"Republican, weak"</span>      <span class="op">=</span> <span class="st">"Not str republican"</span>,</span>
-<span>      <span class="st">"Independent, near rep"</span> <span class="op">=</span> <span class="st">"Ind,near rep"</span>,</span>
-<span>      <span class="st">"Independent, near dem"</span> <span class="op">=</span> <span class="st">"Ind,near dem"</span>,</span>
-<span>      <span class="st">"Democrat, weak"</span>        <span class="op">=</span> <span class="st">"Not str democrat"</span>,</span>
-<span>      <span class="st">"Democrat, strong"</span>      <span class="op">=</span> <span class="st">"Strong democrat"</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">partyid</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 10 × 2</span></span>
-<span><span class="co">#&gt;   partyid                   n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;                 &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 No answer               154</span></span>
-<span><span class="co">#&gt; 2 Don't know                1</span></span>
-<span><span class="co">#&gt; 3 Other party             393</span></span>
-<span><span class="co">#&gt; 4 Republican, strong     2314</span></span>
-<span><span class="co">#&gt; 5 Republican, weak       3032</span></span>
-<span><span class="co">#&gt; 6 Independent, near rep  1791</span></span>
-<span><span class="co">#&gt; # ℹ 4 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">partyid =</span> <span class="fu">fct_recode</span>(partyid,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Republican, strong"</span>    <span class="ot">=</span> <span class="st">"Strong republican"</span>,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Republican, weak"</span>      <span class="ot">=</span> <span class="st">"Not str republican"</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Independent, near rep"</span> <span class="ot">=</span> <span class="st">"Ind,near rep"</span>,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Independent, near dem"</span> <span class="ot">=</span> <span class="st">"Ind,near dem"</span>,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Democrat, weak"</span>        <span class="ot">=</span> <span class="st">"Not str democrat"</span>,</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Democrat, strong"</span>      <span class="ot">=</span> <span class="st">"Strong democrat"</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(partyid)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 2</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   partyid                   n</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;                 &lt;int&gt;</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 No answer               154</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Don't know                1</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Other party             393</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Republican, strong     2314</span></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Republican, weak       3032</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Independent, near rep  1791</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 4 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://forcats.tidyverse.org/reference/fct_recode.html">fct_recode()</a></code> нь ил тод заагаагүй түвшнүүдийг хэвээр хадгалж, байхгүй түвшнийг санамсаргүй заасан бол анхааруулна.</p>
+<p><code>fct_recode()</code> нь ил тод заагаагүй түвшнүүдийг хэвээр хадгалж, байхгүй түвшнийг санамсаргүй заасан бол анхааруулна.</p>
 <p>Бүлгүүдийг нэгтгэхдээ хэд хэдэн хуучин түвшнийг нэг шинэ түвшинд оноож болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    partyid <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_recode.html">fct_recode</a></span><span class="op">(</span><span class="va">partyid</span>,</span>
-<span>      <span class="st">"Republican, strong"</span>    <span class="op">=</span> <span class="st">"Strong republican"</span>,</span>
-<span>      <span class="st">"Republican, weak"</span>      <span class="op">=</span> <span class="st">"Not str republican"</span>,</span>
-<span>      <span class="st">"Independent, near rep"</span> <span class="op">=</span> <span class="st">"Ind,near rep"</span>,</span>
-<span>      <span class="st">"Independent, near dem"</span> <span class="op">=</span> <span class="st">"Ind,near dem"</span>,</span>
-<span>      <span class="st">"Democrat, weak"</span>        <span class="op">=</span> <span class="st">"Not str democrat"</span>,</span>
-<span>      <span class="st">"Democrat, strong"</span>      <span class="op">=</span> <span class="st">"Strong democrat"</span>,</span>
-<span>      <span class="st">"Other"</span>                 <span class="op">=</span> <span class="st">"No answer"</span>,</span>
-<span>      <span class="st">"Other"</span>                 <span class="op">=</span> <span class="st">"Don't know"</span>,</span>
-<span>      <span class="st">"Other"</span>                 <span class="op">=</span> <span class="st">"Other party"</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">partyid =</span> <span class="fu">fct_recode</span>(partyid,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Republican, strong"</span>    <span class="ot">=</span> <span class="st">"Strong republican"</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Republican, weak"</span>      <span class="ot">=</span> <span class="st">"Not str republican"</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Independent, near rep"</span> <span class="ot">=</span> <span class="st">"Ind,near rep"</span>,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Independent, near dem"</span> <span class="ot">=</span> <span class="st">"Ind,near dem"</span>,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Democrat, weak"</span>        <span class="ot">=</span> <span class="st">"Not str democrat"</span>,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Democrat, strong"</span>      <span class="ot">=</span> <span class="st">"Strong democrat"</span>,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Other"</span>                 <span class="ot">=</span> <span class="st">"No answer"</span>,</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Other"</span>                 <span class="ot">=</span> <span class="st">"Don't know"</span>,</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Other"</span>                 <span class="ot">=</span> <span class="st">"Other party"</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Бодитоор ялгаатай ангиллуудыг нэгтгэвэл төөрөгдүүлсэн үр дүн гарч болох тул энэ аргыг нягтлан хэрэглээрэй.</p>
-<p>Олон түвшин нэгтгэх бол <code><a href="https://forcats.tidyverse.org/reference/fct_recode.html">fct_recode()</a></code>-ийн өөр нэг хувилбар болох <code><a href="https://forcats.tidyverse.org/reference/fct_collapse.html">fct_collapse()</a></code> тустай. Шинэ ангилал бүрд хуучин түвшнүүдийг вектороор өгч болно:</p>
+<p>Олон түвшин нэгтгэх бол <code>fct_recode()</code>-ийн өөр нэг хувилбар болох <code>fct_collapse()</code> тустай. Шинэ ангилал бүрд хуучин түвшнүүдийг вектороор өгч болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    partyid <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_collapse.html">fct_collapse</a></span><span class="op">(</span><span class="va">partyid</span>,</span>
-<span>      <span class="st">"other"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"No answer"</span>, <span class="st">"Don't know"</span>, <span class="st">"Other party"</span><span class="op">)</span>,</span>
-<span>      <span class="st">"rep"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Strong republican"</span>, <span class="st">"Not str republican"</span><span class="op">)</span>,</span>
-<span>      <span class="st">"ind"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Ind,near rep"</span>, <span class="st">"Independent"</span>, <span class="st">"Ind,near dem"</span><span class="op">)</span>,</span>
-<span>      <span class="st">"dem"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Not str democrat"</span>, <span class="st">"Strong democrat"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">partyid</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
-<span><span class="co">#&gt;   partyid     n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;   &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 other     548</span></span>
-<span><span class="co">#&gt; 2 rep      5346</span></span>
-<span><span class="co">#&gt; 3 ind      8409</span></span>
-<span><span class="co">#&gt; 4 dem      7180</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">partyid =</span> <span class="fu">fct_collapse</span>(partyid,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">"other"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"No answer"</span>, <span class="st">"Don't know"</span>, <span class="st">"Other party"</span>),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"rep"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Strong republican"</span>, <span class="st">"Not str republican"</span>),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"ind"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Ind,near rep"</span>, <span class="st">"Independent"</span>, <span class="st">"Ind,near dem"</span>),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"dem"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Not str democrat"</span>, <span class="st">"Strong democrat"</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(partyid)</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 2</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   partyid     n</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;   &lt;int&gt;</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 other     548</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 rep      5346</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 ind      8409</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 dem      7180</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Заримдаа график эсвэл хүснэгтийг хялбарчлахын тулд зөвхөн жижиг бүлгүүдийг нэгтгэх шаардлагатай. Үүнийг <code>fct_lump_*()</code> бүлгийн функцүүд гүйцэтгэнэ. <code><a href="https://forcats.tidyverse.org/reference/fct_lump.html">fct_lump_lowfreq()</a></code> нь хамгийн жижиг ангиллуудыг «Other» бүлэгт дараалан нэгтгэж, «Other»-ийг хамгийн жижиг ангилал хэвээр хадгалдаг энгийн арга юм.</p>
+<p>Заримдаа график эсвэл хүснэгтийг хялбарчлахын тулд зөвхөн жижиг бүлгүүдийг нэгтгэх шаардлагатай. Үүнийг <code>fct_lump_*()</code> бүлгийн функцүүд гүйцэтгэнэ. <code>fct_lump_lowfreq()</code> нь хамгийн жижиг ангиллуудыг «Other» бүлэгт дараалан нэгтгэж, «Other»-ийг хамгийн жижиг ангилал хэвээр хадгалдаг энгийн арга юм.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>relig <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_lump.html">fct_lump_lowfreq</a></span><span class="op">(</span><span class="va">relig</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">relig</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
-<span><span class="co">#&gt;   relig          n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;      &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Protestant 10846</span></span>
-<span><span class="co">#&gt; 2 Other      10637</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">relig =</span> <span class="fu">fct_lump_lowfreq</span>(relig)) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(relig)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   relig          n</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;      &lt;int&gt;</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Protestant 10846</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Other      10637</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Энэ жишээнд уг арга төдийлөн тустай биш. Судалгаанд оролцсон америкчуудын дийлэнх нь протестант боловч бусад ангиллыг илүү дэлгэрэнгүй харахыг хүсэж болно. Ийм үед яг 10 бүлэг авахыг <code><a href="https://forcats.tidyverse.org/reference/fct_lump.html">fct_lump_n()</a></code>-оор зааж болно:</p>
+<p>Энэ жишээнд уг арга төдийлөн тустай биш. Судалгаанд оролцсон америкчуудын дийлэнх нь протестант боловч бусад ангиллыг илүү дэлгэрэнгүй харахыг хүсэж болно. Ийм үед яг 10 бүлэг авахыг <code>fct_lump_n()</code>-оор зааж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">gss_cat</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>relig <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_lump.html">fct_lump_n</a></span><span class="op">(</span><span class="va">relig</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">relig</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 10 × 2</span></span>
-<span><span class="co">#&gt;   relig          n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;      &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Protestant 10846</span></span>
-<span><span class="co">#&gt; 2 Catholic    5124</span></span>
-<span><span class="co">#&gt; 3 None        3523</span></span>
-<span><span class="co">#&gt; 4 Christian    689</span></span>
-<span><span class="co">#&gt; 5 Other        458</span></span>
-<span><span class="co">#&gt; 6 Jewish       388</span></span>
-<span><span class="co">#&gt; # ℹ 4 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>gss_cat <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">relig =</span> <span class="fu">fct_lump_n</span>(relig, <span class="at">n =</span> <span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(relig, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 2</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   relig          n</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;      &lt;int&gt;</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Protestant 10846</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Catholic    5124</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 None        3523</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Christian    689</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 Other        458</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 Jewish       388</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 4 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Өөр нөхцөлд хэрэгтэй <code><a href="https://forcats.tidyverse.org/reference/fct_lump.html">fct_lump_min()</a></code> болон <code><a href="https://forcats.tidyverse.org/reference/fct_lump.html">fct_lump_prop()</a></code>-ийн талаар баримт бичгээс уншина уу.</p>
-<section id="дасгал-2" class="level3" data-number="16.5.1"><h3 data-number="16.5.1" class="anchored" data-anchor-id="дасгал-2">
-<span class="header-section-number">16.5.1</span> Дасгал</h3>
+<p>Өөр нөхцөлд хэрэгтэй <code>fct_lump_min()</code> болон <code>fct_lump_prop()</code>-ийн талаар баримт бичгээс уншина уу.</p>
+<section id="дасгал-2" class="level3" data-number="16.5.1">
+<h3 data-number="16.5.1" class="anchored" data-anchor-id="дасгал-2"><span class="header-section-number">16.5.1</span> Дасгал</h3>
 <ol type="1">
 <li><p>Өөрийгөө Ардчилсан нам, Бүгд найрамдах намын дэмжигч, эсвэл бие даагч гэж тодорхойлсон хүмүүсийн эзлэх хувь хугацааны явцад хэрхэн өөрчлөгдсөн бэ?</p></li>
 <li><p><code>rincome</code>-ийг хэрхэн цөөн ангилалд нэгтгэж болох вэ?</p></li>
-<li><p>Дээрх <code>fct_lump</code> жишээнд «Other»-оос гадна 9 бүлэг байгааг анзаараарай. Яагаад 10 биш вэ? (Санамж: <code><a href="https://forcats.tidyverse.org/reference/fct_lump.html">?fct_lump</a></code> гэж бичээд <code>other_level</code> аргументын анхдагч утга «Other» болохыг харна уу.)</p></li>
-</ol></section></section><section id="sec-ordered-factors" class="level2" data-number="16.6"><h2 data-number="16.6" class="anchored" data-anchor-id="sec-ordered-factors">
-<span class="header-section-number">16.6</span> Эрэмбэтэй фактор</h2>
-<p>Цааш үргэлжлүүлэхийн өмнө факторын нэг тусгай төрөл болох эрэмбэтэй факторыг товч авч үзье. <code><a href="https://rdrr.io/r/base/factor.html">ordered()</a></code>-оор үүсгэдэг эрэмбэтэй фактор түвшнүүдийн хатуу дарааллыг тодорхойлдог ч түвшин хоорондын зөрүүний хэмжээг заадаггүй. Түвшнүүдийн харьцангуй эрэмбэ мэдэгдэж байгаа боловч тоон хэмжүүр байхгүй үед эрэмбэтэй фактор хэрэглэнэ.</p>
+<li><p>Дээрх <code>fct_lump</code> жишээнд «Other»-оос гадна 9 бүлэг байгааг анзаараарай. Яагаад 10 биш вэ? (Санамж: <code>?fct_lump</code> гэж бичээд <code>other_level</code> аргументын анхдагч утга «Other» болохыг харна уу.)</p></li>
+</ol>
+</section>
+</section>
+<section id="sec-ordered-factors" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="sec-ordered-factors"><span class="header-section-number">16.6</span> Эрэмбэтэй фактор</h2>
+<p>Цааш үргэлжлүүлэхийн өмнө факторын нэг тусгай төрөл болох эрэмбэтэй факторыг товч авч үзье. <code>ordered()</code>-оор үүсгэдэг эрэмбэтэй фактор түвшнүүдийн хатуу дарааллыг тодорхойлдог ч түвшин хоорондын зөрүүний хэмжээг заадаггүй. Түвшнүүдийн харьцангуй эрэмбэ мэдэгдэж байгаа боловч тоон хэмжүүр байхгүй үед эрэмбэтэй фактор хэрэглэнэ.</p>
 <p>Эрэмбэтэй факторыг хэвлэхэд түвшнүүдийн хооронд <code>&lt;</code> тэмдэг гардагаар нь таньж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/factor.html">ordered</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] a b c</span></span>
-<span><span class="co">#&gt; Levels: a &lt; b &lt; c</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ordered</span>(<span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>))</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] a b c</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: a &lt; b &lt; c</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>R-ийн суурь орчин болон tidyverse-ийн алинд ч эрэмбэтэй факторын үйлдэл ердийн факторынхтой ихээхэн төстэй. Дараах хоёр нөхцөлд ялгаа ажиглагдаж болно:</p>
 <ul>
@@ -849,17 +867,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Шугаман загварт эрэмбэтэй тайлбарлагч хувьсагч ашиглавал олон гишүүнтийн контраст хэрэглэнэ. Эдгээр нь тодорхой хэмжээнд ашигтай ч статистикийн гүнзгийрүүлсэн сургалтаас гадуур төдийлөн таарахгүй бөгөөд мэргэжилтнүүд ч байнга тайлбарладаггүй. Дэлгэрүүлэн судлах бол Lisa DeBruine-ийн <code>vignette("contrasts", package = "faux")</code>-ийг үзэхийг зөвлөж байна.</li>
 </ul>
 <p>Энэ номын хүрээнд ердийн болон эрэмбэтэй факторыг ялгах нь онцгой чухал биш. Гэхдээ зарим салбарт, ялангуяа нийгмийн шинжлэх ухаанд эрэмбэтэй фактор өргөн хэрэглэдэг. Ийм нөхцөлд бусад шинжилгээний багц тохирох үйлдэл хийхийн тулд факторын төрлийг зөв тодорхойлох шаардлагатай.</p>
-</section><section id="дүгнэлт" class="level2" data-number="16.7"><h2 data-number="16.7" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">16.7</span> Дүгнэлт</h2>
+</section>
+<section id="дүгнэлт" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">16.7</span> Дүгнэлт</h2>
 <p>Энэ бүлэгт фактортой ажиллах forcats багц болон хамгийн түгээмэл функцүүдийг судаллаа. forcats нь энд авч үзээгүй олон туслах функцтэй. Өмнө таараагүй асуудал гарвал бэлэн функц байгаа эсэхийг <a href="https://forcats.tidyverse.org/reference/index.html">лавлах жагсаалт</a>-аас шалгахыг зөвлөж байна.</p>
 <p>Факторын талаар гүнзгийрүүлэн судлахыг хүсвэл Amelia McNamara болон Nicholas Horton нарын <a href="https://peerj.com/preprints/3163/"><em>Wrangling categorical data in R</em></a> өгүүллийг уншихыг зөвлөж байна. Уг өгүүлэлд <a href="https://simplystatistics.org/posts/2015-07-24-stringsasfactors-an-unauthorized-biography/"><em>stringsAsFactors: An unauthorized biography</em></a> болон <a href="https://notstatschat.tumblr.com/post/124987394001/stringsasfactors-sigh"><em>stringsAsFactors = &lt;sigh&gt;</em></a>-д авч үзсэн түүхийн зарим хэсгийг тайлбарлаж, энэ номд өгүүлсэн ангиллын өгөгдөл боловсруулах аргыг R-ийн суурь аргуудтай харьцуулсан. Өгүүллийн анхны хувилбар forcats багцыг боловсруулах үндэслэл болон хамрах хүрээг тодорхойлоход тусалсан. Amelia болон Nick нарт талархал илэрхийлье.</p>
 <p>Дараагийн бүлэгт R дэх огноо, цагийн тухай судалж эхэлнэ. Огноо, цаг эхлээд энгийн мэт харагдавч нарийвчлан судлах тусам илүү төвөгтэй болдгийг удахгүй харна.</p>
 
 
-</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
 <ol>
 <li id="fn1"><p>Фактор нь загварчлалд мөн чухал үүрэгтэй.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1331,9 +1356,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./regexps.html" class="pagination-link" aria-label="Энгийн илэрхийллүүд">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Энгийн илэрхийллүүд</span></span>
       </a>          
@@ -1345,18 +1373,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/factors.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

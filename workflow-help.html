@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>8&nbsp; Ажлын урсгал: тусламж авах – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>8&nbsp; Ажлын урсгал: тусламж авах – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,23 +409,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li><a href="#google-%D0%B0%D1%88%D0%B8%D0%B3%D0%BB%D0%B0%D0%BD-%D1%85%D0%B0%D0%B9%D1%85" id="toc-google-ашиглан-хайх" class="nav-link active" data-scroll-target="#google-%D0%B0%D1%88%D0%B8%D0%B3%D0%BB%D0%B0%D0%BD-%D1%85%D0%B0%D0%B9%D1%85"><span class="header-section-number">8.1</span> Google ашиглан хайх</a></li>
-  <li><a href="#reprex-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D1%85" id="toc-reprex-бэлтгэх" class="nav-link" data-scroll-target="#reprex-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D1%85"><span class="header-section-number">8.2</span> reprex бэлтгэх</a></li>
-  <li><a href="#%D1%83%D1%80-%D1%87%D0%B0%D0%B4%D0%B2%D0%B0%D1%80%D0%B0%D0%B0-%D1%85%D3%A9%D0%B3%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85" id="toc-ур-чадвараа-хөгжүүлэх" class="nav-link" data-scroll-target="#%D1%83%D1%80-%D1%87%D0%B0%D0%B4%D0%B2%D0%B0%D1%80%D0%B0%D0%B0-%D1%85%D3%A9%D0%B3%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85"><span class="header-section-number">8.3</span> Ур чадвараа хөгжүүлэх</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">8.4</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/workflow-help.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+  <li><a href="#google-ашиглан-хайх" id="toc-google-ашиглан-хайх" class="nav-link active" data-scroll-target="#google-ашиглан-хайх"><span class="header-section-number">8.1</span> Google ашиглан хайх</a></li>
+  <li><a href="#reprex-бэлтгэх" id="toc-reprex-бэлтгэх" class="nav-link" data-scroll-target="#reprex-бэлтгэх"><span class="header-section-number">8.2</span> reprex бэлтгэх</a></li>
+  <li><a href="#ур-чадвараа-хөгжүүлэх" id="toc-ур-чадвараа-хөгжүүлэх" class="nav-link" data-scroll-target="#ур-чадвараа-хөгжүүлэх"><span class="header-section-number">8.3</span> Ур чадвараа хөгжүүлэх</a></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">8.4</span> Дүгнэлт</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./workflow-help.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./workflow-help.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-workflow-getting-help" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Ажлын урсгал: тусламж авах</span></span></h1>
 </div>
 
@@ -433,16 +446,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><p>R-ийг бүрэн эзэмшихийн тулд энэ номоос гадна бусад эх сурвалж ашиглах шаардлагатай. Номд тайлбарласан аргуудыг өөрийн өгөгдөлд хэрэглэж эхлэхэд энд хариулаагүй асуултууд удахгүй гарна. Энэ бүлэгт тусламж авах, үргэлжлүүлэн суралцах хэдэн аргыг тайлбарлана.</p>
-<section id="google-ашиглан-хайх" class="level2" data-number="8.1"><h2 data-number="8.1" class="anchored" data-anchor-id="google-ашиглан-хайх">
-<span class="header-section-number">8.1</span> Google ашиглан хайх</h2>
+</header>
+
+
+<p>R-ийг бүрэн эзэмшихийн тулд энэ номоос гадна бусад эх сурвалж ашиглах шаардлагатай. Номд тайлбарласан аргуудыг өөрийн өгөгдөлд хэрэглэж эхлэхэд энд хариулаагүй асуултууд удахгүй гарна. Энэ бүлэгт тусламж авах, үргэлжлүүлэн суралцах хэдэн аргыг тайлбарлана.</p>
+<section id="google-ашиглан-хайх" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="google-ашиглан-хайх"><span class="header-section-number">8.1</span> Google ашиглан хайх</h2>
 <p>Асуудал тулгарвал эхлээд Google-ээр хайна уу. Ихэнхдээ хайлтын үгэнд «R» нэмэхэд үр дүнг холбогдох сэдвээр хязгаарлахад хангалттай. Үр дүн хэрэгцээнд нийцэхгүй байвал R-д тусгайлан зориулсан материал байхгүй байж болно. Мөн «tidyverse», «ggplot2» зэрэг багцын нэрийг нэмбэл танд танил бичлэгтэй код олох магадлал нэмэгдэнэ. Жишээлбэл, «how to make a boxplot in R» болон «how to make a boxplot in R with ggplot2» гэсэн хайлтыг харьцуулж болно. Эдгээр нь тус тус R-д хайрцаг диаграмм хэрхэн байгуулах, мөн R-д ggplot2 ашиглан хайрцаг диаграмм хэрхэн байгуулах гэсэн утгатай хайлтууд юм. Google нь алдааны мэдэгдлийн утгыг олоход нэн тустай. Алдааны мэдэгдлийг ойлгохгүй бол тухайн бичвэрээр нь хайгаарай. Өмнө нь өөр хүн ижил алдааг ойлгохгүй байсан, улмаар цахим орчинд тусламж авсан байх боломжтой. (Алдааны мэдэгдэл англи хэлээр гараагүй бол <code>Sys.setenv(LANGUAGE = "en")</code>-ийг ажиллуулаад кодоо дахин гүйцэтгэнэ. Англи хэл дээрх алдааны мэдэгдлээр тусламж олох магадлал өндөр.)</p>
 <p>Google-ээр хайгаад шийдэл олохгүй бол <a href="https://stackoverflow.com">Stack Overflow</a>-г туршаарай. Эхлээд өмнө өгсөн хариулт байгаа эсэхийг хайна. Хайлтаа R ашигласан асуулт, хариултаар хязгаарлахын тулд <code>[R]</code> тэмдэглэгээ оруулна.</p>
-</section><section id="reprex-бэлтгэх" class="level2" data-number="8.2"><h2 data-number="8.2" class="anchored" data-anchor-id="reprex-бэлтгэх">
-<span class="header-section-number">8.2</span> reprex бэлтгэх</h2>
+</section>
+<section id="reprex-бэлтгэх" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="reprex-бэлтгэх"><span class="header-section-number">8.2</span> reprex бэлтгэх</h2>
 <p>Google-ээр хайгаад хэрэгтэй зүйл олоогүй бол <strong>reprex,</strong> буюу давтан гүйцэтгэх боломжтой хамгийн бага хэмжээний жишээ бэлтгэх нь зүйтэй. Нэр нь англи хэлний <strong>repr</strong>oducible <strong>ex</strong>ample гэсэн хэллэгээс гаралтай. Сайн reprex нь бусад хүнд танд туслахад дөхөм болдог бөгөөд жишээг бэлтгэх явцдаа асуудлаа өөрөө шийдэх нь элбэг. reprex бэлтгэхэд хоёр шаардлага бий:</p>
 <ul>
-<li><p>Нэгдүгээрт, кодыг давтан гүйцэтгэх боломжтой болгоно. Үүний тулд шаардлагатай бүх зүйлийг багтааж, <code><a href="https://rdrr.io/r/base/library.html">library()</a></code>-ийн дуудалтуудыг оруулан, хэрэгтэй бүх объектыг үүсгэнэ. Үүнийг шалгах хамгийн хялбар арга нь reprex багцыг ашиглах юм.</p></li>
+<li><p>Нэгдүгээрт, кодыг давтан гүйцэтгэх боломжтой болгоно. Үүний тулд шаардлагатай бүх зүйлийг багтааж, <code>library()</code>-ийн дуудалтуудыг оруулан, хэрэгтэй бүх объектыг үүсгэнэ. Үүнийг шалгах хамгийн хялбар арга нь reprex багцыг ашиглах юм.</p></li>
 <li><p>Хоёрдугаарт, жишээний хэмжээг хамгийн бага байлгана. Асуудалд шууд хамааралгүй бүхнийг хасна. Үүнд бодит ажилд ашиглаж буй объектоос хавьгүй жижиг, энгийн R объект үүсгэх, эсвэл бэлэн жишээ өгөгдөл ашиглах зэрэг арга орно.</p></li>
 </ul>
 <p>Энэ нь их ажил мэт санагдаж болно. Заримдаа үнэхээр их ажил шаарддаг ч үр өгөөжтэй:</p>
@@ -452,11 +469,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>Гараар reprex бэлтгэхдээ ямар нэг зүйлийг санамсаргүй орхигдуулбал код бусад хүний компьютерт ажиллахгүй байж болно. Ийм асуудлаас сэргийлэхийн тулд tidyverse-ийн хамт суудаг reprex багцыг ашиглана. Дараах кодыг түр санах ойдоо хуулсан гэж үзье (RStudio Server эсвэл Cloud-д бол сонгоно):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Дараа нь <code>reprex()</code>-ийг дуудна. Анхдагч гаралт нь GitHub-д зориулсан хэлбэртэй байна:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">reprex</span><span class="fu">::</span><span class="fu"><a href="https://reprex.tidyverse.org/reference/reprex.html">reprex</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>reprex<span class="sc">::</span><span class="fu">reprex</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>HTML урьдчилсан харагдац RStudio ашиглаж байгаа бол Viewer самбарт, бусад тохиолдолд анхдагч хөтөч дээр гарна. reprex нь түр санах ойд автоматаар хуулагдана (RStudio Server эсвэл Cloud дээр өөрөө хуулна):</p>
 <pre><code>``` r
 y &lt;- 1:4
@@ -465,45 +482,46 @@ mean(y)
 ```</code></pre>
 <p>Энэ бичвэрийг Markdown хэлбэрээр бэлтгэсэн. Stack Overflow эсвэл GitHub-д хуулж оруулахад тухайн сайт үүнийг автоматаар код хэлбэрээр дүрсэлнэ. Уг Markdown бичвэр GitHub дээр дараах байдлаар харагдана:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 2.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(y)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Өөр хүн жишээг хуулж, буулгаад шууд ажиллуулж болно.</p>
 <p>Жишээг давтан гүйцэтгэх боломжтой болгохын тулд шаардлагатай багц, өгөгдөл, код гэсэн гурван зүйлийг багтаана.</p>
 <ol type="1">
 <li><p>Шаардлагатай <strong>багцуудыг</strong> шууд харах боломжтой байлгахын тулд скриптийн эхэнд ачаална. Энэ үед багц бүрийн хамгийн сүүлийн хувилбарыг ашиглаж байгаа эсэхээ шалгахад тохиромжтой. Тулгарсан алдааг тухайн багцыг суулгаснаас эсвэл сүүлд шинэчилснээс хойш зассан байж болно. Tidyverse-ийн багцуудыг шалгах хамгийн хялбар арга нь <code>tidyverse_update()</code> ажиллуулах явдал юм.</p></li>
-<li>
-<p><strong>Өгөгдөл</strong> оруулах хамгийн хялбар арга нь <code><a href="https://rdrr.io/r/base/dput.html">dput()</a></code> ашиглан түүнийг дахин үүсгэхэд шаардлагатай R кодыг гаргах явдал юм. Жишээлбэл, R-д <code>mtcars</code> өгөгдлийг дахин үүсгэхдээ дараах алхмуудыг гүйцэтгэнэ:</p>
+<li><p><strong>Өгөгдөл</strong> оруулах хамгийн хялбар арга нь <code>dput()</code> ашиглан түүнийг дахин үүсгэхэд шаардлагатай R кодыг гаргах явдал юм. Жишээлбэл, R-д <code>mtcars</code> өгөгдлийг дахин үүсгэхдээ дараах алхмуудыг гүйцэтгэнэ:</p>
 <ol type="1">
 <li>R-д <code>dput(mtcars)</code> ажиллуулна</li>
 <li>Гаралтыг хуулна</li>
 <li>reprex дотор <code>mtcars &lt;-</code> гэж бичээд хуулсан гаралтыг буулгана.</li>
 </ol>
-<p>Асуудлыг илрүүлж чадах хамгийн жижиг дэд олонлогийг ашиглахыг хичээгээрэй.</p>
-</li>
-<li>
-<p>Бусад хүн <strong>кодыг</strong> хялбар унших боломжтой эсэхийг шалгахад бага зэрэг цаг зарцуулна уу:</p>
+<p>Асуудлыг илрүүлж чадах хамгийн жижиг дэд олонлогийг ашиглахыг хичээгээрэй.</p></li>
+<li><p>Бусад хүн <strong>кодыг</strong> хялбар унших боломжтой эсэхийг шалгахад бага зэрэг цаг зарцуулна уу:</p>
 <ul>
 <li><p>Зайг зохистой хэрэглэж, хувьсагчдын нэрийг товч боловч утгатай өгсөн эсэхээ шалгана.</p></li>
 <li><p>Асуудал хаана гарч буйг тайлбар мөрөөр заана.</p></li>
 <li><p>Асуудалд хамааралгүй бүхнийг аль болох хасна.</p></li>
 </ul>
-<p>Код богино байх тусам ойлгох, засахад хялбар болно.</p>
-</li>
+<p>Код богино байх тусам ойлгох, засахад хялбар болно.</p></li>
 </ol>
 <p>Эцэст нь R-ийн шинэ сесс эхлүүлж, скриптээ хуулан буулгаж ажиллуулах замаар жишээг үнэхээр давтан гүйцэтгэж болох эсэхийг шалгана.</p>
 <p>Сайн, үнэхээр бага хэмжээний reprex бэлтгэж сурахад тодорхой дадлага шаардагдана. Кодтой асуулт тавьж сурах, жишээгээ давтан ажиллуулах боломжтой болгоход зарцуулсан цаг R-ийг эзэмших явцад үр өгөөжөө өгнө.</p>
-</section><section id="ур-чадвараа-хөгжүүлэх" class="level2" data-number="8.3"><h2 data-number="8.3" class="anchored" data-anchor-id="ур-чадвараа-хөгжүүлэх">
-<span class="header-section-number">8.3</span> Ур чадвараа хөгжүүлэх</h2>
+</section>
+<section id="ур-чадвараа-хөгжүүлэх" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="ур-чадвараа-хөгжүүлэх"><span class="header-section-number">8.3</span> Ур чадвараа хөгжүүлэх</h2>
 <p>Асуудал гарахаас өмнө түүнийг шийдвэрлэхэд өөрийгөө бэлтгэхэд цаг зарцуулах нь зүйтэй. Өдөр бүр R сурахад багахан хугацаа зориулах нь урт хугацаанд ихээхэн үр өгөөжтэй. Нэг арга нь tidyverse-ийн багийн ажлыг <a href="https://www.tidyverse.org/blog/">tidyverse-ийн блог</a>-оор дагах явдал юм. R-ийн хамтын нийгэмлэгийн өргөн хүрээний мэдээллийг авахын тулд <a href="https://rweekly.org">R Weekly</a>-г уншихыг зөвлөж байна. Энэ нь R-ийн хамтын нийгэмлэгийн долоо хоног бүрийн онцлох мэдээг хамтран эмхэтгэдэг эх сурвалж юм.</p>
-</section><section id="дүгнэлт" class="level2" data-number="8.4"><h2 data-number="8.4" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">8.4</span> Дүгнэлт</h2>
+</section>
+<section id="дүгнэлт" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">8.4</span> Дүгнэлт</h2>
 <p>Энэ бүлгээр номын «Ерөнхий тойм» хэсэг өндөрлөж байна. Та өгөгдлийн шинжлэх ухааны үйл явцын хамгийн чухал хэсгүүд болох дүрслэх, хувиргах, цэгцлэх, импортлохтой танилцлаа. Одоо үйл явцыг бүхэлд нь ойлгосон тул бүрэлдэхүүн хэсгүүдийг тус бүрд нь дэлгэрүүлэн судална.</p>
 <p>Номын дараагийн «Дүрслэх» хэсэгт графикийн дүрэм болон ggplot2-оор өгөгдөл дүрслэх аргыг гүнзгийрүүлнэ. Мөн эзэмшсэн хэрэгслүүдээ өгөгдлийн хайгуул шинжилгээнд ашиглах, үр дүнг бусдад хүргэх график байгуулах сайн дадлуудыг танилцуулна.</p>
 
 
-</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -975,9 +993,12 @@ mean(y)
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./data-import.html" class="pagination-link" aria-label="Өгөгдөл импортлох">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></span>
       </a>          
@@ -989,18 +1010,8 @@ mean(y)
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/workflow-help.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

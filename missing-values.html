@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>18&nbsp; Дутуу утга – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>18&nbsp; Дутуу утга – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,44 +409,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li>
-<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">18.1</span> Удиртгал</a>
+  <li><a href="#удиртгал" id="toc-удиртгал" class="nav-link active" data-scroll-target="#удиртгал"><span class="header-section-number">18.1</span> Удиртгал</a>
   <ul class="collapse">
-<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB"><span class="header-section-number">18.1.1</span> Урьдчилсан бэлтгэл</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#%D0%B8%D0%BB-%D0%B4%D1%83%D1%82%D1%83%D1%83-%D1%83%D1%82%D0%B3%D0%B0" id="toc-ил-дутуу-утга" class="nav-link" data-scroll-target="#%D0%B8%D0%BB-%D0%B4%D1%83%D1%82%D1%83%D1%83-%D1%83%D1%82%D0%B3%D0%B0"><span class="header-section-number">18.2</span> Ил дутуу утга</a>
+  <li><a href="#урьдчилсан-бэлтгэл" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#урьдчилсан-бэлтгэл"><span class="header-section-number">18.1.1</span> Урьдчилсан бэлтгэл</a></li>
+  </ul></li>
+  <li><a href="#ил-дутуу-утга" id="toc-ил-дутуу-утга" class="nav-link" data-scroll-target="#ил-дутуу-утга"><span class="header-section-number">18.2</span> Ил дутуу утга</a>
   <ul class="collapse">
-<li><a href="#%D3%A9%D0%BC%D0%BD%D3%A9%D1%85-%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D1%83%D1%82%D0%B3%D1%8B%D0%B3-%D2%AF%D1%80%D0%B3%D1%8D%D0%BB%D0%B6%D0%BB%D2%AF%D2%AF%D0%BB%D1%8D%D0%BD-%D1%85%D1%8D%D1%80%D1%8D%D0%B3%D0%BB%D1%8D%D1%85" id="toc-өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх" class="nav-link" data-scroll-target="#%D3%A9%D0%BC%D0%BD%D3%A9%D1%85-%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D1%83%D1%82%D0%B3%D1%8B%D0%B3-%D2%AF%D1%80%D0%B3%D1%8D%D0%BB%D0%B6%D0%BB%D2%AF%D2%AF%D0%BB%D1%8D%D0%BD-%D1%85%D1%8D%D1%80%D1%8D%D0%B3%D0%BB%D1%8D%D1%85"><span class="header-section-number">18.2.1</span> Өмнөх ажиглалтын утгыг үргэлжлүүлэн хэрэглэх</a></li>
-  <li><a href="#%D1%82%D0%BE%D0%B3%D1%82%D0%BC%D0%BE%D0%BB-%D1%83%D1%82%D0%B3%D0%B0" id="toc-тогтмол-утга" class="nav-link" data-scroll-target="#%D1%82%D0%BE%D0%B3%D1%82%D0%BC%D0%BE%D0%BB-%D1%83%D1%82%D0%B3%D0%B0"><span class="header-section-number">18.2.2</span> Тогтмол утга</a></li>
+  <li><a href="#өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх" id="toc-өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх" class="nav-link" data-scroll-target="#өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх"><span class="header-section-number">18.2.1</span> Өмнөх ажиглалтын утгыг үргэлжлүүлэн хэрэглэх</a></li>
+  <li><a href="#тогтмол-утга" id="toc-тогтмол-утга" class="nav-link" data-scroll-target="#тогтмол-утга"><span class="header-section-number">18.2.2</span> Тогтмол утга</a></li>
   <li><a href="#nan" id="toc-nan" class="nav-link" data-scroll-target="#nan"><span class="header-section-number">18.2.3</span> NaN</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#sec-missing-implicit" id="toc-sec-missing-implicit" class="nav-link" data-scroll-target="#sec-missing-implicit"><span class="header-section-number">18.3</span> Далд дутуу утга</a>
+  </ul></li>
+  <li><a href="#sec-missing-implicit" id="toc-sec-missing-implicit" class="nav-link" data-scroll-target="#sec-missing-implicit"><span class="header-section-number">18.3</span> Далд дутуу утга</a>
   <ul class="collapse">
-<li><a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80%D0%B8%D0%B9%D0%B3-%D1%88%D0%B8%D0%BB%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85" id="toc-өгөгдлийн-хэлбэрийг-шилжүүлэх" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D1%80%D0%B8%D0%B9%D0%B3-%D1%88%D0%B8%D0%BB%D0%B6%D2%AF%D2%AF%D0%BB%D1%8D%D1%85"><span class="header-section-number">18.3.1</span> Өгөгдлийн хэлбэрийг шилжүүлэх</a></li>
-  <li><a href="#%D0%B1%D2%AF%D1%80%D1%8D%D0%BD-%D0%B1%D0%BE%D0%BB%D0%B3%D0%BE%D1%85" id="toc-бүрэн-болгох" class="nav-link" data-scroll-target="#%D0%B1%D2%AF%D1%80%D1%8D%D0%BD-%D0%B1%D0%BE%D0%BB%D0%B3%D0%BE%D1%85"><span class="header-section-number">18.3.2</span> Бүрэн болгох</a></li>
-  <li><a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D2%AF%D1%80%D1%8D%D1%8D-%D1%85%D0%BE%D0%BB%D0%B1%D0%BE%D1%85" id="toc-өгөгдлийн-хүрээ-холбох" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D0%BB%D0%B8%D0%B9%D0%BD-%D1%85%D2%AF%D1%80%D1%8D%D1%8D-%D1%85%D0%BE%D0%BB%D0%B1%D0%BE%D1%85"><span class="header-section-number">18.3.3</span> Өгөгдлийн хүрээ холбох</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">18.3.4</span> Дасгал</a></li>
+  <li><a href="#өгөгдлийн-хэлбэрийг-шилжүүлэх" id="toc-өгөгдлийн-хэлбэрийг-шилжүүлэх" class="nav-link" data-scroll-target="#өгөгдлийн-хэлбэрийг-шилжүүлэх"><span class="header-section-number">18.3.1</span> Өгөгдлийн хэлбэрийг шилжүүлэх</a></li>
+  <li><a href="#бүрэн-болгох" id="toc-бүрэн-болгох" class="nav-link" data-scroll-target="#бүрэн-болгох"><span class="header-section-number">18.3.2</span> Бүрэн болгох</a></li>
+  <li><a href="#өгөгдлийн-хүрээ-холбох" id="toc-өгөгдлийн-хүрээ-холбох" class="nav-link" data-scroll-target="#өгөгдлийн-хүрээ-холбох"><span class="header-section-number">18.3.3</span> Өгөгдлийн хүрээ холбох</a></li>
+  <li><a href="#дасгал" id="toc-дасгал" class="nav-link" data-scroll-target="#дасгал"><span class="header-section-number">18.3.4</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#фактор-ба-хоосон-бүлэг" id="toc-фактор-ба-хоосон-бүлэг" class="nav-link" data-scroll-target="#фактор-ба-хоосон-бүлэг"><span class="header-section-number">18.4</span> Фактор ба хоосон бүлэг</a></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">18.5</span> Дүгнэлт</a></li>
   </ul>
-</li>
-  <li><a href="#%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80-%D0%B1%D0%B0-%D1%85%D0%BE%D0%BE%D1%81%D0%BE%D0%BD-%D0%B1%D2%AF%D0%BB%D1%8D%D0%B3" id="toc-фактор-ба-хоосон-бүлэг" class="nav-link" data-scroll-target="#%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80-%D0%B1%D0%B0-%D1%85%D0%BE%D0%BE%D1%81%D0%BE%D0%BD-%D0%B1%D2%AF%D0%BB%D1%8D%D0%B3"><span class="header-section-number">18.4</span> Фактор ба хоосон бүлэг</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">18.5</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/missing-values.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./missing-values.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./transform.html">Хувиргах</a></li><li class="breadcrumb-item"><a href="./missing-values.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-missing-values" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Дутуу утга</span></span></h1>
 </div>
 
@@ -454,93 +461,102 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><section id="удиртгал" class="level2" data-number="18.1"><h2 data-number="18.1" class="anchored" data-anchor-id="удиртгал">
-<span class="header-section-number">18.1</span> Удиртгал</h2>
+</header>
+
+
+<section id="удиртгал" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="удиртгал"><span class="header-section-number">18.1</span> Удиртгал</h2>
 <p>Номын өмнөх бүлгүүдэд дутуу утгын үндсэн ойлголтуудыг үзсэн. График байгуулахад дутуу утга анхааруулга үүсгэж байсныг (<a href="data-visualize.html" class="quarto-xref"><span>Chapter 1</span></a>), хураангуй статистик үзүүлэлт тооцоолоход саад болж байсныг (<a href="data-transform.html#sec-summarize" class="quarto-xref"><span>Section 3.5.2</span></a>) саная. Мөн дутуу утга тооцооллын үр дүнд хэрхэн дамждаг, байгаа эсэхийг яаж шалгахыг судалсан (<a href="logicals.html#sec-na-comparison" class="quarto-xref"><span>Section 12.2.2</span></a>). Одоо эдгээр ойлголтыг нарийвчлан авч үзнэ.</p>
 <p>Эхлээд <code>NA</code> гэж тэмдэглэгдсэн дутуу утгатай ажиллах ерөнхий хэрэгслүүдийг тайлбарлана. Дараа нь өгөгдөлд огт бүртгэгдээгүй буюу далд дутуу утгыг судалж, түүнийг ил болгох аргуудтай танилцана. Эцэст нь өгөгдөлд ажиглагдаагүй факторын түвшнээс үүсэх хоосон бүлгийн тухай авч үзнэ.</p>
-<section id="урьдчилсан-бэлтгэл" class="level3" data-number="18.1.1"><h3 data-number="18.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл">
-<span class="header-section-number">18.1.1</span> Урьдчилсан бэлтгэл</h3>
+<section id="урьдчилсан-бэлтгэл" class="level3" data-number="18.1.1">
+<h3 data-number="18.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл"><span class="header-section-number">18.1.1</span> Урьдчилсан бэлтгэл</h3>
 <p>Дутуу өгөгдөлтэй ажиллах функцүүд голчлон tidyverse-ийн үндсэн багц болох dplyr болон tidyr-д багтдаг.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section><section id="ил-дутуу-утга" class="level2" data-number="18.2"><h2 data-number="18.2" class="anchored" data-anchor-id="ил-дутуу-утга">
-<span class="header-section-number">18.2</span> Ил дутуу утга</h2>
+</section>
+</section>
+<section id="ил-дутуу-утга" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="ил-дутуу-утга"><span class="header-section-number">18.2</span> Ил дутуу утга</h2>
 <p>Эхлээд <code>NA</code> гэж тэмдэглэгдсэн нүд буюу ил дутуу утгыг үүсгэх, арилгах зарим хэрэгслийг авч үзье.</p>
-<section id="өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх" class="level3" data-number="18.2.1"><h3 data-number="18.2.1" class="anchored" data-anchor-id="өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх">
-<span class="header-section-number">18.2.1</span> Өмнөх ажиглалтын утгыг үргэлжлүүлэн хэрэглэх</h3>
+<section id="өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="өмнөх-ажиглалтын-утгыг-үргэлжлүүлэн-хэрэглэх"><span class="header-section-number">18.2.1</span> Өмнөх ажиглалтын утгыг үргэлжлүүлэн хэрэглэх</h3>
 <p>Өгөгдөл оруулах ажлыг хөнгөвчлөх зорилгоор зарим утгыг хоосон үлдээх нь түгээмэл. Өгөгдлийг гараар оруулахад хоосон нүд нь заримдаа өмнөх мөрийн утгыг давтан хэрэглэхийг илэрхийлдэг:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">treatment</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">person</span>,           <span class="op">~</span><span class="va">treatment</span>, <span class="op">~</span><span class="va">response</span>,</span>
-<span>  <span class="st">"Derrick Whitmore"</span>, <span class="fl">1</span>,         <span class="fl">7</span>,</span>
-<span>  <span class="cn">NA</span>,                 <span class="fl">2</span>,         <span class="fl">10</span>,</span>
-<span>  <span class="cn">NA</span>,                 <span class="fl">3</span>,         <span class="cn">NA</span>,</span>
-<span>  <span class="st">"Katherine Burke"</span>,  <span class="fl">1</span>,         <span class="fl">4</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>treatment <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>person,           <span class="sc">~</span>treatment, <span class="sc">~</span>response,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Derrick Whitmore"</span>, <span class="dv">1</span>,         <span class="dv">7</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="cn">NA</span>,                 <span class="dv">2</span>,         <span class="dv">10</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="cn">NA</span>,                 <span class="dv">3</span>,         <span class="cn">NA</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Katherine Burke"</span>,  <span class="dv">1</span>,         <span class="dv">4</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Ийм дутуу утгыг <code><a href="https://tidyr.tidyverse.org/reference/fill.html">tidyr::fill()</a></code> ашиглан нөхөж болно. Уг функц <code><a href="https://dplyr.tidyverse.org/reference/select.html">select()</a></code>-ийн адил тодорхой багануудыг аргумент болгон авна:</p>
+<p>Ийм дутуу утгыг <code>tidyr::fill()</code> ашиглан нөхөж болно. Уг функц <code>select()</code>-ийн адил тодорхой багануудыг аргумент болгон авна:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">treatment</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/fill.html">fill</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
-<span><span class="co">#&gt;   person           treatment response</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Derrick Whitmore         1        7</span></span>
-<span><span class="co">#&gt; 2 Derrick Whitmore         2       10</span></span>
-<span><span class="co">#&gt; 3 Derrick Whitmore         3       10</span></span>
-<span><span class="co">#&gt; 4 Katherine Burke          1        4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>treatment <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fill</span>(<span class="fu">everything</span>())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 3</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   person           treatment response</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Derrick Whitmore         1        7</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Derrick Whitmore         2       10</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 Derrick Whitmore         3       10</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 Katherine Burke          1        4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ аргыг «сүүлийн ажиглалтын утгыг үргэлжлүүлэн хэрэглэх» буюу товчоор <strong>locf</strong> гэж нэрлэдэг. Өөр хэлбэрээр үүссэн дутуу утгыг нөхөх чиглэлийг <code>.direction</code> аргументаар зааж болно.</p>
-</section><section id="тогтмол-утга" class="level3" data-number="18.2.2"><h3 data-number="18.2.2" class="anchored" data-anchor-id="тогтмол-утга">
-<span class="header-section-number">18.2.2</span> Тогтмол утга</h3>
-<p>Зарим тохиолдолд дутуу утга нь мэдэгдэж буй тогтмол утгыг илэрхийлдэг. Хамгийн түгээмэл тохиолдол нь 0 юм. Тэдгээрийг <code><a href="https://dplyr.tidyverse.org/reference/coalesce.html">dplyr::coalesce()</a></code> ашиглан орлуулж болно:</p>
+</section>
+<section id="тогтмол-утга" class="level3" data-number="18.2.2">
+<h3 data-number="18.2.2" class="anchored" data-anchor-id="тогтмол-утга"><span class="header-section-number">18.2.2</span> Тогтмол утга</h3>
+<p>Зарим тохиолдолд дутуу утга нь мэдэгдэж буй тогтмол утгыг илэрхийлдэг. Хамгийн түгээмэл тохиолдол нь 0 юм. Тэдгээрийг <code>dplyr::coalesce()</code> ашиглан орлуулж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="cn">NA</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/coalesce.html">coalesce</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">0</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1 4 5 7 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="cn">NA</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coalesce</span>(x, <span class="dv">0</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1 4 5 7 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Заримдаа үүний эсрэг асуудал гардаг. Тодорхой нэг утга дутуу өгөгдлийг тэмдэглэсэн байдаг. Дутуу утгыг тусгайлан илэрхийлэх боломжгүй хуучин программ хангамжаар үүсгэсэн өгөгдөлд ийм тохиолдол элбэг бөгөөд 99 эсвэл -999 гэх мэт тусгай утга хэрэглэдэг.</p>
-<p>Боломжтой бол өгөгдөл унших үедээ үүнийг зохицуулна. Жишээлбэл, <code><a href="https://readr.tidyverse.org/reference/read_delim.html">readr::read_csv()</a></code> функцийн <code>na</code> аргументыг <code>read_csv(path, na = "99")</code> гэж тохируулж болно. Асуудлыг дараа нь илрүүлсэн эсвэл унших үед зохицуулах боломжгүй эх сурвалжтай бол <code><a href="https://dplyr.tidyverse.org/reference/na_if.html">dplyr::na_if()</a></code> ашиглана:</p>
+<p>Боломжтой бол өгөгдөл унших үедээ үүнийг зохицуулна. Жишээлбэл, <code>readr::read_csv()</code> функцийн <code>na</code> аргументыг <code>read_csv(path, na = "99")</code> гэж тохируулж болно. Асуудлыг дараа нь илрүүлсэн эсвэл унших үед зохицуулах боломжгүй эх сурвалжтай бол <code>dplyr::na_if()</code> ашиглана:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="op">-</span><span class="fl">99</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/na_if.html">na_if</a></span><span class="op">(</span><span class="va">x</span>, <span class="op">-</span><span class="fl">99</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  1  4  5  7 NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="sc">-</span><span class="dv">99</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">na_if</span>(x, <span class="sc">-</span><span class="dv">99</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  1  4  5  7 NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="nan" class="level3" data-number="18.2.3"><h3 data-number="18.2.3" class="anchored" data-anchor-id="nan">
-<span class="header-section-number">18.2.3</span> NaN</h3>
+</section>
+<section id="nan" class="level3" data-number="18.2.3">
+<h3 data-number="18.2.3" class="anchored" data-anchor-id="nan"><span class="header-section-number">18.2.3</span> NaN</h3>
 <p>Заримдаа <code>NaN</code> («nan» гэж уншина) буюу англиар <strong>n</strong>ot <strong>a</strong> <strong>n</strong>umber («тоо биш») гэсэн тусгай төрлийн дутуу утга таарна. Энэ нь ихэнх тохиолдолд <code>NA</code>-тай адил үйлдэлтэй тул тэдгээрийг өдөр тутам ялгах шаардлага бага:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NaN</span><span class="op">)</span></span>
-<span><span class="va">x</span> <span class="op">*</span> <span class="fl">10</span></span>
-<span><span class="co">#&gt; [1]  NA NaN</span></span>
-<span><span class="va">x</span> <span class="op">==</span> <span class="fl">1</span></span>
-<span><span class="co">#&gt; [1] NA NA</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] TRUE TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NaN</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>x <span class="sc">*</span> <span class="dv">10</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  NA NaN</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>x <span class="sc">==</span> <span class="dv">1</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NA NA</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(x)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>NA</code> болон <code>NaN</code>-ийг ялгах шаардлагатай ховор тохиолдолд <code>is.nan(x)</code> ашиглана.</p>
 <p>Тодорхойгүй үр дүнтэй математик үйлдэл хийхэд ихэвчлэн <code>NaN</code> гардаг:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">0</span> <span class="op">/</span> <span class="fl">0</span></span>
-<span><span class="co">#&gt; [1] NaN</span></span>
-<span><span class="fl">0</span> <span class="op">*</span> <span class="cn">Inf</span></span>
-<span><span class="co">#&gt; [1] NaN</span></span>
-<span><span class="cn">Inf</span> <span class="op">-</span> <span class="cn">Inf</span></span>
-<span><span class="co">#&gt; [1] NaN</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in sqrt(-1): NaNs produced</span></span>
-<span><span class="co">#&gt; [1] NaN</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dv">0</span> <span class="sc">/</span> <span class="dv">0</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NaN</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="dv">0</span> <span class="sc">*</span> <span class="cn">Inf</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NaN</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cn">Inf</span> <span class="sc">-</span> <span class="cn">Inf</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NaN</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning in sqrt(-1): NaNs produced</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NaN</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section><section id="sec-missing-implicit" class="level2" data-number="18.3"><h2 data-number="18.3" class="anchored" data-anchor-id="sec-missing-implicit">
-<span class="header-section-number">18.3</span> Далд дутуу утга</h2>
+</section>
+</section>
+<section id="sec-missing-implicit" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="sec-missing-implicit"><span class="header-section-number">18.3</span> Далд дутуу утга</h2>
 <p>Өдийг хүртэл өгөгдөлд <code>NA</code> гэж харагддаг <strong>ил</strong> дутуу утгыг авч үзлээ. Өгөгдөлд харгалзах мөр бүхлээрээ байхгүй бол утга <strong>далд</strong> дутуу байж болно. Энэ ялгааг хувьцааны үнийг улирал бүрээр бүртгэсэн энгийн өгөгдлөөр тайлбарлая:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stocks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  year  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2020</span>, <span class="fl">2020</span>, <span class="fl">2020</span>, <span class="fl">2020</span>, <span class="fl">2021</span>, <span class="fl">2021</span>, <span class="fl">2021</span><span class="op">)</span>,</span>
-<span>  qtr   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>   <span class="fl">1</span>,    <span class="fl">2</span>,    <span class="fl">3</span>,    <span class="fl">4</span>,    <span class="fl">2</span>,    <span class="fl">3</span>,    <span class="fl">4</span><span class="op">)</span>,</span>
-<span>  price <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1.88</span>, <span class="fl">0.59</span>, <span class="fl">0.35</span>,   <span class="cn">NA</span>, <span class="fl">0.92</span>, <span class="fl">0.17</span>, <span class="fl">2.66</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>stocks <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">year  =</span> <span class="fu">c</span>(<span class="dv">2020</span>, <span class="dv">2020</span>, <span class="dv">2020</span>, <span class="dv">2020</span>, <span class="dv">2021</span>, <span class="dv">2021</span>, <span class="dv">2021</span>),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">qtr   =</span> <span class="fu">c</span>(   <span class="dv">1</span>,    <span class="dv">2</span>,    <span class="dv">3</span>,    <span class="dv">4</span>,    <span class="dv">2</span>,    <span class="dv">3</span>,    <span class="dv">4</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">price =</span> <span class="fu">c</span>(<span class="fl">1.88</span>, <span class="fl">0.59</span>, <span class="fl">0.35</span>,   <span class="cn">NA</span>, <span class="fl">0.92</span>, <span class="fl">0.17</span>, <span class="fl">2.66</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ олонлогт хоёр дутуу ажиглалт бий:</p>
 <ul>
@@ -549,133 +565,140 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>Энэ ялгааг дараах хэллэгээр илэрхийлж болно:</p>
 <blockquote class="blockquote">
-<p>Ил дутуу утга нь байхгүйг тэмдэглэсэн орон зай юм.<br></p>
+<p>Ил дутуу утга нь байхгүйг тэмдэглэсэн орон зай юм.<br>
+</p>
 <p>Далд дутуу утгад орон зай нь өөрөө байхгүй.</p>
 </blockquote>
 <p>Заримдаа дутуу утгатай шууд ажиллахын тулд далд утгыг ил болгох шаардлагатай. Өөр тохиолдолд өгөгдлийн бүтцээс шалтгаалан үүссэн ил дутуу утгуудыг арилгах хэрэгтэй болдог. Дараах хэсгүүдэд дутуу утгыг далд хэлбэрээс ил хэлбэрт, эсвэл эсрэг чиглэлд шилжүүлэх зарим арга бий.</p>
-<section id="өгөгдлийн-хэлбэрийг-шилжүүлэх" class="level3" data-number="18.3.1"><h3 data-number="18.3.1" class="anchored" data-anchor-id="өгөгдлийн-хэлбэрийг-шилжүүлэх">
-<span class="header-section-number">18.3.1</span> Өгөгдлийн хэлбэрийг шилжүүлэх</h3>
+<section id="өгөгдлийн-хэлбэрийг-шилжүүлэх" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="өгөгдлийн-хэлбэрийг-шилжүүлэх"><span class="header-section-number">18.3.1</span> Өгөгдлийн хэлбэрийг шилжүүлэх</h3>
 <p>Далд дутуу утгыг ил болгох болон эсрэг чиглэлд шилжүүлэх нэг аргыг өмнө үзсэн. Энэ нь өгөгдлийн хэлбэрийг өөрчлөх үйлдэл юм. Өгөгдлийг өргөн хэлбэрт оруулахад мөр ба шинэ баганын хослол бүр тодорхой утгатай байх шаардлагатай тул далд дутуу утга ил болж болно. Жишээлбэл, <code>stocks</code>-ийг хувиргаж <code>quarter</code>-ийг баганад байрлуулбал хоёр дутуу утга хоёулаа ил болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stocks</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span></span>
-<span>    names_from <span class="op">=</span> <span class="va">qtr</span>,</span>
-<span>    values_from <span class="op">=</span> <span class="va">price</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
-<span><span class="co">#&gt;    year   `1`   `2`   `3`   `4`</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1  2020  1.88  0.59  0.35 NA   </span></span>
-<span><span class="co">#&gt; 2  2021 NA     0.92  0.17  2.66</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>stocks <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> qtr,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> price</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 5</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    year   `1`   `2`   `3`   `4`</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  2020  1.88  0.59  0.35 NA   </span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  2021 NA     0.92  0.17  2.66</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Анхдагч тохиргоогоор өгөгдлийг урт хэлбэрт оруулахад ил дутуу утга хадгалагдана. Хэрэв тэдгээр нь өгөгдөл цэгцгүй байгаагаас үүдэлтэй бол <code>values_drop_na = TRUE</code> гэж тохируулан хасаж, далд хэлбэрт шилжүүлж болно. Дэлгэрэнгүйг цэгцтэй өгөгдлийн жишээнүүдээс үзнэ үү (<a href="data-tidy.html#sec-tidy-data" class="quarto-xref"><span>Section 5.2</span></a>).</p>
-</section><section id="бүрэн-болгох" class="level3" data-number="18.3.2"><h3 data-number="18.3.2" class="anchored" data-anchor-id="бүрэн-болгох">
-<span class="header-section-number">18.3.2</span> Бүрэн болгох</h3>
-<p><code><a href="https://tidyr.tidyverse.org/reference/complete.html">tidyr::complete()</a></code>-д байх ёстой мөрийн хослолыг тодорхойлдог хувьсагчдыг өгч, дутуу утгыг ил болгож болно. Жишээлбэл, <code>stocks</code> өгөгдөлд <code>year</code> ба <code>qtr</code>-ийн боломжит хослол бүр байх ёстойг бид мэднэ:</p>
+</section>
+<section id="бүрэн-болгох" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="бүрэн-болгох"><span class="header-section-number">18.3.2</span> Бүрэн болгох</h3>
+<p><code>tidyr::complete()</code>-д байх ёстой мөрийн хослолыг тодорхойлдог хувьсагчдыг өгч, дутуу утгыг ил болгож болно. Жишээлбэл, <code>stocks</code> өгөгдөлд <code>year</code> ба <code>qtr</code>-ийн боломжит хослол бүр байх ёстойг бид мэднэ:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stocks</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/complete.html">complete</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">qtr</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 8 × 3</span></span>
-<span><span class="co">#&gt;    year   qtr price</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1  2020     1  1.88</span></span>
-<span><span class="co">#&gt; 2  2020     2  0.59</span></span>
-<span><span class="co">#&gt; 3  2020     3  0.35</span></span>
-<span><span class="co">#&gt; 4  2020     4 NA   </span></span>
-<span><span class="co">#&gt; 5  2021     1 NA   </span></span>
-<span><span class="co">#&gt; 6  2021     2  0.92</span></span>
-<span><span class="co">#&gt; # ℹ 2 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>stocks <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">complete</span>(year, qtr)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 8 × 3</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    year   qtr price</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  2020     1  1.88</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  2020     2  0.59</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  2020     3  0.35</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  2020     4 NA   </span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  2021     1 NA   </span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  2021     2  0.92</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 2 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Ихэвчлэн одоо байгаа хувьсагчдын нэрээр <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code>-ийг дуудаж, байхгүй хослолуудыг нөхнө. Гэхдээ хувьсагчийн боломжит утгууд өөрсдөө бүрэн бус бол шаардлагатай утгуудыг тусад нь өгч болно. Жишээлбэл, <code>stocks</code> олонлог 2019–2021 оныг хамрах ёстойг мэдэж байвал тухайн онуудыг <code>year</code>-ийн утгаар шууд өгч болно:</p>
+<p>Ихэвчлэн одоо байгаа хувьсагчдын нэрээр <code>complete()</code>-ийг дуудаж, байхгүй хослолуудыг нөхнө. Гэхдээ хувьсагчийн боломжит утгууд өөрсдөө бүрэн бус бол шаардлагатай утгуудыг тусад нь өгч болно. Жишээлбэл, <code>stocks</code> олонлог 2019–2021 оныг хамрах ёстойг мэдэж байвал тухайн онуудыг <code>year</code>-ийн утгаар шууд өгч болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">stocks</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/complete.html">complete</a></span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2019</span><span class="op">:</span><span class="fl">2021</span>, <span class="va">qtr</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 12 × 3</span></span>
-<span><span class="co">#&gt;    year   qtr price</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1  2019     1 NA   </span></span>
-<span><span class="co">#&gt; 2  2019     2 NA   </span></span>
-<span><span class="co">#&gt; 3  2019     3 NA   </span></span>
-<span><span class="co">#&gt; 4  2019     4 NA   </span></span>
-<span><span class="co">#&gt; 5  2020     1  1.88</span></span>
-<span><span class="co">#&gt; 6  2020     2  0.59</span></span>
-<span><span class="co">#&gt; # ℹ 6 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>stocks <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">complete</span>(<span class="at">year =</span> <span class="dv">2019</span><span class="sc">:</span><span class="dv">2021</span>, qtr)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 12 × 3</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    year   qtr price</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  2019     1 NA   </span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  2019     2 NA   </span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  2019     3 NA   </span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  2019     4 NA   </span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  2020     1  1.88</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  2020     2  0.59</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 6 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Хувьсагчийн утгын хязгаар зөв боловч завсрын утгууд дутуу байгаа бол <code>full_seq(x, 1)</code> ашиглан <code>min(x)</code>-ээс <code>max(x)</code> хүртэлх утгуудыг 1-ийн алхамтай үүсгэж болно.</p>
-<p>Зарим тохиолдолд ажиглалтын бүрэн олонлогийг хувьсагчдын энгийн хослолоор үүсгэх боломжгүй. Тэгвэл <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code>-ийн үйлдлийг гараар гүйцэтгэж болно. Шаардлагатай аргуудыг хослуулан байх ёстой бүх мөрийг агуулсан өгөгдлийн хүрээ үүсгэж, <code><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html">dplyr::full_join()</a></code> ашиглан анхны өгөгдөлтэй нэгтгэнэ.</p>
-</section><section id="өгөгдлийн-хүрээ-холбох" class="level3" data-number="18.3.3"><h3 data-number="18.3.3" class="anchored" data-anchor-id="өгөгдлийн-хүрээ-холбох">
-<span class="header-section-number">18.3.3</span> Өгөгдлийн хүрээ холбох</h3>
+<p>Зарим тохиолдолд ажиглалтын бүрэн олонлогийг хувьсагчдын энгийн хослолоор үүсгэх боломжгүй. Тэгвэл <code>complete()</code>-ийн үйлдлийг гараар гүйцэтгэж болно. Шаардлагатай аргуудыг хослуулан байх ёстой бүх мөрийг агуулсан өгөгдлийн хүрээ үүсгэж, <code>dplyr::full_join()</code> ашиглан анхны өгөгдөлтэй нэгтгэнэ.</p>
+</section>
+<section id="өгөгдлийн-хүрээ-холбох" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="өгөгдлийн-хүрээ-холбох"><span class="header-section-number">18.3.3</span> Өгөгдлийн хүрээ холбох</h3>
 <p>Далд дутуу ажиглалтыг илрүүлэх өөр нэг чухал арга нь өгөгдлийн хүрээнүүдийг холбох юм. Холбох үйлдлийг дараагийн бүлэгт дэлгэрүүлнэ (<a href="joins.html" class="quarto-xref"><span>Chapter 19</span></a>). Нэг өгөгдөлд утга дутуу болохыг нөгөө өгөгдөлтэй харьцуулж байж мэдэх тохиолдол элбэг тул энд товч дурдъя.</p>
-<p><code>dplyr::anti_join(x, y)</code> нь <code>x</code>-ээс <code>y</code>-д таарах мөргүй ажиглалтуудыг л сонгодог тул энэ тохиолдолд онцгой тустай. Жишээлбэл, <code><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join()</a></code>-ийг хоёр удаа хэрэглэн <code>flights</code>-д дурдсан дөрвөн нисэх буудал, 722 онгоцны мэдээлэл дутуу байгааг илрүүлж болно:</p>
+<p><code>dplyr::anti_join(x, y)</code> нь <code>x</code>-ээс <code>y</code>-д таарах мөргүй ажиглалтуудыг л сонгодог тул энэ тохиолдолд онцгой тустай. Жишээлбэл, <code>anti_join()</code>-ийг хоёр удаа хэрэглэн <code>flights</code>-д дурдсан дөрвөн нисэх буудал, 722 онгоцны мэдээлэл дутуу байгааг илрүүлж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/hadley/nycflights13">nycflights13</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">flights</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span>faa <span class="op">=</span> <span class="va">dest</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="va">airports</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Joining with `by = join_by(faa)`</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 1</span></span>
-<span><span class="co">#&gt;   faa  </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 BQN  </span></span>
-<span><span class="co">#&gt; 2 SJU  </span></span>
-<span><span class="co">#&gt; 3 STT  </span></span>
-<span><span class="co">#&gt; 4 PSE</span></span>
-<span></span>
-<span><span class="va">flights</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="va">tailnum</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="va">planes</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Joining with `by = join_by(tailnum)`</span></span>
-<span><span class="co">#&gt; # A tibble: 722 × 1</span></span>
-<span><span class="co">#&gt;   tailnum</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;  </span></span>
-<span><span class="co">#&gt; 1 N3ALAA </span></span>
-<span><span class="co">#&gt; 2 N3DUAA </span></span>
-<span><span class="co">#&gt; 3 N542MQ </span></span>
-<span><span class="co">#&gt; 4 N730MQ </span></span>
-<span><span class="co">#&gt; 5 N9EAMQ </span></span>
-<span><span class="co">#&gt; 6 N532UA </span></span>
-<span><span class="co">#&gt; # ℹ 716 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nycflights13)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>flights <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(<span class="at">faa =</span> dest) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(airports)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Joining with `by = join_by(faa)`</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 1</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   faa  </span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 BQN  </span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 SJU  </span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 STT  </span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 PSE</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>flights <span class="sc">|&gt;</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(tailnum) <span class="sc">|&gt;</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">anti_join</span>(planes)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Joining with `by = join_by(tailnum)`</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 722 × 1</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   tailnum</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;  </span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 N3ALAA </span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 N3DUAA </span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 N542MQ </span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 N730MQ </span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 N9EAMQ </span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 N532UA </span></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 716 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="дасгал" class="level3" data-number="18.3.4"><h3 data-number="18.3.4" class="anchored" data-anchor-id="дасгал">
-<span class="header-section-number">18.3.4</span> Дасгал</h3>
+</section>
+<section id="дасгал" class="level3" data-number="18.3.4">
+<h3 data-number="18.3.4" class="anchored" data-anchor-id="дасгал"><span class="header-section-number">18.3.4</span> Дасгал</h3>
 <ol type="1">
 <li>Агаарын тээвэрлэгч болон <code>planes</code>-д дутуу мэт харагдаж буй мөрүүдийн хооронд ямар нэг хамаарал байна уу?</li>
-</ol></section></section><section id="фактор-ба-хоосон-бүлэг" class="level2" data-number="18.4"><h2 data-number="18.4" class="anchored" data-anchor-id="фактор-ба-хоосон-бүлэг">
-<span class="header-section-number">18.4</span> Фактор ба хоосон бүлэг</h2>
+</ol>
+</section>
+</section>
+<section id="фактор-ба-хоосон-бүлэг" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="фактор-ба-хоосон-бүлэг"><span class="header-section-number">18.4</span> Фактор ба хоосон бүлэг</h2>
 <p>Дутуу өгөгдлийн сүүлчийн төрөл болох хоосон бүлэг нь ажиглалт огт агуулаагүй бүлэг бөгөөд фактортой ажиллах үед үүсэж болно. Жишээлбэл, хүмүүсийн эрүүл мэндийн тухай мэдээлэл бүхий өгөгдлийн олонлог байна гэж төсөөлье:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  name   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Ikaia"</span>, <span class="st">"Oletta"</span>, <span class="st">"Leriah"</span>, <span class="st">"Dashay"</span>, <span class="st">"Tresaun"</span><span class="op">)</span>,</span>
-<span>  smoker <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"yes"</span>, <span class="st">"no"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  age    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">34</span>, <span class="fl">88</span>, <span class="fl">75</span>, <span class="fl">47</span>, <span class="fl">56</span><span class="op">)</span>,</span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>health <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name   =</span> <span class="fu">c</span>(<span class="st">"Ikaia"</span>, <span class="st">"Oletta"</span>, <span class="st">"Leriah"</span>, <span class="st">"Dashay"</span>, <span class="st">"Tresaun"</span>),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">smoker =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span>, <span class="st">"no"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"yes"</span>, <span class="st">"no"</span>)),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">age    =</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">88</span>, <span class="dv">75</span>, <span class="dv">47</span>, <span class="dv">56</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Тамхи татдаг хүмүүсийн тоог <code><a href="https://dplyr.tidyverse.org/reference/count.html">dplyr::count()</a></code> ашиглан тоолъё:</p>
+<p>Тамхи татдаг хүмүүсийн тоог <code>dplyr::count()</code> ашиглан тоолъё:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">smoker</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 2</span></span>
-<span><span class="co">#&gt;   smoker     n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 no         5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>health <span class="sc">|&gt;</span> <span class="fu">count</span>(smoker)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 2</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   smoker     n</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 no         5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Энэ олонлогт зөвхөн тамхи татдаггүй хүмүүс багтсан боловч тамхи татдаг хүмүүс бодит амьдралд бий. Өгөгдөл дэх тамхи татдаг хүмүүсийн бүлэг хоосон байна. <code>.drop = FALSE</code> гэж тохируулан өгөгдөлд ажиглагдаагүй бүлгийг оролцуулж бүх бүлгийг хадгалахыг <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code>-д зааж болно:</p>
+<p>Энэ олонлогт зөвхөн тамхи татдаггүй хүмүүс багтсан боловч тамхи татдаг хүмүүс бодит амьдралд бий. Өгөгдөл дэх тамхи татдаг хүмүүсийн бүлэг хоосон байна. <code>.drop = FALSE</code> гэж тохируулан өгөгдөлд ажиглагдаагүй бүлгийг оролцуулж бүх бүлгийг хадгалахыг <code>count()</code>-д зааж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">smoker</span>, .drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
-<span><span class="co">#&gt;   smoker     n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 yes        0</span></span>
-<span><span class="co">#&gt; 2 no         5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>health <span class="sc">|&gt;</span> <span class="fu">count</span>(smoker, <span class="at">.drop =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   smoker     n</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 yes        0</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 no         5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Ижил зарчим ggplot2-ын дискрет тэнхлэгт үйлчилнэ. Утгагүй түвшнийг анхдагч тохиргоогоор хасдаг. Тохирох дискрет тэнхлэгт <code>drop = FALSE</code> өгч тэдгээрийг харуулж болно:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">health</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">smoker</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_bar</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html">scale_x_discrete</a></span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">health</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">smoker</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_bar</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html">scale_x_discrete</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(health, <span class="fu">aes</span>(<span class="at">x =</span> smoker)) <span class="sc">+</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>()</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(health, <span class="fu">aes</span>(<span class="at">x =</span> smoker)) <span class="sc">+</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">drop =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
@@ -686,65 +709,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Адил асуудал <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">dplyr::group_by()</a></code>-д ч гарна. Энд мөн <code>.drop = FALSE</code> ашиглан факторын бүх түвшнийг хадгалж болно:</p>
+<p>Адил асуудал <code>dplyr::group_by()</code>-д ч гарна. Энд мөн <code>.drop = FALSE</code> ашиглан факторын бүх түвшнийг хадгалж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">smoker</span>, .drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span></span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    mean_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
-<span>    min_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
-<span>    max_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
-<span>    sd_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
-<span><span class="co">#&gt;   smoker     n mean_age min_age max_age sd_age</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 yes        0      NaN     Inf    -Inf   NA  </span></span>
-<span><span class="co">#&gt; 2 no         5       60      34      88   21.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>health <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(smoker, <span class="at">.drop =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_age =</span> <span class="fu">mean</span>(age),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_age =</span> <span class="fu">min</span>(age),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_age =</span> <span class="fu">max</span>(age),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_age =</span> <span class="fu">sd</span>(age)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 6</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   smoker     n mean_age min_age max_age sd_age</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 yes        0      NaN     Inf    -Inf   NA  </span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 no         5       60      34      88   21.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Хоосон бүлгийг хураангуйлахад функцүүд тэг урттай векторт үйлчилдэг тул энд анхаарал татахуйц үр дүн гарна. Урт нь 0 байх хоосон вектор болон тус бүрийн урт нь 1 байх дутуу утга хоорондоо ялгаатай.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># A vector containing two missing values</span></span>
-<span><span class="va">x1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">x1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 2</span></span>
-<span></span>
-<span><span class="co"># A vector containing nothing</span></span>
-<span><span class="va">x2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">x2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A vector containing two missing values</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(x1)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co"># A vector containing nothing</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">numeric</span>()</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(x2)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Бүх хураангуйлах функц тэг урттай векторт ажилладаг боловч эхлээд санаанд оромгүй мэт үр дүн буцааж болно. Энд <code>mean(age)</code> нь <code>NaN</code> буцааж байна. Учир нь <code>mean(age)</code> = <code>sum(age)/length(age)</code> бөгөөд энэ тохиолдолд 0/0 байна. Хоосон векторт <code><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code> нь -Inf, <code><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code> нь Inf буцаана. Иймээс эдгээр үр дүнг шинэ өгөгдөл бүхий хоосон бус вектортой нэгтгэн дахин тооцвол шинэ өгөгдлийн хамгийн бага эсвэл их утга гарна<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
-<p>Заримдаа эхлээд хураангуйлж, дараа нь <code><a href="https://tidyr.tidyverse.org/reference/complete.html">complete()</a></code> ашиглан далд дутуу утгыг ил болгох нь илүү энгийн арга юм.</p>
+<p>Бүх хураангуйлах функц тэг урттай векторт ажилладаг боловч эхлээд санаанд оромгүй мэт үр дүн буцааж болно. Энд <code>mean(age)</code> нь <code>NaN</code> буцааж байна. Учир нь <code>mean(age)</code> = <code>sum(age)/length(age)</code> бөгөөд энэ тохиолдолд 0/0 байна. Хоосон векторт <code>max()</code> нь -Inf, <code>min()</code> нь Inf буцаана. Иймээс эдгээр үр дүнг шинэ өгөгдөл бүхий хоосон бус вектортой нэгтгэн дахин тооцвол шинэ өгөгдлийн хамгийн бага эсвэл их утга гарна<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p>Заримдаа эхлээд хураангуйлж, дараа нь <code>complete()</code> ашиглан далд дутуу утгыг ил болгох нь илүү энгийн арга юм.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">health</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">smoker</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span></span>
-<span>    n <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    mean_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
-<span>    min_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
-<span>    max_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
-<span>    sd_age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/complete.html">complete</a></span><span class="op">(</span><span class="va">smoker</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
-<span><span class="co">#&gt;   smoker     n mean_age min_age max_age sd_age</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 yes       NA       NA      NA      NA   NA  </span></span>
-<span><span class="co">#&gt; 2 no         5       60      34      88   21.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>health <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(smoker) <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_age =</span> <span class="fu">mean</span>(age),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_age =</span> <span class="fu">min</span>(age),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_age =</span> <span class="fu">max</span>(age),</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_age =</span> <span class="fu">sd</span>(age)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">complete</span>(smoker)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 6</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   smoker     n mean_age min_age max_age sd_age</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 yes       NA       NA      NA      NA   NA  </span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 no         5       60      34      88   21.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ аргын гол сул тал нь тооллогын утга тэг байх ёстой нь тодорхой байхад <code>NA</code> гардаг явдал юм.</p>
-</section><section id="дүгнэлт" class="level2" data-number="18.5"><h2 data-number="18.5" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">18.5</span> Дүгнэлт</h2>
+</section>
+<section id="дүгнэлт" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">18.5</span> Дүгнэлт</h2>
 <p>Дутуу утга олон янзаар илэрдэг. Заримдаа <code>NA</code> гэж ил тэмдэглэгдсэн байдаг бол заримдаа өгөгдөлд байхгүйгээр нь мэдэгдэнэ. Энэ бүлгээр ил дутуу утгатай ажиллах, далд дутуу утгыг илрүүлэх хэрэгслүүд болон нэг хэлбэрийг нөгөөд шилжүүлэх аргуудыг судаллаа.</p>
 <p>Дараагийн бүлэгт номын энэ хэсгийн сүүлчийн сэдэв болох өгөгдлийн хүрээнүүдийг холбох аргыг авч үзнэ. Өмнөх бүлгүүдэд өгөгдлийн хүрээний доторх бүрэлдэхүүнийг боловсруулсан бол энэ удаа өгөгдлийн хүрээг бүхэлд нь ашигладаг хэрэгслүүдтэй танилцана.</p>
 
 
-</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
 <ol>
 <li id="fn1"><p>Өөрөөр хэлбэл <code>min(c(x, y))</code> нь үргэлж <code>min(min(x), min(y))</code>-тэй тэнцүү.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1216,9 +1246,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./datetimes.html" class="pagination-link" aria-label="Огноо ба цаг хугацаа">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Огноо ба цаг хугацаа</span></span>
       </a>          
@@ -1230,18 +1263,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/missing-values.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

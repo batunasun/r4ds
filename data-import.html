@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>7&nbsp; Өгөгдөл импортлох – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>7&nbsp; Өгөгдөл импортлох – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,46 +409,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li>
-<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">7.1</span> Удиртгал</a>
+  <li><a href="#удиртгал" id="toc-удиртгал" class="nav-link active" data-scroll-target="#удиртгал"><span class="header-section-number">7.1</span> Удиртгал</a>
   <ul class="collapse">
-<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB"><span class="header-section-number">7.1.1</span> Урьдчилсан бэлтгэл</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#%D1%84%D0%B0%D0%B9%D0%BB%D0%B0%D0%B0%D1%81-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-%D1%83%D0%BD%D1%88%D0%B8%D1%85" id="toc-файлаас-өгөгдөл-унших" class="nav-link" data-scroll-target="#%D1%84%D0%B0%D0%B9%D0%BB%D0%B0%D0%B0%D1%81-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-%D1%83%D0%BD%D1%88%D0%B8%D1%85"><span class="header-section-number">7.2</span> Файлаас өгөгдөл унших</a>
+  <li><a href="#урьдчилсан-бэлтгэл" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#урьдчилсан-бэлтгэл"><span class="header-section-number">7.1.1</span> Урьдчилсан бэлтгэл</a></li>
+  </ul></li>
+  <li><a href="#файлаас-өгөгдөл-унших" id="toc-файлаас-өгөгдөл-унших" class="nav-link" data-scroll-target="#файлаас-өгөгдөл-унших"><span class="header-section-number">7.2</span> Файлаас өгөгдөл унших</a>
   <ul class="collapse">
-<li><a href="#%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA-%D0%B7%D3%A9%D0%B2%D0%BB%D3%A9%D0%BC%D0%B6" id="toc-практик-зөвлөмж" class="nav-link" data-scroll-target="#%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA-%D0%B7%D3%A9%D0%B2%D0%BB%D3%A9%D0%BC%D0%B6"><span class="header-section-number">7.2.1</span> Практик зөвлөмж</a></li>
-  <li><a href="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D0%B0%D1%80%D0%B3%D1%83%D0%BC%D0%B5%D0%BD%D1%82" id="toc-бусад-аргумент" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D0%B0%D1%80%D0%B3%D1%83%D0%BC%D0%B5%D0%BD%D1%82"><span class="header-section-number">7.2.2</span> Бусад аргумент</a></li>
-  <li><a href="#%D1%84%D0%B0%D0%B9%D0%BB%D1%8B%D0%BD-%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%82%D3%A9%D1%80%D3%A9%D0%BB" id="toc-файлын-бусад-төрөл" class="nav-link" data-scroll-target="#%D1%84%D0%B0%D0%B9%D0%BB%D1%8B%D0%BD-%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%82%D3%A9%D1%80%D3%A9%D0%BB"><span class="header-section-number">7.2.3</span> Файлын бусад төрөл</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">7.2.4</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#sec-col-types" id="toc-sec-col-types" class="nav-link" data-scroll-target="#sec-col-types"><span class="header-section-number">7.3</span> Баганын төрлийг удирдах</a>
+  <li><a href="#практик-зөвлөмж" id="toc-практик-зөвлөмж" class="nav-link" data-scroll-target="#практик-зөвлөмж"><span class="header-section-number">7.2.1</span> Практик зөвлөмж</a></li>
+  <li><a href="#бусад-аргумент" id="toc-бусад-аргумент" class="nav-link" data-scroll-target="#бусад-аргумент"><span class="header-section-number">7.2.2</span> Бусад аргумент</a></li>
+  <li><a href="#файлын-бусад-төрөл" id="toc-файлын-бусад-төрөл" class="nav-link" data-scroll-target="#файлын-бусад-төрөл"><span class="header-section-number">7.2.3</span> Файлын бусад төрөл</a></li>
+  <li><a href="#дасгал" id="toc-дасгал" class="nav-link" data-scroll-target="#дасгал"><span class="header-section-number">7.2.4</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#sec-col-types" id="toc-sec-col-types" class="nav-link" data-scroll-target="#sec-col-types"><span class="header-section-number">7.3</span> Баганын төрлийг удирдах</a>
   <ul class="collapse">
-<li><a href="#%D1%82%D3%A9%D1%80%D0%BB%D0%B8%D0%B9%D0%B3-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D1%85" id="toc-төрлийг-таамаглах" class="nav-link" data-scroll-target="#%D1%82%D3%A9%D1%80%D0%BB%D0%B8%D0%B9%D0%B3-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D1%85"><span class="header-section-number">7.3.1</span> Төрлийг таамаглах</a></li>
-  <li><a href="#%D0%B4%D1%83%D1%82%D1%83%D1%83-%D1%83%D1%82%D0%B3%D0%B0-%D0%B1%D0%B0%D0%B3%D0%B0%D0%BD%D1%8B%D0%BD-%D1%82%D3%A9%D1%80%D3%A9%D0%BB-%D0%B1%D0%B0-%D1%83%D0%BD%D1%88%D0%B8%D0%BB%D1%82%D1%8B%D0%BD-%D0%B0%D0%BB%D0%B4%D0%B0%D0%B0" id="toc-дутуу-утга-баганын-төрөл-ба-уншилтын-алдаа" class="nav-link" data-scroll-target="#%D0%B4%D1%83%D1%82%D1%83%D1%83-%D1%83%D1%82%D0%B3%D0%B0-%D0%B1%D0%B0%D0%B3%D0%B0%D0%BD%D1%8B%D0%BD-%D1%82%D3%A9%D1%80%D3%A9%D0%BB-%D0%B1%D0%B0-%D1%83%D0%BD%D1%88%D0%B8%D0%BB%D1%82%D1%8B%D0%BD-%D0%B0%D0%BB%D0%B4%D0%B0%D0%B0"><span class="header-section-number">7.3.2</span> Дутуу утга, баганын төрөл ба уншилтын алдаа</a></li>
-  <li><a href="#%D0%B1%D0%B0%D0%B3%D0%B0%D0%BD%D1%8B%D0%BD-%D1%82%D3%A9%D1%80%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-баганын-төрлүүд" class="nav-link" data-scroll-target="#%D0%B1%D0%B0%D0%B3%D0%B0%D0%BD%D1%8B%D0%BD-%D1%82%D3%A9%D1%80%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">7.3.3</span> Баганын төрлүүд</a></li>
-  </ul>
-</li>
+  <li><a href="#төрлийг-таамаглах" id="toc-төрлийг-таамаглах" class="nav-link" data-scroll-target="#төрлийг-таамаглах"><span class="header-section-number">7.3.1</span> Төрлийг таамаглах</a></li>
+  <li><a href="#дутуу-утга-баганын-төрөл-ба-уншилтын-алдаа" id="toc-дутуу-утга-баганын-төрөл-ба-уншилтын-алдаа" class="nav-link" data-scroll-target="#дутуу-утга-баганын-төрөл-ба-уншилтын-алдаа"><span class="header-section-number">7.3.2</span> Дутуу утга, баганын төрөл ба уншилтын алдаа</a></li>
+  <li><a href="#баганын-төрлүүд" id="toc-баганын-төрлүүд" class="nav-link" data-scroll-target="#баганын-төрлүүд"><span class="header-section-number">7.3.3</span> Баганын төрлүүд</a></li>
+  </ul></li>
   <li><a href="#sec-readr-directory" id="toc-sec-readr-directory" class="nav-link" data-scroll-target="#sec-readr-directory"><span class="header-section-number">7.4</span> Олон файлаас өгөгдөл унших</a></li>
   <li><a href="#sec-writing-to-a-file" id="toc-sec-writing-to-a-file" class="nav-link" data-scroll-target="#sec-writing-to-a-file"><span class="header-section-number">7.5</span> Файлд бичих</a></li>
-  <li><a href="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-%D0%B3%D0%B0%D1%80%D0%B0%D0%B0%D1%80-%D0%BE%D1%80%D1%83%D1%83%D0%BB%D0%B0%D1%85" id="toc-өгөгдөл-гараар-оруулах" class="nav-link" data-scroll-target="#%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-%D0%B3%D0%B0%D1%80%D0%B0%D0%B0%D1%80-%D0%BE%D1%80%D1%83%D1%83%D0%BB%D0%B0%D1%85"><span class="header-section-number">7.6</span> Өгөгдөл гараар оруулах</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">7.7</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/data-import.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+  <li><a href="#өгөгдөл-гараар-оруулах" id="toc-өгөгдөл-гараар-оруулах" class="nav-link" data-scroll-target="#өгөгдөл-гараар-оруулах"><span class="header-section-number">7.6</span> Өгөгдөл гараар оруулах</a></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">7.7</span> Дүгнэлт</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./data-import.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./data-import.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-data-import" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Өгөгдөл импортлох</span></span></h1>
 </div>
 
@@ -456,18 +463,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><section id="удиртгал" class="level2" data-number="7.1"><h2 data-number="7.1" class="anchored" data-anchor-id="удиртгал">
-<span class="header-section-number">7.1</span> Удиртгал</h2>
+</header>
+
+
+<section id="удиртгал" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="удиртгал"><span class="header-section-number">7.1</span> Удиртгал</h2>
 <p>R багцад дагалддаг өгөгдөл дээр ажиллах нь өгөгдлийн шинжилгээний хэрэгслүүдийг сурахад тустай. Харин сурсан зүйлээ өөрийн өгөгдөлд хэрэглэхийн тулд эхлээд өгөгдлийн файлаа R-д уншуулах хэрэгтэй. Энэ бүлэгт үүний үндсийг үзнэ.</p>
 <p>Энд мөр, баганаар зохион байгуулсан энгийн текст файлыг уншихад анхаарна. Эхлээд баганын нэр, өгөгдлийн төрөл, дутуу утгыг хэрхэн зохицуулах талаар практик зөвлөгөө өгнө. Дараа нь олон файлаас нэг дор өгөгдөл унших, R-ээс файлд өгөгдөл бичих аргыг үзнэ. Эцэст нь өгөгдлийн хүрээг R-д гараар байгуулж сурна.</p>
-<section id="урьдчилсан-бэлтгэл" class="level3" data-number="7.1.1"><h3 data-number="7.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл">
-<span class="header-section-number">7.1.1</span> Урьдчилсан бэлтгэл</h3>
+<section id="урьдчилсан-бэлтгэл" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл"><span class="header-section-number">7.1.1</span> Урьдчилсан бэлтгэл</h3>
 <p>Энэ бүлэгт tidyverse-ийн үндсэн багцуудын нэг болох <strong>readr</strong>-ийг ашиглан энгийн өгөгдлийн файлыг R-д уншуулна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section><section id="файлаас-өгөгдөл-унших" class="level2" data-number="7.2"><h2 data-number="7.2" class="anchored" data-anchor-id="файлаас-өгөгдөл-унших">
-<span class="header-section-number">7.2</span> Файлаас өгөгдөл унших</h2>
+</section>
+</section>
+<section id="файлаас-өгөгдөл-унших" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="файлаас-өгөгдөл-унших"><span class="header-section-number">7.2</span> Файлаас өгөгдөл унших</h2>
 <p>Эхлээд хүснэгтэн өгөгдлийн хамгийн түгээмэл файлын төрөл болох CSV-г авч үзье. CSV нь «таслалаар тусгаарласан утгууд» гэсэн утгатай.</p>
 <p>Энгийн CSV файл ямар харагддагийг доор үзүүлэв. Толгой мөр гэж нэрлэдэг эхний мөрд баганын нэрс, дараагийн зургаан мөрд өгөгдөл байна. Баганын утгуудыг таслалаар тусгаарладаг.</p>
 <div class="cell">
@@ -479,12 +491,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 5,Chidiegwu Dunkel,Pizza,Breakfast and lunch,five
 6,Güvenç Attila,Ice cream,Lunch only,6</code></pre>
 </div>
-<p><a href="#tbl-students-table-%D0%B4" class="quarto-xref">Table&nbsp;<span class="quarto-unresolved-ref">tbl-students-table-д</span></a> ижил өгөгдлийг хүснэгтээр үзүүлэв.</p>
+<p><span class="quarto-unresolved-ref">?tbl-students-table-д</span> ижил өгөгдлийг хүснэгтээр үзүүлэв.</p>
 <div class="cell">
 <div id="tbl-students-table" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-students-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-students-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;7.1: students.csv файлын өгөгдлийг хүснэгтээр үзүүлэв.
-</figcaption><div aria-describedby="tbl-students-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption>
+<div aria-describedby="tbl-students-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
@@ -494,13 +508,15 @@ Table&nbsp;7.1: students.csv файлын өгөгдлийг хүснэгтээ�
 <col style="width: 27%">
 <col style="width: 6%">
 </colgroup>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: right;">Student ID</th>
 <th style="text-align: left;">Full Name</th>
 <th style="text-align: left;">favourite.food</th>
 <th style="text-align: left;">mealPlan</th>
 <th style="text-align: left;">AGE</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
@@ -551,511 +567,512 @@ Table&nbsp;7.1: students.csv файлын өгөгдлийг хүснэгтээ�
 </figure>
 </div>
 </div>
-<p>Энэ файлыг <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> функцээр R-д уншуулж болно. Хамгийн чухал нь эхний аргумент буюу файлын зам юм. Замыг файлын хаяг гэж ойлгож болно. Энэ жишээнд <code>students.csv</code> файл <code>data</code> хавтаст байрлана.</p>
+<p>Энэ файлыг <code>read_csv()</code> функцээр R-д уншуулж болно. Хамгийн чухал нь эхний аргумент буюу файлын зам юм. Замыг файлын хаяг гэж ойлгож болно. Энэ жишээнд <code>students.csv</code> файл <code>data</code> хавтаст байрлана.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/students.csv"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 6 Columns: 5</span></span>
-<span><span class="co">#&gt; ── Column specification ─────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; Delimiter: ","</span></span>
-<span><span class="co">#&gt; chr (4): Full Name, favourite.food, mealPlan, AGE</span></span>
-<span><span class="co">#&gt; dbl (1): Student ID</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ℹ Use `spec()` to retrieve the full column specification for this data.</span></span>
-<span><span class="co">#&gt; ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/students.csv"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Rows: 6 Columns: 5</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── Column specification ─────────────────────────────────────────────────────</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Delimiter: ","</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; chr (4): Full Name, favourite.food, mealPlan, AGE</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; dbl (1): Student ID</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ℹ Use `spec()` to retrieve the full column specification for this data.</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Төслийн <code>data</code> хавтаст <code>students.csv</code> файл байвал дээрх код ажиллана. Файлыг <a href="https://pos.it/r4ds-students-csv" class="uri">https://pos.it/r4ds-students-csv</a> хаягаас татаж авах эсвэл дараах кодоор тухайн хаягаас шууд уншуулж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"https://pos.it/r4ds-students-csv"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://pos.it/r4ds-students-csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code>-г ажиллуулахад өгөгдлийн мөр, баганын тоо, хэрэглэсэн тусгаарлагч, мөн баганын тодорхойлолт харагдана. Баганын тодорхойлолтод багануудын нэрийг агуулах өгөгдлийн төрлөөр нь бүлэглэн үзүүлнэ. Түүнчлэн бүрэн тодорхойлолтыг хэрхэн харах, мэдэгдлийг хэрхэн нуухыг заана. Энэ мэдэгдэл readr-ийн ажиллагааны нэг хэсэг бөгөөд <a href="#sec-col-types-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-col-types-д</span></a> дахин авч үзнэ.</p>
-<section id="практик-зөвлөмж" class="level3" data-number="7.2.1"><h3 data-number="7.2.1" class="anchored" data-anchor-id="практик-зөвлөмж">
-<span class="header-section-number">7.2.1</span> Практик зөвлөмж</h3>
+<p><code>read_csv()</code>-г ажиллуулахад өгөгдлийн мөр, баганын тоо, хэрэглэсэн тусгаарлагч, мөн баганын тодорхойлолт харагдана. Баганын тодорхойлолтод багануудын нэрийг агуулах өгөгдлийн төрлөөр нь бүлэглэн үзүүлнэ. Түүнчлэн бүрэн тодорхойлолтыг хэрхэн харах, мэдэгдлийг хэрхэн нуухыг заана. Энэ мэдэгдэл readr-ийн ажиллагааны нэг хэсэг бөгөөд <span class="quarto-unresolved-ref">?sec-col-types-д</span> дахин авч үзнэ.</p>
+<section id="практик-зөвлөмж" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="практик-зөвлөмж"><span class="header-section-number">7.2.1</span> Практик зөвлөмж</h3>
 <p>Өгөгдлийг уншуулсны дараа шинжилгээний цаашдын шатанд хэрэглэхэд хялбар болгохын тулд эхлээд түүнийг хувиргах нь түгээмэл. Үүнийг харгалзан <code>students</code> өгөгдлийг дахин авч үзье.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   `Student ID` `Full Name`      favourite.food     mealPlan            AGE  </span></span>
-<span><span class="co">#&gt;          &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1            1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2            2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3            3 Jayendra Lyne    N/A                Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4            4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5            5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6            6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>students</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   `Student ID` `Full Name`      favourite.food     mealPlan            AGE  </span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1            1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2            2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3            3 Jayendra Lyne    N/A                Breakfast and lunch 7    </span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4            4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5            5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6            6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>favourite.food</code> баганад хоолны нэрсээс гадна дутуу утгыг илэрхийлэх <code>N/A</code> тэмдэгт мөр байна. Үүнийг R дутуу утга гэж таних <code>NA</code> утгаар илэрхийлэх ёстой. Үүнийг <code>na</code> аргументаар зохицуулж болно. Анхдагч тохиргоогоор <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> энэ өгөгдөл дэх хоосон тэмдэгт мөрийг (<code>""</code>) л <code>NA</code> гэж танина. <code>"N/A"</code> тэмдэгт мөрийг мөн дутуу утга гэж танихаар тохируулъя.</p>
+<p><code>favourite.food</code> баганад хоолны нэрсээс гадна дутуу утгыг илэрхийлэх <code>N/A</code> тэмдэгт мөр байна. Үүнийг R дутуу утга гэж таних <code>NA</code> утгаар илэрхийлэх ёстой. Үүнийг <code>na</code> аргументаар зохицуулж болно. Анхдагч тохиргоогоор <code>read_csv()</code> энэ өгөгдөл дэх хоосон тэмдэгт мөрийг (<code>""</code>) л <code>NA</code> гэж танина. <code>"N/A"</code> тэмдэгт мөрийг мөн дутуу утга гэж танихаар тохируулъя.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/students.csv"</span>, na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"N/A"</span>, <span class="st">""</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">students</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   `Student ID` `Full Name`      favourite.food     mealPlan            AGE  </span></span>
-<span><span class="co">#&gt;          &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1            1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2            2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3            3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4            4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5            5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6            6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/students.csv"</span>, <span class="at">na =</span> <span class="fu">c</span>(<span class="st">"N/A"</span>, <span class="st">""</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>students</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   `Student ID` `Full Name`      favourite.food     mealPlan            AGE  </span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1            1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2            2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3            3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4            4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5            5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6            6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>Student ID</code> болон <code>Full Name</code> баганын нэрийг урвуу хашилтад бичсэнийг анзаарч болно. Эдгээр нэр зай агуулдаг тул R-ийн хувьсагч нэрлэх дүрэмд нийцдэггүй. Ийм нэрийг <strong>синтаксийн дүрэмд үл нийцэх</strong> нэр гэнэ. Эдгээр хувьсагчийг заахдаа нэрийг урвуу хашилтад (<code>`</code>) бичнэ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span></span>
-<span>    student_id <span class="op">=</span> <span class="va">`Student ID`</span>,</span>
-<span>    full_name <span class="op">=</span> <span class="va">`Full Name`</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite.food     mealPlan            AGE  </span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>students <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">student_id =</span> <span class="st">`</span><span class="at">Student ID</span><span class="st">`</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">full_name =</span> <span class="st">`</span><span class="at">Full Name</span><span class="st">`</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite.food     mealPlan            AGE  </span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Мөн <code><a href="https://sfirke.github.io/janitor/reference/clean_names.html">janitor::clean_names()</a></code> функцээр тодорхой дүрэм хэрэглэн бүх нэрийг нэг дор доогуур зураасаар тусгаарласан хэлбэрт шилжүүлж болно<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p>Мөн <code>janitor::clean_names()</code> функцээр тодорхой дүрэм хэрэглэн бүх нэрийг нэг дор доогуур зураасаар тусгаарласан хэлбэрт шилжүүлж болно<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">|&gt;</span> <span class="fu">janitor</span><span class="fu">::</span><span class="fu"><a href="https://sfirke.github.io/janitor/reference/clean_names.html">clean_names</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>students <span class="sc">|&gt;</span> janitor<span class="sc">::</span><span class="fu">clean_names</span>()</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;chr&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Өгөгдлийг уншуулсны дараах өөр нэг түгээмэл ажил бол хувьсагчдын төрлийг нягтлах явдал юм. Жишээлбэл, <code>meal_plan</code> нь боломжит утгуудын олонлог нь мэдэгдэж буй ангиллын хувьсагч тул R-д фактороор илэрхийлнэ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">janitor</span><span class="fu">::</span><span class="fu"><a href="https://sfirke.github.io/janitor/reference/clean_names.html">clean_names</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>meal_plan <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">meal_plan</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>students <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">meal_plan =</span> <span class="fu">factor</span>(meal_plan))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan           age  </span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;chr&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only          4    </span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only          5    </span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch 7    </span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only          &lt;NA&gt; </span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch five </span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only          6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>meal_plan</code> хувьсагчийн утгууд хэвээр байгаа бөгөөд нэрийн доор тэмдэглэсэн төрөл нь тэмдэгт мөрөөс (<code>&lt;chr&gt;</code>) фактор (<code>&lt;fct&gt;</code>) болж өөрчлөгдсөнийг анхаарна уу. Факторын талаар <a href="#sec-factors-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-factors-д</span></a> дэлгэрүүлэн үзнэ.</p>
-<p>Өгөгдөлд шинжилгээ хийхийн өмнө <code>age</code> баганыг засах шаардлагатай байж болно. Ажиглалтын нэг утгыг <code>5</code> тоогоор бичихийн оронд <code>five</code> гэж үсгээр бичсэн тул <code>age</code> нь одоогоор тэмдэгт мөрийн хувьсагч байна. Үүнийг хэрхэн засахыг <a href="#sec-import-spreadsheets-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-import-spreadsheets-д</span></a> дэлгэрэнгүй авч үзнэ.</p>
+<p><code>meal_plan</code> хувьсагчийн утгууд хэвээр байгаа бөгөөд нэрийн доор тэмдэглэсэн төрөл нь тэмдэгт мөрөөс (<code>&lt;chr&gt;</code>) фактор (<code>&lt;fct&gt;</code>) болж өөрчлөгдсөнийг анхаарна уу. Факторын талаар <span class="quarto-unresolved-ref">?sec-factors-д</span> дэлгэрүүлэн үзнэ.</p>
+<p>Өгөгдөлд шинжилгээ хийхийн өмнө <code>age</code> баганыг засах шаардлагатай байж болно. Ажиглалтын нэг утгыг <code>5</code> тоогоор бичихийн оронд <code>five</code> гэж үсгээр бичсэн тул <code>age</code> нь одоогоор тэмдэгт мөрийн хувьсагч байна. Үүнийг хэрхэн засахыг <span class="quarto-unresolved-ref">?sec-import-spreadsheets-д</span> дэлгэрэнгүй авч үзнэ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span> <span class="op">&lt;-</span> <span class="va">students</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">janitor</span><span class="fu">::</span><span class="fu"><a href="https://sfirke.github.io/janitor/reference/clean_names.html">clean_names</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    meal_plan <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">meal_plan</span><span class="op">)</span>,</span>
-<span>    age <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else</a></span><span class="op">(</span><span class="va">age</span> <span class="op">==</span> <span class="st">"five"</span>, <span class="st">"5"</span>, <span class="va">age</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="va">students</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> students <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">meal_plan =</span> <span class="fu">factor</span>(meal_plan),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">age =</span> <span class="fu">parse_number</span>(<span class="fu">if_else</span>(age <span class="sc">==</span> <span class="st">"five"</span>, <span class="st">"5"</span>, age))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>students</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;dbl&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Энд шинээр хэрэглэж буй <code><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else()</a></code> функц гурван аргументтай. Эхний аргумент <code>test</code> нь логик вектор байна. <code>test</code> нь <code>TRUE</code> бол үр дүнд хоёр дахь аргумент <code>yes</code>-ийн утга, <code>FALSE</code> бол гурав дахь аргумент <code>no</code>-ийн утга орно. Энд <code>age</code> нь <code>"five"</code> тэмдэгт мөр бол <code>"5"</code> болгож, бусад тохиолдолд <code>age</code>-ийн утгыг хэвээр авна. <code><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else()</a></code> болон логик векторын талаар <a href="#sec-logicals-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-logicals-д</span></a> дэлгэрүүлэн үзнэ.</p>
-</section><section id="бусад-аргумент" class="level3" data-number="7.2.2"><h3 data-number="7.2.2" class="anchored" data-anchor-id="бусад-аргумент">
-<span class="header-section-number">7.2.2</span> Бусад аргумент</h3>
-<p>Өөр хэдэн чухал аргументыг авч үзэхийн өмнө нэг хэрэгтэй аргыг танилцуулъя. <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> нь CSV файлын хэлбэрээр бичсэн тэмдэгт мөрийг уншиж чадна.</p>
+<p>Энд шинээр хэрэглэж буй <code>if_else()</code> функц гурван аргументтай. Эхний аргумент <code>test</code> нь логик вектор байна. <code>test</code> нь <code>TRUE</code> бол үр дүнд хоёр дахь аргумент <code>yes</code>-ийн утга, <code>FALSE</code> бол гурав дахь аргумент <code>no</code>-ийн утга орно. Энд <code>age</code> нь <code>"five"</code> тэмдэгт мөр бол <code>"5"</code> болгож, бусад тохиолдолд <code>age</code>-ийн утгыг хэвээр авна. <code>if_else()</code> болон логик векторын талаар <span class="quarto-unresolved-ref">?sec-logicals-д</span> дэлгэрүүлэн үзнэ.</p>
+</section>
+<section id="бусад-аргумент" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="бусад-аргумент"><span class="header-section-number">7.2.2</span> Бусад аргумент</h3>
+<p>Өөр хэдэн чухал аргументыг авч үзэхийн өмнө нэг хэрэгтэй аргыг танилцуулъя. <code>read_csv()</code> нь CSV файлын хэлбэрээр бичсэн тэмдэгт мөрийг уншиж чадна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span></span>
-<span>  <span class="st">"a,b,c</span></span>
-<span><span class="st">  1,2,3</span></span>
-<span><span class="st">  4,5,6"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: The `file` argument of `read_csv()` should use `I()` for literal data as of</span></span>
-<span><span class="co">#&gt; readr 2.2.0.</span></span>
-<span><span class="co">#&gt;   </span></span>
-<span><span class="co">#&gt;   # Bad (for example):</span></span>
-<span><span class="co">#&gt;   read_csv("x,y\n1,2")</span></span>
-<span><span class="co">#&gt;   </span></span>
-<span><span class="co">#&gt;   # Good:</span></span>
-<span><span class="co">#&gt;   read_csv(I("x,y\n1,2"))</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 3</span></span>
-<span><span class="co">#&gt;       a     b     c</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1     2     3</span></span>
-<span><span class="co">#&gt; 2     4     5     6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"a,b,c</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="st">  1,2,3</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">  4,5,6"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: The `file` argument of `read_csv()` should use `I()` for literal data as of</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; readr 2.2.0.</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   </span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   # Bad (for example):</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   read_csv("x,y\n1,2")</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   </span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   # Good:</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   read_csv(I("x,y\n1,2"))</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       a     b     c</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1     2     3</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     4     5     6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Түгээмэл тогтсон журмаар <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> өгөгдлийн эхний мөрийг баганын нэр болгон ашигладаг. Гэвч файлын эхэнд мета өгөгдөл бүхий хэдэн мөр байх нь түгээмэл. Эхний <code>n</code> мөрийг алгасахын тулд <code>skip = n</code>, харин жишээлбэл <code>#</code> тэмдгээр эхэлсэн бүх мөрийг хасахын тулд <code>comment = "#"</code> гэж өгч болно.</p>
+<p>Түгээмэл тогтсон журмаар <code>read_csv()</code> өгөгдлийн эхний мөрийг баганын нэр болгон ашигладаг. Гэвч файлын эхэнд мета өгөгдөл бүхий хэдэн мөр байх нь түгээмэл. Эхний <code>n</code> мөрийг алгасахын тулд <code>skip = n</code>, харин жишээлбэл <code>#</code> тэмдгээр эхэлсэн бүх мөрийг хасахын тулд <code>comment = "#"</code> гэж өгч болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span></span>
-<span>  <span class="st">"The first line of metadata</span></span>
-<span><span class="st">  The second line of metadata</span></span>
-<span><span class="st">  x,y,z</span></span>
-<span><span class="st">  1,2,3"</span>,</span>
-<span>  skip <span class="op">=</span> <span class="fl">2</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 3</span></span>
-<span><span class="co">#&gt;       x     y     z</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1     2     3</span></span>
-<span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span></span>
-<span>  <span class="st">"# A comment I want to skip</span></span>
-<span><span class="st">  x,y,z</span></span>
-<span><span class="st">  1,2,3"</span>,</span>
-<span>  comment <span class="op">=</span> <span class="st">"#"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 3</span></span>
-<span><span class="co">#&gt;       x     y     z</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1     2     3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"The first line of metadata</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="st">  The second line of metadata</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="st">  x,y,z</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="st">  1,2,3"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">skip =</span> <span class="dv">2</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x     y     z</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1     2     3</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"# A comment I want to skip</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="st">  x,y,z</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="st">  1,2,3"</span>,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">comment =</span> <span class="st">"#"</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x     y     z</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1     2     3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Зарим тохиолдолд өгөгдөлд баганын нэр байдаггүй. <code>col_names = FALSE</code> гэж өгвөл <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> эхний мөрийг баганын гарчиг гэж үзэхгүй бөгөөд багануудыг <code>X1</code>-ээс <code>Xn</code> хүртэл дараалуулан нэрлэнэ.</p>
+<p>Зарим тохиолдолд өгөгдөлд баганын нэр байдаггүй. <code>col_names = FALSE</code> гэж өгвөл <code>read_csv()</code> эхний мөрийг баганын гарчиг гэж үзэхгүй бөгөөд багануудыг <code>X1</code>-ээс <code>Xn</code> хүртэл дараалуулан нэрлэнэ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span></span>
-<span>  <span class="st">"1,2,3</span></span>
-<span><span class="st">  4,5,6"</span>,</span>
-<span>  col_names <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 3</span></span>
-<span><span class="co">#&gt;      X1    X2    X3</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1     2     3</span></span>
-<span><span class="co">#&gt; 2     4     5     6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"1,2,3</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="st">  4,5,6"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="cn">FALSE</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      X1    X2    X3</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1     2     3</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     4     5     6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Мөн баганын нэр болгон ашиглах тэмдэгт векторыг <code>col_names</code> аргументад өгч болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span></span>
-<span>  <span class="st">"1,2,3</span></span>
-<span><span class="st">  4,5,6"</span>,</span>
-<span>  col_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 3</span></span>
-<span><span class="co">#&gt;       x     y     z</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1     2     3</span></span>
-<span><span class="co">#&gt; 2     4     5     6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"1,2,3</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="st">  4,5,6"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_names =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"z"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x     y     z</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1     2     3</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     4     5     6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Практикт таарах ихэнх CSV файлыг уншихад эдгээр аргумент хангалттай. (Бусад тохиолдолд <code>.csv</code> файлаа нягталж, <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> функцийн бусад аргументын баримт бичгийг унших шаардлагатай.)</p>
-</section><section id="файлын-бусад-төрөл" class="level3" data-number="7.2.3"><h3 data-number="7.2.3" class="anchored" data-anchor-id="файлын-бусад-төрөл">
-<span class="header-section-number">7.2.3</span> Файлын бусад төрөл</h3>
-<p><code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code>-г эзэмшсэн бол readr-ийн бусад функцийг хэрэглэхэд хялбар. Тухайн файлд тохирох функцийг сонгоход хангалттай.</p>
+<p>Практикт таарах ихэнх CSV файлыг уншихад эдгээр аргумент хангалттай. (Бусад тохиолдолд <code>.csv</code> файлаа нягталж, <code>read_csv()</code> функцийн бусад аргументын баримт бичгийг унших шаардлагатай.)</p>
+</section>
+<section id="файлын-бусад-төрөл" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="файлын-бусад-төрөл"><span class="header-section-number">7.2.3</span> Файлын бусад төрөл</h3>
+<p><code>read_csv()</code>-г эзэмшсэн бол readr-ийн бусад функцийг хэрэглэхэд хялбар. Тухайн файлд тохирох функцийг сонгоход хангалттай.</p>
 <ul>
-<li><p><code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv2()</a></code> нь цэгтэй таслалаар тусгаарласан файлыг уншина. Ийм файлд талбаруудыг <code>,</code> биш <code>;</code> тэмдгээр тусгаарлана. Аравтын орны тусгаарлагч болгон <code>,</code> ашигладаг орнуудад энэ хэлбэр түгээмэл.</p></li>
-<li><p><code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_tsv()</a></code> нь таб тэмдгээр тусгаарласан файлыг уншина.</p></li>
-<li><p><code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_delim()</a></code> нь дурын тусгаарлагчтай файлыг уншина. Тусгаарлагчийг заагаагүй бол автоматаар таамаглахыг оролдоно.</p></li>
-<li><p><code><a href="https://readr.tidyverse.org/reference/read_fwf.html">read_fwf()</a></code> нь тогтмол өргөнтэй талбар бүхий файлыг уншина. Талбаруудыг өргөнөөр нь <code><a href="https://readr.tidyverse.org/reference/read_fwf.html">fwf_widths()</a></code>, байрлалаар нь <code><a href="https://readr.tidyverse.org/reference/read_fwf.html">fwf_positions()</a></code> ашиглан зааж болно.</p></li>
-<li><p><code><a href="https://readr.tidyverse.org/reference/read_table.html">read_table()</a></code> нь багануудыг хоосон зайгаар тусгаарласан, тогтмол өргөнтэй файлын түгээмэл хувилбарыг уншина.</p></li>
-<li><p><code><a href="https://readr.tidyverse.org/reference/read_log.html">read_log()</a></code> нь Apache загварын бүртгэлийн файлыг уншина.</p></li>
-</ul></section><section id="дасгал" class="level3" data-number="7.2.4"><h3 data-number="7.2.4" class="anchored" data-anchor-id="дасгал">
-<span class="header-section-number">7.2.4</span> Дасгал</h3>
+<li><p><code>read_csv2()</code> нь цэгтэй таслалаар тусгаарласан файлыг уншина. Ийм файлд талбаруудыг <code>,</code> биш <code>;</code> тэмдгээр тусгаарлана. Аравтын орны тусгаарлагч болгон <code>,</code> ашигладаг орнуудад энэ хэлбэр түгээмэл.</p></li>
+<li><p><code>read_tsv()</code> нь таб тэмдгээр тусгаарласан файлыг уншина.</p></li>
+<li><p><code>read_delim()</code> нь дурын тусгаарлагчтай файлыг уншина. Тусгаарлагчийг заагаагүй бол автоматаар таамаглахыг оролдоно.</p></li>
+<li><p><code>read_fwf()</code> нь тогтмол өргөнтэй талбар бүхий файлыг уншина. Талбаруудыг өргөнөөр нь <code>fwf_widths()</code>, байрлалаар нь <code>fwf_positions()</code> ашиглан зааж болно.</p></li>
+<li><p><code>read_table()</code> нь багануудыг хоосон зайгаар тусгаарласан, тогтмол өргөнтэй файлын түгээмэл хувилбарыг уншина.</p></li>
+<li><p><code>read_log()</code> нь Apache загварын бүртгэлийн файлыг уншина.</p></li>
+</ul>
+</section>
+<section id="дасгал" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="дасгал"><span class="header-section-number">7.2.4</span> Дасгал</h3>
 <ol type="1">
 <li><p>Талбаруудыг “|” тэмдгээр тусгаарласан файлыг ямар функцээр унших вэ?</p></li>
-<li><p><code>file</code>, <code>skip</code>, <code>comment</code>-оос гадна <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> ба <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_tsv()</a></code> функцэд өөр ямар нийтлэг аргумент байдаг вэ?</p></li>
-<li><p><code><a href="https://readr.tidyverse.org/reference/read_fwf.html">read_fwf()</a></code> функцийн хамгийн чухал аргументууд юу вэ?</p></li>
-<li>
-<p>CSV файл дахь тэмдэгт мөр заримдаа таслал агуулдаг. Таслалыг талбарын тусгаарлагч гэж андуурахаас сэргийлэхийн тулд тэмдэгт мөрийг <code>"</code> эсвэл <code>'</code> зэрэг хашилтаар хүрээлнэ. Анхдагч тохиргоогоор <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> нь <code>"</code> тэмдгийг хашилт гэж үзнэ. Дараах бичвэрийг өгөгдлийн хүрээ болгон уншихын тулд <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code>-д ямар аргумент өгөх вэ?</p>
+<li><p><code>file</code>, <code>skip</code>, <code>comment</code>-оос гадна <code>read_csv()</code> ба <code>read_tsv()</code> функцэд өөр ямар нийтлэг аргумент байдаг вэ?</p></li>
+<li><p><code>read_fwf()</code> функцийн хамгийн чухал аргументууд юу вэ?</p></li>
+<li><p>CSV файл дахь тэмдэгт мөр заримдаа таслал агуулдаг. Таслалыг талбарын тусгаарлагч гэж андуурахаас сэргийлэхийн тулд тэмдэгт мөрийг <code>"</code> эсвэл <code>'</code> зэрэг хашилтаар хүрээлнэ. Анхдагч тохиргоогоор <code>read_csv()</code> нь <code>"</code> тэмдгийг хашилт гэж үзнэ. Дараах бичвэрийг өгөгдлийн хүрээ болгон уншихын тулд <code>read_csv()</code>-д ямар аргумент өгөх вэ?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="st">"x,y\n1,'a,b'"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-<li>
-<p>Функцэд тэмдэгт мөрөөр өгсөн дараах CSV өгөгдөл тус бүрийн алдааг тодорхойл. Кодыг ажиллуулахад ямар үр дүн гарах вэ?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="st">"x,y</span><span class="sc">\n</span><span class="st">1,'a,b'"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Функцэд тэмдэгт мөрөөр өгсөн дараах CSV өгөгдөл тус бүрийн алдааг тодорхойл. Кодыг ажиллуулахад ямар үр дүн гарах вэ?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"a,b\n1,2,3\n4,5,6"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"a,b,c\n1,2\n1,2,3,4"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"a,b\n\"1"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"a,b\n1,2\na,b"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"a;b\n1;3"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-<li>
-<p>Дараах өгөгдлийн хүрээнд синтаксийн дүрэмд үл нийцэх нэрсийг дараах байдлаар хэрэглэж дадлага хий.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"a,b</span><span class="sc">\n</span><span class="st">1,2,3</span><span class="sc">\n</span><span class="st">4,5,6"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"a,b,c</span><span class="sc">\n</span><span class="st">1,2</span><span class="sc">\n</span><span class="st">1,2,3,4"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"a,b</span><span class="sc">\n\"</span><span class="st">1"</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"a,b</span><span class="sc">\n</span><span class="st">1,2</span><span class="sc">\n</span><span class="st">a,b"</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"a;b</span><span class="sc">\n</span><span class="st">1;3"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>Дараах өгөгдлийн хүрээнд синтаксийн дүрэмд үл нийцэх нэрсийг дараах байдлаар хэрэглэж дадлага хий.</p>
 <ol type="a">
-<li>
-<code>1</code> нэртэй хувьсагчийг ялган ав.</li>
-<li>
-<code>1</code> ба <code>2</code> хувьсагчийн цэгэн диаграммыг байгуул.</li>
-<li>
-<code>2</code>-ыг <code>1</code>-д хувааж, <code>3</code> нэртэй шинэ багана үүсгэ.</li>
+<li><code>1</code> нэртэй хувьсагчийг ялган ав.</li>
+<li><code>1</code> ба <code>2</code> хувьсагчийн цэгэн диаграммыг байгуул.</li>
+<li><code>2</code>-ыг <code>1</code>-д хувааж, <code>3</code> нэртэй шинэ багана үүсгэ.</li>
 <li>Багануудыг <code>one</code>, <code>two</code>, <code>three</code> гэж нэрлэ.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">annoying</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  `1` <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>,</span>
-<span>  `2` <span class="op">=</span> <span class="va">`1`</span> <span class="op">*</span> <span class="fl">2</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">`1`</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-</ol></section></section><section id="sec-col-types" class="level2" data-number="7.3"><h2 data-number="7.3" class="anchored" data-anchor-id="sec-col-types">
-<span class="header-section-number">7.3</span> Баганын төрлийг удирдах</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>annoying <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">1</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">2</span><span class="st">`</span> <span class="ot">=</span> <span class="st">`</span><span class="at">1</span><span class="st">`</span> <span class="sc">*</span> <span class="dv">2</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(<span class="st">`</span><span class="at">1</span><span class="st">`</span>))</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+</section>
+</section>
+<section id="sec-col-types" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-col-types"><span class="header-section-number">7.3</span> Баганын төрлийг удирдах</h2>
 <p>CSV файлд хувьсагч бүрийн төрөл (логик утга, тоо, тэмдэгт мөр гэх мэт) хадгалагддаггүй тул readr төрлийг таамаглахыг оролдоно. Энэ хэсэгт төрлийг хэрхэн таамагладаг, таамаглал алдагдах түгээмэл шалтгааныг хэрхэн арилгах, шаардлагатай үед баганын төрлийг хэрхэн ил заахыг үзнэ. Эцэст нь readr өгөгдлийг зөв уншиж чадахгүй, файлын бүтцийг нарийвчлан шалгах шаардлагатай үед хэрэглэх ерөнхий аргуудыг дурдана.</p>
-<section id="төрлийг-таамаглах" class="level3" data-number="7.3.1"><h3 data-number="7.3.1" class="anchored" data-anchor-id="төрлийг-таамаглах">
-<span class="header-section-number">7.3.1</span> Төрлийг таамаглах</h3>
+<section id="төрлийг-таамаглах" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="төрлийг-таамаглах"><span class="header-section-number">7.3.1</span> Төрлийг таамаглах</h3>
 <p>readr баганын төрлийг ойролцооллын дүрмээр тодорхойлдог. Багана бүрийн хувьд эхний мөрөөс сүүлийн мөр хүртэл жигд зайтай 1,000 мөрийн<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> утгыг авч, дутуу утгуудыг үл тооцно. Дараа нь дараах нөхцөлийг дарааллаар шалгана.</p>
 <ul>
 <li>Том, жижиг үсгийг ялгахгүйгээр авч үзэхэд зөвхөн <code>F</code>, <code>T</code>, <code>FALSE</code>, <code>TRUE</code> утга агуулж байна уу? Тийм бол логик төрөлтэй.</li>
 <li>Зөвхөн тоо (жишээлбэл, <code>1</code>, <code>-4.5</code>, <code>5e6</code>, <code>Inf</code>) агуулж байна уу? Тийм бол тоон төрөлтэй.</li>
-<li>ISO8601 стандартад нийцэж байна уу? Тийм бол огноо эсвэл огноо-цагийн төрөлтэй. (Огноо-цагийн талаар <a href="#sec-creating-datetimes-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-creating-datetimes-д</span></a> дэлгэрүүлнэ.)</li>
+<li>ISO8601 стандартад нийцэж байна уу? Тийм бол огноо эсвэл огноо-цагийн төрөлтэй. (Огноо-цагийн талаар <span class="quarto-unresolved-ref">?sec-creating-datetimes-д</span> дэлгэрүүлнэ.)</li>
 <li>Бусад тохиолдолд тэмдэгт мөр гэж үзнэ.</li>
 </ul>
 <p>Энэ үйлдлийг дараах энгийн жишээнээс харж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"</span></span>
-<span><span class="st">  logical,numeric,date,string</span></span>
-<span><span class="st">  TRUE,1,2021-01-15,abc</span></span>
-<span><span class="st">  false,4.5,2021-02-15,def</span></span>
-<span><span class="st">  T,Inf,2021-02-16,ghi</span></span>
-<span><span class="st">"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
-<span><span class="co">#&gt;   logical numeric date       string</span></span>
-<span><span class="co">#&gt;   &lt;lgl&gt;     &lt;dbl&gt; &lt;date&gt;     &lt;chr&gt; </span></span>
-<span><span class="co">#&gt; 1 TRUE        1   2021-01-15 abc   </span></span>
-<span><span class="co">#&gt; 2 FALSE       4.5 2021-02-15 def   </span></span>
-<span><span class="co">#&gt; 3 TRUE      Inf   2021-02-16 ghi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="st">  logical,numeric,date,string</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="st">  TRUE,1,2021-01-15,abc</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="st">  false,4.5,2021-02-15,def</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="st">  T,Inf,2021-02-16,ghi</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 4</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   logical numeric date       string</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;lgl&gt;     &lt;dbl&gt; &lt;date&gt;     &lt;chr&gt; </span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 TRUE        1   2021-01-15 abc   </span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 FALSE       4.5 2021-02-15 def   </span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 TRUE      Inf   2021-02-16 ghi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ дүрэм цэвэр өгөгдөлд сайн ажилладаг ч бодит өгөгдөлд янз бүрийн шалтгаанаар буруу төрөл сонгож болно.</p>
-</section><section id="дутуу-утга-баганын-төрөл-ба-уншилтын-алдаа" class="level3" data-number="7.3.2"><h3 data-number="7.3.2" class="anchored" data-anchor-id="дутуу-утга-баганын-төрөл-ба-уншилтын-алдаа">
-<span class="header-section-number">7.3.2</span> Дутуу утга, баганын төрөл ба уншилтын алдаа</h3>
+</section>
+<section id="дутуу-утга-баганын-төрөл-ба-уншилтын-алдаа" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="дутуу-утга-баганын-төрөл-ба-уншилтын-алдаа"><span class="header-section-number">7.3.2</span> Дутуу утга, баганын төрөл ба уншилтын алдаа</h3>
 <p>Баганад хүлээгдээгүй утга орсны улмаас илүү тодорхой төрлийн оронд тэмдэгт мөрийн төрөл сонгогдох нь хамгийн түгээмэл алдаа юм. Үүний нэг түгээмэл шалтгаан нь дутуу утгыг readr-ийн хүлээдэг <code>NA</code>-аас өөр тэмдэглэгээгээр бичсэн явдал юм.</p>
 <p>Нэг баганатай дараах энгийн CSV файлыг жишээ болгон авъя.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">simple_csv</span> <span class="op">&lt;-</span> <span class="st">"</span></span>
-<span><span class="st">  x</span></span>
-<span><span class="st">  10</span></span>
-<span><span class="st">  .</span></span>
-<span><span class="st">  20</span></span>
-<span><span class="st">  30"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>simple_csv <span class="ot">&lt;-</span> <span class="st">"</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="st">  x</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="st">  10</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="st">  .</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="st">  20</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="st">  30"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Нэмэлт аргументгүйгээр уншвал <code>x</code> нь тэмдэгт мөрийн багана болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">simple_csv</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 1</span></span>
-<span><span class="co">#&gt;   x    </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 10   </span></span>
-<span><span class="co">#&gt; 2 .    </span></span>
-<span><span class="co">#&gt; 3 20   </span></span>
-<span><span class="co">#&gt; 4 30</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(simple_csv)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 1</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   x    </span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 10   </span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 .    </span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 20   </span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 30</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ жижиг жишээнд дутуу утгыг тэмдэглэсэн <code>.</code> шууд харагдана. Харин хэдэн мянган мөрийн дунд <code>.</code>-ээр тэмдэглэсэн цөөн хэдэн дутуу утга тархсан бол яах вэ? Нэг арга нь <code>x</code> тоон багана болохыг readr-д зааж, уншилт хаана алдаж байгааг шалгах явдал юм. Үүнийг <code>col_types</code> аргументаар хийж болно. Уг аргумент CSV файлын баганын нэрстэй таарах нэр бүхий жагсаалт авна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span></span>
-<span>  <span class="va">simple_csv</span>,</span>
-<span>  col_types <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_atomic.html">col_double</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: One or more parsing issues, call `problems()` on your data frame for</span></span>
-<span><span class="co">#&gt; details, e.g.:</span></span>
-<span><span class="co">#&gt;   dat &lt;- vroom(...)</span></span>
-<span><span class="co">#&gt;   problems(dat)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  simple_csv,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="fu">col_double</span>())</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: One or more parsing issues, call `problems()` on your data frame for</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; details, e.g.:</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   dat &lt;- vroom(...)</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   problems(dat)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Одоо <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> асуудал гарсныг мэдээлж, <code><a href="https://readr.tidyverse.org/reference/problems.html">problems()</a></code> функцээр дэлгэрэнгүй мэдээлэл авч болохыг заана.</p>
+<p>Одоо <code>read_csv()</code> асуудал гарсныг мэдээлж, <code>problems()</code> функцээр дэлгэрэнгүй мэдээлэл авч болохыг заана.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/problems.html">problems</a></span><span class="op">(</span><span class="va">df</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
-<span><span class="co">#&gt;     row   col expected actual file                                           </span></span>
-<span><span class="co">#&gt;   &lt;int&gt; &lt;int&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;                                          </span></span>
-<span><span class="co">#&gt; 1     3     1 a double .      C:/Users/User/AppData/Local/Temp/RtmpUroMGU/vr…</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">problems</span>(df)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     row   col expected actual file                                           </span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt; &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;                                          </span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     3     1 a double .      C:/Users/User/AppData/Local/Temp/Rtmpyim58a/vr…</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Мэдээллээс 3-р мөрийн 1-р баганад readr давхар нарийвчлалтай тоо хүлээж байсан боловч <code>.</code> таарсныг харж болно. Энэ нь уг өгөгдөлд <code>.</code>-ээр дутуу утгыг тэмдэглэснийг илтгэнэ. Иймд <code>na = "."</code> гэж өгвөл төрлийг автоматаар зөв таамаглаж, шаардлагатай тоон баганыг гаргана.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">simple_csv</span>, na <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 1</span></span>
-<span><span class="co">#&gt;       x</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1    10</span></span>
-<span><span class="co">#&gt; 2    NA</span></span>
-<span><span class="co">#&gt; 3    20</span></span>
-<span><span class="co">#&gt; 4    30</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(simple_csv, <span class="at">na =</span> <span class="st">"."</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 4 × 1</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt;</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    10</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    NA</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    20</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4    30</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="баганын-төрлүүд" class="level3" data-number="7.3.3"><h3 data-number="7.3.3" class="anchored" data-anchor-id="баганын-төрлүүд">
-<span class="header-section-number">7.3.3</span> Баганын төрлүүд</h3>
+</section>
+<section id="баганын-төрлүүд" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="баганын-төрлүүд"><span class="header-section-number">7.3.3</span> Баганын төрлүүд</h3>
 <p>readr баганын нийт есөн төрлийг санал болгодог.</p>
 <ul>
-<li>
-<code><a href="https://readr.tidyverse.org/reference/parse_atomic.html">col_logical()</a></code> ба <code><a href="https://readr.tidyverse.org/reference/parse_atomic.html">col_double()</a></code> нь харгалзан логик утга болон бодит тоо уншина. readr эдгээрийг ихэвчлэн зөв таамагладаг тул дээрхтэй төстэй тохиолдлоос бусад үед ил заах шаардлага ховор.</li>
-<li>
-<code><a href="https://readr.tidyverse.org/reference/parse_atomic.html">col_integer()</a></code> нь бүхэл тоо уншина. Хэрэглээний хувьд дүйцэх тул энэ номд бүхэл тоо ба давхар нарийвчлалтай тоог бараг ялгахгүй. Гэвч бүхэл тоо санах ойд хоёр дахин бага зай эзэлдэг тул заримдаа төрлийг нь ил заах нь ашигтай.</li>
-<li>
-<code><a href="https://readr.tidyverse.org/reference/parse_atomic.html">col_character()</a></code> нь тэмдэгт мөр уншина. Утасны дугаар, нийгмийн даатгалын дугаар, зээлийн картын дугаар зэрэг объектыг танихад хэрэглэдэг боловч арифметик үйлдэл хийх утгагүй урт дараалал бүхий цифрүүдийг уншихдаа энэ төрлийг ил заах нь тустай.</li>
-<li>
-<code><a href="https://readr.tidyverse.org/reference/parse_factor.html">col_factor()</a></code>, <code><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_date()</a></code>, <code><a href="https://readr.tidyverse.org/reference/parse_datetime.html">col_datetime()</a></code> нь харгалзан фактор, огноо, огноо-цаг үүсгэнэ. Эдгээр төрлийг <a href="factors.html" class="quarto-xref"><span>Chapter 16</span></a> болон <a href="#sec-dates-and-times-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-dates-and-times-д</span></a> дэлгэрүүлнэ.</li>
-<li>
-<code><a href="https://readr.tidyverse.org/reference/parse_number.html">col_number()</a></code> нь тоон бус бүрэлдэхүүн хэсгийг үл тоон тоон утгыг танина. Ялангуяа мөнгөн дүн уншихад тохиромжтой. Дэлгэрэнгүйг <a href="#sec-numbers-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-numbers-д</span></a> үзнэ.</li>
-<li>
-<code><a href="https://readr.tidyverse.org/reference/col_skip.html">col_skip()</a></code> нь тухайн баганыг алгасаж, үр дүнд оруулахгүй. Том CSV файлын цөөн баганыг хэрэглэхэд уншилтыг хурдасгаж болно.</li>
+<li><code>col_logical()</code> ба <code>col_double()</code> нь харгалзан логик утга болон бодит тоо уншина. readr эдгээрийг ихэвчлэн зөв таамагладаг тул дээрхтэй төстэй тохиолдлоос бусад үед ил заах шаардлага ховор.</li>
+<li><code>col_integer()</code> нь бүхэл тоо уншина. Хэрэглээний хувьд дүйцэх тул энэ номд бүхэл тоо ба давхар нарийвчлалтай тоог бараг ялгахгүй. Гэвч бүхэл тоо санах ойд хоёр дахин бага зай эзэлдэг тул заримдаа төрлийг нь ил заах нь ашигтай.</li>
+<li><code>col_character()</code> нь тэмдэгт мөр уншина. Утасны дугаар, нийгмийн даатгалын дугаар, зээлийн картын дугаар зэрэг объектыг танихад хэрэглэдэг боловч арифметик үйлдэл хийх утгагүй урт дараалал бүхий цифрүүдийг уншихдаа энэ төрлийг ил заах нь тустай.</li>
+<li><code>col_factor()</code>, <code>col_date()</code>, <code>col_datetime()</code> нь харгалзан фактор, огноо, огноо-цаг үүсгэнэ. Эдгээр төрлийг <a href="factors.html" class="quarto-xref"><span>Chapter 16</span></a> болон <span class="quarto-unresolved-ref">?sec-dates-and-times-д</span> дэлгэрүүлнэ.</li>
+<li><code>col_number()</code> нь тоон бус бүрэлдэхүүн хэсгийг үл тоон тоон утгыг танина. Ялангуяа мөнгөн дүн уншихад тохиромжтой. Дэлгэрэнгүйг <span class="quarto-unresolved-ref">?sec-numbers-д</span> үзнэ.</li>
+<li><code>col_skip()</code> нь тухайн баганыг алгасаж, үр дүнд оруулахгүй. Том CSV файлын цөөн баганыг хэрэглэхэд уншилтыг хурдасгаж болно.</li>
 </ul>
-<p><code><a href="https://rdrr.io/r/base/list.html">list()</a></code>-ийн оронд <code><a href="https://readr.tidyverse.org/reference/cols.html">cols()</a></code> хэрэглэж, <code>.default</code>-ыг зааснаар төрөл таамаглах анхдагч дүрмийг мөн сольж болно.</p>
+<p><code>list()</code>-ийн оронд <code>cols()</code> хэрэглэж, <code>.default</code>-ыг зааснаар төрөл таамаглах анхдагч дүрмийг мөн сольж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">another_csv</span> <span class="op">&lt;-</span> <span class="st">"</span></span>
-<span><span class="st">x,y,z</span></span>
-<span><span class="st">1,2,3"</span></span>
-<span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span></span>
-<span>  <span class="va">another_csv</span>,</span>
-<span>  col_types <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/cols.html">cols</a></span><span class="op">(</span>.default <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_atomic.html">col_character</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 3</span></span>
-<span><span class="co">#&gt;   x     y     z    </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 1     2     3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>another_csv <span class="ot">&lt;-</span> <span class="st">"</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="st">x,y,z</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="st">1,2,3"</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  another_csv,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="fu">col_character</span>())</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 3</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   x     y     z    </span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 1     2     3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Зөвхөн заасан багануудыг унших өөр нэг хэрэгтэй функц нь <code><a href="https://readr.tidyverse.org/reference/cols.html">cols_only()</a></code> юм.</p>
+<p>Зөвхөн заасан багануудыг унших өөр нэг хэрэгтэй функц нь <code>cols_only()</code> юм.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span></span>
-<span>  <span class="va">another_csv</span>,</span>
-<span>  col_types <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/cols.html">cols_only</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/parse_atomic.html">col_character</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 1 × 1</span></span>
-<span><span class="co">#&gt;   x    </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  another_csv,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">cols_only</span>(<span class="at">x =</span> <span class="fu">col_character</span>())</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 1</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   x    </span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section><section id="sec-readr-directory" class="level2" data-number="7.4"><h2 data-number="7.4" class="anchored" data-anchor-id="sec-readr-directory">
-<span class="header-section-number">7.4</span> Олон файлаас өгөгдөл унших</h2>
-<p>Өгөгдөл заримдаа нэг файлд багтахын оронд хэд хэдэн файлд хуваагдсан байдаг. Жишээлбэл, хэдэн сарын борлуулалтын өгөгдлийг тусдаа файлд хадгалж болно. Нэгдүгээр сарынх <code>01-sales.csv</code>, хоёрдугаар сарынх <code>02-sales.csv</code>, гуравдугаар сарынх <code>03-sales.csv</code> файлд байна. <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> эдгээр файлыг нэг дор уншаад, мөрүүдийг нь дараалуулан нэг өгөгдлийн хүрээнд нэгтгэж чадна.</p>
+</section>
+</section>
+<section id="sec-readr-directory" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-readr-directory"><span class="header-section-number">7.4</span> Олон файлаас өгөгдөл унших</h2>
+<p>Өгөгдөл заримдаа нэг файлд багтахын оронд хэд хэдэн файлд хуваагдсан байдаг. Жишээлбэл, хэдэн сарын борлуулалтын өгөгдлийг тусдаа файлд хадгалж болно. Нэгдүгээр сарынх <code>01-sales.csv</code>, хоёрдугаар сарынх <code>02-sales.csv</code>, гуравдугаар сарынх <code>03-sales.csv</code> файлд байна. <code>read_csv()</code> эдгээр файлыг нэг дор уншаад, мөрүүдийг нь дараалуулан нэг өгөгдлийн хүрээнд нэгтгэж чадна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sales_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"data/01-sales.csv"</span>, <span class="st">"data/02-sales.csv"</span>, <span class="st">"data/03-sales.csv"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">sales_files</span>, id <span class="op">=</span> <span class="st">"file"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 19 × 6</span></span>
-<span><span class="co">#&gt;   file              month    year brand  item     n</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;             &lt;chr&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 data/01-sales.csv January  2019     1  1234     3</span></span>
-<span><span class="co">#&gt; 2 data/01-sales.csv January  2019     1  8721     9</span></span>
-<span><span class="co">#&gt; 3 data/01-sales.csv January  2019     1  1822     2</span></span>
-<span><span class="co">#&gt; 4 data/01-sales.csv January  2019     2  3333     1</span></span>
-<span><span class="co">#&gt; 5 data/01-sales.csv January  2019     2  2156     9</span></span>
-<span><span class="co">#&gt; 6 data/01-sales.csv January  2019     2  3987     6</span></span>
-<span><span class="co">#&gt; # ℹ 13 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sales_files <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"data/01-sales.csv"</span>, <span class="st">"data/02-sales.csv"</span>, <span class="st">"data/03-sales.csv"</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(sales_files, <span class="at">id =</span> <span class="st">"file"</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 19 × 6</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   file              month    year brand  item     n</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;             &lt;chr&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 data/01-sales.csv January  2019     1  1234     3</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 data/01-sales.csv January  2019     1  8721     9</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 data/01-sales.csv January  2019     1  1822     2</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 data/01-sales.csv January  2019     2  3333     1</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 data/01-sales.csv January  2019     2  2156     9</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 data/01-sales.csv January  2019     2  3987     6</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 13 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Төслийн <code>data</code> хавтаст эдгээр CSV файл байгаа бол дээрх код ажиллана. Файлуудыг <a href="https://pos.it/r4ds-01-sales" class="uri">https://pos.it/r4ds-01-sales</a>, <a href="https://pos.it/r4ds-02-sales" class="uri">https://pos.it/r4ds-02-sales</a>, <a href="https://pos.it/r4ds-03-sales" class="uri">https://pos.it/r4ds-03-sales</a> хаягаас татаж авах эсвэл дараах байдлаар шууд уншиж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sales_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
-<span>  <span class="st">"https://pos.it/r4ds-01-sales"</span>,</span>
-<span>  <span class="st">"https://pos.it/r4ds-02-sales"</span>,</span>
-<span>  <span class="st">"https://pos.it/r4ds-03-sales"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="va">sales_files</span>, id <span class="op">=</span> <span class="st">"file"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>sales_files <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://pos.it/r4ds-01-sales"</span>,</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://pos.it/r4ds-02-sales"</span>,</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://pos.it/r4ds-03-sales"</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(sales_files, <span class="at">id =</span> <span class="st">"file"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>id</code> аргумент нь өгөгдлийг аль файлаас уншсаныг заах <code>file</code> нэртэй шинэ баганыг үр дүнгийн өгөгдлийн хүрээнд нэмнэ. Уншиж буй файлуудад ажиглалт бүрийг эх сурвалжтай нь холбох таних багана байхгүй үед энэ нь ялангуяа тустай.</p>
-<p>Олон файл унших шаардлагатай бол нэр бүрийг жагсааж бичихэд төвөгтэй. Файлын нэрийн загварт тохирох файлуудыг R-ийн үндсэн <code><a href="https://rdrr.io/r/base/list.files.html">list.files()</a></code> функцээр олж болно. Ийм загварын талаар <a href="#sec-regular-expressions-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-regular-expressions-д</span></a> дэлгэрүүлнэ.</p>
+<p>Олон файл унших шаардлагатай бол нэр бүрийг жагсааж бичихэд төвөгтэй. Файлын нэрийн загварт тохирох файлуудыг R-ийн үндсэн <code>list.files()</code> функцээр олж болно. Ийм загварын талаар <span class="quarto-unresolved-ref">?sec-regular-expressions-д</span> дэлгэрүүлнэ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sales_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html">list.files</a></span><span class="op">(</span><span class="st">"data"</span>, pattern <span class="op">=</span> <span class="st">"sales\\.csv$"</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="va">sales_files</span></span>
-<span><span class="co">#&gt; [1] "data/01-sales.csv" "data/02-sales.csv" "data/03-sales.csv"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sales_files <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="st">"data"</span>, <span class="at">pattern =</span> <span class="st">"sales</span><span class="sc">\\</span><span class="st">.csv$"</span>, <span class="at">full.names =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>sales_files</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "data/01-sales.csv" "data/02-sales.csv" "data/03-sales.csv"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="sec-writing-to-a-file" class="level2" data-number="7.5"><h2 data-number="7.5" class="anchored" data-anchor-id="sec-writing-to-a-file">
-<span class="header-section-number">7.5</span> Файлд бичих</h2>
-<p>readr нь өгөгдлийг файлд бичих <code><a href="https://readr.tidyverse.org/reference/write_delim.html">write_csv()</a></code>, <code><a href="https://readr.tidyverse.org/reference/write_delim.html">write_tsv()</a></code> гэсэн хоёр хэрэгтэй функцтэй. Эдгээр функцийн хамгийн чухал аргумент нь <code>x</code> (хадгалах өгөгдлийн хүрээ) ба <code>file</code> (хадгалах байршил) юм. Дутуу утгыг хэрхэн бичихийг <code>na</code> аргументаар, одоо байгаа файлын төгсгөлд нэмэх эсэхийг <code>append</code> аргументаар зааж болно.</p>
+</section>
+<section id="sec-writing-to-a-file" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-writing-to-a-file"><span class="header-section-number">7.5</span> Файлд бичих</h2>
+<p>readr нь өгөгдлийг файлд бичих <code>write_csv()</code>, <code>write_tsv()</code> гэсэн хоёр хэрэгтэй функцтэй. Эдгээр функцийн хамгийн чухал аргумент нь <code>x</code> (хадгалах өгөгдлийн хүрээ) ба <code>file</code> (хадгалах байршил) юм. Дутуу утгыг хэрхэн бичихийг <code>na</code> аргументаар, одоо байгаа файлын төгсгөлд нэмэх эсэхийг <code>append</code> аргументаар зааж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/write_delim.html">write_csv</a></span><span class="op">(</span><span class="va">students</span>, <span class="st">"students.csv"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(students, <span class="st">"students.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Одоо тэр CSV файлыг дахин уншуулъя. CSV хэлбэрээр хадгалахад сая тохируулсан хувьсагчийн төрлийн мэдээлэл алдагдана. Дахин уншуулахад энгийн текст файлаас шинээр эхэлж байгааг анхаарна уу.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">students</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/write_delim.html">write_csv</a></span><span class="op">(</span><span class="va">students</span>, <span class="st">"students-2.csv"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"students-2.csv"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>students</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;dbl&gt;</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(students, <span class="st">"students-2.csv"</span>)</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="fu">read_csv</span>(<span class="st">"students-2.csv"</span>)</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;chr&gt;               &lt;dbl&gt;</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Иймээс завсрын үр дүнг хадгалахад CSV төдийлөн найдвартай биш. Файлыг ачаалах бүрдээ баганын тодорхойлолтыг сэргээх шаардлагатай. Үүний оронд хоёр үндсэн аргыг хэрэглэж болно.</p>
 <ol type="1">
-<li>
-<p><code><a href="https://readr.tidyverse.org/reference/read_rds.html">write_rds()</a></code> ба <code><a href="https://readr.tidyverse.org/reference/read_rds.html">read_rds()</a></code> нь R-ийн үндсэн <code><a href="https://rdrr.io/r/base/readRDS.html">saveRDS()</a></code> ба <code><a href="https://rdrr.io/r/base/readRDS.html">readRDS()</a></code> функцийг нэгэн жигд интерфэйсээр ашиглах боломж олгоно. Эдгээрээр өгөгдлийг R-ийн RDS нэртэй хоёртын форматаар хадгална. Иймээс дахин ачаалахад хадгалсан R объектоо <em>яг тэр хэвээр нь</em> авна.</p>
+<li><p><code>write_rds()</code> ба <code>read_rds()</code> нь R-ийн үндсэн <code>saveRDS()</code> ба <code>readRDS()</code> функцийг нэгэн жигд интерфэйсээр ашиглах боломж олгоно. Эдгээрээр өгөгдлийг R-ийн RDS нэртэй хоёртын форматаар хадгална. Иймээс дахин ачаалахад хадгалсан R объектоо <em>яг тэр хэвээр нь</em> авна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_rds.html">write_rds</a></span><span class="op">(</span><span class="va">students</span>, <span class="st">"students.rds"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_rds.html">read_rds</a></span><span class="op">(</span><span class="st">"students.rds"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-<li>
-<p>arrow багц нь өөр өөр програмчлалын хэлээр хамтран хэрэглэх боломжтой, хурдан хоёртын формат болох parquet файлыг уншиж, бичих боломж олгоно. arrow багцыг <a href="#sec-arrow-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-arrow-д</span></a> дэлгэрүүлэн үзнэ.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_rds</span>(students, <span class="st">"students.rds"</span>)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read_rds</span>(<span class="st">"students.rds"</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;dbl&gt;</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    &lt;NA&gt;               Breakfast and lunch     7</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+<li><p>arrow багц нь өөр өөр програмчлалын хэлээр хамтран хэрэглэх боломжтой, хурдан хоёртын формат болох parquet файлыг уншиж, бичих боломж олгоно. arrow багцыг <span class="quarto-unresolved-ref">?sec-arrow-д</span> дэлгэрүүлэн үзнэ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/apache/arrow/">arrow</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://arrow.apache.org/docs/r/reference/write_parquet.html">write_parquet</a></span><span class="op">(</span><span class="va">students</span>, <span class="st">"students.parquet"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://arrow.apache.org/docs/r/reference/read_parquet.html">read_parquet</a></span><span class="op">(</span><span class="st">"students.parquet"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
-<span><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
-<span><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
-<span><span class="co">#&gt; 3          3 Jayendra Lyne    NA                 Breakfast and lunch     7</span></span>
-<span><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
-<span><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
-<span><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(arrow)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_parquet</span>(students, <span class="st">"students.parquet"</span>)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">read_parquet</span>(<span class="st">"students.parquet"</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   student_id full_name        favourite_food     meal_plan             age</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        &lt;dbl&gt; &lt;chr&gt;            &lt;chr&gt;              &lt;fct&gt;               &lt;dbl&gt;</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1          1 Sunil Huffmann   Strawberry yoghurt Lunch only              4</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2          2 Barclay Lynn     French fries       Lunch only              5</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3          3 Jayendra Lyne    NA                 Breakfast and lunch     7</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4          4 Leon Rossini     Anchovies          Lunch only             NA</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5          5 Chidiegwu Dunkel Pizza              Breakfast and lunch     5</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6          6 Güvenç Attila    Ice cream          Lunch only              6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
 </ol>
 <p>Parquet нь RDS-ээс ихэвчлэн илүү хурдан бөгөөд R-ээс гадна ч ашиглаж болно. R-д хэрэглэхэд arrow багц шаардлагатай.</p>
-</section><section id="өгөгдөл-гараар-оруулах" class="level2" data-number="7.6"><h2 data-number="7.6" class="anchored" data-anchor-id="өгөгдөл-гараар-оруулах">
-<span class="header-section-number">7.6</span> Өгөгдөл гараар оруулах</h2>
-<p>Заримдаа R скриптэд өгөгдлийг гараар оруулж, tibble байгуулах шаардлага гарна. Үүнд хэрэглэх хоёр функц бий. Нэг нь tibble-ийг баганаар, нөгөө нь мөрөөр байгуулна. <code><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble()</a></code> баганаар ажиллана.</p>
+</section>
+<section id="өгөгдөл-гараар-оруулах" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="өгөгдөл-гараар-оруулах"><span class="header-section-number">7.6</span> Өгөгдөл гараар оруулах</h2>
+<p>Заримдаа R скриптэд өгөгдлийг гараар оруулж, tibble байгуулах шаардлага гарна. Үүнд хэрэглэх хоёр функц бий. Нэг нь tibble-ийг баганаар, нөгөө нь мөрөөр байгуулна. <code>tibble()</code> баганаар ажиллана.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span>,</span>
-<span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"h"</span>, <span class="st">"m"</span>, <span class="st">"g"</span><span class="op">)</span>,</span>
-<span>  z <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.08</span>, <span class="fl">0.83</span>, <span class="fl">0.60</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
-<span><span class="co">#&gt;       x y         z</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1 h      0.08</span></span>
-<span><span class="co">#&gt; 2     2 m      0.83</span></span>
-<span><span class="co">#&gt; 3     5 g      0.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>),</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="st">"h"</span>, <span class="st">"m"</span>, <span class="st">"g"</span>),</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">z =</span> <span class="fu">c</span>(<span class="fl">0.08</span>, <span class="fl">0.83</span>, <span class="fl">0.60</span>)</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 3</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x y         z</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1 h      0.08</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2 m      0.83</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     5 g      0.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Өгөгдлийг баганаар бичихэд мөрүүдийн хамаарлыг харахад төвөгтэй байж болно. Өгөгдлийг мөр мөрөөр нь бичих боломжтой <code><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble()</a></code> нь <strong>tr</strong>ansposed t<strong>ibble</strong> гэсэн нэрийн товчлол юм. <code><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble()</a></code> нь өгөгдлийг кодоор оруулахад зориулагдсан. Баганын гарчиг <code>~</code> тэмдгээр эхэлж, оруулсан утгуудыг таслалаар тусгаарлана. Ингэснээр бага хэмжээний өгөгдлийг уншихад ойлгомжтой байдлаар бичиж болно.</p>
+<p>Өгөгдлийг баганаар бичихэд мөрүүдийн хамаарлыг харахад төвөгтэй байж болно. Өгөгдлийг мөр мөрөөр нь бичих боломжтой <code>tribble()</code> нь <strong>tr</strong>ansposed t<strong>ibble</strong> гэсэн нэрийн товчлол юм. <code>tribble()</code> нь өгөгдлийг кодоор оруулахад зориулагдсан. Баганын гарчиг <code>~</code> тэмдгээр эхэлж, оруулсан утгуудыг таслалаар тусгаарлана. Ингэснээр бага хэмжээний өгөгдлийг уншихад ойлгомжтой байдлаар бичиж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">x</span>, <span class="op">~</span><span class="va">y</span>, <span class="op">~</span><span class="va">z</span>,</span>
-<span>  <span class="fl">1</span>, <span class="st">"h"</span>, <span class="fl">0.08</span>,</span>
-<span>  <span class="fl">2</span>, <span class="st">"m"</span>, <span class="fl">0.83</span>,</span>
-<span>  <span class="fl">5</span>, <span class="st">"g"</span>, <span class="fl">0.60</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
-<span><span class="co">#&gt;       x y         z</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1 h      0.08</span></span>
-<span><span class="co">#&gt; 2     2 m      0.83</span></span>
-<span><span class="co">#&gt; 3     5 g      0.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y, <span class="sc">~</span>z,</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span>, <span class="st">"h"</span>, <span class="fl">0.08</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="dv">2</span>, <span class="st">"m"</span>, <span class="fl">0.83</span>,</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="dv">5</span>, <span class="st">"g"</span>, <span class="fl">0.60</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 3</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x y         z</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1 h      0.08</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2 m      0.83</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     5 g      0.6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="дүгнэлт" class="level2" data-number="7.7"><h2 data-number="7.7" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">7.7</span> Дүгнэлт</h2>
-<p>Энэ бүлэгт CSV файлыг <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code>-ээр унших, <code><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble()</a></code> болон <code><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble()</a></code>-ээр өгөгдөл гараар оруулах аргыг үзлээ. Мөн CSV файлын бүтэц, уншихад гарч болох зарим асуудал, тэдгээрийг шийдэх аргыг судаллаа. Энэ номын дараагийн бүлгүүдэд өгөгдөл импортлох сэдвийг дахин авч үзнэ. Excel болон Google Sheets-ээс <a href="#sec-import-spreadsheets-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-import-spreadsheets-д</span></a>, өгөгдлийн сангаас <a href="#sec-import-databases-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-import-databases-д</span></a>, parquet файлаас <a href="#sec-arrow-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-arrow-д</span></a>, JSON-оос <a href="#sec-rectangling-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-rectangling-д</span></a>, веб сайтаас <a href="#sec-scraping-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-scraping-д</span></a> өгөгдөл уншихыг үзнэ.</p>
+</section>
+<section id="дүгнэлт" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">7.7</span> Дүгнэлт</h2>
+<p>Энэ бүлэгт CSV файлыг <code>read_csv()</code>-ээр унших, <code>tibble()</code> болон <code>tribble()</code>-ээр өгөгдөл гараар оруулах аргыг үзлээ. Мөн CSV файлын бүтэц, уншихад гарч болох зарим асуудал, тэдгээрийг шийдэх аргыг судаллаа. Энэ номын дараагийн бүлгүүдэд өгөгдөл импортлох сэдвийг дахин авч үзнэ. Excel болон Google Sheets-ээс <span class="quarto-unresolved-ref">?sec-import-spreadsheets-д</span>, өгөгдлийн сангаас <span class="quarto-unresolved-ref">?sec-import-databases-д</span>, parquet файлаас <span class="quarto-unresolved-ref">?sec-arrow-д</span>, JSON-оос <span class="quarto-unresolved-ref">?sec-rectangling-д</span>, веб сайтаас <span class="quarto-unresolved-ref">?sec-scraping-д</span> өгөгдөл уншихыг үзнэ.</p>
 <p>Номын энэ хэсэг дуусах дөхөж байгаа ч тусламж авах тухай нэг чухал сэдэв үлдлээ. Дараагийн бүлэгт хаанаас тусламж хайх, чанартай хариулт авах боломжоо нэмэгдүүлэхийн тулд давтан ажиллуулж болох жишээ буюу reprex хэрхэн бэлтгэх, R-ийн шинэ мэдээллийг хэрхэн дагаж байх талаар үзнэ.</p>
 
 
-</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
 <ol>
 <li id="fn1"><p><a href="http://sfirke.github.io/janitor/">janitor</a> багц нь tidyverse-д багтдаггүй боловч өгөгдөл цэвэрлэхэд хэрэгтэй функцуудтай бөгөөд <code>|&gt;</code> ашигладаг боловсруулалтын дараалалд тохиромжтой.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Анхдагч 1000 гэсэн утгыг <code>guess_max</code> аргументаар өөрчилж болно.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1527,9 +1544,12 @@ Table&nbsp;7.1: students.csv файлын өгөгдлийг хүснэгтээ�
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./workflow-scripts.html" class="pagination-link" aria-label="Ажлын урсгал: скрипт ба төсөл">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ажлын урсгал: скрипт ба төсөл</span></span>
       </a>          
@@ -1541,18 +1561,8 @@ Table&nbsp;7.1: students.csv файлын өгөгдлийг хүснэгтээ�
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/data-import.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

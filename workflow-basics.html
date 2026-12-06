@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>2&nbsp; Ажлын урсгал: үндсэн ойлголтууд – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>2&nbsp; Ажлын урсгал: үндсэн ойлголтууд – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,25 +409,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li><a href="#%D0%BA%D0%BE%D0%B4-%D0%B1%D0%B8%D1%87%D0%B8%D1%85-%D2%AF%D0%BD%D0%B4%D1%8D%D1%81" id="toc-код-бичих-үндэс" class="nav-link active" data-scroll-target="#%D0%BA%D0%BE%D0%B4-%D0%B1%D0%B8%D1%87%D0%B8%D1%85-%D2%AF%D0%BD%D0%B4%D1%8D%D1%81"><span class="header-section-number">2.1</span> Код бичих үндэс</a></li>
-  <li><a href="#%D1%82%D0%B0%D0%B9%D0%BB%D0%B1%D0%B0%D1%80-%D0%BC%D3%A9%D1%80" id="toc-тайлбар-мөр" class="nav-link" data-scroll-target="#%D1%82%D0%B0%D0%B9%D0%BB%D0%B1%D0%B0%D1%80-%D0%BC%D3%A9%D1%80"><span class="header-section-number">2.2</span> Тайлбар мөр</a></li>
+  <li><a href="#код-бичих-үндэс" id="toc-код-бичих-үндэс" class="nav-link active" data-scroll-target="#код-бичих-үндэс"><span class="header-section-number">2.1</span> Код бичих үндэс</a></li>
+  <li><a href="#тайлбар-мөр" id="toc-тайлбар-мөр" class="nav-link" data-scroll-target="#тайлбар-мөр"><span class="header-section-number">2.2</span> Тайлбар мөр</a></li>
   <li><a href="#sec-whats-in-a-name" id="toc-sec-whats-in-a-name" class="nav-link" data-scroll-target="#sec-whats-in-a-name"><span class="header-section-number">2.3</span> Объектыг хэрхэн нэрлэх вэ?</a></li>
-  <li><a href="#%D1%84%D1%83%D0%BD%D0%BA%D1%86-%D0%B4%D1%83%D1%83%D0%B4%D0%B0%D1%85" id="toc-функц-дуудах" class="nav-link" data-scroll-target="#%D1%84%D1%83%D0%BD%D0%BA%D1%86-%D0%B4%D1%83%D1%83%D0%B4%D0%B0%D1%85"><span class="header-section-number">2.4</span> Функц дуудах</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">2.5</span> Дасгал</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">2.6</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/workflow-basics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+  <li><a href="#функц-дуудах" id="toc-функц-дуудах" class="nav-link" data-scroll-target="#функц-дуудах"><span class="header-section-number">2.4</span> Функц дуудах</a></li>
+  <li><a href="#дасгал" id="toc-дасгал" class="nav-link" data-scroll-target="#дасгал"><span class="header-section-number">2.5</span> Дасгал</a></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">2.6</span> Дүгнэлт</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./workflow-basics.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whole-game.html">Ерөнхий тойм</a></li><li class="breadcrumb-item"><a href="./workflow-basics.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-workflow-basics" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Ажлын урсгал: үндсэн ойлголтууд</span></span></h1>
 </div>
 
@@ -435,110 +448,116 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><p>Та одоо R код ажиллуулах тодорхой туршлагатай болсон. Бид дэлгэрэнгүй тайлбар өгөөгүй ч та үндсэн ойлголтуудыг эзэмшсэн бололтой. Эс бөгөөс бухимдаад номоо аль хэдийн орхих байсан биз ээ! R цэг тэмдгийн дүрмийг нарийн баримталдаг тул нэг тэмдэгт буруу байрлахад ч алдаа гарч болно. Иймээс R хэлээр программчилж эхлэхэд бухимдах нь хэвийн. Энэ бэрхшээл хүн бүрд тохиолддог бөгөөд түр зуурынх юм. Үүнийг даван туулах арга нь үргэлжлүүлэн оролдох явдал билээ.</p>
+</header>
+
+
+<p>Та одоо R код ажиллуулах тодорхой туршлагатай болсон. Бид дэлгэрэнгүй тайлбар өгөөгүй ч та үндсэн ойлголтуудыг эзэмшсэн бололтой. Эс бөгөөс бухимдаад номоо аль хэдийн орхих байсан биз ээ! R цэг тэмдгийн дүрмийг нарийн баримталдаг тул нэг тэмдэгт буруу байрлахад ч алдаа гарч болно. Иймээс R хэлээр программчилж эхлэхэд бухимдах нь хэвийн. Энэ бэрхшээл хүн бүрд тохиолддог бөгөөд түр зуурынх юм. Үүнийг даван туулах арга нь үргэлжлүүлэн оролдох явдал билээ.</p>
 <p>Цааш үргэлжлүүлэхийн өмнө R код ажиллуулах чадвараа бататгаж, RStudio-ийн зарим чухал боломжтой танилцъя.</p>
-<section id="код-бичих-үндэс" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="код-бичих-үндэс">
-<span class="header-section-number">2.1</span> Код бичих үндэс</h2>
+<section id="код-бичих-үндэс" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="код-бичих-үндэс"><span class="header-section-number">2.1</span> Код бичих үндэс</h2>
 <p>Дүрслэлийг аль болох хурдан хийж эхлүүлэхийн тулд өмнө нь алгассан үндсэн ойлголтуудыг эргэн авч үзье. R дээр арифметикийн энгийн тооцоолол хийж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">1</span> <span class="op">/</span> <span class="fl">200</span> <span class="op">*</span> <span class="fl">30</span></span>
-<span><span class="co">#&gt; [1] 0.15</span></span>
-<span><span class="op">(</span><span class="fl">59</span> <span class="op">+</span> <span class="fl">73</span> <span class="op">+</span> <span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fl">3</span></span>
-<span><span class="co">#&gt; [1] 44.66667</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/Trig.html">sin</a></span><span class="op">(</span><span class="va">pi</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">/</span> <span class="dv">200</span> <span class="sc">*</span> <span class="dv">30</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.15</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>(<span class="dv">59</span> <span class="sc">+</span> <span class="dv">73</span> <span class="sc">+</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="dv">3</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 44.66667</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sin</span>(pi <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Утга оноох <code>&lt;-</code> оператороор шинэ объект үүсгэнэ:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fl">3</span> <span class="op">*</span> <span class="fl">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">*</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>x</code>-ийн утга зөвхөн хадгалагдах бөгөөд дэлгэцэд хэвлэгдэхгүй. Утгыг харахын тулд консолд <code>x</code> гэж бичнэ.</p>
-<p>Олон элементийг нэг вектор болгон нэгтгэхэд <code><a href="https://rdrr.io/r/base/c.html">c()</a></code> функцийг хэрэглэнэ. Нэр нь англи хэлний <strong>c</strong>ombine буюу «нэгтгэх» гэсэн үгнээс гаралтай:</p>
+<p>Олон элементийг нэг вектор болгон нэгтгэхэд <code>c()</code> функцийг хэрэглэнэ. Нэр нь англи хэлний <strong>c</strong>ombine буюу «нэгтгэх» гэсэн үгнээс гаралтай:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">primes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">11</span>, <span class="fl">13</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>primes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">11</span>, <span class="dv">13</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Вектор дээр хийх арифметикийн үндсэн үйлдлүүд элемент бүрд үйлчилнэ:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">primes</span> <span class="op">*</span> <span class="fl">2</span></span>
-<span><span class="co">#&gt; [1]  4  6 10 14 22 26</span></span>
-<span><span class="va">primes</span> <span class="op">-</span> <span class="fl">1</span></span>
-<span><span class="co">#&gt; [1]  1  2  4  6 10 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>primes <span class="sc">*</span> <span class="dv">2</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  4  6 10 14 22 26</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>primes <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  1  2  4  6 10 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>R-д объект үүсгэх буюу <strong>утга оноох</strong> бүх өгүүлбэр ижил хэлбэртэй:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">object_name</span> <span class="op">&lt;-</span> <span class="va">value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>object_name <span class="ot">&lt;-</span> value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Уг кодыг уншихдаа «объектод утга онооно» гэж дотроо хэлж хэвшээрэй.</p>
 <p>Та олон удаа утга оноох бөгөөд <code>&lt;-</code> тэмдгийг бичих нь төвөгтэй байж болно. RStudio-ийн Alt + - (хасах тэмдэг) товчны хослолоор цаг хэмнээрэй. RStudio нь <code>&lt;-</code> тэмдгийн хоёр талд автоматаар зай оруулдгийг анзаараарай. Энэ нь кодын хэлбэржүүлэлтийн сайн дадал юм. Кодыг уншихад угаасаа амаргүй тул зайг зохистой хэрэглэж, уншихад хялбар болгоорой.</p>
-</section><section id="тайлбар-мөр" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="тайлбар-мөр">
-<span class="header-section-number">2.2</span> Тайлбар мөр</h2>
+</section>
+<section id="тайлбар-мөр" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="тайлбар-мөр"><span class="header-section-number">2.2</span> Тайлбар мөр</h2>
 <p>R нь тухайн мөрийн <code>#</code> тэмдгээс хойших бүх бичвэрийг үл хэрэгсэнэ. Ингэснээр R-ийн гүйцэтгэлд нөлөөлөхгүй, хүмүүст зориулсан <strong>тайлбар мөр</strong> бичих боломжтой. Кодод ямар үйлдэл хийгдэж буйг тайлбарлахын тулд бид зарим жишээнд тайлбар мөр оруулна.</p>
 <p>Тайлбар мөр нь дараагийн код ямар үйлдэл хийхийг товч тодорхойлоход тустай.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># create vector of primes</span></span>
-<span><span class="va">primes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">11</span>, <span class="fl">13</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># multiply primes by 2</span></span>
-<span><span class="va">primes</span> <span class="op">*</span> <span class="fl">2</span></span>
-<span><span class="co">#&gt; [1]  4  6 10 14 22 26</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create vector of primes</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>primes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">11</span>, <span class="dv">13</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># multiply primes by 2</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>primes <span class="sc">*</span> <span class="dv">2</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  4  6 10 14 22 26</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Ийм богино кодын мөр бүрд тайлбар оруулах шаардлагагүй байж болно. Код нарийн төвөгтэй болохын хэрээр тайлбар мөр нь кодын үйлдлийг ойлгоход танд болон хамтран ажиллагчдад ихээхэн цаг хэмнэнэ.</p>
 <p>Тайлбар мөрдөө кодыг <em>яагаад</em> ингэж бичсэнийг тайлбарлахад төвлөрч, <em>яаж</em> ажилладгийг эсвэл <em>юу</em> хийдгийг давтан бичихээс зайлсхийгээрэй. Код <em>юу</em> хийдэг, <em>яаж</em> ажилладгийг нягтлан уншиж мэдэх боломж үргэлж байдаг ч энэ нь нэлээд цаг авч болно. Алхам бүрийг тайлбар мөрд бичсэн бол кодоо өөрчлөх бүрдээ тайлбаруудаа шинэчлэх хэрэгтэй. Эс тэгвэл коддоо эргэн хандах үед төөрөгдөл үүснэ.</p>
 <p>Аливаа үйлдлийг <em>яагаад</em> хийснийг тогтоох нь илүү хэцүү, заримдаа бүр боломжгүй. Жишээлбэл, <code>geom_smooth()</code> функцийн <code>span</code> аргумент муруйн тэгш байдлыг тохируулдаг бөгөөд утга нь их байх тусам муруй илүү тэгш болно. Та <code>span</code>-ийн анхдагч утга болох 0.75-ыг 0.9 болголоо гэж бодъё. Дараа нь кодыг унших хүн <em>юу</em> өөрчлөгдсөнийг амархан ойлгоно. Харин шалтгааныг тайлбар мөрд тэмдэглээгүй бол анхдагч утгыг <em>яагаад</em> өөрчилснийг мэдэх боломжгүй.</p>
 <p>Өгөгдөл шинжлэх коддоо ажлын ерөнхий төлөвлөгөөг тайлбарлаж, явцын дунд олсон чухал дүгнэлтүүдээ тайлбар мөрд тэмдэглээрэй. Энэ мэдээллийг зөвхөн кодоос сэргээн мэдэх боломжгүй.</p>
-</section><section id="sec-whats-in-a-name" class="level2" data-number="2.3"><h2 data-number="2.3" class="anchored" data-anchor-id="sec-whats-in-a-name">
-<span class="header-section-number">2.3</span> Объектыг хэрхэн нэрлэх вэ?</h2>
+</section>
+<section id="sec-whats-in-a-name" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-whats-in-a-name"><span class="header-section-number">2.3</span> Объектыг хэрхэн нэрлэх вэ?</h2>
 <p>Объектын нэр үсгээр эхлэх ёстой бөгөөд зөвхөн үсэг, тоо, <code>_</code>, <code>.</code> тэмдэгтээс бүрдэнэ. Нэр нь объектыг тодорхой илэрхийлэх хэрэгтэй тул олон үгтэй нэрд нэгэн жигд дүрэм баримтална. Бид жижиг үсгээр бичсэн үгсийг <code>_</code> тэмдгээр тусгаарладаг <strong>snake_case</strong> хэлбэрийг зөвлөж байна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">i_use_snake_case</span></span>
-<span><span class="va">otherPeopleUseCamelCase</span></span>
-<span><span class="va">some.people.use.periods</span></span>
-<span><span class="va">And_aFew.People_RENOUNCEconvention</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>i_use_snake_case</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>otherPeopleUseCamelCase</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>some.people.use.periods</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>And_aFew.People_RENOUNCEconvention</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Кодын хэв маягийг авч үзэхдээ нэршлийн талаар дахин хэлэлцэнэ (<a href="workflow-style.html" class="quarto-xref"><span>Chapter 4</span></a>).</p>
 <p>Объектыг шалгахын тулд нэрийг нь бичиж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span></span>
-<span><span class="co">#&gt; [1] 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>x</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Дахин утга онооё:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">this_is_a_really_long_name</span> <span class="op">&lt;-</span> <span class="fl">2.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>this_is_a_really_long_name <span class="ot">&lt;-</span> <span class="fl">2.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ объектыг шалгахдаа RStudio-ийн автоматаар гүйцээх боломжийг туршаарай. «this» гэж бичээд TAB дарна. Дараа нь зөвхөн тухайн нэрд таарах эхлэл үүсэх хүртэл тэмдэгт нэмж бичээд Enter дарна.</p>
 <p>Та алдаа гаргаж, <code>this_is_a_really_long_name</code> объектод 3.5-ын оронд 2.5 гэсэн утга оноосон гэж бодъё. Үүнийг засахад өөр нэг товчны хослол ашиглаж болно. Жишээлбэл, ↑ товчийг дарж хамгийн сүүлд бичсэн командаа гарган засварлана. Эсвэл «this» гэж бичээд Cmd/Ctrl + ↑ дарж, эдгээр үсгээр эхэлсэн бүх командаа жагсаана. Сумтай товчнуудаар шилжиж, Enter дарснаар сонгосон команд консолд дахин бичигдэнэ. 2.5-ыг 3.5 болгон өөрчлөөд дахин ажиллуулаарай.</p>
 <p>Дахин нэг утга онооё:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">r_rocks</span> <span class="op">&lt;-</span> <span class="fl">2</span><span class="op">^</span><span class="fl">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>r_rocks <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">^</span><span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Үүсгэсэн объектоо шалгаад үзье:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">r_rock</span></span>
-<span><span class="co">#&gt; Error: object 'r_rock' not found</span></span>
-<span><span class="va">R_rocks</span></span>
-<span><span class="co">#&gt; Error: object 'R_rocks' not found</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>r_rock</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error: object 'r_rock' not found</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>R_rocks</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error: object 'R_rocks' not found</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Энэ жишээ R-тэй ажиллах үндсэн зарчмыг харуулна. R нүсэр тооцооллыг гүйцэтгэхийн тулд та заавраа бүрэн нарийвчлалтай бичих хэрэгтэй. Заавар зөрүүтэй бол хайж буй объект олдсонгүй гэсэн алдаа гарах магадлалтай. Үсгийн алдаа чухал. R таныг <code>r_rocks</code> гэж бичих гэсэн боловч <code>r_rock</code> гэж бичсэнийг таамаглаж чадахгүй. Том, жижиг үсэг мөн ялгаатай. R таныг <code>r_rocks</code> гэж бичих гэсэн боловч <code>R_rocks</code> гэж бичсэнийг таамаглаж чадахгүй.</p>
-</section><section id="функц-дуудах" class="level2" data-number="2.4"><h2 data-number="2.4" class="anchored" data-anchor-id="функц-дуудах">
-<span class="header-section-number">2.4</span> Функц дуудах</h2>
+</section>
+<section id="функц-дуудах" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="функц-дуудах"><span class="header-section-number">2.4</span> Функц дуудах</h2>
 <p>R-д олон тооны суурилагдсан функц байдаг бөгөөд тэдгээрийг дараах байдлаар дуудна:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">function_name</span><span class="op">(</span>argument1 <span class="op">=</span> <span class="va">value1</span>, argument2 <span class="op">=</span> <span class="va">value2</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">function_name</span>(<span class="at">argument1 =</span> value1, <span class="at">argument2 =</span> value2, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Тогтмол алхамтай тоон дараалал үүсгэдэг <code><a href="https://rdrr.io/r/base/seq.html">seq()</a></code> функцийг туршихын зэрэгцээ RStudio-ийн бусад боломжтой танилцъя. Нэр нь англи хэлний <strong>seq</strong>uence буюу «дараалал» гэсэн үгнээс гаралтай. <code>se</code> гэж бичээд TAB дарна уу. Нээгдэх цонхонд автоматаар гүйцээж болох хувилбарууд харагдана. <code><a href="https://rdrr.io/r/base/seq.html">seq()</a></code>-г сонгохын тулд ялгах тэмдэгт (<code>q</code>) нэмж бичих эсвэл ↑/↓ сумыг ашиглана. Гарч ирэх товч тайлбарт функцийн аргументууд болон зориулалтыг сануулдгийг анзаараарай. Дэлгэрэнгүй мэдээлэл авахын тулд F1 дарж, баруун доод самбарын тусламжийн табыг нээнэ.</p>
+<p>Тогтмол алхамтай тоон дараалал үүсгэдэг <code>seq()</code> функцийг туршихын зэрэгцээ RStudio-ийн бусад боломжтой танилцъя. Нэр нь англи хэлний <strong>seq</strong>uence буюу «дараалал» гэсэн үгнээс гаралтай. <code>se</code> гэж бичээд TAB дарна уу. Нээгдэх цонхонд автоматаар гүйцээж болох хувилбарууд харагдана. <code>seq()</code>-г сонгохын тулд ялгах тэмдэгт (<code>q</code>) нэмж бичих эсвэл ↑/↓ сумыг ашиглана. Гарч ирэх товч тайлбарт функцийн аргументууд болон зориулалтыг сануулдгийг анзаараарай. Дэлгэрэнгүй мэдээлэл авахын тулд F1 дарж, баруун доод самбарын тусламжийн табыг нээнэ.</p>
 <p>Хүссэн функцээ сонгосны дараа дахин TAB дарна. RStudio нээх (<code>(</code>) болон хаах (<code>)</code>) дугуй хаалтыг хосоор нь оруулна. Эхний аргументын нэр <code>from</code>-ыг бичиж, утгыг <code>1</code> болгоно. Дараа нь хоёр дахь аргументын нэр <code>to</code>-г бичиж, утгыг <code>10</code> болгоно. Эцэст нь Enter дарна.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span>from <span class="op">=</span> <span class="fl">1</span>, to <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1]  1  2  3  4  5  6  7  8  9 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">1</span>, <span class="at">to =</span> <span class="dv">10</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  1  2  3  4  5  6  7  8  9 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Функц дуудахдаа эхний хэдэн аргументын нэрийг ихэвчлэн орхидог тул үүнийг дараах байдлаар бичиж болно:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1]  1  2  3  4  5  6  7  8  9 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">10</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  [1]  1  2  3  4  5  6  7  8  9 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Дараах кодыг бичиж, RStudio хашилтыг мөн хосоор нь оруулдгийг анзаараарай:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="st">"hello world"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">"hello world"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Хашилт болон дугуй хаалт үргэлж хосоороо байна. RStudio тэдгээрийг хослуулахад тусалдаг ч нээх, хаах тэмдгийн аль нэгийг орхих боломжтой. Ийм үед R үргэлжлүүлэх «+» тэмдгийг харуулна:</p>
 <pre><code>&gt; x &lt;- "hello
@@ -548,51 +567,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/rstudio-env.png" class="img-fluid figure-img" alt="RStudio-ийн орчны табд ерөнхий орчин дахь r_rocks, this_is_a_really_long_name, x, y объектууд харагдана." width="778"></p>
+<figure class="figure">
+<p><img src="screenshots/rstudio-env.png" class="img-fluid figure-img" alt="RStudio-ийн орчны табд ерөнхий орчин дахь r_rocks, this_is_a_really_long_name, x, y объектууд харагдана." width="778"></p>
 </figure>
 </div>
 </div>
 </div>
-</section><section id="дасгал" class="level2" data-number="2.5"><h2 data-number="2.5" class="anchored" data-anchor-id="дасгал">
-<span class="header-section-number">2.5</span> Дасгал</h2>
+</section>
+<section id="дасгал" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="дасгал"><span class="header-section-number">2.5</span> Дасгал</h2>
 <ol type="1">
-<li>
-<p>Энэ код яагаад ажиллахгүй байна вэ?</p>
+<li><p>Энэ код яагаад ажиллахгүй байна вэ?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">my_variable</span> <span class="op">&lt;-</span> <span class="fl">10</span></span>
-<span><span class="va">my_varıable</span></span>
-<span><span class="co">#&gt; Error:</span></span>
-<span><span class="co">#&gt; ! object 'my_varıable' not found</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>my_variable <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>my_varıable</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error:</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! object 'my_varıable' not found</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Анхааралтай ажиглаарай! (Энэ дасгал ач холбогдол багатай мэт санагдаж болох ч өчүүхэн ялгааг хүртэл анзаарч сурах нь программчлахад тустай.)</p>
-</li>
-<li>
-<p>Дараах R команд бүрийг зөв ажилладаг болгон засаарай:</p>
+<p>Анхааралтай ажиглаарай! (Энэ дасгал ач холбогдол багатай мэт санагдаж болох ч өчүүхэн ялгааг хүртэл анзаарч сурах нь программчлахад тустай.)</p></li>
+<li><p>Дараах R команд бүрийг зөв ажилладаг болгон засаарай:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">libary</span>(todyverse)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">dTA =</span> mpg) <span class="sc">+</span> </span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">maping =</span> <span class="fu">aes</span>(<span class="at">x =</span> displ <span class="at">y =</span> hwy)) <span class="sc">+</span></span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
+</div></li>
 <li><p>Option + Shift + K / Alt + Shift + K товчны хослолыг дарна уу. Юу болох вэ? Цэсээр дамжин ижил хэсэгт хэрхэн очих вэ?</p></li>
-<li>
-<p>Өмнөх нэг дасгалдаа эргэн оръё (<a href="data-visualize.html#sec-ggsave" class="quarto-xref"><span>Section 1.6</span></a>). Дараах мөрүүдийг ажиллуулна уу. Хоёр дүрслэлийн аль нь <code>mpg-plot.png</code> нэрээр хадгалагдах вэ? Яагаад?</p>
+<li><p>Өмнөх нэг дасгалдаа эргэн оръё (<a href="data-visualize.html#sec-ggsave" class="quarto-xref"><span>Section 1.6</span></a>). Дараах мөрүүдийг ажиллуулна уу. Хоёр дүрслэлийн аль нь <code>mpg-plot.png</code> нэрээр хадгалагдах вэ? Яагаад?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">my_bar_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot</span><span class="op">(</span><span class="va">mpg</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">class</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_bar</span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">my_scatter_plot</span> <span class="op">&lt;-</span> <span class="fu">ggplot</span><span class="op">(</span><span class="va">mpg</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cty</span>, y <span class="op">=</span> <span class="va">hwy</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">ggsave</span><span class="op">(</span>filename <span class="op">=</span> <span class="st">"mpg-plot.png"</span>, plot <span class="op">=</span> <span class="va">my_bar_plot</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</li>
-</ol></section><section id="дүгнэлт" class="level2" data-number="2.6"><h2 data-number="2.6" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">2.6</span> Дүгнэлт</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>my_bar_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> class)) <span class="sc">+</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>my_scatter_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(<span class="at">x =</span> cty, <span class="at">y =</span> hwy)) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="at">filename =</span> <span class="st">"mpg-plot.png"</span>, <span class="at">plot =</span> my_bar_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+</section>
+<section id="дүгнэлт" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">2.6</span> Дүгнэлт</h2>
 <p>Та R код хэрхэн ажилладгийг илүү дэлгэрэнгүй мэдэж, коддоо дараа нь эргэн хандахад ойлгоход дөхөм болгох хэдэн арга сурлаа. Дараагийн бүлэгт өгөгдөл хувиргах tidyverse-ийн dplyr багцыг судална. Энэ багцаар чухал хувьсагчдыг сонгох, сонирхож буй мөрүүдийг шүүх, хураангуй статистик үзүүлэлтүүдийг тооцоолох боломжтой.</p>
 
 
-</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1064,9 +1084,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./data-visualize.html" class="pagination-link" aria-label="Өгөгдлийн дүрслэл">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span>
       </a>          
@@ -1078,18 +1101,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/workflow-basics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund">
-<title>28&nbsp; Quarto – R-ээр өгөгдлийн шинжлэх ухаан хийх нь</title>
+
+
+<title>28&nbsp; Quarto – R хэл дээрх өгөгдлийн шинжлэх ухаан</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,6 +63,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }
 </style>
 
+
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -81,7 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-d044734d7fa9a866a569ee49b4cebc25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,12 +111,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+}</script>
+<script defer="" data-domain="r4ds.hadley.nz" src="https://plausible.io/js/plausible.js"></script>
+
+
+
 </head>
+
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -123,19 +134,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">R-ээр өгөгдлийн шинжлэх ухаан хийх нь</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/batunasun/r4ds/tree/main/mn/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
-</div>
+      <a href="./">R хэл дээрх өгөгдлийн шинжлэх ухаан</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -145,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Тавтай морилно уу</span></a>
@@ -171,8 +178,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data-visualize.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдлийн дүрслэл</span></span></a>
@@ -221,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./visualize.html" class="sidebar-item-text sidebar-link">
@@ -230,8 +237,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./layers.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Давхарга</span></span></a>
@@ -250,7 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./transform.html" class="sidebar-item-text sidebar-link">
@@ -259,8 +266,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./logicals.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Логик вектор</span></span></a>
@@ -309,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./import.html" class="sidebar-item-text sidebar-link">
@@ -318,8 +325,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./spreadsheets.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хүснэгтэн мэдээлэл</span></span></a>
@@ -350,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./program.html" class="sidebar-item-text sidebar-link">
@@ -359,8 +366,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Функцүүд</span></span></a>
@@ -379,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./communicate.html" class="sidebar-item-text sidebar-link">
@@ -388,8 +395,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./quarto.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></a>
@@ -402,84 +409,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Гарчиг</h2>
    
   <ul>
-<li>
-<a href="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB" id="toc-удиртгал" class="nav-link active" data-scroll-target="#%D1%83%D0%B4%D0%B8%D1%80%D1%82%D0%B3%D0%B0%D0%BB"><span class="header-section-number">28.1</span> Удиртгал</a>
+  <li><a href="#удиртгал" id="toc-удиртгал" class="nav-link active" data-scroll-target="#удиртгал"><span class="header-section-number">28.1</span> Удиртгал</a>
   <ul class="collapse">
-<li><a href="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#%D1%83%D1%80%D1%8C%D0%B4%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D0%B1%D1%8D%D0%BB%D1%82%D0%B3%D1%8D%D0%BB"><span class="header-section-number">28.1.1</span> Урьдчилсан бэлтгэл</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#quarto-%D0%B3%D0%B8%D0%B9%D0%BD-%D2%AF%D0%BD%D0%B4%D1%8D%D1%81" id="toc-quarto-гийн-үндэс" class="nav-link" data-scroll-target="#quarto-%D0%B3%D0%B8%D0%B9%D0%BD-%D2%AF%D0%BD%D0%B4%D1%8D%D1%81"><span class="header-section-number">28.2</span> Quarto-гийн үндэс</a>
+  <li><a href="#урьдчилсан-бэлтгэл" id="toc-урьдчилсан-бэлтгэл" class="nav-link" data-scroll-target="#урьдчилсан-бэлтгэл"><span class="header-section-number">28.1.1</span> Урьдчилсан бэлтгэл</a></li>
+  </ul></li>
+  <li><a href="#quarto-гийн-үндэс" id="toc-quarto-гийн-үндэс" class="nav-link" data-scroll-target="#quarto-гийн-үндэс"><span class="header-section-number">28.2</span> Quarto-гийн үндэс</a>
   <ul class="collapse">
-<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB" id="toc-дасгал" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">28.2.1</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#%D1%85%D0%B0%D1%80%D0%B0%D0%B3%D0%B4%D0%B0%D1%86%D0%B0%D0%B0%D1%80-%D0%B7%D0%B0%D1%81%D0%B0%D1%85-%D1%85%D1%8D%D1%80%D1%8D%D0%B3%D1%81%D1%8D%D0%BB" id="toc-харагдацаар-засах-хэрэгсэл" class="nav-link" data-scroll-target="#%D1%85%D0%B0%D1%80%D0%B0%D0%B3%D0%B4%D0%B0%D1%86%D0%B0%D0%B0%D1%80-%D0%B7%D0%B0%D1%81%D0%B0%D1%85-%D1%85%D1%8D%D1%80%D1%8D%D0%B3%D1%81%D1%8D%D0%BB"><span class="header-section-number">28.3</span> Харагдацаар засах хэрэгсэл</a>
+  <li><a href="#дасгал" id="toc-дасгал" class="nav-link" data-scroll-target="#дасгал"><span class="header-section-number">28.2.1</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#харагдацаар-засах-хэрэгсэл" id="toc-харагдацаар-засах-хэрэгсэл" class="nav-link" data-scroll-target="#харагдацаар-засах-хэрэгсэл"><span class="header-section-number">28.3</span> Харагдацаар засах хэрэгсэл</a>
   <ul class="collapse">
-<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-1" id="toc-дасгал-1" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-1"><span class="header-section-number">28.3.1</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#sec-source-editor" id="toc-sec-source-editor" class="nav-link" data-scroll-target="#sec-source-editor"><span class="header-section-number">28.4</span> Эх бичвэрийн засварлагч</a>
+  <li><a href="#дасгал-1" id="toc-дасгал-1" class="nav-link" data-scroll-target="#дасгал-1"><span class="header-section-number">28.3.1</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#sec-source-editor" id="toc-sec-source-editor" class="nav-link" data-scroll-target="#sec-source-editor"><span class="header-section-number">28.4</span> Эх бичвэрийн засварлагч</a>
   <ul class="collapse">
-<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-2" id="toc-дасгал-2" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-2"><span class="header-section-number">28.4.1</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#%D0%BA%D0%BE%D0%B4%D1%8B%D0%BD-%D0%B1%D0%BB%D0%BE%D0%BA" id="toc-кодын-блок" class="nav-link" data-scroll-target="#%D0%BA%D0%BE%D0%B4%D1%8B%D0%BD-%D0%B1%D0%BB%D0%BE%D0%BA"><span class="header-section-number">28.5</span> Кодын блок</a>
+  <li><a href="#дасгал-2" id="toc-дасгал-2" class="nav-link" data-scroll-target="#дасгал-2"><span class="header-section-number">28.4.1</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#кодын-блок" id="toc-кодын-блок" class="nav-link" data-scroll-target="#кодын-блок"><span class="header-section-number">28.5</span> Кодын блок</a>
   <ul class="collapse">
-<li><a href="#%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D0%B9%D0%BD-%D0%BD%D1%8D%D1%80" id="toc-блокийн-нэр" class="nav-link" data-scroll-target="#%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D0%B9%D0%BD-%D0%BD%D1%8D%D1%80"><span class="header-section-number">28.5.1</span> Блокийн нэр</a></li>
-  <li><a href="#%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D0%B9%D0%BD-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE" id="toc-блокийн-тохиргоо" class="nav-link" data-scroll-target="#%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D0%B9%D0%BD-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE"><span class="header-section-number">28.5.2</span> Блокийн тохиргоо</a></li>
-  <li><a href="#%D0%B1%D0%B0%D1%80%D0%B8%D0%BC%D1%82%D1%8B%D0%BD-%D0%BD%D0%B8%D0%B9%D1%82%D0%BB%D1%8D%D0%B3-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE" id="toc-баримтын-нийтлэг-тохиргоо" class="nav-link" data-scroll-target="#%D0%B1%D0%B0%D1%80%D0%B8%D0%BC%D1%82%D1%8B%D0%BD-%D0%BD%D0%B8%D0%B9%D1%82%D0%BB%D1%8D%D0%B3-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE"><span class="header-section-number">28.5.3</span> Баримтын нийтлэг тохиргоо</a></li>
-  <li><a href="#%D0%BC%D3%A9%D1%80-%D0%B4%D0%BE%D1%82%D0%BE%D1%80%D1%85-%D0%BA%D0%BE%D0%B4" id="toc-мөр-доторх-код" class="nav-link" data-scroll-target="#%D0%BC%D3%A9%D1%80-%D0%B4%D0%BE%D1%82%D0%BE%D1%80%D1%85-%D0%BA%D0%BE%D0%B4"><span class="header-section-number">28.5.4</span> Мөр доторх код</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-3" id="toc-дасгал-3" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-3"><span class="header-section-number">28.5.5</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#sec-figures" id="toc-sec-figures" class="nav-link" data-scroll-target="#sec-figures"><span class="header-section-number">28.6</span> Зураг</a>
+  <li><a href="#блокийн-нэр" id="toc-блокийн-нэр" class="nav-link" data-scroll-target="#блокийн-нэр"><span class="header-section-number">28.5.1</span> Блокийн нэр</a></li>
+  <li><a href="#блокийн-тохиргоо" id="toc-блокийн-тохиргоо" class="nav-link" data-scroll-target="#блокийн-тохиргоо"><span class="header-section-number">28.5.2</span> Блокийн тохиргоо</a></li>
+  <li><a href="#баримтын-нийтлэг-тохиргоо" id="toc-баримтын-нийтлэг-тохиргоо" class="nav-link" data-scroll-target="#баримтын-нийтлэг-тохиргоо"><span class="header-section-number">28.5.3</span> Баримтын нийтлэг тохиргоо</a></li>
+  <li><a href="#мөр-доторх-код" id="toc-мөр-доторх-код" class="nav-link" data-scroll-target="#мөр-доторх-код"><span class="header-section-number">28.5.4</span> Мөр доторх код</a></li>
+  <li><a href="#дасгал-3" id="toc-дасгал-3" class="nav-link" data-scroll-target="#дасгал-3"><span class="header-section-number">28.5.5</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#sec-figures" id="toc-sec-figures" class="nav-link" data-scroll-target="#sec-figures"><span class="header-section-number">28.6</span> Зураг</a>
   <ul class="collapse">
-<li><a href="#%D0%B7%D1%83%D1%80%D0%B3%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D1%8D%D1%8D" id="toc-зургийн-хэмжээ" class="nav-link" data-scroll-target="#%D0%B7%D1%83%D1%80%D0%B3%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D1%8D%D1%8D"><span class="header-section-number">28.6.1</span> Зургийн хэмжээ</a></li>
-  <li><a href="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%87%D1%83%D1%85%D0%B0%D0%BB-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE" id="toc-бусад-чухал-тохиргоо" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D1%87%D1%83%D1%85%D0%B0%D0%BB-%D1%82%D0%BE%D1%85%D0%B8%D1%80%D0%B3%D0%BE%D0%BE"><span class="header-section-number">28.6.2</span> Бусад чухал тохиргоо</a></li>
-  <li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-4" id="toc-дасгал-4" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-4"><span class="header-section-number">28.6.3</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#%D1%85%D2%AF%D1%81%D0%BD%D1%8D%D0%B3%D1%82" id="toc-хүснэгт" class="nav-link" data-scroll-target="#%D1%85%D2%AF%D1%81%D0%BD%D1%8D%D0%B3%D1%82"><span class="header-section-number">28.7</span> Хүснэгт</a>
+  <li><a href="#зургийн-хэмжээ" id="toc-зургийн-хэмжээ" class="nav-link" data-scroll-target="#зургийн-хэмжээ"><span class="header-section-number">28.6.1</span> Зургийн хэмжээ</a></li>
+  <li><a href="#бусад-чухал-тохиргоо" id="toc-бусад-чухал-тохиргоо" class="nav-link" data-scroll-target="#бусад-чухал-тохиргоо"><span class="header-section-number">28.6.2</span> Бусад чухал тохиргоо</a></li>
+  <li><a href="#дасгал-4" id="toc-дасгал-4" class="nav-link" data-scroll-target="#дасгал-4"><span class="header-section-number">28.6.3</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#хүснэгт" id="toc-хүснэгт" class="nav-link" data-scroll-target="#хүснэгт"><span class="header-section-number">28.7</span> Хүснэгт</a>
   <ul class="collapse">
-<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-5" id="toc-дасгал-5" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-5"><span class="header-section-number">28.7.1</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#sec-caching" id="toc-sec-caching" class="nav-link" data-scroll-target="#sec-caching"><span class="header-section-number">28.8</span> Кэшлэх</a>
+  <li><a href="#дасгал-5" id="toc-дасгал-5" class="nav-link" data-scroll-target="#дасгал-5"><span class="header-section-number">28.7.1</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#sec-caching" id="toc-sec-caching" class="nav-link" data-scroll-target="#sec-caching"><span class="header-section-number">28.8</span> Кэшлэх</a>
   <ul class="collapse">
-<li><a href="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-6" id="toc-дасгал-6" class="nav-link" data-scroll-target="#%D0%B4%D0%B0%D1%81%D0%B3%D0%B0%D0%BB-6"><span class="header-section-number">28.8.1</span> Дасгал</a></li>
-  </ul>
-</li>
-  <li><a href="#%D0%B0%D0%BB%D0%B4%D0%B0%D0%B0-%D0%BE%D0%BD%D0%BE%D1%88%D0%BB%D0%BE%D1%85" id="toc-алдаа-оношлох" class="nav-link" data-scroll-target="#%D0%B0%D0%BB%D0%B4%D0%B0%D0%B0-%D0%BE%D0%BD%D0%BE%D1%88%D0%BB%D0%BE%D1%85"><span class="header-section-number">28.9</span> Алдаа оношлох</a></li>
-  <li>
-<a href="#yaml-%D1%82%D0%BE%D0%BB%D0%B3%D0%BE%D0%B9-%D1%85%D1%8D%D1%81%D1%8D%D0%B3" id="toc-yaml-толгой-хэсэг" class="nav-link" data-scroll-target="#yaml-%D1%82%D0%BE%D0%BB%D0%B3%D0%BE%D0%B9-%D1%85%D1%8D%D1%81%D1%8D%D0%B3"><span class="header-section-number">28.10</span> YAML толгой хэсэг</a>
+  <li><a href="#дасгал-6" id="toc-дасгал-6" class="nav-link" data-scroll-target="#дасгал-6"><span class="header-section-number">28.8.1</span> Дасгал</a></li>
+  </ul></li>
+  <li><a href="#алдаа-оношлох" id="toc-алдаа-оношлох" class="nav-link" data-scroll-target="#алдаа-оношлох"><span class="header-section-number">28.9</span> Алдаа оношлох</a></li>
+  <li><a href="#yaml-толгой-хэсэг" id="toc-yaml-толгой-хэсэг" class="nav-link" data-scroll-target="#yaml-толгой-хэсэг"><span class="header-section-number">28.10</span> YAML толгой хэсэг</a>
   <ul class="collapse">
-<li><a href="#%D0%B1%D0%B8%D0%B5-%D0%B4%D0%B0%D0%B0%D1%81%D0%B0%D0%BD-%D0%B1%D0%B0%D1%80%D0%B8%D0%BC%D1%82" id="toc-бие-даасан-баримт" class="nav-link" data-scroll-target="#%D0%B1%D0%B8%D0%B5-%D0%B4%D0%B0%D0%B0%D1%81%D0%B0%D0%BD-%D0%B1%D0%B0%D1%80%D0%B8%D0%BC%D1%82"><span class="header-section-number">28.10.1</span> Бие даасан баримт</a></li>
-  <li><a href="#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80" id="toc-параметр" class="nav-link" data-scroll-target="#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80"><span class="header-section-number">28.10.2</span> Параметр</a></li>
-  <li><a href="#%D0%BD%D0%BE%D0%BC-%D0%B7%D2%AF%D0%B9-%D0%B1%D0%B0-%D1%8D%D1%88%D0%BB%D1%8D%D0%BB" id="toc-ном-зүй-ба-эшлэл" class="nav-link" data-scroll-target="#%D0%BD%D0%BE%D0%BC-%D0%B7%D2%AF%D0%B9-%D0%B1%D0%B0-%D1%8D%D1%88%D0%BB%D1%8D%D0%BB"><span class="header-section-number">28.10.3</span> Ном зүй ба эшлэл</a></li>
+  <li><a href="#бие-даасан-баримт" id="toc-бие-даасан-баримт" class="nav-link" data-scroll-target="#бие-даасан-баримт"><span class="header-section-number">28.10.1</span> Бие даасан баримт</a></li>
+  <li><a href="#параметр" id="toc-параметр" class="nav-link" data-scroll-target="#параметр"><span class="header-section-number">28.10.2</span> Параметр</a></li>
+  <li><a href="#ном-зүй-ба-эшлэл" id="toc-ном-зүй-ба-эшлэл" class="nav-link" data-scroll-target="#ном-зүй-ба-эшлэл"><span class="header-section-number">28.10.3</span> Ном зүй ба эшлэл</a></li>
+  </ul></li>
+  <li><a href="#ажлын-урсгал" id="toc-ажлын-урсгал" class="nav-link" data-scroll-target="#ажлын-урсгал"><span class="header-section-number">28.11</span> Ажлын урсгал</a></li>
+  <li><a href="#дүгнэлт" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#дүгнэлт"><span class="header-section-number">28.12</span> Дүгнэлт</a></li>
   </ul>
-</li>
-  <li><a href="#%D0%B0%D0%B6%D0%BB%D1%8B%D0%BD-%D1%83%D1%80%D1%81%D0%B3%D0%B0%D0%BB" id="toc-ажлын-урсгал" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%BB%D1%8B%D0%BD-%D1%83%D1%80%D1%81%D0%B3%D0%B0%D0%BB"><span class="header-section-number">28.11</span> Ажлын урсгал</a></li>
-  <li><a href="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82" id="toc-дүгнэлт" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D0%B3%D0%BD%D1%8D%D0%BB%D1%82"><span class="header-section-number">28.12</span> Дүгнэлт</a></li>
-  </ul><div class="toc-actions"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/quarto.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://r4ds.hadley.nz/"><i class="bi bi-github"></i>Англи эх хувилбар (R4DS)</a></li><li><a href="mailto:dbatnasan@must.edu.mn"><i class="bi bi-envelope"></i>Орчуулгын санал, хүсэлт</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./communicate.html">Үр дүнг хүргэх</a></li><li class="breadcrumb-item"><a href="./quarto.html"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./communicate.html">Үр дүнг хүргэх</a></li><li class="breadcrumb-item"><a href="./quarto.html"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></a></li></ol></nav>
+<div class="quarto-title">
 <h1 class="title"><span id="sec-quarto" class="quarto-section-identifier"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Quarto</span></span></h1>
 </div>
 
@@ -494,8 +489,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><section id="удиртгал" class="level2" data-number="28.1"><h2 data-number="28.1" class="anchored" data-anchor-id="удиртгал">
-<span class="header-section-number">28.1</span> Удиртгал</h2>
+</header>
+
+
+<section id="удиртгал" class="level2" data-number="28.1">
+<h2 data-number="28.1" class="anchored" data-anchor-id="удиртгал"><span class="header-section-number">28.1</span> Удиртгал</h2>
 <p>Quarto нь өгөгдлийн шинжилгээний код, үр дүн, тайлбар бичвэрийг нэг дор нэгтгэж баримт бичиг бэлтгэх боломж олгодог. Quarto баримт бичгийг бүрэн давтан гаргаж болох бөгөөд PDF, Word баримт, танилцуулга зэрэг олон арван гаралтын форматыг дэмждэг.</p>
 <p>Quarto файлыг үндсэн гурван зорилгоор ашиглана.</p>
 <ol type="1">
@@ -505,11 +503,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p>Quarto нь командын мөрийн хэрэгсэл бөгөөд R багц биш. Иймээс ихэнх тохиолдолд <code>?</code>-ээр тусламж авах боломжгүй. Энэ бүлгийг судлахдаа болон цаашид Quarto ашиглахдаа <a href="https://quarto.org">Quarto-гийн баримт бичгийг</a> ашиглаарай.</p>
 <p>R Markdown ашигладаг бол «Quarto нь R Markdown-тай төстэй юм» гэж бодож магадгүй. Тэдгээр нь үнэхээр төстэй. Quarto нь R Markdown орчны rmarkdown, bookdown, distill, xaringan зэрэг олон багцын боломжийг нэг тогтолцоонд нэгтгэнэ. Мөн R-ээс гадна Python, Julia зэрэг програмчлалын хэлийг шууд дэмждэг. Quarto нь R Markdown орчныг арав гаруй жил өргөжүүлж, дэмжих явцад хуримтлуулсан туршлагыг тусгасан.</p>
-<section id="урьдчилсан-бэлтгэл" class="level3" data-number="28.1.1"><h3 data-number="28.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл">
-<span class="header-section-number">28.1.1</span> Урьдчилсан бэлтгэл</h3>
+<section id="урьдчилсан-бэлтгэл" class="level3" data-number="28.1.1">
+<h3 data-number="28.1.1" class="anchored" data-anchor-id="урьдчилсан-бэлтгэл"><span class="header-section-number">28.1.1</span> Урьдчилсан бэлтгэл</h3>
 <p>Quarto-гийн командын мөрийн хэрэгсэл (Quarto CLI) шаардлагатай. RStudio хэрэгтэй үед суулгаж, ашиглахад бэлддэг тул үүнийг тусад нь хийх шаардлагагүй.</p>
-</section></section><section id="quarto-гийн-үндэс" class="level2" data-number="28.2"><h2 data-number="28.2" class="anchored" data-anchor-id="quarto-гийн-үндэс">
-<span class="header-section-number">28.2</span> Quarto-гийн үндэс</h2>
+</section>
+</section>
+<section id="quarto-гийн-үндэс" class="level2" data-number="28.2">
+<h2 data-number="28.2" class="anchored" data-anchor-id="quarto-гийн-үндэс"><span class="header-section-number">28.2</span> Quarto-гийн үндэс</h2>
 <p>Дараах нь <code>.qmd</code> өргөтгөлтэй энгийн текстэн Quarto файл юм.</p>
 <div class="cell">
 <pre><code>---
@@ -543,106 +543,118 @@ smaller |&gt;
 </div>
 <p>Файлд үндсэн гурван төрлийн агуулга байна.</p>
 <ol type="1">
-<li>
-<code>---</code> тэмдгээр хүрээлсэн <strong>YAML толгой хэсэг</strong> (заавал байх албагүй).</li>
-<li>
-<code>```</code> тэмдгээр хүрээлсэн R кодын <strong>блокууд</strong>.</li>
-<li>
-<code># heading</code>, <code>_italics_</code> зэрэг энгийн форматлах тэмдэглэгээтэй бичвэр.</li>
+<li><code>---</code> тэмдгээр хүрээлсэн <strong>YAML толгой хэсэг</strong> (заавал байх албагүй).</li>
+<li><code>```</code> тэмдгээр хүрээлсэн R кодын <strong>блокууд</strong>.</li>
+<li><code># heading</code>, <code>_italics_</code> зэрэг энгийн форматлах тэмдэглэгээтэй бичвэр.</li>
 </ol>
-<p><a href="#fig-diamond-sizes-notebook-%D0%B4" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-diamond-sizes-notebook-д</span></a> код болон гаралтыг ээлжлэн харуулдаг RStudio-гийн тэмдэглэлийн дэвтрийн интерфэйс дэх <code>.qmd</code> баримтыг үзүүлэв. Кодын блок бүрийг дээд хэсэгт нь байрлах тоглуулах товч шиг харагдах Run дүрсийг дарж, эсвэл Cmd/Ctrl + Shift + Enter товчлолоор ажиллуулна. RStudio кодыг гүйцэтгэж, үр дүнг кодын хамт баримт дотор харуулна.</p>
+<p><span class="quarto-unresolved-ref">?fig-diamond-sizes-notebook-д</span> код болон гаралтыг ээлжлэн харуулдаг RStudio-гийн тэмдэглэлийн дэвтрийн интерфэйс дэх <code>.qmd</code> баримтыг үзүүлэв. Кодын блок бүрийг дээд хэсэгт нь байрлах тоглуулах товч шиг харагдах Run дүрсийг дарж, эсвэл Cmd/Ctrl + Shift + Enter товчлолоор ажиллуулна. RStudio кодыг гүйцэтгэж, үр дүнг кодын хамт баримт дотор харуулна.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-diamond-sizes-notebook" class="quarto-float quarto-figure quarto-figure-center anchored" alt="RStudio цонхны зүүн талд &quot;diamond-sizes.qmd&quot; нэртэй Quarto баримт, баруун талд хоосон Viewer цонх байна. Баримт дотор 2.5 каратаас бага жинтэй алмазын давтамжийн график үүсгэх кодын блок байна. Графикт жин нэмэгдэх тусам давтамж буурч байгааг харуулжээ.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-diamond-sizes-notebook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diamond-sizes-notebook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="quarto/diamond-sizes-notebook.png" class="img-fluid figure-img" style="width:90.0%" alt="RStudio цонхны зүүн талд &quot;diamond-sizes.qmd&quot; нэртэй Quarto баримт, баруун талд хоосон Viewer цонх байна. Баримт дотор 2.5 каратаас бага жинтэй алмазын давтамжийн график үүсгэх кодын блок байна. Графикт жин нэмэгдэх тусам давтамж буурч байгааг харуулжээ.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diamond-sizes-notebook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;28.1: RStudio дахь Quarto баримт. Баримтад код болон гаралт ээлжлэн байрлаж, график кодынхоо яг доор харагдана.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p>График, гаралтыг баримт дотор харахын оронд RStudio-гийн Console ба Plot самбарыг ашиглах бол <a href="#fig-diamond-sizes-console-output-%D0%B4" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-diamond-sizes-console-output-д</span></a> үзүүлсэнчлэн “Render”-ийн дэргэдэх арааны дүрсийг дарж “Chunk Output in Console”-г сонгоно.</p>
+<p>График, гаралтыг баримт дотор харахын оронд RStudio-гийн Console ба Plot самбарыг ашиглах бол <span class="quarto-unresolved-ref">?fig-diamond-sizes-console-output-д</span> үзүүлсэнчлэн “Render”-ийн дэргэдэх арааны дүрсийг дарж “Chunk Output in Console”-г сонгоно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-diamond-sizes-console-output" class="quarto-float quarto-figure quarto-figure-center anchored" alt="RStudio цонхны зүүн талд &quot;diamond-sizes.qmd&quot; нэртэй Quarto баримт, баруун доод талд Plot самбар байна. Баримт дотор 2.5 каратаас бага жинтэй алмазын давтамжийн график үүсгэх кодын блок байна. Plot самбар дахь графикт жин нэмэгдэх тусам давтамж буурч байгааг харуулжээ. RStudio-гийн Chunk Output in Console сонголтыг мөн онцолжээ.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-diamond-sizes-console-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diamond-sizes-console-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="quarto/diamond-sizes-console-output.png" class="img-fluid figure-img" style="width:90.0%" alt="RStudio цонхны зүүн талд &quot;diamond-sizes.qmd&quot; нэртэй Quarto баримт, баруун доод талд Plot самбар байна. Баримт дотор 2.5 каратаас бага жинтэй алмазын давтамжийн график үүсгэх кодын блок байна. Plot самбар дахь графикт жин нэмэгдэх тусам давтамж буурч байгааг харуулжээ. RStudio-гийн Chunk Output in Console сонголтыг мөн онцолжээ.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diamond-sizes-console-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;28.2: RStudio дахь Quarto баримтын графикийн гаралт Plots самбарт харагдана.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p>Бүх бичвэр, код, үр дүнг багтаасан тайлан гаргахын тулд “Render”-ийг дарж эсвэл Cmd/Ctrl + Shift + K товчлолыг ашиглана. Үүнийг <code>quarto::quarto_render("diamond-sizes.qmd")</code> командаар мөн гүйцэтгэж болно. Ингэснээр <a href="#fig-diamond-sizes-report-%D0%B4" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-diamond-sizes-report-д</span></a> үзүүлсэнчлэн тайлан харах самбарт гарч, HTML файл үүснэ.</p>
+<p>Бүх бичвэр, код, үр дүнг багтаасан тайлан гаргахын тулд “Render”-ийг дарж эсвэл Cmd/Ctrl + Shift + K товчлолыг ашиглана. Үүнийг <code>quarto::quarto_render("diamond-sizes.qmd")</code> командаар мөн гүйцэтгэж болно. Ингэснээр <span class="quarto-unresolved-ref">?fig-diamond-sizes-report-д</span> үзүүлсэнчлэн тайлан харах самбарт гарч, HTML файл үүснэ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-diamond-sizes-report" class="quarto-float quarto-figure quarto-figure-center anchored" alt="RStudio цонхны зүүн талд &quot;diamond-sizes.qmd&quot; нэртэй Quarto баримт, баруун доод талд Plot самбар байна. Рендерлэсэн баримтад код харагдахгүй боловч эх баримтад код нь харагдана.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-diamond-sizes-report-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diamond-sizes-report-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="quarto/diamond-sizes-report.png" class="img-fluid figure-img" style="width:90.0%" alt="RStudio цонхны зүүн талд &quot;diamond-sizes.qmd&quot; нэртэй Quarto баримт, баруун доод талд Plot самбар байна. Рендерлэсэн баримтад код харагдахгүй боловч эх баримтад код нь харагдана.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diamond-sizes-report-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;28.3: RStudio дахь Quarto баримтыг рендерлэсэн үр дүн Viewer самбарт харагдана.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
-<p>Баримтыг рендерлэхэд Quarto нь <code>.qmd</code> файлыг <strong>knitr</strong> (<a href="https://yihui.org/knitr/" class="uri">https://yihui.org/knitr/</a>) руу дамжуулна. knitr бүх кодын блокийг ажиллуулж, код болон түүний гаралтыг агуулсан шинэ Markdown (<code>.md</code>) баримт үүсгэнэ. Дараа нь <strong>pandoc</strong> (<a href="https://pandoc.org/" class="uri">https://pandoc.org</a>) knitr-ийн үүсгэсэн Markdown файлыг боловсруулж, эцсийн файлыг гаргана. Энэ үйл явцыг <a href="#fig-quarto-flow-%D0%B4" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-quarto-flow-д</span></a> үзүүлэв. Хоёр үе шаттай энэ ажиллагаа олон төрлийн гаралтын формат үүсгэх боломж олгодог. Үүнийг <a href="#sec-quarto-formats-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-quarto-formats-д</span></a> дэлгэрүүлнэ.</p>
+<p>Баримтыг рендерлэхэд Quarto нь <code>.qmd</code> файлыг <strong>knitr</strong> (<a href="https://yihui.org/knitr/" class="uri">https://yihui.org/knitr/</a>) руу дамжуулна. knitr бүх кодын блокийг ажиллуулж, код болон түүний гаралтыг агуулсан шинэ Markdown (<code>.md</code>) баримт үүсгэнэ. Дараа нь <strong>pandoc</strong> (<a href="https://pandoc.org/" class="uri">https://pandoc.org</a>) knitr-ийн үүсгэсэн Markdown файлыг боловсруулж, эцсийн файлыг гаргана. Энэ үйл явцыг <span class="quarto-unresolved-ref">?fig-quarto-flow-д</span> үзүүлэв. Хоёр үе шаттай энэ ажиллагаа олон төрлийн гаралтын формат үүсгэх боломж олгодог. Үүнийг <span class="quarto-unresolved-ref">?sec-quarto-formats-д</span> дэлгэрүүлнэ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-quarto-flow" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ажлын урсгалын диаграмд qmd файлаас эхлэн knitr, md, pandoc, дараа нь PDF, MS Word эсвэл HTML руу шилжихийг үзүүлжээ. ">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-quarto-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quarto-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/quarto-flow.png" class="img-fluid figure-img" style="width:75.0%" alt="Ажлын урсгалын диаграмд qmd файлаас эхлэн knitr, md, pandoc, дараа нь PDF, MS Word эсвэл HTML руу шилжихийг үзүүлжээ. ">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quarto-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;28.4: Quarto-гийн ажлын урсгал: qmd-ээс knitr, md, pandoc руу дамжин PDF, MS Word эсвэл HTML форматтай гаралт үүсгэнэ.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
 <p>Өөрийн <code>.qmd</code> файлыг үүсгэхийн тулд цэснээс <em>File &gt; New File &gt; Quarto Document…</em>-г сонгоно. RStudio-гийн тохируулах туслахаар Quarto-гийн үндсэн боломж хэрхэн ажилладгийг сануулах жишээ агуулгыг файлд урьдчилан оруулж болно.</p>
 <p>Дараах хэсгүүдэд Quarto баримтын гурван бүрэлдэхүүн болох Markdown бичвэр, кодын блок, YAML толгой хэсгийг дэлгэрүүлнэ.</p>
-<section id="дасгал" class="level3" data-number="28.2.1"><h3 data-number="28.2.1" class="anchored" data-anchor-id="дасгал">
-<span class="header-section-number">28.2.1</span> Дасгал</h3>
+<section id="дасгал" class="level3" data-number="28.2.1">
+<h3 data-number="28.2.1" class="anchored" data-anchor-id="дасгал"><span class="header-section-number">28.2.1</span> Дасгал</h3>
 <ol type="1">
 <li><p><em>File &gt; New File &gt; Quarto Document</em>-г сонгож шинэ Quarto баримт үүсгэ. Зааврыг унш. Блок бүрийг тусад нь ажиллуулж дадлага хий. Дараа нь харгалзах товчийг дарж, улмаар гарын товчлол ашиглан баримтыг рендерлэ. Кодыг өөрчилж дахин ажиллуулахад гаралт мөн өөрчлөгдөхийг шалга.</p></li>
 <li><p>Бэлэн гурван формат тус бүрээр шинэ Quarto баримт үүсгэ. Эдгээр нь HTML, PDF, Word юм. Гурван баримтыг тус тус рендерлэ. Гаралтууд юугаараа ялгаатай вэ? Оролтууд юугаараа ялгаатай вэ? (PDF гаралт үүсгэхэд LaTeX суулгах шаардлага гарч болно. Шаардлагатай бол RStudio мэдэгдэнэ.)</p></li>
-</ol></section></section><section id="харагдацаар-засах-хэрэгсэл" class="level2" data-number="28.3"><h2 data-number="28.3" class="anchored" data-anchor-id="харагдацаар-засах-хэрэгсэл">
-<span class="header-section-number">28.3</span> Харагдацаар засах хэрэгсэл</h2>
-<p>RStudio-гийн Visual editor нь Quarto баримт бэлтгэхэд зориулсан <a href="https://en.wikipedia.org/wiki/WYSIWYM">WYSIWYM</a> интерфэйстэй. Quarto баримтын (<code>.qmd</code> файлын) тайлбар бичвэрийг энгийн текст форматлах хөнгөн дүрмийн багц болох Markdown-аар бичдэг. Quarto нь Pandoc Markdown буюу Markdown-ы өргөтгөсөн хувилбарыг хэрэглэдэг. Энэ нь хүснэгт, эшлэл, хөндлөн эшлэл, зүүлт, div/span элемент, тодорхойлолтын жагсаалт, атрибут, түүхий HTML/TeX зэрэг тэмдэглэгээнээс гадна кодын хэсгийг ажиллуулж, гаралтыг нь баримт дотор харах боломжтой. Markdown нь унших, бичихэд хялбар боловч <a href="#sec-source-editor-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-source-editor-д</span></a> үзэхчлэн шинэ бичлэгийн дүрэм сурах шаардлагатай. Иймээс <code>.qmd</code> зэрэг тооцоололтой баримттай ажиллаж байгаагүй ч Google Docs, MS Word зэрэг хэрэгслээр ажилласан бол RStudio-д Quarto ашиглаж эхлэх хамгийн хялбар арга нь Visual editor юм.</p>
-<p>Visual editor-д зураг, хүснэгт, хөндлөн эшлэл зэрэг элементийг цэсний товчоор оруулж болно. Мөн бараг бүх төрлийн элемент оруулах <kbd>⌘</kbd> + <kbd>/</kbd> эсвэл <kbd>Ctrl</kbd> + <kbd>/</kbd> товчлолыг ашиглаж болно. Мөрийн эхэнд байвал (<a href="#fig-visual-editor-%D0%B4" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-visual-editor-д</span></a> үзүүлсэнчлэн) уг цэсийг нээхдээ зөвхөн <kbd>/</kbd> гэж бичиж болно.</p>
+</ol>
+</section>
+</section>
+<section id="харагдацаар-засах-хэрэгсэл" class="level2" data-number="28.3">
+<h2 data-number="28.3" class="anchored" data-anchor-id="харагдацаар-засах-хэрэгсэл"><span class="header-section-number">28.3</span> Харагдацаар засах хэрэгсэл</h2>
+<p>RStudio-гийн Visual editor нь Quarto баримт бэлтгэхэд зориулсан <a href="https://en.wikipedia.org/wiki/WYSIWYM">WYSIWYM</a> интерфэйстэй. Quarto баримтын (<code>.qmd</code> файлын) тайлбар бичвэрийг энгийн текст форматлах хөнгөн дүрмийн багц болох Markdown-аар бичдэг. Quarto нь Pandoc Markdown буюу Markdown-ы өргөтгөсөн хувилбарыг хэрэглэдэг. Энэ нь хүснэгт, эшлэл, хөндлөн эшлэл, зүүлт, div/span элемент, тодорхойлолтын жагсаалт, атрибут, түүхий HTML/TeX зэрэг тэмдэглэгээнээс гадна кодын хэсгийг ажиллуулж, гаралтыг нь баримт дотор харах боломжтой. Markdown нь унших, бичихэд хялбар боловч <span class="quarto-unresolved-ref">?sec-source-editor-д</span> үзэхчлэн шинэ бичлэгийн дүрэм сурах шаардлагатай. Иймээс <code>.qmd</code> зэрэг тооцоололтой баримттай ажиллаж байгаагүй ч Google Docs, MS Word зэрэг хэрэгслээр ажилласан бол RStudio-д Quarto ашиглаж эхлэх хамгийн хялбар арга нь Visual editor юм.</p>
+<p>Visual editor-д зураг, хүснэгт, хөндлөн эшлэл зэрэг элементийг цэсний товчоор оруулж болно. Мөн бараг бүх төрлийн элемент оруулах <kbd>⌘</kbd> + <kbd>/</kbd> эсвэл <kbd>Ctrl</kbd> + <kbd>/</kbd> товчлолыг ашиглаж болно. Мөрийн эхэнд байвал (<span class="quarto-unresolved-ref">?fig-visual-editor-д</span> үзүүлсэнчлэн) уг цэсийг нээхдээ зөвхөн <kbd>/</kbd> гэж бичиж болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-visual-editor" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Харагдацаар засах хэрэгслийн төрөл бүрийн боломжийг харуулсан Quarto баримт: бичвэрийн формат (налуу, тод, доогуур зураастай, жижиг том үсэг, код, дээд ба доод индекс), нэгээс гуравдугаар түвшний гарчиг, тэмдэгт болон дугаартай жагсаалт, холбоос, холбоос бүхий хэллэг, зураг (зургийн хэмжээ тохируулах, тайлбар болон орлуулах бичвэр нэмэх зэрэг цонхны хамт), толгой мөртэй хүснэгт, мөн дурын элемент оруулах хэрэгсэл. Тус хэрэгслийн эхний сонголтуудад R болон Python кодын блок, div, тэмдэгт болон дугаартай жагсаалт, нэгдүгээр түвшний гарчиг оруулах боломж багтана.">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-visual-editor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-visual-editor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="quarto/quarto-visual-editor.png" class="img-fluid figure-img" style="width:75.0%" alt="Харагдацаар засах хэрэгслийн төрөл бүрийн боломжийг харуулсан Quarto баримт: бичвэрийн формат (налуу, тод, доогуур зураастай, жижиг том үсэг, код, дээд ба доод индекс), нэгээс гуравдугаар түвшний гарчиг, тэмдэгт болон дугаартай жагсаалт, холбоос, холбоос бүхий хэллэг, зураг (зургийн хэмжээ тохируулах, тайлбар болон орлуулах бичвэр нэмэх зэрэг цонхны хамт), толгой мөртэй хүснэгт, мөн дурын элемент оруулах хэрэгсэл. Тус хэрэгслийн эхний сонголтуудад R болон Python кодын блок, div, тэмдэгт болон дугаартай жагсаалт, нэгдүгээр түвшний гарчиг оруулах боломж багтана.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-visual-editor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;28.5: Quarto-гийн харагдацаар засах хэрэгсэл.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 </div>
 </div>
 <p>Visual editor нь зураг оруулах, харагдах байдлыг тохируулах ажлыг хялбарчилдаг. Түр санах ойгоос зургаа Visual editor-т шууд буулгаж болно. RStudio зургийн хуулбарыг төслийн хавтаст хадгалж, түүн рүү холбоно. Эсвэл Insert &gt; Figure / Image цэсээр зургийг сонгох буюу URL хаягийг нь буулгана. Мөн тэр цэсээр зургийн хэмжээг өөрчилж, тайлбар, орлуулах бичвэр, холбоос оруулж болно.</p>
 <p>Visual editor-т энд дурдаагүй олон боломж бий. Баримт бичиг бэлтгэх дадлага нэмэгдэхийн хэрээр тэдгээрийг ашиглаж болно.</p>
 <p>Visual editor агуулгыг форматтай харуулдаг боловч энгийн Markdown хэлбэрээр хадгална. Иймээс Visual болон Source горимын хооронд шилжиж, аль алинаар нь агуулгаа харж, засварлаж болно.</p>
-<section id="дасгал-1" class="level3" data-number="28.3.1"><h3 data-number="28.3.1" class="anchored" data-anchor-id="дасгал-1">
-<span class="header-section-number">28.3.1</span> Дасгал</h3>
+<section id="дасгал-1" class="level3" data-number="28.3.1">
+<h3 data-number="28.3.1" class="anchored" data-anchor-id="дасгал-1"><span class="header-section-number">28.3.1</span> Дасгал</h3>
 <ol type="1">
-<li>Visual editor ашиглан <a href="#fig-visual-editor-%D0%B4" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-visual-editor-д</span></a> үзүүлсэн баримтыг дахин үүсгэ.</li>
+<li>Visual editor ашиглан <span class="quarto-unresolved-ref">?fig-visual-editor-д</span> үзүүлсэн баримтыг дахин үүсгэ.</li>
 <li>Visual editor-д эхлээд Insert цэсээр, дараа нь бүх төрлийн элемент оруулах товчлолоор кодын блок оруул.</li>
 <li>Visual editor-т дараах үйлдлийг хэрхэн хийхийг ол.
 <ol type="a">
 <li>Зүүлт нэмэх.</li>
 <li>Хэвтээ шугам оруулах.</li>
 <li>Блок эшлэл оруулах.</li>
-</ol>
-</li>
+</ol></li>
 <li>Visual editor-т Insert &gt; Citation цэсээр орж, <a href="https://joss.theoj.org/papers/10.21105/joss.01686">Welcome to the Tidyverse</a> өгүүллийг <a href="https://doi.org/10.21105/joss.01686">10.21105/joss.01686</a> DOI буюу дижитал объектын таних дугаараар эшил. Баримтыг рендерлэж, эшлэл хэрхэн гарсныг ажигла. Баримтын YAML хэсэгт ямар өөрчлөлт орсон бэ?</li>
-</ol></section></section><section id="sec-source-editor" class="level2" data-number="28.4"><h2 data-number="28.4" class="anchored" data-anchor-id="sec-source-editor">
-<span class="header-section-number">28.4</span> Эх бичвэрийн засварлагч</h2>
+</ol>
+</section>
+</section>
+<section id="sec-source-editor" class="level2" data-number="28.4">
+<h2 data-number="28.4" class="anchored" data-anchor-id="sec-source-editor"><span class="header-section-number">28.4</span> Эх бичвэрийн засварлагч</h2>
 <p>Quarto баримтыг RStudio-гийн Source editor ашиглан шууд засварлаж болно. Google Docs зэрэг хэрэгслээр бичдэг хүнд Visual editor танил санагдах бол R скрипт эсвэл R Markdown баримт бичдэг хүнд Source editor илүү танил байна. Quarto-гийн бичлэгийн алдаа энгийн текстэд илүү амархан харагддаг тул ийм алдааг оношлоход Source editor тустай.</p>
 <p>Доорх заавар нь эх бичвэрийн засварлагчид Pandoc Markdown-аар Quarto баримт хэрхэн бэлтгэхийг харуулна.</p>
 <div class="cell">
@@ -693,22 +705,23 @@ superscript^2^ subscript~2~
 | Content Cell | Content Cell  |</code></pre>
 </div>
 <p>Эдгээрийг сурах хамгийн сайн арга бол өөрөө турших явдал юм. Хэдэн өдөр дадлага хийхэд бичлэг нь хэвшил болж, дүрэм бүрийг бодож бичих шаардлагагүй болно. Мартсан үед <em>Help &gt; Markdown Quick Reference</em>-ээр товч лавлагааг нээж болно.</p>
-<section id="дасгал-2" class="level3" data-number="28.4.1"><h3 data-number="28.4.1" class="anchored" data-anchor-id="дасгал-2">
-<span class="header-section-number">28.4.1</span> Дасгал</h3>
+<section id="дасгал-2" class="level3" data-number="28.4.1">
+<h3 data-number="28.4.1" class="anchored" data-anchor-id="дасгал-2"><span class="header-section-number">28.4.1</span> Дасгал</h3>
 <ol type="1">
 <li><p>Сурсан зүйлээ ашиглан товч намтар бэлтгэ. Баримтын гарчиг нь таны нэр байна. Дор хаяж боловсрол эсвэл ажлын туршлагын хэсэг оруул. Хэсэг тус бүрд ажлын байр эсвэл боловсролын зэргийн тэмдэгт жагсаалт оруул. Оныг тод үсгээр тэмдэглэ.</p></li>
-<li>
-<p>Source editor болон Markdown-ы товч лавлагааг ашиглан дараах үйлдлийг хэрхэн хийхийг ол.</p>
+<li><p>Source editor болон Markdown-ы товч лавлагааг ашиглан дараах үйлдлийг хэрхэн хийхийг ол.</p>
 <ol type="a">
 <li>Зүүлт нэмэх.</li>
 <li>Хэвтээ шугам оруулах.</li>
 <li>Блок эшлэл оруулах.</li>
-</ol>
-</li>
+</ol></li>
 <li><p><a href="https://github.com/hadley/r4ds/tree/main/quarto" class="uri">https://github.com/hadley/r4ds/tree/main/quarto</a> дахь <code>diamond-sizes.qmd</code> файлын агуулгыг хуулж, компьютер дээрх R бүхий Quarto баримтад буулга. Ажиллаж байгааг нь шалгаад, давтамжийн олон өнцөгтийн дараа хамгийн тод ажиглагдах шинжүүдийг тайлбарласан бичвэр оруул.</p></li>
 <li><p>Google Docs эсвэл MS Word дээр гарчиг, холбоос, форматтай бичвэр зэрэг агуулгатай баримт үүсгэ. Эсвэл өмнө хийсэн баримтаа ашигла. Агуулгыг хуулж, Visual editor дахь Quarto баримтад буулга. Дараа нь Source editor руу шилжиж эх бичвэрийг шалга.</p></li>
-</ol></section></section><section id="кодын-блок" class="level2" data-number="28.5"><h2 data-number="28.5" class="anchored" data-anchor-id="кодын-блок">
-<span class="header-section-number">28.5</span> Кодын блок</h2>
+</ol>
+</section>
+</section>
+<section id="кодын-блок" class="level2" data-number="28.5">
+<h2 data-number="28.5" class="anchored" data-anchor-id="кодын-блок"><span class="header-section-number">28.5</span> Кодын блок</h2>
 <p>Quarto баримт дотор код ажиллуулахын тулд кодын блок оруулна. Үүнийг гурван аргаар хийж болно.</p>
 <ol type="1">
 <li><p>Cmd + Option + I / Ctrl + Alt + I гарын товчлолоор.</p></li>
@@ -718,8 +731,8 @@ superscript^2^ subscript~2~
 <p>Гарын товчлолыг сурахыг зөвлөе. Ингэснээр цаашид цаг хэмнэнэ.</p>
 <p>Кодыг өмнө сурсан Cmd/Ctrl + Enter товчлолоор үргэлжлүүлэн ажиллуулж болно. Харин Cmd/Ctrl + Shift + Enter товчлол нь блок дахь бүх кодыг ажиллуулна. Кодын блокийг функцтэй адилтган ойлгож болно. Нэг блок харьцангуй бие даасан бөгөөд нэг тодорхой ажилд чиглэсэн байна.</p>
 <p>Дараах хэсгүүдэд <code>```{r}</code> тэмдэглэгээгээр эхлэх блокийн толгойг тайлбарлана. Блокийн нэр болон бусад сонголтыг шаардлагатай бол <code>#|</code> тэмдэгтэй тусдаа мөрүүдэд бичнэ.</p>
-<section id="блокийн-нэр" class="level3" data-number="28.5.1"><h3 data-number="28.5.1" class="anchored" data-anchor-id="блокийн-нэр">
-<span class="header-section-number">28.5.1</span> Блокийн нэр</h3>
+<section id="блокийн-нэр" class="level3" data-number="28.5.1">
+<h3 data-number="28.5.1" class="anchored" data-anchor-id="блокийн-нэр"><span class="header-section-number">28.5.1</span> Блокийн нэр</h3>
 <p>Кодын блокт шаардлагатай бол нэр өгч болно. Жишээ нь дараах байдлаар бичнэ.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
@@ -730,25 +743,25 @@ superscript^2^ subscript~2~
 </div>
 <p>Энэ нь гурван давуу талтай.</p>
 <ol type="1">
-<li>
-<p>Скриптийн засварлагчийн зүүн доод хэсгийн задрах цэсээр тодорхой блок руу хялбар шилжинэ.</p>
+<li><p>Скриптийн засварлагчийн зүүн доод хэсгийн задрах цэсээр тодорхой блок руу хялбар шилжинэ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="screenshots/quarto-chunk-nav.png" class="img-fluid figure-img" style="width:30.0%" alt="RStudio IDE-ийн код руу шилжих задрах цэсийг харуулсан хэсэг. Гурван блок харагдана: эхнийх нь setup, хоёр дахь нь Quarto хэсэгт байрлах cars, гурав дахь нь Including plots хэсэгт байрлах pressure."></p>
+<figure class="figure">
+<p><img src="screenshots/quarto-chunk-nav.png" class="img-fluid figure-img" style="width:30.0%" alt="RStudio IDE-ийн код руу шилжих задрах цэсийг харуулсан хэсэг. Гурван блок харагдана: эхнийх нь setup, хоёр дахь нь Quarto хэсэгт байрлах cars, гурав дахь нь Including plots хэсэгт байрлах pressure."></p>
 </figure>
 </div>
 </div>
-</div>
-</li>
-<li><p>Блокоос гарсан графикуудыг өөр газар хэрэглэхэд хялбар, утга бүхий нэртэй болно. Дэлгэрэнгүйг <a href="#sec-figures-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-figures-д</span></a> үзнэ.</p></li>
-<li><p>Тооцооллын өртөг өндөр үйлдлийг ажиллуулах бүрдээ давтахгүйн тулд кэштэй блокуудын хамаарлыг тохируулж болно. Дэлгэрэнгүйг <a href="#sec-caching-%D0%B4" class="quarto-xref"><span class="quarto-unresolved-ref">sec-caching-д</span></a> үзнэ.</p></li>
+</div></li>
+<li><p>Блокоос гарсан графикуудыг өөр газар хэрэглэхэд хялбар, утга бүхий нэртэй болно. Дэлгэрэнгүйг <span class="quarto-unresolved-ref">?sec-figures-д</span> үзнэ.</p></li>
+<li><p>Тооцооллын өртөг өндөр үйлдлийг ажиллуулах бүрдээ давтахгүйн тулд кэштэй блокуудын хамаарлыг тохируулж болно. Дэлгэрэнгүйг <span class="quarto-unresolved-ref">?sec-caching-д</span> үзнэ.</p></li>
 </ol>
 <p>Блокийн нэр товч, агуулгыг илэрхийлсэн, зай агуулаагүй байна. Үгсийг доогуур зураасаар (<code>_</code>) бус, холбох зураасаар (<code>-</code>) тусгаарлаж, өөр тусгай тэмдэг хэрэглэхгүй байхыг зөвлөе.</p>
 <p>Блокийг ерөнхийдөө хүссэнээр нэрлэж болно. Харин <code>setup</code> нэр тусгай үйлдэлтэй. Тэмдэглэлийн дэвтрийн горимд setup нэртэй блок бусад кодын өмнө автоматаар нэг удаа ажиллана.</p>
 <p>Мөн блокийн нэр давхцах ёсгүй. Блок бүр давтагдашгүй нэртэй байна.</p>
-</section><section id="блокийн-тохиргоо" class="level3" data-number="28.5.2"><h3 data-number="28.5.2" class="anchored" data-anchor-id="блокийн-тохиргоо">
-<span class="header-section-number">28.5.2</span> Блокийн тохиргоо</h3>
+</section>
+<section id="блокийн-тохиргоо" class="level3" data-number="28.5.2">
+<h3 data-number="28.5.2" class="anchored" data-anchor-id="блокийн-тохиргоо"><span class="header-section-number">28.5.2</span> Блокийн тохиргоо</h3>
 <p>Блокийн гаралтыг толгой хэсэгт нь өгөх <strong>тохиргоогоор</strong> өөрчилж болно. knitr кодын блокийн ажиллагааг өөрчлөх жаран орчим тохиргоотой. Энд түгээмэл хэрэглэдэг үндсэн тохиргоог авч үзнэ. Бүрэн жагсаалтыг <a href="https://yihui.org/knitr/options/" class="uri">https://yihui.org/knitr/options</a>-аас үзнэ.</p>
 <p>Хамгийн чухал тохиргоонууд нь кодыг ажиллуулах эсэх, эцсийн тайланд ямар үр дүн оруулахыг удирддаг.</p>
 <ul>
@@ -778,7 +791,8 @@ superscript^2^ subscript~2~
 <col style="width: 13%">
 <col style="width: 13%">
 </colgroup>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th>Тохиргоо</th>
 <th style="text-align: center;">Код ажиллуулах</th>
 <th style="text-align: center;">Код харуулах</th>
@@ -786,7 +800,8 @@ superscript^2^ subscript~2~
 <th style="text-align: center;">График</th>
 <th style="text-align: center;">Мэдэгдэл</th>
 <th style="text-align: center;">Анхааруулга</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td><code>eval: false</code></td>
@@ -852,8 +867,10 @@ superscript^2^ subscript~2~
 <td style="text-align: center;">X</td>
 </tr>
 </tbody>
-</table></section><section id="баримтын-нийтлэг-тохиргоо" class="level3" data-number="28.5.3"><h3 data-number="28.5.3" class="anchored" data-anchor-id="баримтын-нийтлэг-тохиргоо">
-<span class="header-section-number">28.5.3</span> Баримтын нийтлэг тохиргоо</h3>
+</table>
+</section>
+<section id="баримтын-нийтлэг-тохиргоо" class="level3" data-number="28.5.3">
+<h3 data-number="28.5.3" class="anchored" data-anchor-id="баримтын-нийтлэг-тохиргоо"><span class="header-section-number">28.5.3</span> Баримтын нийтлэг тохиргоо</h3>
 <p>knitr-ийг ашиглах явцад блокийн зарим анхдагч тохиргоог өөрийн хэрэгцээнд нийцүүлэн өөрчлөх шаардлага гарна.</p>
 <p>Сонгосон тохиргоог баримтын YAML хэсгийн <code>execute</code> талбарт нэмнэ. Жишээлбэл, зөвхөн үр дүн болон тайлбарыг унших хүмүүст зориулж тайлан бэлтгэхдээ баримтын түвшинд <code>echo: false</code> гэж тохируулж болно. Ингэснээр код анхдагчаар нуугдаж, зөвхөн <code>echo: true</code> гэж зориуд заасан блокийн код харагдана. <code>message: false</code> ба <code>warning: false</code> гэж тохируулж болох ч эцсийн баримтад мэдэгдэл гарахгүй тул асуудлыг оношлоход хэцүү болно.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"My report"</span></span>
@@ -866,8 +883,9 @@ superscript^2^ subscript~2~
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">comment</span><span class="kw">:</span><span class="at"> </span><span class="st">"#&gt;"</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">collapse</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Энэ нь бидний сонгосон тайлбарын форматыг хэрэглэж, код ба гаралтыг ойр байрлуулна.</p>
-</section><section id="мөр-доторх-код" class="level3" data-number="28.5.4"><h3 data-number="28.5.4" class="anchored" data-anchor-id="мөр-доторх-код">
-<span class="header-section-number">28.5.4</span> Мөр доторх код</h3>
+</section>
+<section id="мөр-доторх-код" class="level3" data-number="28.5.4">
+<h3 data-number="28.5.4" class="anchored" data-anchor-id="мөр-доторх-код"><span class="header-section-number">28.5.4</span> Мөр доторх код</h3>
 <p>Quarto баримтад R код оруулах өөр нэг арга бол <code>`r `</code> ашиглан бичвэрийн мөрд шууд оруулах явдал юм. Өгөгдлийн шинжийг бичвэр дотроо дурдахад энэ арга тустай. Жишээлбэл, бүлгийн эхэнд үзсэн баримтад дараах бичвэр байсан.</p>
 <blockquote class="blockquote">
 <p>Бидэнд <code>`r nrow(diamonds)`</code> алмазын өгөгдөл байна. Зөвхөн <code>`r nrow(diamonds) - nrow(smaller)`</code> нь 2.5 каратаас их жинтэй. Үлдсэн алмазын тархалтыг доор үзүүлэв.</p>
@@ -876,42 +894,45 @@ superscript^2^ subscript~2~
 <blockquote class="blockquote">
 <p>Бидэнд 53940 алмазын өгөгдөл байна. Зөвхөн 126 нь 2.5 каратаас их жинтэй. Үлдсэн алмазын тархалтыг доор үзүүлэв.</p>
 </blockquote>
-<p>Бичвэрт тоо оруулахдаа <code><a href="https://rdrr.io/r/base/format.html">format()</a></code> хэрэглэж болно. <code>digits</code>-ээр орны нарийвчлалыг хэтрүүлэхгүй тохируулж, <code>big.mark</code>-аар тоог уншихад хялбар болгох бүлэглэх тэмдэг тавина. Эдгээр тохиргоог нэг туслах функцэд нэгтгэж болно.</p>
+<p>Бичвэрт тоо оруулахдаа <code>format()</code> хэрэглэж болно. <code>digits</code>-ээр орны нарийвчлалыг хэтрүүлэхгүй тохируулж, <code>big.mark</code>-аар тоог уншихад хялбар болгох бүлэглэх тэмдэг тавина. Эдгээр тохиргоог нэг туслах функцэд нэгтгэж болно.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">comma</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="va">x</span>, digits <span class="op">=</span> <span class="fl">2</span>, big.mark <span class="op">=</span> <span class="st">","</span><span class="op">)</span></span>
-<span><span class="fu">comma</span><span class="op">(</span><span class="fl">3452345</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "3,452,345"</span></span>
-<span><span class="fu">comma</span><span class="op">(</span><span class="fl">.12358124331</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "0.12"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>comma <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">format</span>(x, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">big.mark =</span> <span class="st">","</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">comma</span>(<span class="dv">3452345</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "3,452,345"</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">comma</span>(.<span class="dv">12358124331</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "0.12"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="дасгал-3" class="level3" data-number="28.5.5"><h3 data-number="28.5.5" class="anchored" data-anchor-id="дасгал-3">
-<span class="header-section-number">28.5.5</span> Дасгал</h3>
+</section>
+<section id="дасгал-3" class="level3" data-number="28.5.5">
+<h3 data-number="28.5.5" class="anchored" data-anchor-id="дасгал-3"><span class="header-section-number">28.5.5</span> Дасгал</h3>
 <ol type="1">
 <li><p>Алмазын хэмжээ зүсэлтийн чанар, өнгө, цэвэршилтээр хэрхэн өөрчлөгдөхийг судлах хэсэг нэм. R мэдэхгүй хүнд тайлан бэлтгэж байна гэж үзээд блок бүрд <code>echo: false</code> гэж өгөхийн оронд баримтын нийтлэг тохиргоог хэрэглэ.</p></li>
 <li><p><code>diamond-sizes.qmd</code> файлыг <a href="https://github.com/hadley/r4ds/tree/main/quarto" class="uri">https://github.com/hadley/r4ds/tree/main/quarto</a>-аас татаж ав. Хамгийн том 20 алмазыг тайлбарлаж, гол шинжүүдийг нь харуулсан хүснэгттэй хэсэг нэм.</p></li>
 <li><p><code>diamonds-sizes.qmd</code> файлыг засаж, <code>label_comma()</code> ашиглан гаралтыг уншихад хялбар форматла. Мөн 2.5 каратаас их жинтэй алмазын хувийг оруул.</p></li>
-</ol></section></section><section id="sec-figures" class="level2" data-number="28.6"><h2 data-number="28.6" class="anchored" data-anchor-id="sec-figures">
-<span class="header-section-number">28.6</span> Зураг</h2>
+</ol>
+</section>
+</section>
+<section id="sec-figures" class="level2" data-number="28.6">
+<h2 data-number="28.6" class="anchored" data-anchor-id="sec-figures"><span class="header-section-number">28.6</span> Зураг</h2>
 <p>Quarto баримтад зургийг PNG, JPEG зэрэг файлаас оруулах эсвэл кодын блокийн үр дүнгээр үүсгэж болно.</p>
 <p>Гадаад файлаас зураг оруулахдаа RStudio-гийн Visual Editor дахь Insert цэснээс Figure / Image-г сонгоно. Нээгдэх цэсээр зураг сонгох, орлуулах бичвэр буюу тайлбар нэмэх, хэмжээг тохируулах боломжтой. Visual editor-т түр санах ойгоос зургийг баримтдаа шууд буулгаж болно. RStudio зургийн хуулбарыг төслийн хавтаст хадгална.</p>
 <p>Зураг үүсгэдэг кодын блок (жишээлбэл, <code>ggplot()</code> дуудлагатай блок) оруулбал гарсан зураг Quarto баримтад автоматаар орно.</p>
-<section id="зургийн-хэмжээ" class="level3" data-number="28.6.1"><h3 data-number="28.6.1" class="anchored" data-anchor-id="зургийн-хэмжээ">
-<span class="header-section-number">28.6.1</span> Зургийн хэмжээ</h3>
+<section id="зургийн-хэмжээ" class="level3" data-number="28.6.1">
+<h3 data-number="28.6.1" class="anchored" data-anchor-id="зургийн-хэмжээ"><span class="header-section-number">28.6.1</span> Зургийн хэмжээ</h3>
 <p>Quarto-д график оруулахад тулгардаг гол бэрхшээл нь зургийн хэмжээ, хэлбэрийг зөв тохируулах явдал юм. Зургийн хэмжээг <code>fig-width</code>, <code>fig-height</code>, <code>fig-asp</code>, <code>out-width</code>, <code>out-height</code> гэсэн таван үндсэн тохиргоогоор удирдана. Зураг хоёр өөр хэмжээтэй байдаг тул тохируулахад төвөгтэй. Нэг нь R-ээр үүсгэсэн зургийн хэмжээ, нөгөө нь гаралтын баримтад оруулах үеийн хэмжээ юм. Мөн өндрийг, өргөнийг, талуудын харьцааг зааж болох бөгөөд эдгээр гурваас хоёрыг нь сонгоно.</p>
 <p>Таван тохиргооноос дараах гурвыг хэрэглэхийг зөвлөе.</p>
 <ul>
 <li><p>Графикууд ижил өргөнтэй байвал ихэвчлэн илүү цэгцтэй харагддаг. Үүнийг хангахын тулд анхдагч тохиргоонд <code>fig-width: 6</code> (6 инч), <code>fig-asp: 0.618</code> (алтан харьцаа) гэж өгнө. Дараа нь тусдаа блокт зөвхөн <code>fig-asp</code>-ийг өөрчилнө.</p></li>
-<li>
-<p>Гаралтын хэмжээг <code>out-width</code>-ээр удирдаж, гаралтын баримтын үндсэн хэсгийн өргөнд эзлэх хувиар өгнө. <code>out-width: "70%"</code>, <code>fig-align: center</code> гэж тохируулахыг зөвлөе.</p>
-<p>Ингэвэл график хэт их зай эзлэхгүй, эргэн тойронд нь хангалттай сул зай үлдэнэ.</p>
-</li>
+<li><p>Гаралтын хэмжээг <code>out-width</code>-ээр удирдаж, гаралтын баримтын үндсэн хэсгийн өргөнд эзлэх хувиар өгнө. <code>out-width: "70%"</code>, <code>fig-align: center</code> гэж тохируулахыг зөвлөе.</p>
+<p>Ингэвэл график хэт их зай эзлэхгүй, эргэн тойронд нь хангалттай сул зай үлдэнэ.</p></li>
 <li><p>Нэг мөрд олон график байрлуулахдаа хоёр графикт <code>layout-ncol</code>-ийг 2, гурван графикт 3 гэх мэтээр тохируулна. Ингэснээр <code>layout-ncol</code> нь 2 бол график бүрийн <code>out-width</code> нь “50%”, 3 бол “33%” гэх мэтээр тогтоогдоно. Өгөгдөл дүрслэх эсвэл графикийн хувилбаруудыг харьцуулах зэрэг зорилгоос хамаарч доор тайлбарласны дагуу <code>fig-width</code>-ийг мөн өөрчилж болно.</p></li>
 </ul>
 <p>Графикийн бичвэр уншихад хэт жижиг байвал <code>fig-width</code>-ийг тохируулна. <code>fig-width</code> нь эцсийн баримт дахь зургийн өргөнөөс их бол бичвэр хэт жижиг, бага бол хэт том харагдана. <code>fig-width</code> болон баримт дахь зургийн эцсийн өргөний тохирох харьцааг олохын тулд ихэвчлэн туршиж үзэх шаардлагатай. Үүнийг харуулахын тулд дараах гурван графикийн <code>fig-width</code>-ийг харгалзан 4, 6, 8 гэж өгсөн.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="quarto_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" style="width:50.0%" alt="Автомашины хурдны зам дахь түлшний зарцуулалтын үзүүлэлтийг хөдөлгүүрийн багтаамжтай харьцуулсан цэгэн график. Цэгүүд хэвийн хэмжээтэй, тэнхлэгийн бичвэр болон шошгоны үсэг эргэн тойрны бичвэртэй ойролцоо хэмжээтэй байна."></p>
+<figure class="figure">
+<p><img src="quarto_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" style="width:50.0%" alt="Автомашины хурдны зам дахь түлшний зарцуулалтын үзүүлэлтийг хөдөлгүүрийн багтаамжтай харьцуулсан цэгэн график. Цэгүүд хэвийн хэмжээтэй, тэнхлэгийн бичвэр болон шошгоны үсэг эргэн тойрны бичвэртэй ойролцоо хэмжээтэй байна."></p>
 </figure>
 </div>
 </div>
@@ -919,7 +940,8 @@ superscript^2^ subscript~2~
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="quarto_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" style="width:50.0%" alt="Автомашины хурдны зам дахь түлшний зарцуулалтын үзүүлэлтийг хөдөлгүүрийн багтаамжтай харьцуулсан цэгэн график. Цэгүүд өмнөх графикийнхаас жижиг, тэнхлэгийн бичвэр болон шошго эргэн тойрны бичвэрээс жижиг байна."></p>
+<figure class="figure">
+<p><img src="quarto_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" style="width:50.0%" alt="Автомашины хурдны зам дахь түлшний зарцуулалтын үзүүлэлтийг хөдөлгүүрийн багтаамжтай харьцуулсан цэгэн график. Цэгүүд өмнөх графикийнхаас жижиг, тэнхлэгийн бичвэр болон шошго эргэн тойрны бичвэрээс жижиг байна."></p>
 </figure>
 </div>
 </div>
@@ -927,54 +949,59 @@ superscript^2^ subscript~2~
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="quarto_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" style="width:50.0%" alt="Автомашины хурдны зам дахь түлшний зарцуулалтын үзүүлэлтийг хөдөлгүүрийн багтаамжтай харьцуулсан цэгэн график. Цэгүүд өмнөх графикийнхаас бүр жижиг, тэнхлэгийн бичвэр болон шошго эргэн тойрны бичвэрээс бүр жижиг байна."></p>
+<figure class="figure">
+<p><img src="quarto_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" style="width:50.0%" alt="Автомашины хурдны зам дахь түлшний зарцуулалтын үзүүлэлтийг хөдөлгүүрийн багтаамжтай харьцуулсан цэгэн график. Цэгүүд өмнөх графикийнхаас бүр жижиг, тэнхлэгийн бичвэр болон шошго эргэн тойрны бичвэрээс бүр жижиг байна."></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Бүх зураг ижил үсгийн хэмжээтэй байхын тулд <code>out-width</code>-ийг өөрчлөх бүрдээ <code>fig-width</code>-ийг мөн өөрчилж, анхдагч <code>out-width</code>-тэй тогтоосон харьцааг хадгална. Жишээлбэл, анхдагч <code>fig-width</code> нь 6, <code>out-width</code> нь “70%” бол <code>out-width: "50%"</code> гэж өгөхөд <code>fig-width</code>-ийг 4.3 (6 * 0.5 / 0.7) болгоно.</p>
 <p>Зургийн хэмжээ болон масштабыг тохируулахад нарийн тооцоо, харагдах байдлын үнэлгээ хоёул хэрэгтэй. Тохирох хэмжээг олохын тулд давтан туршиж болно. Дэлгэрэнгүйг <a href="https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/">графикийн масштабыг удирдах тухай блогийн нийтлэлээс</a> үзнэ.</p>
-</section><section id="бусад-чухал-тохиргоо" class="level3" data-number="28.6.2"><h3 data-number="28.6.2" class="anchored" data-anchor-id="бусад-чухал-тохиргоо">
-<span class="header-section-number">28.6.2</span> Бусад чухал тохиргоо</h3>
+</section>
+<section id="бусад-чухал-тохиргоо" class="level3" data-number="28.6.2">
+<h3 data-number="28.6.2" class="anchored" data-anchor-id="бусад-чухал-тохиргоо"><span class="header-section-number">28.6.2</span> Бусад чухал тохиргоо</h3>
 <p>Энэ номын адил код, тайлбарыг ээлжлүүлэн оруулахдаа графикийг кодын дараа харуулахын тулд <code>fig-show: hold</code> гэж өгч болно. Ингэснээр урт кодыг тайлбартай богино блокуудад хуваахад дөхөм болдог.</p>
 <p>Графикт тайлбар нэмэхдээ <code>fig-cap</code> хэрэглэнэ. Quarto-д энэ тохиргоо зургийг бичвэрийн урсгалд байрлах хэлбэрээс байрлалыг нь шилжүүлж болох хэлбэрт оруулна.</p>
 <p>PDF гаралт үүсгэж байгаа бол графикийн анхдагч формат нь PDF байна. PDF өндөр чанартай вектор график хадгалдаг тул энэ нь тохиромжтой анхдагч формат юм. Гэхдээ хэдэн мянган цэг дүрслэхэд файлын хэмжээ ихсэж, графикийг боловсруулахад удааширч болно. Ийм тохиолдолд PNG ашиглуулахаар <code>fig-format: "png"</code> гэж тохируулна. PNG нь арай бага чанартай боловч хавьгүй бага зай эзэлнэ.</p>
 <p>Бусад блокт тогтмол нэр өгдөггүй байсан ч зураг үүсгэдэг кодын блокт нэр өгөх нь тустай. Блокийн нэрээр дискэнд хадгалах графикийн файлын нэрийг үүсгэдэг. Иймээс блокийг нэрлэвэл шаардлагатай графикаа олж, жишээлбэл, цахим шууданд оруулахад хялбар болно.</p>
-</section><section id="дасгал-4" class="level3" data-number="28.6.3"><h3 data-number="28.6.3" class="anchored" data-anchor-id="дасгал-4">
-<span class="header-section-number">28.6.3</span> Дасгал</h3>
+</section>
+<section id="дасгал-4" class="level3" data-number="28.6.3">
+<h3 data-number="28.6.3" class="anchored" data-anchor-id="дасгал-4"><span class="header-section-number">28.6.3</span> Дасгал</h3>
 <ol type="1">
-<li>
-<code>diamond-sizes.qmd</code>-ийг Visual editor-т нээ. Алмазын зураг олж, хуулж аваад баримтад буулга. Зураг дээр давхар товшиж тайлбар нэм. Хэмжээг нь өөрчилж баримтаа рендерлэ. Зураг ажлын одоогийн хавтаст хэрхэн хадгалагдахыг ажигла.</li>
-<li>
-<code>diamond-sizes.qmd</code> дахь график үүсгэдэг блокийн нэрийг <code>fig-</code> угтвараар эхлэхээр өөрчилж, <code>fig-cap</code> тохиргоогоор зурагт тайлбар нэм. Дараа нь блокийн өмнөх бичвэрт Insert &gt; Cross Reference ашиглан зураг руу хөндлөн эшлэл оруул.</li>
+<li><code>diamond-sizes.qmd</code>-ийг Visual editor-т нээ. Алмазын зураг олж, хуулж аваад баримтад буулга. Зураг дээр давхар товшиж тайлбар нэм. Хэмжээг нь өөрчилж баримтаа рендерлэ. Зураг ажлын одоогийн хавтаст хэрхэн хадгалагдахыг ажигла.</li>
+<li><code>diamond-sizes.qmd</code> дахь график үүсгэдэг блокийн нэрийг <code>fig-</code> угтвараар эхлэхээр өөрчилж, <code>fig-cap</code> тохиргоогоор зурагт тайлбар нэм. Дараа нь блокийн өмнөх бичвэрт Insert &gt; Cross Reference ашиглан зураг руу хөндлөн эшлэл оруул.</li>
 <li>Дараах тохиргоог нэг нэгээр нь хэрэглэн зургийн хэмжээг өөрчил. Баримтаа рендерлэж, зураг хэрхэн өөрчлөгдсөнийг тайлбарла.
 <ol type="a">
 <li><p><code>fig-width: 10</code></p></li>
 <li><p><code>fig-height: 3</code></p></li>
 <li><p><code>out-width: "100%"</code></p></li>
 <li><p><code>out-width: "20%"</code></p></li>
+</ol></li>
 </ol>
-</li>
-</ol></section></section><section id="хүснэгт" class="level2" data-number="28.7"><h2 data-number="28.7" class="anchored" data-anchor-id="хүснэгт">
-<span class="header-section-number">28.7</span> Хүснэгт</h2>
+</section>
+</section>
+<section id="хүснэгт" class="level2" data-number="28.7">
+<h2 data-number="28.7" class="anchored" data-anchor-id="хүснэгт"><span class="header-section-number">28.7</span> Хүснэгт</h2>
 <p>Зургийн адил Quarto баримтад хоёр төрлийн хүснэгт оруулж болно. Хүснэгтийг Insert Table цэсээр Quarto баримт дотор Markdown хэлбэрээр шууд үүсгэх эсвэл кодын блокийн үр дүнгээр гаргаж болно. Энэ хэсэгт тооцооллоор үүсгэх хүснэгтэд анхаарна.</p>
 <p>Quarto анхдагчаар өгөгдлийн хүрээ болон матрицыг консольд харагддаг хэлбэрээр хэвлэнэ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mtcars</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="op">]</span></span>
-<span><span class="co">#&gt;                    mpg cyl disp  hp drat    wt  qsec vs am gear carb</span></span>
-<span><span class="co">#&gt; Mazda RX4         21.0   6  160 110 3.90 2.620 16.46  0  1    4    4</span></span>
-<span><span class="co">#&gt; Mazda RX4 Wag     21.0   6  160 110 3.90 2.875 17.02  0  1    4    4</span></span>
-<span><span class="co">#&gt; Datsun 710        22.8   4  108  93 3.85 2.320 18.61  1  1    4    1</span></span>
-<span><span class="co">#&gt; Hornet 4 Drive    21.4   6  258 110 3.08 3.215 19.44  1  0    3    1</span></span>
-<span><span class="co">#&gt; Hornet Sportabout 18.7   8  360 175 3.15 3.440 17.02  0  0    3    2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mtcars[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, ]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                    mpg cyl disp  hp drat    wt  qsec vs am gear carb</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Mazda RX4         21.0   6  160 110 3.90 2.620 16.46  0  1    4    4</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Mazda RX4 Wag     21.0   6  160 110 3.90 2.875 17.02  0  1    4    4</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Datsun 710        22.8   4  108  93 3.85 2.320 18.61  1  1    4    1</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Hornet 4 Drive    21.4   6  258 110 3.08 3.215 19.44  1  0    3    1</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Hornet Sportabout 18.7   8  360 175 3.15 3.440 17.02  0  0    3    2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Өгөгдлийг нэмэлт форматтай харуулахын тулд <code><a href="https://rdrr.io/pkg/knitr/man/kable.html">knitr::kable()</a></code> функцийг хэрэглэж болно. Доорх код <a href="#tbl-kable-%D0%B8%D0%B9%D0%B3" class="quarto-xref">Table&nbsp;<span class="quarto-unresolved-ref">tbl-kable-ийг</span></a> үүсгэнэ.</p>
+<p>Өгөгдлийг нэмэлт форматтай харуулахын тулд <code>knitr::kable()</code> функцийг хэрэглэж болно. Доорх код <span class="quarto-unresolved-ref">?tbl-kable-ийг</span> үүсгэнэ.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, <span class="op">]</span>, <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(mtcars[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, ], )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-kable" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;28.1: knitr-ийн kable хүснэгт.
-</figcaption><div aria-describedby="tbl-kable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption>
+<div aria-describedby="tbl-kable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
@@ -991,7 +1018,8 @@ Table&nbsp;28.1: knitr-ийн kable хүснэгт.
 <col style="width: 7%">
 <col style="width: 7%">
 </colgroup>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: left;"></th>
 <th style="text-align: right;">mpg</th>
 <th style="text-align: right;">cyl</th>
@@ -1004,7 +1032,8 @@ Table&nbsp;28.1: knitr-ийн kable хүснэгт.
 <th style="text-align: right;">am</th>
 <th style="text-align: right;">gear</th>
 <th style="text-align: right;">carb</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Mazda RX4</td>
@@ -1083,16 +1112,18 @@ Table&nbsp;28.1: knitr-ийн kable хүснэгт.
 </figure>
 </div>
 </div>
-<p>Хүснэгт өөрчлөх бусад аргыг <code><a href="https://rdrr.io/pkg/knitr/man/kable.html">?knitr::kable</a></code> баримт бичгээс үзнэ. Илүү нарийн тохиргоо шаардлагатай бол <strong>gt</strong>, <strong>huxtable</strong>, <strong>reactable</strong>, <strong>kableExtra</strong>, <strong>xtable</strong>, <strong>stargazer</strong>, <strong>pander</strong>, <strong>tables</strong>, <strong>ascii</strong> багцуудыг авч үзээрэй. Багц бүр R кодоос форматтай хүснэгт гаргах хэрэгслүүдтэй.</p>
-<section id="дасгал-5" class="level3" data-number="28.7.1"><h3 data-number="28.7.1" class="anchored" data-anchor-id="дасгал-5">
-<span class="header-section-number">28.7.1</span> Дасгал</h3>
+<p>Хүснэгт өөрчлөх бусад аргыг <code>?knitr::kable</code> баримт бичгээс үзнэ. Илүү нарийн тохиргоо шаардлагатай бол <strong>gt</strong>, <strong>huxtable</strong>, <strong>reactable</strong>, <strong>kableExtra</strong>, <strong>xtable</strong>, <strong>stargazer</strong>, <strong>pander</strong>, <strong>tables</strong>, <strong>ascii</strong> багцуудыг авч үзээрэй. Багц бүр R кодоос форматтай хүснэгт гаргах хэрэгслүүдтэй.</p>
+<section id="дасгал-5" class="level3" data-number="28.7.1">
+<h3 data-number="28.7.1" class="anchored" data-anchor-id="дасгал-5"><span class="header-section-number">28.7.1</span> Дасгал</h3>
 <ol type="1">
-<li>
-<code>diamond-sizes.qmd</code> файлыг Visual editor-т нээж, кодын блок нэм. <code><a href="https://rdrr.io/pkg/knitr/man/kable.html">knitr::kable()</a></code> ашиглан <code>diamonds</code> өгөгдлийн хүрээний эхний 5 мөрийг харуулах хүснэгт үүсгэ.</li>
+<li><code>diamond-sizes.qmd</code> файлыг Visual editor-т нээж, кодын блок нэм. <code>knitr::kable()</code> ашиглан <code>diamonds</code> өгөгдлийн хүрээний эхний 5 мөрийг харуулах хүснэгт үүсгэ.</li>
 <li>Ижил хүснэгтийг <code>gt::gt()</code> ашиглан харуул.</li>
 <li>Блокийг <code>tbl-</code> угтвартай нэрлэж, <code>tbl-cap</code> тохиргоогоор хүснэгтэд тайлбар нэм. Дараа нь блокийн өмнөх бичвэрт Insert &gt; Cross Reference ашиглан хүснэгт рүү хөндлөн эшлэл оруул.</li>
-</ol></section></section><section id="sec-caching" class="level2" data-number="28.8"><h2 data-number="28.8" class="anchored" data-anchor-id="sec-caching">
-<span class="header-section-number">28.8</span> Кэшлэх</h2>
+</ol>
+</section>
+</section>
+<section id="sec-caching" class="level2" data-number="28.8">
+<h2 data-number="28.8" class="anchored" data-anchor-id="sec-caching"><span class="header-section-number">28.8</span> Кэшлэх</h2>
 <p>Ердийн үед баримтыг рендерлэх бүрд бүх тооцоог эхнээс нь гүйцэтгэдэг. Энэ нь бүх чухал тооцоог кодод тусгасныг баталгаажуулдаг тул үр дүнг давтан гаргахад тустай. Харин зарим тооцоо удаан үргэлжилдэг бол энэ нь хүндрэлтэй. Үүнийг <code>cache: true</code> тохиргоогоор шийдэж болно.</p>
 <p>Баримт дахь бүх тооцооны үр дүнг кэшлэхийн тулд knitr-ийн кэшийг YAML-ийн ердийн тохиргоогоор баримтын түвшинд идэвхжүүлнэ.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
@@ -1131,7 +1162,7 @@ processed_data &lt;- rawdata |&gt;
   mutate(new_variable = complicated_transformation(x, y, z))
 ```</code></pre>
 <p><code>dependson</code>-д кэшилж буй блокийн хамаарах <em>бүх</em> блокийн нэрийг тэмдэгт вектороор өгнө. Хамаарах блокуудын аль нэг өөрчлөгдсөнийг илрүүлэхэд knitr кэшилсэн блокийн үр дүнг шинэчилнэ.</p>
-<p>knitr-ийн кэш зөвхөн <code>.qmd</code> файл доторх өөрчлөлтийг хянадаг учраас <code>a_very_large_file.csv</code> өөрчлөгдөхөд блокуудын үр дүн шинэчлэгдэхгүй. Тус файлын өөрчлөлтийг мөн хянахын тулд <code>cache.extra</code> тохиргоог хэрэглэж болно. Энэ тохиргоонд дурын R илэрхийлэл өгч болно. Илэрхийллийн утга өөрчлөгдөх бүрд кэш хүчингүй болно. Үүнд файлын сүүлд өөрчлөгдсөн хугацааг буцаадаг <code><a href="https://rdrr.io/r/base/file.info.html">file.mtime()</a></code> функц тохиромжтой. Ингээд дараах байдлаар бичиж болно.</p>
+<p>knitr-ийн кэш зөвхөн <code>.qmd</code> файл доторх өөрчлөлтийг хянадаг учраас <code>a_very_large_file.csv</code> өөрчлөгдөхөд блокуудын үр дүн шинэчлэгдэхгүй. Тус файлын өөрчлөлтийг мөн хянахын тулд <code>cache.extra</code> тохиргоог хэрэглэж болно. Энэ тохиргоонд дурын R илэрхийлэл өгч болно. Илэрхийллийн утга өөрчлөгдөх бүрд кэш хүчингүй болно. Үүнд файлын сүүлд өөрчлөгдсөн хугацааг буцаадаг <code>file.mtime()</code> функц тохиромжтой. Ингээд дараах байдлаар бичиж болно.</p>
 <pre><code>``` {{r}}
 #| label: raw-data
 #| cache: true
@@ -1139,31 +1170,35 @@ processed_data &lt;- rawdata |&gt;
 rawdata &lt;- readr::read_csv("a_very_large_file.csv")
 ```</code></pre>
 <p>Эдгээр блокийг нэрлэхдээ <a href="https://twitter.com/drob/status/738786604731490304">David Robinson</a>-ы зөвлөгөөг дагаж, блок бүрийг үүсгэх үндсэн объектынх нь нэрээр нэрлэсэн. Ингэснээр <code>dependson</code> тохиргоог ойлгоход хялбар болно.</p>
-<p>Кэшлэх тохиргоо нарийсах тусам <code><a href="https://rdrr.io/pkg/knitr/man/clean_cache.html">knitr::clean_cache()</a></code> ашиглан бүх кэшийг тогтмол цэвэрлэх нь зүйтэй.</p>
-<section id="дасгал-6" class="level3" data-number="28.8.1"><h3 data-number="28.8.1" class="anchored" data-anchor-id="дасгал-6">
-<span class="header-section-number">28.8.1</span> Дасгал</h3>
+<p>Кэшлэх тохиргоо нарийсах тусам <code>knitr::clean_cache()</code> ашиглан бүх кэшийг тогтмол цэвэрлэх нь зүйтэй.</p>
+<section id="дасгал-6" class="level3" data-number="28.8.1">
+<h3 data-number="28.8.1" class="anchored" data-anchor-id="дасгал-6"><span class="header-section-number">28.8.1</span> Дасгал</h3>
 <ol type="1">
-<li>
-<code>d</code> нь <code>c</code>, <code>b</code>-ээс, харин <code>b</code>, <code>c</code> хоёулаа <code>a</code>-аас хамаарах блокууд үүсгэ. Блок бүр <code><a href="https://lubridate.tidyverse.org/reference/now.html">lubridate::now()</a></code>-ийг хэвлэхээр тохируулж, <code>cache: true</code> гэж өгөөд кэшийн талаарх ойлголтоо шалга.</li>
-</ol></section></section><section id="алдаа-оношлох" class="level2" data-number="28.9"><h2 data-number="28.9" class="anchored" data-anchor-id="алдаа-оношлох">
-<span class="header-section-number">28.9</span> Алдаа оношлох</h2>
+<li><code>d</code> нь <code>c</code>, <code>b</code>-ээс, харин <code>b</code>, <code>c</code> хоёулаа <code>a</code>-аас хамаарах блокууд үүсгэ. Блок бүр <code>lubridate::now()</code>-ийг хэвлэхээр тохируулж, <code>cache: true</code> гэж өгөөд кэшийн талаарх ойлголтоо шалга.</li>
+</ol>
+</section>
+</section>
+<section id="алдаа-оношлох" class="level2" data-number="28.9">
+<h2 data-number="28.9" class="anchored" data-anchor-id="алдаа-оношлох"><span class="header-section-number">28.9</span> Алдаа оношлох</h2>
 <p>Рендерлэх үед харилцан үйлдэлтэй R орчинд ажилладаггүй тул Quarto баримтын алдааг оношлоход шинэ арга хэрэглэх шаардлагатай. Алдаа Quarto баримтаас өөрөөс нь, эсвэл баримт доторх R кодоос үүсэж болно.</p>
 <p>Кодын блокийг хуулж буулгах үед ялангуяа блокийн нэр давхцах түгээмэл алдаа гардаг. Үүнийг засахын тулд давхардсан нэрсийн нэгийг өөрчилнө.</p>
 <p>Хэрэв алдаа баримтын R кодоос гарсан бол эхлээд асуудлыг харилцан үйлдэлтэй сессэд давтан гаргахыг оролдоно. R-ийг дахин эхлүүлээд Code цэсний Run region доторх “Run all chunks”-ийг сонгох эсвэл Ctrl + Alt + R товчлолыг ашиглана. Асуудал давтан гарвал учрыг нь харилцан үйлдэлтэй горимоор тодруулж болно.</p>
-<p>Энэ арга тус болохгүй бол харилцан үйлдэлтэй орчин болон Quarto-гийн орчны хооронд ялгаа байна. Боломжит шалтгаануудыг системтэй шалгана. Хамгийн түгээмэл ялгаа нь ажлын хавтас юм. Quarto баримтын ажлын хавтас нь анхдагчаар тухайн баримтыг агуулсан хавтас байна. <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code>-ийг блокт оруулж, ажлын хавтас хүлээсэн байршилтай таарч байгаа эсэхийг шалгана.</p>
-<p>Дараа нь алдаа гаргаж болох бусад шалтгааныг жагсаана. R болон Quarto сессэд тэдгээрийн нөхцөл ижил эсэхийг системтэй шалгана. Хамгийн хялбар арга нь асуудалтай блокт <code>error: true</code> гэж өгөөд, <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> ба <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code> ашиглан тохиргоо хүлээсэнтэй нийцэж байгаа эсэхийг шалгах явдал юм.</p>
-</section><section id="yaml-толгой-хэсэг" class="level2" data-number="28.10"><h2 data-number="28.10" class="anchored" data-anchor-id="yaml-толгой-хэсэг">
-<span class="header-section-number">28.10</span> YAML толгой хэсэг</h2>
+<p>Энэ арга тус болохгүй бол харилцан үйлдэлтэй орчин болон Quarto-гийн орчны хооронд ялгаа байна. Боломжит шалтгаануудыг системтэй шалгана. Хамгийн түгээмэл ялгаа нь ажлын хавтас юм. Quarto баримтын ажлын хавтас нь анхдагчаар тухайн баримтыг агуулсан хавтас байна. <code>getwd()</code>-ийг блокт оруулж, ажлын хавтас хүлээсэн байршилтай таарч байгаа эсэхийг шалгана.</p>
+<p>Дараа нь алдаа гаргаж болох бусад шалтгааныг жагсаана. R болон Quarto сессэд тэдгээрийн нөхцөл ижил эсэхийг системтэй шалгана. Хамгийн хялбар арга нь асуудалтай блокт <code>error: true</code> гэж өгөөд, <code>print()</code> ба <code>str()</code> ашиглан тохиргоо хүлээсэнтэй нийцэж байгаа эсэхийг шалгах явдал юм.</p>
+</section>
+<section id="yaml-толгой-хэсэг" class="level2" data-number="28.10">
+<h2 data-number="28.10" class="anchored" data-anchor-id="yaml-толгой-хэсэг"><span class="header-section-number">28.10</span> YAML толгой хэсэг</h2>
 <p>YAML толгой хэсгийн параметрийг өөрчилж, баримтад бүхэлд нь үйлчлэх олон тохиргоог удирдаж болно. YAML нь “YAML Ain’t Markup Language” гэсэн товчлол юм. Энэ хэл нь шаталсан бүтэцтэй өгөгдлийг хүн уншиж, бичихэд хялбар байдлаар дүрслэхэд зориулагдсан. Quarto үүнийг гаралтын олон шинжийг удирдахад ашиглана. Энд бие даасан баримт, баримтын параметр, ном зүй гэсэн гурван сэдвийг авч үзнэ.</p>
-<section id="бие-даасан-баримт" class="level3" data-number="28.10.1"><h3 data-number="28.10.1" class="anchored" data-anchor-id="бие-даасан-баримт">
-<span class="header-section-number">28.10.1</span> Бие даасан баримт</h3>
+<section id="бие-даасан-баримт" class="level3" data-number="28.10.1">
+<h3 data-number="28.10.1" class="anchored" data-anchor-id="бие-даасан-баримт"><span class="header-section-number">28.10.1</span> Бие даасан баримт</h3>
 <p>HTML баримт зураг, CSS загварын файл, JavaScript зэрэг гадаад нөөцөөс ихэвчлэн хамаардаг. Quarto анхдагчаар эдгээрийг <code>.qmd</code> файлтай нэг хавтас дахь <code>_files</code> дэд хавтаст байрлуулна. HTML файлыг байршуулалтын платформд (жишээлбэл, QuartoPub, <a href="https://quartopub.com/" class="uri">https://quartopub.com/</a>) нийтлэхэд энэ хавтас дахь нөөцүүд баримттай хамт нийтлэгдэж, тайланд ашиглагдана. Харин тайланг хамтран ажиллагчдаа цахим шуудангаар илгээх бол бүх нөөцөө дотроо агуулсан ганц бие даасан HTML баримт тохиромжтой байж болно. Үүний тулд <code>embed-resources</code> тохиргоог заана.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Үүссэн файл бие даасан тул хөтөч түүнийг зөв харуулахад гадаад файл болон интернэт холболт шаардахгүй.</p>
-</section><section id="параметр" class="level3" data-number="28.10.2"><h3 data-number="28.10.2" class="anchored" data-anchor-id="параметр">
-<span class="header-section-number">28.10.2</span> Параметр</h3>
+</section>
+<section id="параметр" class="level3" data-number="28.10.2">
+<h3 data-number="28.10.2" class="anchored" data-anchor-id="параметр"><span class="header-section-number">28.10.2</span> Параметр</h3>
 <p>Quarto баримт нэг буюу хэд хэдэн параметртэй байж болно. Тайланг рендерлэх үед тэдгээрийн утгыг өгнө. Гол оролтын утгуудыг өөрчлөн нэг тайланг дахин рендерлэхэд параметр тустай. Жишээлбэл, салбар бүрийн борлуулалтын тайлан, суралцагч бүрийн шалгалтын дүн, улс бүрийн хүн ам зүйн хураангуйг бэлтгэж болно. Нэг буюу хэд хэдэн параметр зарлахдаа <code>params</code> талбарыг хэрэглэнэ.</p>
 <p>Энэ жишээнд автомашины аль ангиллыг харуулахыг <code>my_class</code> параметрээр тогтооно.</p>
 <div class="cell">
@@ -1197,8 +1232,9 @@ ggplot(class, aes(x = displ, y = hwy)) +
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">params</span><span class="kw">:</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">start</span><span class="kw">:</span><span class="at"> !expr lubridate::ymd("2015-01-01")</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">snapshot</span><span class="kw">:</span><span class="at"> !expr lubridate::ymd_hms("2015-01-01 12:30:00")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section><section id="ном-зүй-ба-эшлэл" class="level3" data-number="28.10.3"><h3 data-number="28.10.3" class="anchored" data-anchor-id="ном-зүй-ба-эшлэл">
-<span class="header-section-number">28.10.3</span> Ном зүй ба эшлэл</h3>
+</section>
+<section id="ном-зүй-ба-эшлэл" class="level3" data-number="28.10.3">
+<h3 data-number="28.10.3" class="anchored" data-anchor-id="ном-зүй-ба-эшлэл"><span class="header-section-number">28.10.3</span> Ном зүй ба эшлэл</h3>
 <p>Quarto нь хэд хэдэн загвараар эшлэл, ном зүйн жагсаалтыг автоматаар үүсгэж чадна. Quarto баримтад эшлэл, ном зүй нэмэх хамгийн хялбар арга нь RStudio-гийн Visual editor ашиглах явдал юм.</p>
 <p>Visual editor-т эшлэл нэмэхдээ Insert &gt; Citation цэсийг сонгоно. Эшлэлийг янз бүрийн эх сурвалжаас оруулж болно.</p>
 <ol type="1">
@@ -1225,8 +1261,10 @@ ggplot(class, aes(x = displ, y = hwy)) +
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bibliography</span><span class="kw">:</span><span class="at"> rmarkdown.bib</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">csl</span><span class="kw">:</span><span class="at"> apa.csl</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ном зүйн талбарын адил csl талбарт файлын замыг өгнө. Энд csl файл .qmd файлтай ижил хавтаст байна гэж үзсэн. Ном зүйн түгээмэл загварын CSL файлуудыг <a href="https://github.com/citation-style-language/styles" class="uri">https://github.com/citation-style-language/styles</a>-аас олж болно.</p>
-</section></section><section id="ажлын-урсгал" class="level2" data-number="28.11"><h2 data-number="28.11" class="anchored" data-anchor-id="ажлын-урсгал">
-<span class="header-section-number">28.11</span> Ажлын урсгал</h2>
+</section>
+</section>
+<section id="ажлын-урсгал" class="level2" data-number="28.11">
+<h2 data-number="28.11" class="anchored" data-anchor-id="ажлын-урсгал"><span class="header-section-number">28.11</span> Ажлын урсгал</h2>
 <p>Өмнө нь R кодоо хадгалах үндсэн ажлын урсгалыг авч үзсэн. Эхлээд <em>консольд</em> харилцан үйлдэлтэй ажиллаж, дараа нь ажилласан кодоо <em>скриптийн засварлагчид</em> хадгална. Quarto нь консоль, скриптийн засварлагчийг нэгтгэснээр өгөгдлөө харилцан үйлдэлтэй судлах, кодоо удаан хугацаанд хадгалах үйлдлийг нэг дор хийх боломж олгодог. Блок доторх кодыг засаж, Cmd/Ctrl + Shift + Enter-ээр дахин ажиллуулан хурдан туршиж болно. Үр дүн тохиромжтой бол дараагийн блокийг эхлүүлнэ.</p>
 <p>Quarto нь тайлбар бичвэр болон кодыг нягт нэгтгэдгээрээ чухал. Иймээс код боловсруулж, бодол санаагаа зэрэг тэмдэглэхэд тохиромжтой <strong>шинжилгээний дэвтэр</strong> болдог. Шинжилгээний дэвтэр нь байгалийн шинжлэх ухаанд хэрэглэдэг уламжлалт лабораторийн дэвтэртэй олон ижил зорилготой. Үндсэн үүргүүд нь дараах байдалтай.</p>
 <ul>
@@ -1237,26 +1275,29 @@ ggplot(class, aes(x = displ, y = hwy)) +
 <p>Лабораторийн дэвтрийг үр дүнтэй хөтлөх олон зөвлөгөөг шинжилгээний дэвтэрт мөн хэрэглэж болно. Бид өөрсдийн туршлага, лабораторийн дэвтрийн талаар Colin Purrington-ы өгсөн зөвлөгөөнд (<a href="https://colinpurrington.com/tips/lab-notebooks" class="uri">https://colinpurrington.com/tips/lab-notebooks</a>) тулгуурлан дараах саналыг нэгтгэв.</p>
 <ul>
 <li><p>Дэвтэр бүрд агуулгыг илэрхийлэх гарчиг, танихад хялбар файлын нэр, шинжилгээний зорилгыг товч тайлбарласан эхний догол мөр оруул.</p></li>
-<li>
-<p>Дэвтэр дээр ажиллаж эхэлсэн огноог YAML толгой хэсгийн date талбарт тэмдэглэ.</p>
+<li><p>Дэвтэр дээр ажиллаж эхэлсэн огноог YAML толгой хэсгийн date талбарт тэмдэглэ.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> 2016-08-23</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Хоёрдмол утга гаргахгүйн тулд ISO8601-ийн YYYY-MM-DD форматыг хэрэглэ. Огноог ердийн үед өөр форматаар бичдэг байсан ч энд энэ форматыг хэрэглэ.</p>
-</li>
+<p>Хоёрдмол утга гаргахгүйн тулд ISO8601-ийн YYYY-MM-DD форматыг хэрэглэ. Огноог ердийн үед өөр форматаар бичдэг байсан ч энд энэ форматыг хэрэглэ.</p></li>
 <li><p>Шинжилгээний нэг санааг удаан туршаад үр дүнгүй болох нь тогтоогдвол тэмдэглэлээ устгах хэрэггүй. Яагаад үр дүнд хүрээгүйг товч тэмдэглээд дэвтэрт үлдээ. Хожим шинжилгээнд эргэн ороход энэ нь ижил арга барилаар дахин цаг алдахаас сэргийлнэ.</p></li>
-<li><p>Ерөнхийдөө өгөгдөл оруулах ажлыг R-ээс гадна хийх нь дээр. Гэхдээ бага хэмжээний өгөгдөл тэмдэглэх шаардлагатай бол <code><a href="https://tibble.tidyverse.org/reference/tribble.html">tibble::tribble()</a></code> ашиглан ойлгомжтой бич.</p></li>
+<li><p>Ерөнхийдөө өгөгдөл оруулах ажлыг R-ээс гадна хийх нь дээр. Гэхдээ бага хэмжээний өгөгдөл тэмдэглэх шаардлагатай бол <code>tibble::tribble()</code> ашиглан ойлгомжтой бич.</p></li>
 <li><p>Өгөгдлийн файлаас алдаа илрүүлбэл файлыг шууд өөрчлөхийн оронд тухайн утгыг засах код бич. Яагаад зассанаа тайлбарла.</p></li>
 <li><p>Ажлаа дуусгахаас өмнө дэвтрээ рендерлэж болохыг шалга. Кэш ашиглаж байгаа бол кэшийг цэвэрлэ. Ингэснээр кодоо сайн санаж байх зуур гарсан асуудлыг засах боломжтой.</p></li>
-<li><p>Кодыг дараа сар эсвэл дараа жил дахин ажиллуулж, ижил үр дүн гаргахыг хүсвэл хэрэглэсэн багцуудын хувилбарыг бүртгэх хэрэгтэй. Үүнийг найдвартай хийх нэг арга нь багцуудыг төслийн хавтаст хадгалдаг <strong>renv</strong> (<a href="https://rstudio.github.io/renv/index.html" class="uri">https://rstudio.github.io/renv/index.html</a>) ашиглах юм. Энгийн арга нь <code><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo()</a></code> ажиллуулах блок оруулах явдал юм. Ингэснээр өнөөгийн багцуудыг шууд сэргээхгүй ч ямар хувилбар хэрэглэснээ мэднэ.</p></li>
+<li><p>Кодыг дараа сар эсвэл дараа жил дахин ажиллуулж, ижил үр дүн гаргахыг хүсвэл хэрэглэсэн багцуудын хувилбарыг бүртгэх хэрэгтэй. Үүнийг найдвартай хийх нэг арга нь багцуудыг төслийн хавтаст хадгалдаг <strong>renv</strong> (<a href="https://rstudio.github.io/renv/index.html" class="uri">https://rstudio.github.io/renv/index.html</a>) ашиглах юм. Энгийн арга нь <code>sessionInfo()</code> ажиллуулах блок оруулах явдал юм. Ингэснээр өнөөгийн багцуудыг шууд сэргээхгүй ч ямар хувилбар хэрэглэснээ мэднэ.</p></li>
 <li><p>Ажил мэргэжлийнхээ туршид олон шинжилгээний дэвтэр үүсгэнэ. Дараа нь дахин олохын тулд тэдгээрийг хэрхэн зохион байгуулах вэ? Тэдгээрийг тус тусын төсөлд хадгалж, тогтвортой нэрлэх дүрэм хэрэглэхийг зөвлөе.</p></li>
-</ul></section><section id="дүгнэлт" class="level2" data-number="28.12"><h2 data-number="28.12" class="anchored" data-anchor-id="дүгнэлт">
-<span class="header-section-number">28.12</span> Дүгнэлт</h2>
+</ul>
+</section>
+<section id="дүгнэлт" class="level2" data-number="28.12">
+<h2 data-number="28.12" class="anchored" data-anchor-id="дүгнэлт"><span class="header-section-number">28.12</span> Дүгнэлт</h2>
 <p>Энэ бүлэгт код болон тайлбар бичвэрийг нэг дор агуулсан, давтан гаргаж болох тооцооллын баримт бэлтгэж нийтлэх Quarto хэрэгслийг танилцууллаа. RStudio-гийн Visual эсвэл Source editor-т Quarto баримт бичих, кодын блокийн ажиллагаа ба тохиргоо, зураг, хүснэгт оруулах, тооцооллыг кэшлэх аргыг үзлээ. Мөн YAML толгой хэсгийг тохируулж бие даасан, параметртэй баримт үүсгэх, эшлэл ба ном зүй оруулахыг судаллаа. Түүнчлэн алдаа оношлох, ажлын урсгалаа зохион байгуулах зарим зөвлөгөө өглөө.</p>
 <p>Энэ танилцуулга Quarto ашиглаж эхлэхэд хангалттай боловч цааш судлах зүйл олон. Quarto харьцангуй шинэ бөгөөд хурдацтай хөгжиж байна. Шинэ боломжуудын талаар <a href="https://quarto.org/" class="uri">https://quarto.org</a> албан ёсны сайтаас мэдээлэл авна.</p>
 <p>Энд хамтын ажиллагаа болон санаагаа бусдад оновчтой тайлбарлах гэсэн хоёр чухал сэдвийг дэлгэрүүлээгүй. Хамтын ажиллагаа нь орчин үеийн өгөгдлийн шинжлэх ухаанд чухал. Git, GitHub зэрэг хувилбар хянах хэрэгсэл үүнийг хялбарчилна. R хэрэглэгчдэд Git, GitHub-ийг ойлгомжтой танилцуулсан Jenny Bryan-ы “Happy Git with R” номыг зөвлөе. Номыг онлайнаар үнэ төлбөргүй уншиж болно. <a href="https://happygitwithr.com" class="uri">https://happygitwithr.com</a>.</p>
 <p>Шинжилгээний үр дүнг тодорхой танилцуулахын тулд яг юу, хэрхэн бичихийг мөн авч үзээгүй. Бичих ур чадвараа хөгжүүлэхэд Joseph M. Williams ба Joseph Bizup нарын <a href="https://www.amazon.com/Style-Lessons-Clarity-Grace-12th/dp/0134080416"><em>Style: Lessons in Clarity and Grace</em></a>, эсвэл George Gopen-ы <a href="https://www.amazon.com/Sense-Structure-Writing-Readers-Perspective/dp/0205296327"><em>The Sense of Structure: Writing from the Reader’s Perspective</em></a> номыг уншихыг зөвлөе. Хоёр ном хоёулаа өгүүлбэр, догол мөрийн бүтцийг ойлгож, илүү тодорхой бичихэд тусална. (Эдгээр ном шинэ хэвээрээ үнэтэй ч англи хэлний олон хичээлд хэрэглэдэг тул хямд, хуучин хувь олдоно.) Бичих ур чадварын тухай George Gopen-ы товч өгүүллүүдийг <a href="https://www.georgegopen.com/litigation-articles.html" class="uri">https://www.georgegopen.com/litigation-articles.html</a>-аас үзэж болно. Тэдгээрийг хуульчдад зориулсан ч бараг бүх зөвлөгөө нь өгөгдөл судлаачдад мөн хамаарна.</p>
 
 
-</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1728,9 +1769,12 @@ ggplot(class, aes(x = displ, y = hwy)) +
       }
     }
   });
-  </script><script type="application/javascript">
+  </script>
+  <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
       <a href="./communicate.html" class="pagination-link" aria-label="Үр дүнг хүргэх">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Үр дүнг хүргэх</span>
       </a>          
@@ -1742,18 +1786,8 @@ ggplot(class, aes(x = displ, y = hwy)) +
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
-    <div class="nav-footer-left">
-<p>R for Data Science (2e) номыг Хэдли Уикхэм, Майн Чэтинкая-Рундел, Гарретт Гролемунд нар бичив.</p>
-</div>   
-    <div class="nav-footer-center">
-      &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/batunasun/r4ds/edit/main/mn/quarto.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/batunasun/r4ds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
-    <div class="nav-footer-right">
-<p>Энэхүү номыг <a href="https://quarto.org/">Quarto</a> ашиглан бүтээв.</p>
-</div>
-  </div>
-</footer>
+
+
 
 
 </body></html>
